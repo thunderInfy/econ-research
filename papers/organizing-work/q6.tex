@@ -1,0 +1,567 @@
+\section{Does a critical exponent still govern industry scale?}\label{sec:q6}
+
+When firms can rent several kinds of AI, what determines whether a growing
+market supports ever larger teams? Under the power law below, the
+largest exponent of total output across \emph{all} AI-only mixes governs
+the answer. Below one, least-cost teams stay bounded in size even with
+the multiple productivity peaks of the fifth question. Above one, almost
+every active team's capacity approaches the size of the entire market.
+At one, even knowing productivity at both extremes of scale can leave
+either outcome possible.
+
+A fixed human population can supply only a small fraction of a large
+team. If every AI mix scales less than proportionally, large teams
+eventually cost more per unit than small, easily replicated AI teams.
+If some mix scales more than proportionally, an AI team big enough to
+supply the market can drive unit cost toward zero. With divisible firm
+counts even a small supplier must match or beat that cost. A team with
+much less capacity loses too much of the saving from scale to compete.
+
+Imas, Koh and Legg (2026), \S\S4.3 and 5.2, Proposition~3, establish both
+strict regimes for a single rentable type as demand expands. In
+equilibrium the largest capacity share vanishes below one and a
+concentration index tends to one above it. We allow the AI mix to
+change with market size and bound each active capacity share at minimum
+cost. These shares measure integrated production units, regardless of
+ownership.
+
+\subsection{The industry and its technology}
+
+Consider one period and a homogeneous good. An industry chooses team
+sizes, compositions and activity levels to deliver $Q>0$ units at minimum
+resource cost. Technology, supplies and input costs are known. Inputs are
+measured in agent-periods and costs in currency. Each human type
+$i=1,\ldots,K$ has supply $0<\mu_i<\infty$ and reservation wage $b_i>0$.
+Each AI type $j=1,\ldots,J$, with $1\le J<\infty$, is available in
+unlimited quantity at rent $r_j>0$. We hold these primitives fixed as the
+market grows. This extends the single rent and common reservation wage
+of Imas, Koh and Legg (2026), \S\S3.1--3.3.
+
+Write $x=(h,a)$ for human and AI input shares in the simplex $X$ of
+nonnegative vectors summing to one. Types keep their labels even when
+capabilities coincide. Technology may depend on the labels or only on
+the implied distribution of capabilities. Write $Z=\{x\in X:h=0\}$
+for AI-only mixes. Resource cost per input is
+$d(x)=b\cdot h+r\cdot a$, with $d_0=\min_X d>0$. For $z\in Z$ write
+$\rho(z)=d(z)$ for the rent per input.
+
+An integrated team of size $m>0$ has capacity $F(m,x)=mB(m,x)$.
+Set $F(0,x)=0$. Average product $B$ is finite, strictly positive and
+jointly continuous, including at zero where we write $L(x)=B(0,x)$.
+We take capacity as given. It can embody a choice of communication
+process at each size, as in the fifth question. The basic task
+technology of Imas, Koh and Legg (2026), \S7.1, Theorem~3 and
+Appendix~C.1--C.3, Theorem~4, optimizes time assignments under constant
+returns. The aggregate task allocation there leaves the division across
+firms indeterminate.
+
+\paragraph{Which teams fit?}
+At output $Q$ the menu has two kinds of activity $f$. Write $(H_f,R_f)$
+for the inputs and $q_f$ for the output per unit of activity.
+A complete firm $f=(m,x)\in\mathcal F^+$ uses $mx$ and produces
+$q_f=F(m,x)$. It must satisfy
+\[
+       m>0,\qquad mh\le\mu,\qquad F(m,x)\le Q .
+\]
+Both staffing and market fit apply to a whole firm \emph{before}
+multiplication by its weight. An atomistic activity
+$f=(0,x)\in\mathcal F^0$ can use any $x\in X$. Intensity $t$ represents
+many tiny units using $tx$ in total and producing $tL(x)$. Thus
+$(H_f,R_f)=x$ and $q_f=L(x)$ per unit of intensity. This coefficient
+need not fit below $Q$.
+
+A finite nonnegative Borel measure $\sigma$ on the disjoint union of
+the two menus records copies of complete firms and intensities of
+atomistic activities. Both weights are divisible. Let
+$D_f=b\cdot H_f+r\cdot R_f$ be the resource bill. Aggregate staffing
+also matters. Set $C(0)=0$ and define
+\[
+ C(Q)=\inf_{\sigma}\left\{\int D_f\,d\sigma:
+        \int q_f\,d\sigma=Q,\quad \int H_f\,d\sigma\le\mu\right\}.
+\]
+Throughout, a statement about active recipes holds $\sigma$-almost
+everywhere.
+
+\paragraph{The power law.}
+We use the counterparts on $X$ of Assumption~1(i) and (v), including
+footnote~13, in Imas, Koh and Legg (2026), \S3.1. For continuous
+$A>0$ and $\gamma\ge0$ on $X$, suppose that as $m\to\infty$,
+\[
+ F(m,x)=A(x)m^{\gamma(x)}(1+e(m,x)),\qquad
+ \sup_{x\in X}|e(m,x)|\longrightarrow0 .
+\]
+For some finite $K_\gamma$ assume also that
+\begin{equation}\label{q6:mixing}
+ |\gamma((1-t)x+ty)-\gamma(x)|\le K_\gamma t
+ \qquad (x,y\in X,\ 0\le t\le1).
+\end{equation}
+We dispense with parts (ii)--(iv), which impose differentiability,
+monotonicity under capability improvements at fixed mass and
+quasiconcavity of average product in size. Define
+$g=\max_{z\in Z}\gamma(z)$.
+
+\paragraph{When can a mix beat both pure types?}
+In Imas, Koh and Legg (2026), \S2.1, average product is
+$L\exp\{7m/[4(1+m)]\}(1+m)^{\bar y_*-1}$, where $L$ is the harmonic
+mean of the two mean task skills and $\bar y_*$ is mean coordination.
+Total output has exponent $\bar y_*$. More generally, under their
+Assumption~2, competence affects the level and the scale factor depends
+only on size and mean coordination. Thus the exponent depends only on
+that mean. As their Appendix~A.2.1 shows, part (ii) makes the marginal
+effect of coordination on log output increase with size. Integrate
+between two coordination levels at fixed competence. The resulting
+difference in log output increases with size. A smaller exponent
+at higher coordination would send that difference to $-\infty$.
+Consequently the best pure type in coordination attains $g$, though
+rents and levels can still favor a mixture among ties.
+
+Averaging skills alone gives no such ordering. Suppose the two AI types have
+skill pairs $(1,2)$ and $(2,1)$, and let $\bar y_1,\bar y_2$ denote
+mean skills across all inputs, with human skills also in $[1,2]$. Set
+\[
+ \gamma(x)=\tfrac9{20}\bar y_1\bar y_2,\qquad
+ F(m,x)=m(1+m)^{\gamma(x)-1}.
+\]
+Each pure AI type has exponent $9/10$. The equal mix maximizes the
+product at fixed skill sum three and yields $g=81/80$. Complementary
+skills here affect how output scales. Bounded derivatives on $X$ give
+\eqref{q6:mixing}, and bounded $\gamma$ gives the uniform tail with
+$A=1$.
+
+\subsection{Cost and supporting prices at a given output}
+
+A producer price $p\ge0$ and wages $w\ge b$ support a feasible plan if
+\[
+ \begin{aligned}
+ p q_f&\le w\cdot H_f+r\cdot R_f
+      &&\text{for all } f,\ \text{with equality }\sigma\text{-a.e.},\\
+ (w_i-b_i)\left(\mu_i-\int H_{fi}\,d\sigma\right)&=0
+      &&\text{for each human type }i .
+ \end{aligned}
+\]
+Only a fully employed type can earn a premium over its reservation
+wage. Integrating the inequalities gives a resource cost lower bound
+$pQ-(w-b)\cdot\mu$ for any feasible plan. Both equalities give
+$C(Q)=pQ-(w-b)\cdot\mu$ for the supported plan. Support prices apply
+to a fixed menu. Changing output changes the menu, so there is no
+general identification of $p$ with $C'(Q)$ or with inverse demand.
+
+We adapt the cost argument of Imas, Koh and Legg (2026), \S4.2 and
+Appendix~A.1.1, Lemma~1.
+
+\paragraph{A ceiling on each supplier's unit cost.}
+For any AI-only activity on the menu with unit cost $u$, every minimizer
+satisfies
+\begin{equation}\label{q6:ceiling}
+                D_f/q_f\le u \qquad \sigma\text{-almost everywhere}.
+\end{equation}
+Replace all violations by enough weight on that activity to supply
+their combined output. The menu stays fixed and human use weakly
+falls. Any positive measure of violations would give a strict saving.
+With support the same bound follows from $D_f/q_f\le p\le u$ on
+active recipes. Atomistic AI gives a ceiling valid at every $Q$,
+namely $\bar c=\min_{z\in Z}\rho(z)/L(z)$, positive and attained by
+compactness.
+
+\paragraph{Attainment.}
+The same replacement lets us discard recipes costing more than $\bar c$
+per unit. With atomistic recipes at $m=0$, the rest form the compact set
+\[
+ 0\le m\le\bar c Q/d_0,\quad x\in X,\quad mh\le\mu,\quad
+ mB(m,x)\le Q,\quad d(x)\le\bar c B(m,x).
+\]
+Indeed a retained complete firm satisfies $d_0m\le\bar c Q$.
+For each recipe use the vector $(B(m,x),h,d(x))$ of output, human
+inputs and cost per unit of total input. A coefficient $t$ on this
+vector means weight $t/m$ if $m>0$ and intensity $t$ at zero.
+The cone of finite sums with nonnegative coefficients is closed.
+Its generators have compact convex hull in finite dimensions and the
+coefficient sum cannot exceed cost divided by $d_0$. These facts also
+put every finite-cost integral of retained activities in the cone, by
+averaging with total input as weight. With the feasible bound $\bar c Q$
+on cost, minimization therefore takes place on a compact set of totals.
+A finite list attains the minimum, which is positive since $B$ is
+bounded on the retained set.
+
+\paragraph{Support for every minimizer.}
+Allow arbitrary decreases in output and increases in human use and
+cost as slacks in this cone. The enlarged cone stays closed since along
+any convergent sequence the cost coordinate still bounds total input
+times $d_0$, hence the original totals have a convergent subsequence.
+The point $(Q,\mu,C(Q))$ belongs to its boundary. Indeed, a lower cost
+at the same first two coordinates would give output $Q'\ge Q$ before
+disposal. Multiplying coefficients by $Q/Q'$ gives a cheaper exact plan
+using the same $Q$-menu, a contradiction.
+
+A supporting hyperplane gives a nonzero form $(-p,\lambda,\eta)$
+nonnegative on the cone and zero at that point. The slack directions
+give $p,\lambda,\eta\ge0$. If $\eta=0$, atomistic AI forces $p=0$,
+then $\lambda\cdot\mu=0$ forces $\lambda=0$. Thus normalize $\eta=1$.
+The generator inequalities give support with $w=b+\lambda$ and
+$p\le\bar c$, which covers discarded recipes as well. At any minimizer
+the integrated revenue inequality and the staffing bound must both
+hold with equality in value, since $pQ=C(Q)+\lambda\cdot\mu$.
+This gives active equality and each scarcity condition.
+
+\paragraph{Shrinking firms and rescaling weights.}
+For $Q_2>Q_1>0$, take a finite minimizer at $Q_2$. Shrink each complete
+firm producing more than $Q_1$ at fixed composition until it produces
+$Q_1$. Continuity from zero suffices even if output sometimes falls
+with size. Leave all other activities unchanged. By market fit at
+$Q_2$, each firm retains at least the fraction $Q_1/Q_2$ of its output,
+so the new total $\widetilde Q$ is at least $Q_1$. Multiply all weights,
+including atomistic intensities, by $Q_1/\widetilde Q$. The plan now
+fits at $Q_1$ and either shrinking or rescaling strictly reduced cost.
+Conversely one can add atomistic AI to a plan at $Q_1$. Hence
+\[
+       0<C(Q_2)-C(Q_1)\le\bar c(Q_2-Q_1).
+\]
+This extends to $Q_1=0$. Cost is continuous, and allowing overproduction
+with the cap set at actual output gives the same minimum.
+
+At fixed composition, support implies that each active scale maximizes
+feasible average product since $p>0$ and the bill per input is constant.
+A preferred scale maximizes average product without staffing or market
+limits, with infinity assigned if no finite maximum exists. The inference
+in Imas, Koh and Legg (2026), Appendix~A.2.1, Step~2, that a firm below
+every preferred scale must face a binding constraint uses strict
+quasiconcavity. At an earlier local peak a small expansion can lower
+productivity even when both constraints are slack.
+
+\subsection{The two strict regimes}
+
+To measure concentration, draw a unit of output and ask what fraction
+of the market its supplier could serve as a complete firm. The drawing
+probabilities are $d\pi_Q(f)=(q_f/Q)\,d\sigma(f)$ on the full menu.
+For a complete firm write $s_f=q_f/Q$ for its capacity share. Assign
+atomistic output zero in the average. The index of
+Imas, Koh and Legg (2026), \S5.2, Proposition~3(ii) and Appendix~B.1, is
+\[
+ I_Q=\int_{\mathcal F^+}s_f\,d\pi_Q
+     =\int_{\mathcal F^+}s_f^2\,d\sigma,\qquad
+ 0\le I_Q\le\pi_Q(\mathcal F^+)\le1 .
+\]
+Market fit gives $s_f\le1$. A recipe's weight multiplies its squared
+capacity share only once.
+
+\begin{proposition}[Mixed AI teams]\label{q6:strict}
+Consider any sequence of cost minimizers as $Q\to\infty$.
+\begin{enumerate}
+\item If $g<1$, active complete firms have sizes and capacities bounded
+independently of $Q$. Both $I_Q$ and the essential supremum of $s_f$
+over complete firms tend to zero, taking the latter as zero if none
+are active. This holds even without \eqref{q6:mixing}.
+\item If $g>1$, let $\alpha=1/g$ and $G=\{z\in Z:\gamma(z)=g\}$.
+Define
+\[
+ c=\min_{z\in G}\rho(z)A(z)^{-\alpha},\qquad
+ M=\{z\in G:\rho(z)A(z)^{-\alpha}=c\}.
+\]
+Then $C(Q)=(c+o(1))Q^\alpha$ and $I_Q\to1$. For every $\varepsilon>0$,
+eventually $\sigma$-almost every activity is a complete firm with
+$s_f>1-\varepsilon$ and with AI shares, normalized to sum to one,
+within $\ell^1$ distance $\varepsilon$ of $M$. The total weight of
+complete firms tends to one.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $H=\sum_i\mu_i$. At any staffable size $m>H$, the human fraction
+$\ell=\sum_i h_i$ satisfies $\ell\le H/m$. Write
+$x=(1-\ell)z+\ell y$, where $z\in Z$ is the normalized AI mix and
+$y$ a human mix, arbitrary when $\ell=0$. Then $\|x-z\|_1\le2H/m$.
+Aggregate staffing alone would give no such bound at a tiny weight.
+
+\paragraph{Below one.}
+Let $\delta=(1-g)/2$. Uniform continuity gives
+$\gamma(x)\le g+\delta<1$ at all sufficiently large staffable sizes.
+The uniform tail and bounded $A$ give $B(m,x)=O(m^{g+\delta-1})\to0$
+uniformly there. Unit cost is at least $d_0/B(m,x)$, so
+\eqref{q6:ceiling} with $\bar c$ bounds active sizes. Continuity on
+the resulting compact size interval bounds capacity. Thus
+$I_Q\le\operatorname*{ess\,sup}_{\mathcal F^+}s_f\to0$.
+
+\paragraph{Above one, a feasible benchmark.}
+Compactness and continuity give $0<c<\infty$ and $M\ne\varnothing$.
+For $z_*\in M$, output starts at zero and tends to infinity, so some
+$m_Q$ satisfies $F(m_Q,z_*)=Q$. Every such crossing diverges with $Q$
+by boundedness on compact intervals. The tail then gives
+$m_Q=(Q/A(z_*))^\alpha(1+o(1))$. This firm fits with weight one.
+Its unit cost
+\[
+ u_Q=\rho(z_*)m_Q/Q=(c+o(1))Q^{\alpha-1}
+\]
+gives both $C(Q)\le u_Q Q$ and the ceiling \eqref{q6:ceiling} for
+every active recipe up to null sets.
+
+\paragraph{A lower bound uniform over changing mixes.}
+For large staffable firms, \eqref{q6:mixing} implies
+\begin{equation}\label{q6:rate}
+ 0\le\max\{\gamma(x)-g,0\}\log m
+       \le K_\gamma H\,\frac{\log m}{m}\longrightarrow0 .
+\end{equation}
+The cost of producing capacity $q_f$ satisfies
+\begin{equation}\label{q6:ratio}
+ \frac{D_f}{q_f^\alpha}
+ =d(x)A(x)^{-\alpha}
+  \exp\{\alpha(g-\gamma(x))\log m\}(1+e(m,x))^{-\alpha}.
+\end{equation}
+Along any sequence of staffable sizes tending to infinity, pass to a
+subsequence with $z\to z_0\in Z$. Then $x\to z_0$. If $\gamma(z_0)<g$,
+the exponent gap stays bounded away from zero and \eqref{q6:ratio}
+diverges. If $\gamma(z_0)=g$, the exponential is at least $1-o(1)$
+by \eqref{q6:rate}, giving a lower limit of at least
+$\rho(z_0)A(z_0)^{-\alpha}\ge c$. A sequence violating any fixed
+lower bound $c-\varepsilon$, $\varepsilon>0$, at arbitrarily large
+sizes contradicts these alternatives. The bound holds also at
+sufficiently large capacity, since bounded sizes give bounded capacities.
+
+For $\operatorname{dist}_1(z,M)\ge\delta>0$ the uniform lower bound
+improves to $c+\kappa_\delta$ for some $\kappa_\delta>0$ at large sizes.
+Indeed, the compact subset of $G$ at least this far from $M$ has
+minimum coefficient strictly above $c$ if nonempty. Otherwise every
+subsequential limit at this distance has exponent below $g$.
+
+\paragraph{From unit cost to capacity.}
+Atomistic recipes and firms of size at most one cost at least
+$d_0/\max_{[0,1]\times X}B>0$ per unit. For $m>1$ and $q_f\le T$
+with fixed $T>0$, unit cost exceeds $d_0/T$. Since $u_Q\to0$,
+\eqref{q6:ceiling} eventually excludes all these activities.
+Active capacities and hence sizes diverge uniformly up to null sets.
+Combining the lower bound with the ceiling now gives
+\begin{equation}\label{q6:squeeze}
+ c-o(1)\le\frac{D_f}{q_f^\alpha}
+ \le u_Q q_f^{1-\alpha}
+ =(c+o(1))s_f^{1-\alpha}\le c+o(1).
+\end{equation}
+The strict gap away from $M$ excludes every fixed positive distance
+from it. Since $1-\alpha>0$, the same inequalities force $s_f\to1$
+uniformly outside null sets. Market fit gives
+$D_f\ge(c-o(1))Q^{\alpha-1}q_f$. Integration matches the cost upper
+bound. With atomistic production gone, $\int_{\mathcal F^+}s_f\,d\sigma=1$,
+so the total weight tends to one and
+\[
+ 0\le1-I_Q=\int_{\mathcal F^+}(1-s_f)\,d\pi_Q
+ \le\operatorname*{ess\,sup}_{\mathcal F^+}(1-s_f)\longrightarrow0 .
+ \qedhere
+\]
+\end{proof}
+
+The comparison follows Imas, Koh and Legg (2026), Appendix~A.2.3,
+Lemmas~2 and~3. With a single AI type $z$, the coefficient reduces to
+$\rho(z)A(z)^{-1/g}$. Their proof above one bounds the aggregate
+concentration deficit. Fractional replacement gives
+\eqref{q6:squeeze} even for a recipe with vanishing weight. Indivisible
+counts could prevent that replacement. Conversely, without market fit,
+weight $Q/F(m,z_*)$ on an arbitrarily large firm would drive cost at
+fixed $Q$ to zero.
+
+\paragraph{What the index leaves open.}
+Take $F(m,x)=m(1+m)^{g-1}$ with equally priced AI types and dearer
+humans. For $0\le g<1$, average product falls strictly, so only
+atomistic AI minimizes cost. For $g>1$, output and average product
+rise strictly. The unique size producing $Q$ maximizes feasible
+average product, and every AI mix there has the same unit cost. Any
+probability distribution over those mixes at that size is optimal with
+$I_Q=1$. Even exact concentration leaves the recipe undetermined.
+The index also assigns the same value to independent teams whether
+they have separate owners or a common owner, as in the seventh question.
+
+\subsection{When growing demand raises efficient output}
+
+Let inverse demand $P$ be continuous and Lipschitz, strictly decreasing
+and positive on $[0,D_0)$ and zero from $D_0>0$ onward. At demand scale
+$N>0$ let $P_N(Q)=P(Q/N)$. Take any efficient output
+\[
+ Q_N^*\in\operatorname*{arg\,max}_{0\le Q\le ND_0}
+ \left\{\int_0^Q P(v/N)\,dv-C(Q)\right\}.
+\]
+Continuity gives existence and strict cost increase excludes larger
+outputs. Every efficient industry minimizes cost at its output and has
+support whenever that output is positive.
+
+Suppose some fixed AI-only recipe has unit cost $u<P(0)$. The standing
+viability condition of Imas, Koh and Legg (2026), \S3.2 and
+Appendix~A.2.3, uses atomistic AI, so $\bar c<P(0)$. A finite firm
+also suffices, as in their Appendix~E.2, and one exists automatically
+for $g>1$ and $P(0)>0$. Choose $v_0>0$ with $P(v_0)>u$. For large $N$
+the recipe fits at $Nv_0$. Replicating it gives
+\[
+ P(0)Q_N^*\ge\int_0^{Q_N^*}P(v/N)\,dv-C(Q_N^*)
+ \ge N\int_0^{v_0}(P(v)-u)\,dv>0 .
+\]
+Thus every efficient output grows at least linearly, including when
+$g=1$. Support at an arbitrary quantity alone cannot imply growth.
+Imas, Koh and Legg (2026), Theorem~1 and Appendix~A.1.2, connect
+supported efficiency to equilibrium through replacement contracts in
+their economy. Our conclusions for several AI types concern supported
+efficiency and do not establish equilibrium implementation.
+
+\subsection{Why continuity of the exponent is insufficient}
+
+Above one, the proof uses the mixing bound only for \eqref{q6:rate}.
+A vanishing exponent gain can still multiply output by a fixed factor
+because it acts on $\log m$. We construct a continuous exponent for
+which a single human roughly quadruples output at selected sizes.
+Increasing size by five percent then removes almost the entire gain.
+Both the cost coefficient and concentration conclusion fail.
+
+\paragraph{A gain from one human.}
+Take one human type of supply one and one AI type, both costing one
+per input. Let $t$ be mean coordination rescaled to $[0,1]$, with AI
+at zero and humans at one, so $t$ is the human share. Define
+\[
+ n_1=4,\qquad n_{k+1}=n_k^{k+1},\qquad
+ a_k=\frac{\log4}{\log n_k},\qquad \beta=\frac{21}{20}.
+\]
+Construct a continuous nondecreasing function $\Delta$ with $\Delta(0)=0$.
+On $[1/(\beta n_k),1/n_k]$ let $\Delta$ rise from $a_{k+1}$ to $a_k$
+using $3u^2-2u^3$ in the linearly rescaled coordinate $u\in[0,1]$.
+Keep it constant between rises and equal to one above $1/n_1$.
+The intervals are disjoint, $a_k\to0$, and $\Delta$ is continuously
+differentiable away from zero. In particular
+$\Delta(1/n_k)\log n_k=\log4$.
+
+\paragraph{Differentiability at finite sizes.}
+Let $\chi(s)$ be zero through $1/2$, one from $1$ onward and use the
+same increasing interpolation between. Set
+\[
+                  F(m,t)=m(1+m)^{1+\Delta(t)\chi(e^m t)} .
+\]
+Average product starts at one and increases strictly with size.
+Output is nondecreasing in mean coordination. At each positive mass
+the cutoff makes the extra term locally zero near pure AI, so output
+is continuously differentiable in mass and mean. Indeed adding input
+of rescaled coordination $v$ has first variation
+$F_m+F_t(v-t)/m$, continuous away from zero mass. Thus the example
+retains Assumption~1(i)--(iv) of Imas, Koh and Legg (2026), \S3.1.
+
+\paragraph{Uniform approximation without the mixing bound.}
+The tail has $A=1$ and $\gamma(t)=2+\Delta(t)$. To see uniformity, note that
+$\Delta(t)\log(1/t)$ is bounded for $t>0$. On $[1/(\beta n_k),1/(\beta n_{k-1})]$
+for $k\ge2$ it is at most $a_k\log(\beta n_k)$, and the rest away
+from zero is compact. Wherever $\chi(e^m t)<1$ we have $t<e^{-m}$,
+hence $\Delta(t)=O(1/m)$. The cutoff changes log output by at most
+$O(\log(1+m)/m)=o(1)$. Replacing $1+m$ by $m$ in the power also
+gives uniform relative error $o(1)$. Yet $n_k a_k\to\infty$ violates
+\eqref{q6:mixing}, and the staffable shares $1/n_k$ violate
+\eqref{q6:rate}.
+
+\paragraph{Two teams beat the predicted cost.}
+Write $n=n_k$. One team of size $n$ uses the single human and another
+uses AI alone. Both have weight one and fit at their combined output
+\[
+ Q_k=F(n,1/n)+F(n,0)=(4+o(1))n^2+(1+o(1))n^2\sim5n^2 .
+\]
+Here $(1+n)^{a_k}\to4$. Although $g=2$ and $c=1$, the two teams cost
+$2n$, so $\limsup_k C(Q_k)/\sqrt{Q_k}\le2/\sqrt5<1$.
+
+\paragraph{Why capacity stays dispersed.}
+Every staffable firm of size at most $2\beta n$ produces at most
+$(4\beta^2+o(1))n^2$. There are three ranges.
+For $m\le\beta\sqrt n$, $\Delta\le1$ bounds output by $O(n^{3/2})$.
+For $\beta\sqrt n<m\le\beta n$, staffing implies
+$t\le1/m<1/(\beta n_{k-1})$ since $n_{k-1}\le\sqrt n$. Hence
+$\Delta(t)\le a_k$, giving output at most
+$\beta n(1+\beta n)^{1+a_k}\sim4\beta^2 n^2$.
+For $\beta n<m\le2\beta n$, staffing instead gives
+$\Delta(t)\le a_{k+1}=a_k/(k+1)$. Since $a_{k+1}\log n\to0$, the gain
+over pure AI is uniformly $1+o(1)$ here and output is at most
+$2\beta n(1+2\beta n)^{1+a_{k+1}}\sim4\beta^2n^2$.
+
+Since $4\beta^2=4.41<0.9\cdot5$, any firm with $s_f\ge0.9$ eventually
+costs more than $2\beta n$. Total cost at most $2n$ bounds the combined
+weight of such firms by $1/\beta$. By market fit their output share
+$W$ is at most that weight. Thus every minimizer satisfies
+\[
+          I_{Q_k}\le W+0.9(1-W)\le0.9+0.1/\beta<1
+\]
+for all large $k$.
+
+\paragraph{Efficient markets.}
+For the demand above set $N_k=Q_k/D_0$. Then $Q_{N_k}^*\le Q_k$ and
+$C(Q_{N_k}^*)\le2n_k$. Comparing surplus with serving $Q_k$ gives
+\[
+ N_k\int_{Q_{N_k}^*/N_k}^{D_0}P(v)\,dv\le C(Q_k)\le2n_k=o(N_k).
+\]
+Positivity below $D_0$ implies $Q_{N_k}^*/Q_k\to1$. Thus the cost ratio
+still has upper limit at most $2/\sqrt5$, and the strict capacity gap
+still gives $I_{Q_{N_k}^*}\le0.9+0.1/\beta<1$ for large $k$.
+
+\subsection{What happens at an exponent of one?}
+
+If average product approaches a positive constant, a finite team may
+already do better. The comparison with replication also arises in
+Van Zandt and Radner (2001), \S4.4 and Theorem~2. They partition an
+integer number of information sources. Strictly declining average cost
+favors one firm. In their computation problem with quadratic loss and
+independent, regular processes, a finite procedure beating limiting
+average cost bounds firm size. Here divisible weights let us calculate
+the index exactly while holding fixed both limiting productivities.
+
+\begin{proposition}[Matched endpoints]\label{q6:boundary}
+Take one AI type at rent $r$, a common human reservation wage $b>r$
+and $P(0)>2r$. For fixed $\theta\ge0$ let
+\[
+ B_\theta(m)=1+\tfrac12(\theta m-1)e^{-m},\qquad
+ F(m,x)=mB_\theta(m).
+\]
+In every case $B_\theta(0)=1/2$, $\lim_{m\to\infty}B_\theta(m)=1$ and
+$g=1$. If $\theta=0$, every minimizer at $Q>0$ has $I_Q=1$.
+If $\theta>0$, let $q_*$ be capacity at the peak of average product.
+Every minimizer has $I_Q=\min\{1,q_*/Q\}$, which tends to zero as
+$Q\to\infty$. The respective limits hold along every efficient demand
+expansion.
+\end{proposition}
+
+\begin{proof}
+Average product is at least $1/2$ and has the stated limits independently
+of composition. Thus $A=\gamma=1$ uniformly and $K_\gamma=0$.
+The first variation is $B_\theta(m)+mB_\theta'(m)$ for every capability
+and equal masses give equal outputs. Since
+\[
+ B_\theta'(m)=\tfrac12(1+\theta-\theta m)e^{-m},
+\]
+average product is strictly quasiconcave in both cases. This verifies
+all of Assumption~1 of Imas, Koh and Legg (2026), \S3.1, though the
+strict coordination effect of Assumption~2(ii) is absent. Atomistic AI
+costs $2r$ per unit of output, so the demand comparison applies.
+
+AI alone minimizes the input bill at every size. If $\theta>0$,
+the unique peak is $m_*=1+1/\theta$, with
+$B_\theta(m_*)=1+\theta e^{-m_*}/2>1$. For $Q\ge q_*=m_*B_\theta(m_*)$,
+this size fits and uniquely maximizes feasible average product.
+Its weight is $Q/q_*$, giving $I_Q=(Q/q_*)(q_*/Q)^2=q_*/Q$.
+
+For $\theta=0$ at every $Q>0$, or for $\theta>0$ at $0<Q<q_*$,
+let $m_Q$ be the unique crossing of $F=Q$ on the rising portion of
+average product. Output increases strictly there and is unbounded
+when $\theta=0$. Smaller scales, including zero, have lower average
+product. Any larger scale with at least as high an average product
+would produce more than $Q$ and fail market fit even at fractional
+weight. Thus $m_Q$ uniquely maximizes feasible average product.
+It takes weight one, giving $I_Q=1$.
+
+In either case the AI plan at the indicated size $\widehat m$ meets
+both staffing restrictions and produces exactly $Q$. Set
+$p=r/B_\theta(\widehat m)$ and $w_i=b$ for all $i$. Revenue cannot
+exceed the input bill on the menu, with equality only for this AI
+recipe. Wage premiums are zero. Hence $C(Q)=pQ$ and integrating the
+strict inequalities excludes every other recipe up to null sets in
+any minimizer.
+\end{proof}
+
+The distinction is whether productivity keeps rising toward its limit
+or exceeds it at a finite size. Ties allow still more outcomes. With
+$B\equiv1$ and the same inputs, atomistic AI and a complete AI firm
+of capacity $Q$ each supply the market at cost $rQ$. Giving the complete
+firm weight $v\in[0,1]$ and supplying the balance atomistically yields
+$I_Q=v$.
+
+The seventh question asks which exponents can arise when output counts completed
+jobs of fixed quality. Normalize time per agent to one. If every plan
+uses at least $\tau>0$ units of aggregate time per job, uniformly over
+sizes, methods and mixes, then $\tau q\le m$ for any feasible output
+$q$. No mix can sustain $\gamma>1$ with a positive tail coefficient.
+The time floor still allows the unit exponent and therefore leaves open
+both outcomes in Proposition~\ref{q6:boundary}.

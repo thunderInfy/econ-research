@@ -1,0 +1,275 @@
+\section{Who has to spend time on each job?}\label{sec:q7}
+
+Can the way a team shares information put a limit on its efficient
+size? Even with one update per job, the answer depends on who receives
+it. With an even distribution of updates, output per member can
+keep rising as the team grows. If every job needs the same person's
+attention, even total output stays bounded. Neither arrangement can
+deliver the supercritical growth in question six while every accepted
+job costs a minimum amount of time and hours per member are bounded.
+
+Imas, Koh and Legg (2026), Section~7.1, Theorem~3 and Appendix~A.4,
+Lemmas~4 and~5, already allow agents to divide their time optimally
+among tasks. Their basic task technology has constant returns at fixed
+composition. Pooling teams preserves the old assignments at the same
+resource cost, so output cannot fall. Their extension before
+Proposition~7 multiplies task output by a scale factor. Here we derive
+the scale effect from the update rules. Integrating two teams can
+oblige a producer to inform colleagues in the other team.
+
+\subsection{A budget for each producer and recipient}
+
+For each feasible positive integer size $m\in\mathcal M$, fix a known
+network of required updates. Producer $i$ must inform a set $R_i$ of
+$d(m)$ distinct other members on every job, with $0\le d(m)\le m-1$.
+An arrow goes from producer to recipient. Each member supplies one hour
+per period. One process requires $a\ge0$ person-hours of setup per
+period, split equally. Each accepted job takes $t>0$ hours from its
+producer and $b>0$ hours from each recipient. These requirements are
+known, exhaust the work and deliver a fixed quality.
+
+The team can remain idle without setup. For $m\le a$ its maximum
+output $F(m)$ is zero. Otherwise put $c=1-a/m$, the hours left per
+member after setup. With unlimited jobs the team chooses production
+rates $x_i$ in jobs per period to solve
+\begin{equation}\label{q7:budgets}
+ F(m)=\max_{x_i\ge0}\sum_{i=1}^m x_i
+ \quad\text{subject to}\quad
+ t x_i+b\sum_{r:\,i\in R_r}x_r\le c
+ \quad(i=1,\ldots,m).
+\end{equation}
+The feasible set is closed, contains zero and lies in $[0,c/t]^m$,
+so a maximizer exists. Flows are divisible, and different jobs can
+overlap. Each feasible vector specifies time shares for both roles.
+If updates follow production, members can process the previous period's
+updates while producing this period's jobs. The resulting steady rate
+need not meet a deadline for any one job.
+
+\begin{proposition}\label{q7:loads}
+On every such network, average product satisfies
+\begin{equation}\label{q7:bound}
+ p(m):=\frac{F(m)}m\le\frac{(1-a/m)_+}{t+b\,d(m)},
+ \qquad z_+=\max\{z,0\}.
+\end{equation}
+Equality holds on a balanced network, where each member also receives
+updates from exactly $d(m)$ producers. On an unbounded domain, if
+$d(m)\to\infty$ and some size is productive, $p$ attains a positive
+maximum at a finite size even without balance. With balance, constant
+degree and $a>0$, there is no finite maximizing size on such a domain.
+\end{proposition}
+
+\begin{proof}
+For $m>a$, summing \eqref{q7:budgets} counts each job once for the
+producer and once for each recipient. Thus
+$(t+b\,d(m))\sum_i x_i\le m-a$. Under balance, setting every
+$x_i=c/(t+b\,d(m))$ exhausts every budget. For any admissible degree,
+number members around a circle and have each inform the next $d(m)$.
+Each then hears from the preceding $d(m)$ producers. Opposite arrows
+are allowed, and one member alone sends no updates. Thus if recipients
+are freely chosen subject to the degree, this arrangement is optimal.
+Setting $t=1$ and $d(m)=m-1$ recovers each process in question five.
+
+If the degree diverges, the bound eventually falls below the average
+product of any one fixed productive team. Only a finite set of sizes
+remains to check. Under balance with fixed degree $d$, the denominator
+is constant. For $a>0$ the numerator increases strictly once positive
+and approaches one from below. With $a=0$ all feasible sizes then tie.
+\end{proof}
+
+\subsection{One update per job}
+
+On a directed cycle with $m\ge2$ and $m>a$, total output is
+$mc/(t+b)$. Now designate one member as the hub. The $k=m-1$ leaves
+all report to the hub, which reports to one designated leaf. If $h$ is the
+hub's production rate and $L$ the sum of leaf rates, every job uses
+the hub's time. Hence
+\[
+ th+bL\le c\quad\Longrightarrow\quad
+ h+L\le c/\min\{t,b\}.
+\]
+Even if the hub gives up production, the team cannot escape this
+bound. Average product tends to zero, so the finite-set argument in
+Proposition~\ref{q7:loads} applies despite constant degree on the
+sending side. Radner (1993, Section~5.1, pp.~1125--1126) compares
+an overloaded top processor with replicated trees and balanced stages
+for periodic batches of data. Here producers can also reallocate jobs
+in response to the load.
+
+The designated leaf needs $bh\le c$
+and the leaves together need $tL\le kc-bh$. These conditions suffice
+for the leaves, since the designated leaf can produce up to $(c-bh)/t$
+and each other leaf up to $c/t$. Divisibility permits any sum up to
+their combined capacity. The problem reduces to maximizing
+\[
+ h+\min\left\{\frac{c-th}{b},\frac{kc-bh}{t}\right\}
+ \quad\text{over}\quad 0\le h\le\min\{c/t,c/b\}.
+\]
+For $m=2$ this is the cycle. For $m\ge3$ there are three cases.
+
+\begin{itemize}
+\item If $t\ge b$ and $kb\ge t$, the leaves alone can reach the
+hub bound $c/b$. Set $h=0$ and $L=c/b$, feasible since $tL\le kc$.
+When $t=b$, any feasible split exhausting the hub ties.
+\item If $t\ge b$ and $kb<t$, then $t>b$. Equating both constraints
+to their limits gives
+\[
+ h=\frac{c(t-kb)}{t^2-b^2},\qquad
+ L=\frac{c(kt-b)}{t^2-b^2}.
+\]
+Both are positive and $th=c-bL\le c$, so $h\le c/t\le c/b$.
+Adding the binding budgets gives $(t+b)(h+L)=mc$. Even this
+unbalanced network attains \eqref{q7:bound}.
+\item If $t<b$, the hub implies $h+L\le c/b+(1-t/b)h$, increasing
+in $h$. Set $h=c/b$ and give $L=c(1-t/b)/b$ to a leaf other than
+the designated one. That leaf needs $tL=c(t/b)(1-t/b)\le c$.
+The designated leaf spends its whole budget on updates. This attains
+the upper bound at the largest feasible $h$.
+\end{itemize}
+
+\subsection{What if selective updates cost no more?}
+
+For a finite menu of processes $j$ with producer times
+$t_j>0$, recipient times $b_j>0$ and degrees $d_j(m)$, every job
+uses at least $\min_j\{t_j+b_j d_j(m)\}$ person-hours, even if the
+team splits jobs across processes. If all degrees diverge, this minimum
+diverges, so dividing total hours by it shows that the best output per
+member vanishes. For an infinite menu the same argument needs a lower
+bound that diverges uniformly over available methods.
+
+Now allow either direct updates ($D$) or a shared specification ($S$)
+from question five to reach just one freely chosen colleague per job.
+Keep the setup $a_j$, time $b_j$ per recipient and one producer hour
+unchanged, with $0<a_D<a_S$ and $0<b_S<b_D<1$. For $m\ge2$ the
+best average product becomes
+\begin{equation}\label{q7:selective}
+ p_{\mathrm{sel}}(m)=
+ \max_{j\in\{D,S\}}\frac{(1-a_j/m)_+}{1+b_j}.
+\end{equation}
+Each term is attainable on a cycle. Informing everyone takes at least
+as many hours per job. Among active processes choose the one with the
+smallest $b_j$. Moving all jobs to its cycle weakly saves recipient
+time, avoids any other setup and permits equal loads. Hence mixing
+cannot improve on \eqref{q7:selective}. The winner at any productive
+size improves strictly at every larger size.
+
+In the example in question five, productivity rises from $3/4$ for
+a lone producer to $13/16$ at two and keeps rising. Even if only
+direct updates can be selective, their average product from two onward
+is at least $13/16$, above the best shared specification with everyone
+informed, $81/100$. Here the comparison for a mixed plan is between
+$b_D$ and $(m-1)b_S$. Whichever is smaller, its process can carry
+the whole flow with equal loads and save the other setup. Thus selective
+direct updates alone eliminate both peaks. If jobs need no recipient
+at all, the lowest setup gives $(1-a_D/m)_+$.
+
+\subsection{A time bound and the scope for replication}
+
+An integrated team must obey one set of update rules. An owner who
+can run several independent teams has a different choice. Van Zandt
+and Radner (2001, p.~548, especially footnote~5) distinguish an
+enterprise that coordinates decisions from a legal entity that may
+own independent operations. To separate the two choices, first allow
+any technology subject to a common time budget. Then fix the mix of
+inputs and let an owner repeat any feasible integrated team.
+
+\begin{proposition}\label{q7:replication}
+Suppose each member supplies at most $H<\infty$ hours per period and
+every plan delivering $q$ accepted jobs per period uses at least
+$\tau q$ person-hours per period. The floor $\tau>0$, in person-hours
+per accepted job, is uniform over sizes, compositions, methods and
+mixtures. Then maximum integrated output satisfies $F(m)\le Hm/\tau$.
+Along any unbounded sequence with $F(m)\sim A m^\gamma$,
+$0<A<\infty$, necessarily $\gamma\le1$.
+
+Fix a repeatable input mix. Let $\mathcal M$ be its nonempty set of
+feasible positive integer team sizes, including any restrictions from
+indivisible types, and $F(n)$ its integrated capacity at size $n$.
+An owner can allocate at most $m$ inputs among whole teams of this
+mix. Copies work independently, each pays its own setup, outputs add
+and there are no scarce complementary inputs. Maximum output $V(m)$
+then satisfies
+\begin{equation}\label{q7:limit}
+ \lim_{m\to\infty}\frac{V(m)}m
+ =p^*:=\sup_{n\in\mathcal M}\frac{F(n)}n .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Every feasible plan satisfies $\tau q\le Hm$. Maximization preserves
+this inequality. An exponent above one would make $F(m)/m$ unbounded.
+
+For replication there are finitely many integer partitions with sum
+at most $m$, including the empty collection, so an optimum exists.
+Team sizes $n_1,\ldots,n_K$ yield at most
+$p^*\sum_{\ell=1}^K n_\ell\le mp^*$, where $p^*\le H/\tau$.
+For any fixed feasible $n$, make $\lfloor m/n\rfloor$ copies, leaving
+fewer than $n$ inputs idle. Counting even idle inputs gives
+\[
+ \frac{V(m)}m\ge
+ \frac{n\lfloor m/n\rfloor}{m}\,\frac{F(n)}n .
+\]
+The first factor tends to one. Taking the lower limit and then the
+supremum over $n$ gives \eqref{q7:limit}. If $n$ attains $p^*$,
+every multiple of $n$ attains equality in the upper bound. Otherwise
+every finite nonempty partition falls strictly short, as does the
+empty one for $m>0$ since nonattainment implies $p^*>0$.
+\end{proof}
+
+\paragraph{What must change for supercritical growth?}
+In \eqref{q7:budgets}, $H=1$ and the producer alone supplies a floor
+$t$. Even allowing the team to change its composition with size cannot
+evade a uniform floor. In question six a supercritical exponent means
+that some mix of rentable inputs can achieve $F(m)\sim A m^\gamma$
+with $\gamma>1$. Holding job quality and units fixed, a positive time
+floor would require at least $\tau F(m)/m$ hours per member on average,
+which diverges. With bounded hours, actual time per accepted job must
+instead tend to zero, since it is at most $Hm/F(m)$ along such plans.
+For example, with one hour each and no setup or updates, producer time
+$t(m)=m^{-\delta}$ for $\delta>0$ permits exactly $m^{1+\delta}$ jobs
+per period by using every hour. This removes the uniform floor.
+
+The linear bound alone cannot guarantee a finite optimum. On balanced
+networks of fixed degree $d$ and positive setup, $F(m)=(m-a)/(t+bd)$ for
+$m>a$. The exponent is one and average product keeps rising. With
+balance and $d(m)\sim C m^\beta$, $C>0$ and $0<\beta\le1$,
+\eqref{q7:bound} gives $F(m)\sim m^{1-\beta}/(bC)$. Even a power
+law needs an extra assumption. Taking $d(m)=\lfloor\log m\rfloor$
+gives $F(m)\sim m/(b\log m)$, whose ratio to $m^\gamma$ diverges
+for $\gamma<1$ and tends to zero for $\gamma\ge1$.
+
+To see what a market prediction adds, suppose each input costs at least
+$w>0$ per period and active teams pay at most $U>0$ per accepted job. Then
+$wm\le U F(m)$ forces $p(m)\ge w/U$. If average product vanishes
+uniformly across feasible teams as size grows, active sizes are
+bounded, hence so are capacities by Proposition~\ref{q7:replication}.
+Their shares vanish if market output diverges. This is the cost
+comparison in Imas, Koh and Legg (2026), Proposition~3(i) and
+Appendix~A.2.3, Lemma~2. The network supplies neither the cost
+ceiling nor the growth of demand.
+
+\paragraph{Holding production fixed and changing owners.}
+If $p^*>0$, replication gives $V(m)\sim p^*m$ even when integrated
+output stays bounded. In question five, two independent pairs produce
+$4(13/16)$ jobs per period, more than the $4(195/256)$ possible in
+one team of four. Pooling adds readers to each job. A single owner
+can keep the pairs separate.
+
+Let $K$ copies of an efficient team of size $n$ produce $Q=K F(n)>0$.
+With technology and conduct fixed, the sum of squared owner shares is
+$K(1/K)^2=1/K$ under separate ownership and one under common ownership.
+Regrouping leaves inputs and output unchanged.
+
+In question six, as in Imas, Koh and Legg (2026), Section~3.3,
+Proposition~3(ii) and Appendix~B.1, the activity measure $\sigma$
+allows fractional weights. For positive-scale recipes $f\in\mathcal F^+$
+with complete capacity $q_f$, the index is
+\[
+ I_Q=\int_{\mathcal F^+}(q_f/Q)^2\,d\sigma(f).
+\]
+Weight $K$ on the team recipe gives $I_Q=1/K$ under either arrangement.
+Treating the portfolio as one recipe would change the unit of observation.
+Here the owner chooses whole teams with divisible jobs and may leave
+inputs idle. Question six requires exact output, permits atomistic
+activity and checks staffing and market fit before weighting each
+complete recipe. Replication alone implies neither equilibrium on that
+menu nor market power under common ownership.

@@ -1,0 +1,208 @@
+\section{Can productivity recover as a team grows?}\label{sec:q5}
+
+Suppose output per member has begun to fall. Can a larger team reverse
+the decline without changing its skill mix? Direct updates take little
+preparation but cost each reader time. A shared specification takes
+longer to prepare and shortens each update. A team can outgrow direct
+updates well before it can justify the specification. Once it switches,
+spreading the preparation over more members can raise productivity
+again. Even then, total output can have a finite limit.
+
+Discrete organizational choices can already generate repeated peaks.
+In Caliendo and Rossi-Hansberg (2012, Propositions~1 and~2,
+Figure~II, pp.~1406--1409), average cost curves for adjacent numbers
+of management layers cross between their minima. Choosing the number
+of layers preserves multiple minima, hence multiple peaks in output
+per unit of expenditure on labor and knowledge. Here we measure output
+per member and charge time to each recipient of each job update.
+Question seven shows how the peaks disappear when the team can choose
+whom to inform at the same cost per recipient.
+
+\subsection{Choosing how to keep everyone informed}
+
+Fix a positive integer $m$. Each of the $m$ identical members of one
+integrated team has one hour per period. The team knows the time
+requirements and maximizes the number of jobs accepted per period at
+a fixed quality. Jobs are plentiful. Rates are divisible and stationary,
+and work on different jobs can overlap. The team can remain idle for free.
+
+Each process $j$ in use requires $a_j$ person-hours of setup per period,
+split equally. A job takes one hour from its producer and $b_j$ hours
+from \emph{each} other member, even one who produces nothing. Direct
+updates ($D$) and a shared specification ($S$) satisfy
+$0<a_D<a_S$ and $0<b_S<b_D<1$. For a set $J\subseteq\{D,S\}$ of
+active processes, let $x_{ij}\ge0$ be member $i$'s rate under $j$ and
+$X_j=\sum_i x_{ij}$. Member $i$ must fit both roles into one hour,
+\[
+  \sum_{j\in J}\bigl[a_j/m+x_{ij}+b_j(X_j-x_{ij})\bigr]\le1.
+\]
+Summing over members gives
+\begin{equation}\label{q5:hours}
+  \sum_{j\in J}[1+b_j(m-1)]X_j\le m-\sum_{j\in J}a_j .
+\end{equation}
+Conversely, setting $x_{ij}=X_j/m$ divides the total load equally,
+so \eqref{q5:hours} suffices. For a single process the
+maximum jobs per member per period, including the option of inactivity,
+and the corresponding total are
+\begin{equation}\label{q5:process}
+  p_j(m)=\frac{(1-a_j/m)_+}{1+b_j(m-1)},\qquad
+  F_j(m)=m p_j(m),\qquad z_+=\max\{z,0\}.
+\end{equation}
+There is no positive flow if $m\le a_j$. If both processes carry jobs,
+move all jobs to the one using fewer hours per job and drop the other
+setup. This leaves slack in \eqref{q5:hours}, so equalizing loads
+allows strictly more output. Thus $p(m)=\max\{p_D(m),p_S(m)\}$ and
+$F(m)=mp(m)$. At a positive tie either pure choice is optimal.
+
+Adding a reader raises the denominator in \eqref{q5:process}. Sharing
+setup with another member raises the numerator. The extra reader can
+already reduce productivity under direct updates at a size where the
+saving on setup still dominates under the specification.
+
+\begin{samepage}
+\begin{proposition}\label{q5:peaks}
+Fix integers $n\ge2$, $\ell\ge n+2$ and $k\ge\ell+3$.
+Suppose $a_D<1$, $a_S<\ell$ and
+\begin{align*}
+ p_D(n)&>\max\{p_D(n-1),p_D(n+1)\}, & p_D(\ell)&>p_S(\ell),\\
+ p_S(k)&>\max\{p_S(k-1),p_S(k+1)\}, & p_S(\ell+1)&>p_D(\ell+1).
+\end{align*}
+Direct updates win through $\ell$ and the specification wins thereafter.
+Average product has exactly two strict local maxima on the positive
+integers, at $n$ and $k$, while total output increases strictly.
+The conditions are open in the process parameters and hold on a
+nonempty set for $(n,\ell,k)=(2,4,10)$.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+To compare adjacent sizes, evaluate \eqref{q5:process} at real $m\ge1$.
+For parameters $(a,b)$ and $m>a$, the derivative of average product
+has numerator $a(1-b)+2abm-bm^2$ and denominator
+$m^2[1+b(m-1)]^2$. The numerator's positive root is
+$r=a+\sqrt{a^2+a(1-b)/b}$. After any initial interval of inactivity,
+productivity rises up to $r$ and falls thereafter, with only the falling
+part visible if $r\le1$. The neighbor comparisons put $r_D$ in
+$(n-1,n+1)$ and $r_S$ in $(k-1,k+1)$ and pick the unique maximizing
+integer on each curve.
+
+Direct updates are productive throughout. For $m>a_S$,
+\[
+ \frac{p_S(m)}{p_D(m)}
+ =\frac{m-a_S}{m-a_D}\,
+   \frac{1+b_D(m-1)}{1+b_S(m-1)} .
+\]
+The factors are positive and their derivatives have positive numerators
+$a_S-a_D$ and $b_D-b_S$, respectively. The unique crossing lies in
+$(\ell,\ell+1)$, where the first process is losing productivity and the
+second gaining it. On the grid, $p(\ell-1)>p(\ell)$ and
+$p(\ell+2)>p(\ell+1)$, so neither side of the switch adds a peak.
+The higher peak is globally optimal, with both optimal if equal.
+For $m>a_j$,
+\[
+ F_j'(m)=\frac{1-b_j+b_j a_j}{[1+b_j(m-1)]^2}>0 .
+\]
+The winner at any size therefore produces strictly more at every larger
+size, even before the team reconsiders its choice.
+
+All the restrictions are strict comparisons of continuous functions
+of the parameters. For example, take
+$(a_D,b_D)=(1/4,1/13)$ and $(a_S,b_S)=(1,1/81)$.
+Substitution gives $r_D=2$ and $r_S=10$, hence both strict neighbor
+comparisons. The switch follows from
+\[
+ p_D(4)=\tfrac{195}{256}>\tfrac{81}{112}=p_S(4),\qquad
+ p_S(5)=\tfrac{324}{425}>\tfrac{247}{340}=p_D(5).
+ \qedhere
+\]
+\end{proof}
+
+In this example productivity falls from $p(2)=13/16$ through size
+four. It rises already at five and reaches $p(10)=81/100$, just
+$1/400$ job per member per period below the first peak. A team that
+stopped expanding at the first decline would miss the recovery.
+
+\subsection{Local returns and the exponent of total output}
+
+In Imas, Koh and Legg (2026), Section~2.1, let $L$ be the harmonic
+mean of the two mean task skills and $\bar y_*$ mean coordination.
+At fixed composition their example gives average product
+$B(m)=L\exp\{7m/[4(1+m)]\}(1+m)^{\bar y_*-1}$. Since
+\[
+ (1+m)\frac{d\log B(m)}{dm}=\frac{7}{4(1+m)}+\bar y_*-1
+\]
+decreases, a decline cannot reverse. At $\bar y_*=1$ productivity
+rises to $L e^{7/4}$, and above one it grows without bound.
+
+Imas, Koh and Legg (2026), Section~3.1, Assumption~1(iv), require
+quasiconcavity at fixed composition. Productivity at an intermediate
+size must be at least the smaller endpoint value. Part~(v) requires
+$F(m)\sim A m^\gamma$ uniformly, with $A>0$ and $\gamma\ge0$ allowed
+to vary by composition. If
+$\gamma>1$, average product diverges. Any decline followed by a value
+above the earlier level would violate (iv), so it can never decline.
+If $\gamma<1$, average product tends to zero. Eventually all values
+lie below the value at one. With the continuous positive extension in
+(i), maximizing on the remaining compact interval gives a finite
+optimum, possibly zero, even with several peaks.
+
+In Proposition~\ref{q5:peaks}, $p(\ell)<p(n)$ and $p(\ell+1)<p(k)$.
+The lower value at the switch is below both peaks, ruling out (iv).
+Yet $F_j(m)\to1/b_j$ and $F(m)\to1/b_S$. The switch leaves the
+exponent at zero. Wherever the real formula is smooth and productive,
+the elasticity of total output is $1+mp'(m)/p(m)$. It can jump back
+above one as the new process saves recipient time, even though every
+new member still adds a reader. The supercooperation threshold in
+Imas, Koh and Legg (2026), Section~4.3 and Proposition~3, concerns the
+AI-only exponent at large scales. A local rise cannot establish it.
+
+\subsection{A separate continuous technology}
+
+The process model specifies output only at integer sizes. Extending
+its formulas to all masses independently of composition with $F(0)=0$
+would preserve continuity, (iii) and (v). But average product vanishes
+through $a_D$, violating (i). Output has a kink there and at the
+crossing, violating (ii). At the crossing the ratio has positive
+derivative, so the slopes differ.
+
+\begin{proposition}\label{q5:extension}
+For the example in Proposition~\ref{q5:peaks}, a technology on capability
+measures matches all integer outputs at every composition and satisfies
+Assumption~1 except for (iv).
+\end{proposition}
+
+\begin{proof}
+For $4<m<5$ put $u=m-4$ and $w=3u^2-2u^3$. Define
+\[
+ \widetilde B(m)=
+ \begin{cases}
+  \tfrac34+\tfrac5{26}(m-1), & 0\le m<1,\\
+  p_D(m), & 1\le m\le4,\\
+  (1-w)p_D(m)+w p_S(m), & 4<m<5,\\
+  p_S(m), & m\ge5 .
+ \end{cases}
+\]
+The line starts at $29/52>0$ and matches $p_D(1)=3/4$ and
+$p_D'(1)=5/26$. The weight rises from zero to one with derivative
+$6u(1-u)$, zero at both ends. Both curves are positive there. Hence
+$\widetilde B$ is positive and continuously differentiable, agrees
+with $p$ at all positive integers and retains strict peaks at 2 and 10.
+The values at 2, 4 and 10 still violate (iv).
+
+For a finite nonnegative measure $\nu$ on the capability space $Y$,
+put $m=\nu(Y)$ and $\widetilde F(\nu)=m\widetilde B(m)$.
+Testing against the constant one gives weak continuity of mass.
+Output vanishes at zero and average product extends jointly in size
+and composition as $\widetilde B(m)$, giving (i). A signed perturbation
+$s\eta$ that preserves nonnegativity changes mass by $s\eta(Y)$.
+At positive mass the first variation thus has density
+$\widetilde B(m)+m\widetilde B'(m)$, continuous in mass and constant
+across capabilities, giving (ii). Equal masses give equal outputs,
+so (iii) holds. For $m\ge5$ output is $81(m-1)/(m+80)$ for every
+composition. This gives (v) uniformly with $A=81$, $\gamma=0$ and
+zero change in the exponent under mixing.
+\end{proof}
+
+At fractional sizes the interpolation assigns output directly.
+Composition has no effect, so the marginal value of coordination is
+zero at every size, violating the separate Assumption~2(ii).

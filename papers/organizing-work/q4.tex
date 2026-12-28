@@ -1,0 +1,272 @@
+\section{Who buys for the first time?}\label{sec:q4}
+
+A firm that cannot use AI can finally afford a specialist when a former
+client switches to AI. The switch frees a slot, and the specialist cuts
+the price to fill it. If every slot stays filled and no buyer leaves,
+AI sales count first-time buyers exactly. Yet every AI customer could be
+a former client and every first-time buyer could hire a specialist.
+
+Imas, Koh and Legg (2026), Sections~2.1--2.3 (Figure~4, column~1),
+illustrate how AI firms can serve a previously unserved niche while all human workers
+remain in the deep market. We ask who gains access within one market.
+We define entry by a buyer's purchases at two dates.
+An expansion of aggregate demand, as in Question Six, need not tell us
+which customers bought before.
+
+\subsection{Prices and buyer histories}
+
+Follow the same population of finite mass across both dates. Each buyer
+has one potential job per date. The job's value $v\geq 0$ in dollars and
+its minimum quality
+requirement, basic or high, stay fixed. Buyers know their own value and
+requirement, the posted prices and which services qualify. They choose a
+qualifying offer to maximize $v$ less price or abstain for zero. Extra
+quality adds no value and switching suppliers costs nothing.
+
+At each date specialists supply all $H>0$ slots at any common market
+price. One slot completes one job of either quality. Only specialists
+sell initially. At the second date AI suppliers will fill any volume of
+basic orders at $r\geq 0$ dollars per completed job. AI fails the high
+requirement. In equilibrium buyers optimize, all specialist slots fill
+and all AI orders are served. Any clearing split of indifferent buyers
+is admissible.
+
+\paragraph{From production cost to an offer.}
+Question Three gives a minimum cost per qualifying job. To obtain a
+competitive offer, fix a finite nonempty menu $\mathcal P$ of AI paths
+that meet only the basic standard. Suppose suppliers can repeat any path
+at constant unit cost with unlimited inputs at fixed prices and without
+using specialist slots. Let $C(P)\geq 0$ cover all costs per job on path $P$
+except a fee $h\geq 0$ for each of its $k(P)$ model changes. With free
+entry, price taking and interchangeable services, the available offer is
+\[
+  r(h)=\min_{P\in\mathcal P}\{C(P)+h k(P)\}.
+\]
+A higher price invites profitable entry. A lower one loses money on each
+sale. At $r(h)$ a minimizing path breaks even at any volume. With zero
+sales there is no transaction price to observe. Imas, Koh and Legg (2026),
+Section~3.2, use $r$ for machine rental. Here $C(P)$ includes rental costs
+and $r$ is the price per completed job.
+
+\paragraph{Two benchmark prices.}
+Let $B(p)$ and $T(p)$ count buyers with $v\geq p$ among those with basic
+and high requirements, respectively, and put $D=B+T$. All counts are
+masses. Assume values have no atoms. We ignore null sets, including
+ties with abstention. Suppose $T(0)>H$. Both demands $D$ and $T$ are continuous and
+vanish at infinity, so there exist prices satisfying
+\[
+   D(p_0)=H,\qquad T(p_1)=H.
+\]
+Assume each demand crosses strictly, exceeding $H$ at every lower price
+and falling short at every higher price. This makes both prices unique.
+Initially specialists charge $p_0$. Buyers with high requirements alone
+would fill the slots at $p_1$. Assume $B(p_1)>0$, so $0<p_1<p_0$.
+
+\begin{proposition}[Prices and entry]\label{q4:prices}
+The new specialist price $p(r)$ and AI sales $A(r)$ satisfy
+\[
+ p(r)=\min\{p_0,\max\{p_1,r\}\},\qquad
+ A(r)=
+ \begin{cases}
+    B(r)   & 0\leq r<p_1,\\
+    D(r)-H & p_1\leq r\leq p_0,\\
+    0      & r>p_0.
+ \end{cases}
+\]
+No buyer exits. Exactly $A(r)$ buyers enter, meaning they buy only at
+the second date. The mass of entrants hiring specialists equals the
+mass $z$ of former clients switching to AI. For $r<p_1$ all $s=B(p_0)$
+former clients with basic jobs switch. At a price tie $p_1\leq r\leq p_0$,
+the exact range is
+\[
+   d\leq z\leq\min\{s,A(r)\},\qquad d=T(r)-T(p_0).
+\]
+For $r>p_0$ nobody switches.
+\end{proposition}
+
+\begin{proof}
+At a specialist price $p<r$, specialists face demand $D(p)$, so clearing
+requires $p=p_0$. At $p>r$ demand falls to $T(p)$, forcing
+$p=p_1$. At $p=r$ the slots can clear exactly when $T(r)\leq H\leq D(r)$,
+equivalently $p_1\leq r\leq p_0$. Give $H-T(r)$ slots to willing basic
+buyers and send the rest to AI. Atomlessness permits this split.
+These cases give the stated price and sales.
+
+The cheapest qualifying price weakly falls for both groups, so every
+former client still buys. Each switch therefore opens one
+slot for an entrant. The other entrants and the switchers together
+account for all AI sales. For $r<p_1$, basic buyers who trade strictly
+prefer AI to a specialist. Writing $A=A(r)$, the histories of all who ever buy are
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Requirement & Value & Before & After & Mass\\
+\midrule
+Basic & $v\geq p_0$       & Specialist & AI         & $s$\\
+Basic & $r\leq v<p_0$     & None       & AI         & $A-s$\\
+High  & $v\geq p_0$       & Specialist & Specialist & $H-s$\\
+High  & $p_1\leq v<p_0$   & None       & Specialist & $s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row has mass $T(p_1)-T(p_0)=H-T(p_0)=B(p_0)$. All others abstain twice.
+
+At a tie, $d$ entrants require specialists and $b=B(r)-s$ have basic
+jobs, with $b+d=A(r)$. If $z$ former clients switch, $z\leq s$ and
+$0\leq z-d\leq b$. Conversely, choose any such $z$ former basic clients
+for AI. Give their slots to the $d$ high-requirement entrants and
+$z-d$ basic entrants. The remaining $b+d-z$ entrants buy AI. At $p_1$,
+$d=s$ forces every former basic client to switch. At $p_0$ there are no
+entrants and hence no switches. Above $p_0$ the initial allocation persists.
+\end{proof}
+
+For $r<p_1$, treating the list of AI customers as the list of entrants
+makes two offsetting errors. It includes $s$ former clients and misses
+the $s$ new clients who take their slots.
+
+If we allow $B(p_1)=0$, uniqueness gives $p_1=p_0$. The price and sales formulas
+still apply and all entry is direct through AI. With atoms in values,
+buyers at a cutoff may abstain. Even unchanged prices can then conceal
+exits unless we specify who trades.
+
+A lower transfer fee weakly reduces $r(h)$ and weakly raises entry.
+A path with no transfers can keep the offer unchanged. Even a price cut
+entirely above $p_0$ produces no sales. For a cut within $[p_1,p_0]$,
+additional sales equal the mass of both groups between the new and old
+prices. Below $p_1$ only basic buyers count. For a cut spanning several
+regimes, add the increments. Sales stay flat exactly when each is zero.
+
+\paragraph{When AI sales miscount entrants.}
+For any two allocations starting without AI, let $S_0,S_1$ be occupied
+specialist slots, $E$ entry, $X$ exits and $A$ second-date AI sales.
+Counting the change in purchases by buyer history and by supplier gives
+\[
+ E-X=S_1+A-S_0,\qquad E=A\quad\Longleftrightarrow\quad S_0-S_1=X.
+\]
+Fixed capacity alone does not ensure constant occupancy. Give specialists
+a reservation price $c$ just above $p_1$, with $c<p_0$ and $0<T(c)<H$
+by continuity and strict crossing. They supply all slots above $c$, none
+below and any fraction at $c$. Initially all slots sell at $p_0$.
+For $r<p_1$, only $T(c)$ sell at $c$. Nobody exits, yet AI sales exceed
+entry by the $H-T(c)$ idle slots.
+
+With full occupancy and $r<p_1$, spending changes by
+$rA-(p_0-p_1)H$. AI spending may exceed or fall short of savings on specialist jobs.
+Buyers weakly gain. Measuring gains requires values, and total surplus
+also depends on resource costs. Inferring employment from completed jobs
+would require a staffing model.
+
+\subsection{What prices and sales reveal}
+
+An observer sees $0<r<p_1<p_0$, specialist sales $H$ at both dates
+and AI sales $A$, but cannot link purchases or see requirements.
+By Proposition~\ref{q4:prices}, $s$ buyers enter indirectly by hiring
+specialists and $A-s$ directly by buying AI. What reveals the split?
+
+\begin{proposition}[Sharp bounds]\label{q4:bounds}
+For the stated price order, prices and sales alone are feasible for any
+$H,A>0$. The exact set of switcher masses is
+\[
+    0<s\leq\min\{H,A\}.
+\]
+Now fix a finite atomless distribution $\mu$ of all buyers' values in
+mass units. Write $M=\mu([p_1,p_0))$ and $L=\mu([r,p_1))$.
+The observations are feasible if and only if
+\[
+   \mu([p_0,\infty))=H,\qquad 0<M\leq A<M+L,
+\]
+and $\mu$ puts positive mass arbitrarily close to $p_0$ and $p_1$
+on both sides of each. The exact set is then
+\[
+    0<s\leq\min\{H,M\}.
+\]
+In either case, for upper bound $U$, the possible pairs of indirect and
+direct entry are exactly $(s,A-s)$ with $0<s\leq U$. Direct entry ranges
+over $[A-U,A)$. Observing a compatible population size and share with
+high requirements leaves these sets unchanged.
+\end{proposition}
+
+\begin{proof}
+The transition table fixes the top row and the $s$ indirect entrants
+in the middle row. Let $x$ count basic buyers in that row and $y$ buyers
+with high requirements in the bottom row. Basic buyers sum to $A$ across
+these bands.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Value & Basic & High\\
+\midrule
+$[p_0,\infty)$ & $s$     & $H-s$\\
+$[p_1,p_0)$    & $x$     & $s$\\
+$[r,p_1)$      & $A-s-x$ & $y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Strict crossing gives $T(p_0)<H<T(r)$, so $s>0$ and $y>0$.
+Nonnegative cells require $s\leq H$ and $0\leq x\leq A-s$.
+
+For prices and sales alone, take any $s$ in the first set. Choose
+$x=(A-s)/2$ and fix any $y>0$. Use uniform values in each bounded
+band and a shifted exponential above $p_0$ for both types. Put no
+mass below $r$. For every $s$ the population has mass $H+A+y$ and
+$D(p_0)=T(p_1)=H$, $B(r)=A$. Total density is positive on both sides of
+$p_0$, even when $s=H$ and all former clients have basic jobs. Buyers with
+high requirements have positive density on both sides of $p_1$, even
+when $s=A$ and every AI buyer is a switcher. Both crossings are strict.
+
+With $\mu$ known, the top band must have mass $H$. The other row sums
+force
+\[
+ x=M-s,\qquad A-s-x=A-M,\qquad y=M+L-A.
+\]
+Thus $0<s\leq M\leq A<M+L$. Strict crossings require the stated mass
+near the two cutoffs. At $s=M$ the middle band has no basic buyers.
+To realize any $s$ in the second set, take
+the product of $\mu$ with the uniform probability measure on $[0,1]$.
+In the three bands from top to bottom assign a high requirement when
+the uniform coordinate is below $(H-s)/H$, $s/M$ and $y/L$, respectively.
+These fractions lie in $[0,1]$ since $0<y\leq L$. Split the population
+below $r$ arbitrarily. Keep each assignment fixed at both dates. This
+preserves $\mu$ on every measurable set, so $D$ crosses strictly at
+$p_0$. Both fractions adjacent to $p_1$ are positive, so $T$ crosses
+strictly there even if $\mu$ has no density.
+
+With population mass $N$, the mass with high requirements is $H+y$
+plus any part of the $N-H-A-y$ buyers below $r$. This is independent
+of $s$. For any compatible totals, keep $y$ and the population below
+$r$ unchanged in every construction. With $\mu$ given, $y$ is already fixed.
+\end{proof}
+
+\paragraph{Which endpoints are attainable?}
+If $s=0$, then $T(p_0)=T(p_1)=H$ and every price
+in $[p_1,p_0]$ clears the slots after AI arrives. If we allow multiple
+clearing prices, the first construction with $s=0$, $0<x<A$ and $y>0$
+works. With strict crossings zero is only a limit.
+
+If each type must have positive density almost everywhere on all three
+bands, every cell must be positive. Prices and sales alone then give
+$0<s<\min\{H,A\}$. A given $\mu$ must have positive density almost
+everywhere on these bands, top mass $H$ and $0<M<A<M+L$. The range
+is then $0<s<\min\{H,M\}$. The same constructions suffice since each
+type gets a positive fraction in each band. Both endpoints are limits
+only. Positive aggregate density alone permits empty cells.
+
+\paragraph{What to ask former clients.}
+Ask original specialist clients whether basic service would have
+sufficed. The share answering yes, $s/H$, identifies both channels when
+$r<p_1$. Observing the quality delivered reveals no such distinction.
+At an interior price tie the survey identifies the pool that could
+switch, leaving actual switches subject to Proposition~\ref{q4:prices}.
+
+\paragraph{Two observationally identical markets.}
+Fix the three prices and set $H=10$, $A=8$, $M=5$ and $L=6$.
+Use uniform values in each bounded band, a shifted exponential above
+$p_0$ and no mass below $r$. Then $x=5-s$ and $y=3$. Both $s=1$ and
+$s=4$ give the same prices, sales, value distribution and share $13/21$
+with high requirements. Each market gains eight completed jobs. In the
+first, seven entrants buy AI and one hires a specialist. In the second,
+four buy AI and four hire specialists.
+
+We fixed specialist capacity at $H$ jobs per period. Questions Five
+through Seven ask how capacity depends on the work process, team size
+and whose time each job requires.

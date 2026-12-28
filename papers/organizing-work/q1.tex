@@ -1,0 +1,339 @@
+\section{Who should specialize?}\label{sec:q1}
+
+Should a team of coders and writers ask everyone to do what they do best?
+A matched pair of specialists can gain from doing just that. Add enough
+coders, though, and some should write, even if each is much faster at
+coding. To get more writing, the team should first turn to the available
+coder who gives up the least code per unit written. How much writing
+is worth that sacrifice depends on the team's output of both tasks.
+
+Assigning workers by \emph{own strength} means comparing each worker's
+two rates. Choosing a \emph{task leader} means comparing rates across
+workers on one task. Sorting by \emph{comparative advantage} ranks
+workers by the ratio of their rates, the opportunity cost of writing.
+The first rule can yield an arbitrarily small fraction of attainable
+output even with both tasks staffed. Dividing everyone's time equally
+always yields more than half. So does assigning each task to its leader
+when two workers have equal hours and can lead different tasks.
+
+\paragraph{Free allocation of time.}
+A planner knows the fixed roster, each worker's productive hours $h_i$
+after coordination, and the amounts of code $x_i>0$ and writing $y_i>0$
+the worker can produce per hour on the respective tasks. Drop workers
+with no hours. If none remain, output is zero and efficiency ratios are
+undefined. Otherwise index the remaining workers by $i=1,\ldots,n$.
+Hours are divisible and switching is free. Let $A_i$ and $B_i$ denote
+what $i$ could produce if assigned full time to each task in turn.
+Write
+\[
+ A_i=h_i x_i,\qquad B_i=h_i y_i,\qquad r_i=x_i/y_i=A_i/B_i,
+ \qquad A=\sum_i A_i,\quad B=\sum_i B_i .
+\]
+The planner chooses the fraction $t_i\in[0,1]$ of each worker's time
+spent coding, with the rest spent writing. Contributions add within
+tasks. The planner maximizes total final output
+\begin{equation}\label{q1:technology}
+ H(X,Y)=\frac{2XY}{X+Y},\qquad
+ X=\sum_i A_i t_i,\qquad Y=\sum_i B_i(1-t_i),
+\end{equation}
+with $H(0,0)=0$. The task units are fixed by this production function.
+Changing one task's units without adjusting $H$ changes the problem
+and can even reverse which task counts as a worker's strength.
+
+This is the two-task case of Imas, Koh and Legg (2026), \S7.1, with
+constant returns, input masses measured in hours and CES parameter
+$\rho=-1$. Their Appendix~A.4, Lemma~4 and its proof (TASK-SET and
+BEST-TASK), establish positive, unique optimal task totals and assignment
+by marginal value times productivity for general CES tasks. Here the
+relative marginal value of writing in units of code is
+$H_Y/H_X=(X/Y)^2$. Producing a unit of writing costs worker $i$ exactly
+$r_i$ units of code. Comparing these quantities gives the cutoff.
+
+\begin{proposition}[Comparative advantage]\label{q1:cutoff}
+The optimal totals $(X^*,Y^*)$ exist, are unique and are both positive.
+An assignment with positive totals is optimal if and only if, at its
+own $s=X/Y$,
+\[
+ r_i>s^2\ \Longrightarrow\ t_i=1,\qquad
+ r_i<s^2\ \Longrightarrow\ t_i=0 .
+\]
+Only workers at equality can split. Some optimum has at most one worker
+splitting time. Every optimum has this property unless at least two
+workers tie at the cutoff and the tied group contributes to both tasks.
+\end{proposition}
+
+\begin{proof}
+Continuity on the compact box of shares gives existence. Equal time
+gives positive output and either task left empty gives zero.
+At positive totals,
+\[
+ \frac{\partial H}{\partial t_i}
+ = A_i H_X-B_i H_Y = \frac{2B_iY^2}{(X+Y)^2}(r_i-s^2).
+\]
+A positive return requires $t_i=1$ at an
+optimum and a negative return requires $t_i=0$.
+
+For any $s>0$ and feasible totals $(U,V)$, direct subtraction gives
+\begin{equation}\label{q1:gap}
+ \frac{2(U+s^2 V)}{(1+s)^2}-H(U,V)
+ =\frac{2(U-sV)^2}{(1+s)^2(U+V)} .
+\end{equation}
+An assignment satisfying the cutoff maximizes $U+s^2V$ worker by
+worker and makes the gap zero. It is therefore optimal. Any other
+optimum must attain the same linear value and satisfy $U=sV$.
+These two equations pin down both totals.
+
+Let $s_*=X^*/Y^*$ and let $C$ and $T$ be the sets of workers with
+ratios strictly above and exactly at $s_*^2$, respectively. The tied
+workers must supply $D=X^*-\sum_{i\in C} A_i$ units of code.
+Any feasible division of this amount among them leaves
+$\sum_{i\in T} B_i-D/s_*^2$ units of writing. Fill their coding
+capacities in any order until reaching $D$. At most the last coder
+splits. An optimum with no splits exists precisely when some subset of
+$T$, possibly empty, has coding capacities summing to $D$.
+
+If $D$ is zero or the entire capacity of $T$, no one splits. Otherwise
+giving every tied worker the same share $D/\sum_{i\in T}A_i$ splits
+them all optimally. Thus multiple splits are possible exactly in the
+exceptional case stated above.
+\end{proof}
+
+\paragraph{Finding the cutoff.}
+Sort $r_1\ge\cdots\ge r_n$, breaking ties arbitrarily. Let
+$P_j=\sum_{i\le j}A_i$ and $Q_j=\sum_{i>j}B_i$, with empty sums
+equal to zero. After $j$ full coders, with $0<j<n$, accept $(P_j,Q_j)$ if
+$r_j\ge(P_j/Q_j)^2\ge r_{j+1}$. To test worker $j$ as the one who
+splits, have all earlier workers code and all later workers write.
+For $k=\sqrt{r_j}$, solving $X=kY$ gives
+\[
+ t_j=\frac{k(Q_j+B_j)-P_{j-1}}{A_j+kB_j}.
+\]
+Accept any $t_j\in[0,1]$, including endpoints. Every accepted plan
+satisfies the cutoff. Filling tied capacities in sorted order proves
+that this linear scan after sorting always finds a plan.
+
+\paragraph{What averaging measures.}
+Imas, Koh and Legg (2026), \S2.1, Table~1 and Figure~1, measure
+competence by the harmonic mean of the team's average skills. With
+one hour each, that score is $H(A/n,B/n)$ \emph{per worker} before
+their size and coordination adjustment. Teams with the same means get
+the same score. Under constant returns, with hours as masses, their
+Appendix~C (pp.~90 and~93) gives the corresponding total $F=H(A,B)$.
+Dividing every hour equally gives total output $H(A/2,B/2)=F/2$ in
+\eqref{q1:technology}. This is why their constant-returns comparison
+gives $F\le 2F^{\mathrm T}$, where $F^{\mathrm T}$ is the maximum
+under free allocation. The factor of two converts output units.
+
+Consider mirror specialists with rates $(a,b)$ and $(b,a)$, where
+$a>b>0$, each with $c>0$ productive hours. Specialization yields
+$(X^*,Y^*)=c(a,a)$ since the cutoff of one lies strictly between their
+ratios. Two generalists with rates $(g,g)$, $g>0$, and $d>0$ hours each
+need only balance aggregate hours. They produce $d(g,g)$. Thus the
+specialists produce $ca$ in total against $dg$, or $ca/2$ against
+$dg/2$ per person. Per productive person-hour the comparison is $a/2$
+against $g/2$. With one paid hour each, $c,d\le1$ and output per person
+is also output per paid person-hour. The specialists win in total exactly when
+$c/d>g/a$ and tie at equality. Even when $a>g$, extra coordination
+time can reverse their advantage.
+
+A common positive multiplier fixed across assignments, such as the
+scale factor in Imas, Koh and Legg (2026), \S7.1 before Proposition~7,
+preserves the ranking and all efficiency ratios within a team. Here
+we deduct coordination time once in $h_i$.
+
+\paragraph{The cost of simple assignments.}
+Write $H^*=H(X^*,Y^*)$. For a rule yielding $(U,V)$, efficiency is
+$E=H(U,V)/H^*$. The scan and \eqref{q1:gap} give the exact fractional
+loss. At the optimal cutoff the maximum of $X+s_*^2Y$ is
+$M=\sum_i\max\{A_i,s_*^2B_i\}$, so
+\begin{equation}\label{q1:loss}
+ H^*=\frac{2M}{(1+s_*)^2},\qquad
+ 1-E=1-\frac{UV(1+s_*)^2}{(U+V)M}.
+\end{equation}
+The next bounds need less information. For either full-time rule below,
+an empty task gives $E=0$. Otherwise relabel the tasks if necessary so
+that coding is more abundant or the two totals are equal, $U\ge V>0$.
+Use the rates and shares in these labels and put $R=U/V$.
+
+\begin{proposition}[Sharp efficiency guarantees]\label{q1:rules}
+Hold productive hours fixed across assignments.
+\begin{enumerate}
+\item \emph{Equal time.} Giving each task half of every worker's time
+yields $E=AB/[(A+B)H^*]>1/2$. This rule is optimal exactly when
+$x_i=y_i$ for every $i$. The supremum loss is $1/2$.
+
+\item \emph{Own strengths.} Assign each worker to the task with the
+higher rate, breaking ties either way. With both tasks staffed, let
+$q=\min_{i:t_i=1}r_i$. The assignment is optimal exactly when
+$R\le\sqrt q$. For $R>\sqrt q$,
+\begin{equation}\label{q1:bound}
+ E\ge G(R,q):=\frac{R(1+\sqrt q)^2}{(R+1)(R+q)}
+ =1-\frac{(R-\sqrt q)^2}{(R+1)(R+q)} .
+\end{equation}
+The bound is sharp for each such $(R,q)$. There is no positive
+uniform guarantee even with both tasks staffed and a fixed strict
+advantage on each worker's stronger task.
+
+\item \emph{Task leaders.} With two workers and equal productive hours,
+choose a fastest worker for each task, requiring distinct workers.
+Let $\beta$ be the coder's writing rate divided by the writer's writing
+rate. This assignment is optimal exactly when $\beta\le1/R$.
+Otherwise $E=G(R,R/\beta)$. Given only $R$, the sharp guarantee is
+\begin{equation}\label{q1:leaders}
+ E\ge\frac12+\frac{\sqrt R}{1+R}.
+\end{equation}
+Even with strict leaders the infimum over all $R$ is $1/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Equal time.} The totals are $(A/2,B/2)$. Since both tasks take
+time at the optimum and rates are positive, $X^*<A$ and $Y^*<B$.
+Thus $H^*<H(A,B)$, twice equal-time output. If equal time is optimal,
+everyone splits, so each $r_i=(A/B)^2$. Their $B_i$-weighted mean is
+$A/B$, forcing $A/B=1$. Conversely, if every ratio is one, equal
+time satisfies the cutoff. For the mirror pair equal time yields
+$c(a+b)/2$, a fractional loss of $(a-b)/(2a)$, approaching $1/2$
+as $b/a$ tends to zero.
+
+\emph{Own strengths.} Every writer has $r_i\le1\le R^2$, so only
+the condition $q\ge R^2$ for coders remains. When it fails, the rule
+still maximizes $X+qY$ since writers have $r_i\le q$ and coders have
+$r_i\ge q$. Applying \eqref{q1:gap} with $s=\sqrt q$ gives
+\[
+ H^*\le\frac{2(U+qV)}{(1+\sqrt q)^2}.
+\]
+Dividing $H(U,V)$ by this upper bound gives \eqref{q1:bound}.
+
+Equality requires attaining $X/Y=\sqrt q$ while keeping $X+qY$
+maximal. Only workers with ratio $q$ can move at constant value.
+Giving up $z$ units of their code buys $z/q$ more writing. Solving
+$U-z=\sqrt q(V+z/q)$ shows that equality holds exactly when
+\begin{equation}\label{q1:capacity}
+ \sum_{i:t_i=1,\,r_i=q} A_i
+ \ \ge\ \frac{U-\sqrt q\,V}{1+1/\sqrt q}.
+\end{equation}
+For any $q\ge1$ and $R>\sqrt q$, take two one-hour workers
+$(R,R/q)$ and $(1/p,1)$ with $p>1$. Assign the first to coding,
+resolving the tie that way if $q=1$. All $U$ units of code are
+available at the required tradeoff, proving sharpness.
+
+Now take $N$ one-hour workers of type $(q,1)$ and one of type $(1,q)$,
+with $q>1$ fixed. Here $R=N$. For $N>\sqrt q$ condition
+\eqref{q1:capacity} again holds, so efficiency is $G(N,q)$, which
+tends to zero as $N$ grows.
+
+\emph{Task leaders.} Divide capacities by $V$. Equal hours and the two
+leadership conditions give rows $(R,\beta)$ and $(\alpha,1)$ with
+$0<\beta\le1$ and $0<\alpha\le R$. The writer's ratio satisfies
+$\alpha\le R\le R^2$. The coder's ratio $q=R/\beta$ must be at
+least $R^2$ for optimality, or equivalently $\beta\le1/R$.
+Otherwise $\alpha\le R\le q<R^2$. The same linear bound applies
+since the writer's ratio is at most $q$. It binds by
+\eqref{q1:capacity} since the sole coder supplies all $U$.
+
+For fixed $R$, the derivative of $G(R,w^2)$ in $w>0$ has the sign
+of $R-w$. Hence the lowest efficiency on $R\le q<R^2$ occurs at
+$q=R$, giving \eqref{q1:leaders}. For $R>1$ equality holds exactly
+at $\beta=1$ with the writing tie awarded to the second worker.
+Taking $\alpha=1/2$ and letting $\beta$ rise to one approaches
+the bound with strict leaders. At $R=1$ every such assignment is
+optimal. Letting $R$ grow proves the infimum claim.
+\end{proof}
+
+The own-strength rule values one unit of writing at one unit of code.
+As coding becomes abundant, this understates the value of writing.
+The error costs little near the cutoff. If $R\le(1+\epsilon)\sqrt q$
+for $\epsilon\ge0$, then $1-E\le[\epsilon/(1+\epsilon)]^2$.
+Indeed, for $R>\sqrt q$ the loss in \eqref{q1:bound} is bounded by
+$(1-\sqrt q/R)^2$, and otherwise the rule is optimal.
+
+Ties in own strengths leave $U+V$ fixed. Among full-time resolutions
+choose one minimizing $|U-V|$, since $4UV=(U+V)^2-(U-V)^2$.
+If ties can split, balance totals when possible and otherwise assign
+all tied time to the scarcer task. Balance satisfies the cutoff in
+this case.
+
+Choosing task leaders can miss the same tradeoff. The fastest coder
+may also write nearly as fast as the fastest writer, so a little of
+the coder's time can substantially expand scarce writing output.
+If one worker strictly leads both tasks, taking both full-time maxima
+would spend that worker's hours twice. Ties can permit distinct leaders.
+Equal hours also matter. For the mirror pair, let the writer's hours
+shrink to zero with the coder's fixed. The leaders' output tends to
+zero while the coder alone can split and sustain positive output.
+
+\paragraph{When each worker must choose one task.}
+First consolidate the splits as in Proposition~\ref{q1:cutoff}.
+If one worker still splits, compare the two ways of assigning that
+worker full time. The loss can be small even if neither choice is
+optimal under free allocation.
+
+\begin{corollary}[Rounding one split]\label{q1:round}
+Suppose worker $j$ splits at $t=t_j\in(0,1)$ in an optimum.
+Put $u=A_j/X^*$ and $v=B_j/Y^*$. Holding all other shares fixed, the
+better endpoint
+loses at most $uv\,t(1-t)\le uv/4$ of optimal output. If $u,v\le\eta$,
+the fractional loss is at most $\eta^2/4$.
+\end{corollary}
+
+\begin{proof}
+Changing the share by $\Delta$ preserves $X+s_*^2Y$ and the cutoff
+gives $u=s_*v$. Substituting $X^*(1+u\Delta)$ and $Y^*(1-v\Delta)$
+in \eqref{q1:gap} and dividing by $H^*$ gives fractional loss
+\[
+ \frac{uv\,\Delta^2}{1+(u-v)\Delta}.
+\]
+At $\Delta=-t$ and $1-t$ the denominators are positive since they
+equal the new sum of task totals divided by $X^*+Y^*$. Weight the
+two numerators and denominators separately by $1-t$ and $t$.
+The weighted denominator is one and the weighted numerator is
+$uv\,t(1-t)$. The smaller loss cannot exceed this ratio of sums.
+
+For sharpness take a one-hour worker $(\eta,\eta)$, $0<\eta<2$,
+and a one-hour mirror pair with $a=1-\eta/2$ and $0<b<a$.
+Specialize the pair and split the first worker equally. The totals
+$(1,1)$ satisfy the cutoff and both endpoints lose exactly $\eta^2/4$.
+At $\eta=2$ a single equally skilled worker loses all output at
+either endpoint.
+\end{proof}
+
+\paragraph{When should a coder write?}
+Take the rates $(9,1)$ and $(1,9)$ from Imas, Koh and Legg (2026),
+\S2.1, Table~1. With one productive hour each, the pair and two
+$(5,5)$ generalists both score five per worker under averaging before
+scaling. Equal time gives each pair five units of \emph{total} output.
+Free allocation raises the specialists' total to nine, an $80\%$ gain,
+and leaves the generalists at five. Allowing for coordination, the specialists win
+exactly when their productive hours exceed $5/9$ of the generalists'.
+
+Now give one writer and $N\ge1$ coders one productive hour each.
+Assigning everyone to their strength gives $(9N,9)$. By
+Proposition~\ref{q1:rules} this is optimal through three coders,
+since $R=N$ and $q=9$. Why three? Differentiating \eqref{q1:technology}
+gives $H_Y=2X^2/(X+Y)^2$ and $H_X=2Y^2/(X+Y)^2$. When the team
+produces three times as much code as writing, another unit of writing
+is worth nine units of code at the margin. That is exactly what a
+coder gives up to write one unit. Above that ratio the team gains by
+having coders write.
+
+For $N>3$, let $m$ be the number of coder-hours spent coding. The
+writer writes throughout. To restore $X/Y=3$, solve
+$9m=3(9+N-m)$, giving $m=(9+N)/4$. Thus with 27 coders, nine can
+code and the other 18 write alongside the writer. The optimal totals
+are $(81,27)$ and $H^*=81/2$. Assigning by own strength gives
+$(243,9)$ and output $243/14$, just $3/7$ of the optimum. Equal time
+gives $(122,18)$ and output $1098/35$. Even though equal time takes
+hours away from the fastest writer, the extra writing from the coders
+more than compensates for that loss and the fall in coding output.
+
+For a team that needs to round a split, suppose the marginal worker's
+two full-time capacities are each at most $10\%$ of the corresponding
+optimal task total. Corollary~\ref{q1:round} bounds the loss by
+$(0.1)^2/4=0.0025$, or $0.25\%$ of output.
+
+All these comparisons hold productive hours fixed across assignments.
+When delegating or reviewing a task takes time from other workers,
+moving one worker can change
+several time budgets. Question two considers those assignment-dependent
+costs.
