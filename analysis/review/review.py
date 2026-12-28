@@ -66,7 +66,7 @@ def breadth_bounds(k, beta, scale):
     return Fraction(root, scale), Fraction(root if exact else root + 1, scale)
 
 
-def fixed(tech, jobs, e, tau, k, digits=24, beta=1):
+def fixed(tech, jobs, e, tau, k, digits=24, beta=1, *, bound_breadth=breadth_bounds):
     """Bound minimum hours at k sites by bracketing s = 1 + 2 z_strong."""
     b, e, tau = map(Fraction, (jobs, e, tau))
     if tech not in ("pure", "mixed") or b <= 0 or not 0 <= e <= 1 or tau < 0:
@@ -76,7 +76,7 @@ def fixed(tech, jobs, e, tau, k, digits=24, beta=1):
     base = k + tau * b
     scale = 10**digits
     pure = tech == "pure"
-    low, high = breadth_bounds(k, beta, scale)
+    low, high = bound_breadth(k, beta, scale)
     r_lo = (1 - e + e * low) / k
     r_hi = (1 - e + e * high) / k
 

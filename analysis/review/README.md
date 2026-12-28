@@ -37,6 +37,93 @@ the saving reaches 17,658.64 hours. One owner runs 18,341 sites and
 each half runs 9,022. A site's share of total output is $1/18341$
 under one owner and $1/(2\cdot9022)$ after the split.
 
+## Seven local reversals for pure teams
+
+The [crossover brackets](crossovers.csv) narrow the reversal at
+$\beta=.75$ to about 52,560 jobs and give six more examples down to
+$\beta=.50001$. We use Section 4 and Appendices A and C of
+*When Do AI Teams Belong in One Firm?*.
+Each firm shares software internally, without imitation. Review reaches
+$N^\beta$ sites on average, including home, with uniform rotation,
+$\epsilon=.01$ and $\tau=.05$. Output is divisible and site counts are
+positive integers. All seven rows are model calculations.
+
+Write $f_\beta(B)=F_\beta(B)/B$ for one firm's minimum hours per job.
+In each row, $\Delta_\beta(Q)=f_\beta(Q/2)-f_\beta(Q)$ is positive at
+`Q_lo` and negative at `Q_hi`.
+Thus splitting equally costs hours at the lower endpoint and saves
+hours at the upper one. Continuity gives a zero in between. The checks
+do not identify a first or unique crossing or rank other partitions.
+
+Both endpoints have the same optimal counts for the full firm
+(`sites_one`) and **each** half (`sites_each`). The scaled columns give
+$(\beta-1/2)^2 Q$ exactly. Read the outputs and scales as decimal strings.
+Binary double precision can collapse the endpoints into one number.
+The last two columns give $\Delta_\beta$ in hours per job to 14 significant
+digits, with rounding checked against rational bounds.
+
+### Reproduce the brackets
+
+From the repository root, the first command verifies the saved CSV.
+The second searches from scratch and replaces it. Both use only the
+Python standard library.
+
+```sh
+uv run --no-project python -B -O analysis/review/crossover.py
+uv run --no-project python -B analysis/review/crossover.py --search
+```
+
+The 60-digit decimal search starts at $Q=10$, scans by factors of ten
+and bisects to adjacent 18-digit outputs. At fixed count set
+$k=\sqrt[3]4$, $u=\sqrt{x_2}$ and $v=\sqrt u$. For the interior solution
+$x_1=ku$, Newton's method solves
+
+$$v^4-av^2-gv-ak/4=0,\qquad a=Br_N/2,\quad g=\sqrt{B[1+r_N(N+\tau B)]/2}.$$
+
+We check $u>1$ and $D>0$. The sign of the optimized bill's derivative
+in $\log N$ is the sign of $ND+(N+\tau B+t)t\,dr_N/d\log N$.
+Doubling counts then bisecting brackets the continuous optimum.
+We compare the two integer bills and pass candidate counts to a separate
+rational check. The search makes no monotonicity assumption about
+$\Delta_\beta$ across decades.
+
+At each endpoint the check uses `review.fixed` to reoptimize depths for
+both firm sizes at the proposed count and each immediate neighbor.
+Strict convexity in log count after optimizing depths (below) makes
+these comparisons sufficient. For all 84 bills the unit cost bounds
+are less than $10^{-55}$ apart. Each winner's upper bound falls below
+both neighboring lower bounds. Subtracting opposite bounds on unit
+costs certifies both signs. These tests remain active under `-O`.
+
+For fractional powers even at denominator 100,000, use a grid of
+$1/M$ with $M=10^{64}$ and bracket $\beta$ by rounding $2^{213}\beta$
+down and up to integers and dividing by $2^{213}$. Read each numerator's
+213 bits from low to high, starting with exponent zero and value one.
+For bit $b$, replace the exponent $p$ by $(p+b)/2$ and the value $w$
+by $\sqrt{wN^b}$. This gives the desired dyadic exponent after the last
+bit. For $w=j/M$, use the integer square root of $jMN^b$ divided by
+$M$ on the lower path and add one grid unit on the upper path. Both
+steps preserve the bounds by monotonicity.
+
+### A comparison near one half
+
+For the pure example in Appendix C, solve the limiting first-order condition
+$(2-3S)\epsilon c\sqrt{1-S}=\tau S^2$ on $(0,2/3)$ by bisection,
+with $c=1/\sqrt8$ and $j=\sqrt[3]4$. Set $D_0=1-S$,
+$x=\epsilon c/(S\sqrt{D_0})$, $y=xD_0$ and $A=2x$.
+Here $R$ is the coefficient of $B^{-1/2}$ in unit cost at $\beta=1/2$.
+The paper uses $R(Q)$ for market hours above delivery.
+
+$$R=V_v(0)+V_r(0)=\frac{c}{\sqrt{x}D_0}
++A\frac{1-\epsilon}{\epsilon\sqrt y}+\frac{jx+Aj^{-2}}{\sqrt{2x}},
+\qquad C_*=\left(\frac{(\sqrt2-1)R}{A\log 2}\right)^2.$$
+
+The 60-digit calculation gives $C_*\approx406342.50342383058$.
+At both endpoints, $C_*/(\beta-.5)^2$ overstates output by 53.74%
+at $\beta=.51$ and 0.08% at $\beta=.50001$ after rounding.
+The certificates in `crossovers.csv` establish signs for equal splits.
+Appendix C proves the joint limit separately.
+
 ## When all sites review flagged cases
 
 The left panel holds $\beta=1$ and $\epsilon=1/100$ fixed and compares
@@ -112,7 +199,7 @@ $-H'=2/s^3$. At fixed integer $N\ge1$ bisect for the smallest feasible $s\ge1$ s
 
 $$s^3D^2\ge 2B[1+r_N(N+\tau B)].$$
 
-## Bounding hours and choosing sites
+## Bounding hours and choosing sites for `results.csv`
 
 For $\beta=1/2$ or $3/4$, take the integer square root of $NS^2$ or
 two successive integer square roots of $N^3S^4$, respectively. The
@@ -145,7 +232,7 @@ versus 406 sites for 7,000 pure jobs without cross-site reviews).
 At the two intermediate exponents the smallest gap exceeds 0.0000019
 hour (4,422 versus 4,421 sites at 118,569 pure jobs and $\beta=3/4$).
 
-## Reproduce from the repository root
+## Reproduce `results.csv` and Figure 3 from the repository root
 
 ```sh
 uv run --no-project python -B analysis/review/review.py
@@ -154,7 +241,7 @@ uv run --no-project --with matplotlib==3.11.2 python -B analysis/review/plot.py
 cp analysis/review/premium.pdf papers/ai-teams/figures/premium.pdf
 ```
 
-All 258 rows come from this model. The CSV records the flagged fraction
+All 258 rows in `results.csv` come from this model. The CSV records the flagged fraction
 as `e` and the exponent as `beta`. The right panel uses 17 log-spaced
 outputs rounded to whole jobs from 5,000 through 500,000. The CSV gives
 both technologies on that grid and includes zero delivery time at
@@ -162,7 +249,7 @@ selected volumes. CSV suffixes `one` and `two` give market
 totals, `each` gives one of two firms and `remote` counts cross-site review
 hours at the upper bound on review breadth. Changes use unrounded bills.
 
-The standard-library tests regenerate every field, check both neighboring
+The tests in `test_review.py` regenerate every field of `results.csv`, check both neighboring
 counts and reconstruct staff hours. They check the root bounds by raising
 them to integer powers and force refinement on either side of a one-site
 to two-site switch. An independent search varies both task budgets directly

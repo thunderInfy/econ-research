@@ -84,7 +84,8 @@ def check_analysis():
                      ("teams.pdf", "ownership.pdf"))
     check_experiment(COMPOSITION, ("test_solver.py",), ("imitation.pdf", "productivity.pdf"))
     # test_review regenerates and compares every results.csv field in memory.
-    check_experiment(REVIEW, ("test_review.py", "review.py", "plot.py", "results.csv"),
+    check_experiment(REVIEW, ("test_review.py", "review.py", "plot.py", "results.csv",
+                              "test_crossover.py", "crossover.py", "crossovers.csv"),
                      ("premium.pdf",))
     with TemporaryDirectory() as scratch:
         results = Path(scratch, "results.csv")

@@ -283,6 +283,141 @@ any number of equal firms with diverging output apiece approaches
 $C(Q)$ in ratio. This includes $\lfloor\sqrt Q\rfloor$ firms at the
 pure threshold even without delivery.
 
+\paragraph{The scale of the split.}\label{rev:crossoverproof}
+Keep paid development, internal sharing and uniform rotation as in
+Section~\ref{sec:review}, without imitation. Fix $0<\epsilon<1$ and
+$\tau\ge0$. Take task misses $(1+2z_i)^{-a_i}$ with exponents
+$0<a<b<\infty$, $a<1$. Put
+\[
+ \delta=\beta-a\downarrow0,\qquad \rho=\frac{b-a}{1+b},\qquad
+ m=\min\{a,\rho\},\qquad j=(b/a)^{1/(1+b)},\qquad c=2^{-1-a}.
+\]
+For identical exponents $0<a<1$, take $H(z)=(1+z)^{-a}$,
+$c=1$, $m=a$ and omit terms involving $\rho$ or $r$ throughout.
+Here $\delta$ is the exponent gap, distinct from the time left after
+review $\delta(q)$. We use $m$ for a decay exponent and $R$ for a
+coefficient, reserving $R(Q)$ for market overhead.
+
+Write $f_\beta(B)=F_\beta(B)/B$ in \eqref{rev:firm}. First allow real
+$N\ge1$ and denote the minimum per job by $\bar f_\beta(B)$.
+Consider $B\to\infty$ with $\delta B^m$ bounded. Set
+$y=N/B$, $v=B^{-a}$, $r=B^{-\rho}$ and $u=\delta\log B$.
+Use the weak task's depth $x=(1+2z_{\rm weak})/(2B)$ as the choice variable.
+By Appendix~\ref{app:model}, at large $z$ the strong task has
+$1+2z_{\rm strong}=j(2Bx)^{1-\rho}$. Hence
+\[
+ z/B=x+jx(2x)^{-\rho}r-1/B,\qquad
+ H(z)=v \eta,\qquad \eta=c x^{-a}\bigl[1+j^{-b}(2x)^{-\rho}r\bigr].
+\]
+For identical tasks use $x=(1+z)/B$. At large $B$, $\bar f_\beta(B)+1/B$
+equals $V(v,r,u,\delta)$, the minimum over feasible $x,y$ of
+\[
+ x+jx(2x)^{-\rho}r+
+ \frac{y+\tau+v \eta}
+ {1-\eta[(1-\epsilon)v/y+\epsilon e^u y^{a-1+\delta}]} .
+\]
+At zero parameters this reduces to $g=x+(y+\tau)/D_0$ with
+$D_0=1-S$, $S=\epsilon c x^{-a}y^{a-1}$. A fixed trial with $S<1$ bounds
+$z/B,y$ above. Since $N^\delta\ge1$, feasibility gives
+$(z/B+1/B)^a y^{1-a}\ge\epsilon c_0$ using the earlier lower bound on
+$H$. Thus both inputs stay away from zero and the bill bounds $D$
+away from zero, even at $\tau=0$. In particular $z$ diverges and
+$x\sim z/B$. Since $u\to0$, the objective converges uniformly to $g$
+on these compact ranges. All optima approach its unique minimizer on
+$x,y>0$, $S<1$. Indeed, in log inputs the geometric series for $1/D_0$
+expresses $g$ as a sum of convex exponentials, with positive definite
+Hessian from $x+y$. The implicit function theorem applied to the
+first-order conditions thus gives a smooth branch of minima near zero,
+with $V(0)=M_*$ from the threshold problem.
+Rounding the relaxed count changes $y$ by at most $1/B$, so stationarity
+and bounded second derivatives give $0\le f_\beta-\bar f_\beta=O(B^{-2})$.
+
+At the limiting optimum, the envelope formula gives
+\[
+ A=V_u(0)=\frac{(y+\tau)S}{D_0^2},\qquad
+ V_v(0)=\frac{cx^{-a}}{D_0}+A\frac{1-\epsilon}{\epsilon y^a},
+ \qquad V_r(0)=(jx+Aj^{-b})(2x)^{-\rho}.
+\]
+The first-order conditions give $x=aA$ and $y=(1-a)AD_0$.
+Processing and local review contribute $V_v(0)$. Development and
+remaining misses on the strong task contribute $V_r(0)$. Put
+$R=\mathbf1_{\{m=a\}}V_v(0)+\mathbf1_{\{m=\rho\}}V_r(0)$, so both
+contributions count at equality. Both $A$ and $R$ are positive.
+At fixed $\beta$, since $m<1$,
+\[
+ \frac{d\bar f_\beta}{d\log B}
+ =\delta V_u-avV_v-\rho rV_r+1/B
+ =(A+o(1))\delta-(mR+o(1))B^{-m}.
+\]
+Integrating from $Q/2$ to $Q$ and allowing for rounding gives, as
+$Q\to\infty$ and $\delta^{1/m}Q\to s\in(0,\infty)$,
+\[
+ \frac{\Delta_\beta(Q)}{\delta}
+ =\frac{f_\beta(Q/2)-f_\beta(Q)}{\delta}
+ \longrightarrow -A\log 2+(2^m-1)R s^{-m},
+ \qquad C_*=\left(\frac{(2^m-1)R}{A\log 2}\right)^{1/m}.
+\]
+The limit is positive below $C_*$ and negative above it, where halving
+saves hours. Any two fixed positive scales straddling $C_*$ thus bracket
+a zero by continuity for small $\delta$. Shrinking the brackets gives
+zeros with $\delta^{1/m}Q\to C_*$, without identifying a first or unique zero.
+For $(a,b)=(1/2,2)$ we have $m=a=\rho=1/2$. At
+$(\epsilon,\tau)=(.01,.05)$ the first-order conditions give
+$A\simeq .030774$, $R\simeq32.82666$ and $C_*\simeq406{,}342.5$.
+
+For $H_P$ and any fixed $\epsilon,\tau$ as above, one owner eventually
+strictly beats every nontrivial partition if $Q\to\infty$ and
+$\limsup\delta^2 Q<C_*$. Consider any sequence with $Q\to\infty$,
+$\limsup\delta^2Q\le C_*$ and at least two firms in an optimal partition.
+The largest firm's output must diverge. Indeed $f_\beta(Q)\to M_*$,
+while the finite comparison for $H_P$ and
+monotonicity in $\beta$ give, for every fixed $K>0$,
+\[
+ \inf_{0<B\le K}\{F_\beta(B)-M_*B\}
+ \ge\min_{0\le B\le K}\{F_{1/2}(B)-M_*B\}>0
+\]
+by continuity and $F_{1/2}(0)=1$. This also gives a uniform gap per
+job on that range. Even the smallest firm's output must diverge.
+Absorbing a bounded load $\ell$ into the largest costs $M_*\ell+o(1)$
+since $(B\bar f_\beta(B))'=M_*+o(1)$ there and rounding costs $O(1/B)$
+hours. This beats the separate bill even if $\ell\to0$.
+
+Let the smallest and largest firms together supply $B$, in shares
+$p,1-p$ with $p\le1/2$. Put
+\[
+ L(p)=\sqrt p+\sqrt{1-p}-1,\qquad
+ \mathcal H(p)=-p\log p-(1-p)\log(1-p).
+\]
+Integrate the slope from each load to $B$ before expanding the bills.
+Since $pB\to\infty$ and $\delta^2 B$ is bounded, the errors in the
+coefficients are uniformly small throughout both intervals, even when
+$p\to0$. Weighting by loads gives
+\[
+ F_\beta(pB)+F_\beta((1-p)B)-F_\beta(B)
+ =(R+o(1))\sqrt B\,L(p)-(A+o(1))\delta B\,\mathcal H(p)+O(1/(pB)).
+\]
+For $p<1/2$ set $w=\tfrac12\log((1-p)/p)$. Then
+\[
+ \frac{L'(p)}{\mathcal H'(p)}
+ =\frac{\sqrt{2\cosh w}\sinh(w/2)}{2w}
+\]
+increases strictly in $w>0$, so decreases in $p$. Its average on
+$(0,p)$ weighted by $\mathcal H'$ is $L(p)/\mathcal H(p)$, which
+therefore decreases strictly to $(\sqrt2-1)/\log2$.
+Since $L(p)\ge\sqrt p-p$, dividing the merger saving by $\sqrt B\,L(p)$
+leaves a lower bound of
+\[
+ R-A\delta\sqrt B\,\frac{\log2}{\sqrt2-1}+o(1)
+ =R\bigl(1-\sqrt{\delta^2 B/C_*}\bigr)+o(1).
+\]
+As $B\le Q$, merging strictly saves hours if $\limsup\delta^2 Q<C_*$,
+contradicting optimality.
+If $\delta^2Q\to C_*$ and a nontrivial partition minimizes along the
+sequence, avoiding a saving requires $B/Q\to1$ and, by strict decrease
+of $L/\mathcal H$, $p\to1/2$. A third firm would be at least as large
+as the smallest. Thus eventually there are exactly two firms with
+shares tending to one half. This does not identify a winner at equality.
+
 \paragraph{Other rights and endpoints.}
 With rebuilding or open access, giving each site a separate owner
 preserves coverage and development. Since all active sites generate
@@ -330,6 +465,9 @@ over log depths. Cost thus falls then rises, possibly starting at its
 minimum. Double counts to bracket the first nondecreasing adjacent
 pair, then use binary search, reoptimizing at each count. Bound
 fractional powers by intervals and refine to separate adjacent bills.
+For the sign brackets, \texttt{analysis/review} uses rational bounds
+on $N^\beta$ (repeated square roots for dyadic exponents) and on
+optimized costs at the chosen count and both neighboring integers.
 Outside reviews take $w_N(1-1/N)t(N+\tau B+t)/D$ staff hours.
 At $\beta=1$, $\epsilon=.01$, $\tau=.05$, splitting 5,000 jobs
 equally changes total hours by $-240.46$ when pure and $+44.20$
