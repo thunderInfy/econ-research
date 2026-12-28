@@ -93,10 +93,10 @@ def products():
     fig.subplots_adjust(left=.113, right=.96, top=.855, bottom=.115,
                         hspace=.43, wspace=.26)
     cases = [
-        ("A    Pure, uncapped", .05, None, .5),
-        ("B    Pure, K = 100", .05, 100, 1),
-        ("C    Mixed", 0, 1, 2),
-        ("D    Mixed", .05, 1, 1),
+        ("A  Pure, no imitation", .05, None, .5),
+        ("B  Pure, K = 100", .05, 100, 1),
+        ("C  Mixed", 0, 1, 2),
+        ("D  Mixed", .05, 1, 1),
     ]
     for ax, (label, tau, k, gamma) in zip(axes.flat, cases):
         def solve(q):
@@ -107,13 +107,20 @@ def products():
         if k == 100:
             tie = solve(switch(tau, k))
             jobs = sorted(jobs + [tie.q])
-            ax.scatter(tie.m, (tie.q/tie.m)/(q0/2), s=28, color=BLUE, zorder=4)
+            point = (tie.m, (tie.q/tie.m)/(q0/2))
+            ax.scatter(*point, s=28, color=BLUE, zorder=4)
+            ax.annotate(f"{tie.m:.0f} hours, {tie.q:.0f} jobs", point,
+                        xytext=(-25, -16), textcoords="offset points",
+                        ha="right", va="center", color=BLUE,
+                        bbox=dict(fc="white", ec="none", pad=1),
+                        arrowprops=dict(arrowstyle="-", color=BLUE, lw=.8,
+                                        relpos=(1, .5), shrinkB=4))
         hours = [solve(q).m for q in jobs]
         ax.plot(hours, [(q/m)/(q0/2) for q, m in zip(jobs, hours)], color=BLUE,
                 label="Local review")
         ax.plot(hours, [scale(m, gamma)/scale(2, gamma) for m in hours],
                 color=ORANGE, ls="--", label="§2.1 at matching tail power")
-        ax.set_title(f"{label}   ·   τ = {tau}", loc="left")
+        ax.set_title(f"{label}  ·  τ = {tau}", loc="left", fontsize=9.5)
         ax.set(xscale="log", xlim=(2, 1000))
         ax.set_xticks([2, 10, 100, 1000], ["2", "10", "100", "1,000"])
         if k == 1:
