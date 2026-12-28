@@ -1,0 +1,172 @@
+\section{Ownership and review across sites}\label{app:review}
+
+\paragraph{Coverage.}
+Under any access rule and any $\epsilon$, build each group's deepest
+prefix on each task once by the cheaper complete method. This costs
+at most the actual bill for that prefix, hence at most the largest
+bill on the task. A different method could have made a shallower
+prefix more expensive. Both methods' costs rise with depth, so their
+minimum does too. Extending coverage to all lagging sites strictly
+saves processing there at positive loads and never adds reviews.
+Those sites can then cover all duties with fewer paid hours.
+
+\paragraph{The firm's problem.}
+Under internal sharing put $h=H(z)$, $t=Bh$.
+Each operator has $d(q)=1-\epsilon t-(1-\epsilon)qh$ hours left
+after review. Installation requires $d(q)>0$. Splitting work evenly
+gives $n(q)=[1+q(\tau+h)]/d(q)$. For $\epsilon<1$,
+$n''=2(1-\epsilon)h n'/d(q)>0$, so equal loads uniquely minimize
+staffing at fixed $B,z,N$. At $\epsilon=1$ all divisions tie.
+For $r_N=\epsilon+(1-\epsilon)/N$, the average of $d(q)$ across
+sites is $D=1-r_N t$. Thus $D>0$ is necessary and suffices with equal loads.
+Minimizing first within firms and then across firms gives
+\begin{equation}\label{rev:firm}
+ F(B)=\min_{\substack{z\ge0,\ N=1,2,\ldots\\D>0}}
+       \left\{z+\frac{N+\tau B+t}{D}\right\},
+ \qquad C(Q)=\min_{\sum_j B_j=Q}\sum_j F(B_j)
+\end{equation}
+over finite positive partitions. A feasible bill bounds development
+and site counts, leaving finitely many groupings. Installation keeps
+denominators away from zero. Allowing idle sites gives compactness,
+and dropping them saves hours, so minima exist.
+
+\paragraph{Integer optimization for Figure~\ref{rev:fig}.}
+Without imitation write $x_d=1+2z_d$, with the stronger task first.
+For fixed $N$, Appendix~\ref{app:model} gives $x_2=x_1$ when mixed and
+$\sqrt{x_2}=\max\{1,x_1/\sqrt[3]{4}\}$ when pure. In both cases
+$-H'(z)=2/x_1^3$. Differentiating \eqref{rev:firm} in $z$ gives the
+smallest feasible $x_1\ge1$ satisfying
+\[
+ x_1^3 D^2\ge 2B[1+r_N(N+\tau B)] .
+\]
+Bisect since the left side increases for $D>0$. To see why adjacent
+counts suffice, allow real $N\ge1$ and take logs of $N,x_1,x_2$ as
+coordinates. The constraint $r_N t<1$ is convex since $r_Nt$ is a
+sum of positive exponentials of affine functions. Expanding $1/D$
+as a geometric series gives the same form for total hours up to a
+constant. The terms $N,x_1/2,x_2/2$ ensure strict convexity. Minimizing
+over the two log depths preserves strict convexity in $\log N$
+by interpolating any two optimal triples. Thus the minimized cost
+falls then rises, possibly starting at its minimum. Double the count
+to bracket the first nondecreasing adjacent pair and locate it by
+binary search, reoptimizing depths at each count. Refine bounds on
+hours to separate neighboring values. No ties occurred on the grid.
+
+\paragraph{Bounded firms.}
+Fix $\epsilon>0$. Every feasible firm satisfies $\epsilon BH(z)<1$.
+Since at most $z$ hours go to the weak task,
+$H_P(z)\ge1/(2\sqrt{1+2z})$ implies $z>\epsilon^2 B^2/8-1/2$.
+For $H(z)=(1+z)^{-a}$ with $0<a<1$, we have
+$z>(\epsilon B)^{1/a}-1$. Either bound eventually exceeds the cost
+of replacing the firm by $\lceil 2B\rceil$ separate undeveloped sites
+with equal loads. Each handles at most half a job and costs at most
+$3+\tau$ hours. This bounds optimal $B$ uniformly, then $N$ by
+installation. Both largest shares are $O(1/Q)$ and installation alone
+keeps overhead per job bounded away from zero.
+
+\paragraph{One owner.}
+For $H(z)=(1+z)^{-a}$ with $a\ge1$, put $x=1+z$. At a firm optimum,
+\[
+ \frac{F(B)}B=\frac{x}{B}+\frac{W}{B}+\frac{\tau}{D},
+ \qquad W=\frac{N+t}{D}-1>0 .
+\]
+At $bB$ for $b>1$, keep $N$ and use $b^{1/a}x$. This fixes $t,D,W$.
+The first term weakly falls and the second strictly falls. Thus
+$F(B)/B$ strictly decreases. Every part of any nontrivial partition
+costs more per job than the whole. Mixed teams have exactly $a=2$.
+
+\paragraph{Site shares and cost gaps.}
+For $0<\epsilon\le1$, $a\ge1$ and fixed $N$, minimizing overhead
+$x+W+\tau B r_N t/D$ gives a value asymptotic to $L(r_N)B^p$, where
+\[
+\begin{array}{lll}
+ \tau=0 & p=1/a & L(r)=r^{1/a},\\
+ \tau>0,\ a=1 & p=1 & L(r)=r+2\sqrt{\tau r},\\
+ \tau>0,\ a>1 & p=2/(a+1) & L(r)=\min_{v>0}(v+\tau r v^{-a}).
+\end{array}
+\]
+Drop $W$ for a lower bound. At $\tau=0$, feasibility requires
+$x>(r_N B)^{1/a}$. Try $x=(1+\eta)(r_N B)^{1/a}$ for fixed
+$\eta>0$, so $W$ stays bounded, then let $\eta\downarrow0$. At
+$a=1$ with positive delivery cost the lower bound is minimized for
+large $B$ at $x=B(r_N+\sqrt{\tau r_N})$, where $W$ is bounded.
+In the last case replace $D$ by one in the lower bound
+and set $x=vB^p$. At the minimizing $v$, $t\to0$, so this bound too is
+attained to leading order.
+
+Use $\epsilon$ for $r_N$ in the lower bounds and arbitrarily large
+fixed $N$ in the trials. Continuity gives $F(B)-\tau B\sim L(\epsilon)B^p$.
+For $\epsilon<1$, $L(r_N)>L(\epsilon)$ for every fixed $N$, forcing
+optimal $N\to\infty$ and largest site share $1/N\to0$.
+
+\paragraph{Finite imitation.}
+Fix $1\le K<\infty$ and $\epsilon>0$. By \eqref{mod:imit}, eventually
+$H_K(z)=c_K/(z+s_K)^2$, where
+$c_K=(1+K^{2/3})^3/8$ and $s_K=(1+K)/2$.
+Feasibility forces $z\to\infty$ as $B\to\infty$ since $H_K$ is positive
+on bounded depths. With $x=z+s_K$, $B'=c_K B$ and $\tau'=\tau/c_K$,
+we have $t=B'x^{-2}$ and $\tau B=\tau'B'$. Conversely, every feasible
+quadratic plan at $B'$ has $x>\sqrt{\epsilon B'}$, eventually in the
+same range. Thus for all sufficiently large $B$ the firm minimum is
+exactly the mixed minimum at $(B',\tau')$ plus $1-s_K$, with the same
+optimal site counts.
+
+Average cost now equals $(x-s_K+1+W)/B+\tau/D$. Scaling $B$ by $b>1$
+and $x$ by $\sqrt b$ at fixed $N,t$ saves at least
+$[x(1-b^{-1/2})-s_K(1-b^{-1})]/B$ hours per job, positive for
+$x>2s_K$. Thus average cost strictly decreases beyond some $B_0$ and tends to
+$\tau$ by the quadratic result. For $B\le B_0$ it is at least
+$\tau+1/B_0$. Eventually every smaller load costs strictly more per
+job than $Q$, proving Proposition~\ref{rev:ownership}.
+
+\paragraph{Percentage comparisons.}
+For $0<\epsilon<1$ and either $a>1$ or fixed finite $K$ (then $a=2$),
+shares $u,1-u$ cost an extra $[u^p+(1-u)^p-1+o(1)]R(Q)$ uniformly
+on compact subintervals of $(0,1)$. At $\tau=0$ the grouping argument
+in Appendix~\ref{app:sharing} again forces the largest share to one
+as the cost ratio tends to one. Both groups there have diverging
+outputs, so each can eventually consolidate without raising cost.
+
+If one owner is eventually optimal and $F(B)/B$ tends to a positive
+constant, $\lfloor\sqrt Q\rfloor$ equal firms attain a cost ratio
+tending to one. Each firm's output diverges, so both plans approach
+the same unit cost. For $H(z)=(1+z)^{-1}$ and $0<\epsilon<1$, this
+limit is $(\sqrt{\epsilon}+\sqrt{\tau})^2$.
+
+To see why the limit alone fails, keep $0<\epsilon<1$ and take
+$\tau=0$, $H(z)=1/(1+z+M\min\{z,1\})$. Feasibility forces $z>1$
+for large $B$, so shifting development by $M$ gives the preceding
+one-firm limit $\epsilon$. Yet one site with $z=1$ and $B=(M+2)/2$
+costs four hours. Fix $M$ so $4/B<\epsilon$. At multiples of $B$,
+replicating that site under separate owners beats the growing firms
+by a percentage bounded away from zero.
+
+\paragraph{Endpoints and other rights.}
+At $\epsilon=1$, $D$ is independent of $N$, so $N=1$ is optimal.
+With independent builds or open copying, separating sites preserves
+development and removes all outside reviews, a strict saving for
+multisite firms at $\epsilon>0$. All groupings tie at zero.
+Production thus solves \eqref{rev:firm} with $N=1$ for rebuilding
+(use $r_1=1$ throughout), or $F(Q)$ at $\epsilon=0$ for
+open copying. With internal sharing at zero, merging saves development
+or improves coverage if any firm develops. Undeveloped sites require
+$q<1$, hence more than $Q$ installations. One owner with
+$N=\lceil Q/2\rceil$ and fixed $h=H(z)$ sufficiently small beats
+this eventually since overhead per job tends to
+$(1/2+h+2\tau h)/(1-2h)<1$. Fix any such large $Q$. As
+$\epsilon\downarrow0$, every limit of optima is optimal at zero by
+compactness and continuity, since any plan optimal at zero remains
+feasible nearby. Hence no uniform output bound survives even
+for pure teams without imitation.
+
+\paragraph{A bounded experiment.}
+Fix $\tau\ge0$. For $0<Q\le\bar Q$, the separate sites above give a common
+ceiling $U=(3+\tau)\lceil 2\bar Q\rceil$ under all rights and review
+fractions. Any affordable imitation of a whole task through $X>0$
+costs $K(y-1)/2\le U$ for $y=\exp(X/2)$, hence $y\le Y=1+2U$.
+The ratio of native to strong development costs on the weak task is
+$(y^4-1)/(y-1)=1+y+y^2+y^3$. Choose $K>1+Y+Y^2+Y^3$. Replace the
+entire imitated prefix once for all sites using it. The native build
+strictly saves hours and preserves every site's coverage. Thus no
+optimum imitates. All native plans remain available at unchanged cost,
+so minima and optimizing sets coincide. Empty prefixes have no labels.

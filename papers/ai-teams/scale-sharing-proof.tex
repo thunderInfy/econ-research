@@ -1,0 +1,122 @@
+\section{Replication and software access}\label{app:sharing}
+
+For Table~\ref{shr:scale} and Proposition~\ref{shr:owners}, a single site
+with a sufficiently deep library gives a cost ceiling. Use two sites
+for a prescribed split. This bounds development and, since each setup
+takes an hour, site counts. Only finitely many groupings remain. Allowing zero
+loads gives compact cost sublevels since staffing diverges as $qh\uparrow1$.
+Dropping idle sites saves setup, so minima exist with positive loads.
+
+\paragraph{Coverage and ownership.}
+Giving every site the deepest prefix on each task is free within a
+group. Lagging sites save hours since $\partial n/\partial h=
+q(2+\tau q)/(1-qh)^2>0$ in \eqref{mod:staff}. Thus a group spending
+$z$ must attain $H(z)$ everywhere.
+
+Under internal sharing a merger of
+all owners implements open access. If any group builds, multiple owners
+either duplicate a positive prefix or leave a site behind. Merging
+strictly saves in either case. Without development any grouping works.
+Under open access or rebuilding, ownership leaves software access unchanged.
+
+\paragraph{Integration and rebuilding.}
+Appendix~\ref{app:model} gives the integrated rows. For mixed sites
+put $t=qH_M(z)<1$. Scaling $q$ by $b>1$ and $1+z$ by $\sqrt b$ fixes
+$t$. In the overhead $1+z+(2+\tau q)t/(1-t)$, the first term grows
+by $\sqrt b$ and the rest by less than $b$. Unit costs strictly fall.
+The best single site at $Q$ thus beats any weighted average of smaller
+sites' unit costs when each rebuilds.
+
+For pure rebuilding let $w(q,z)=(z+n)/q$. Its minimum $w_*>\tau$ is
+attained at some $(q_*,z_*)$ since unit costs diverge at small and
+large loads, at the pole and at unbounded depth for bounded loads.
+Take the nearest integer to $Q/q_*$ and use equal loads at depth $z_*$.
+Loads differ from $q_*$ by $O(1/Q)$. Since $w_q(q_*,z_*)=0$, Taylor
+expansion at fixed depth gives total hours $Qw_*+O(1/Q)$. Each optimal
+site's nonnegative excess $z_i+n_i-q_iw_*$ is therefore $O(1/Q)$.
+The one-hour minimum excludes arbitrarily small loads and diverging
+unit costs exclude arbitrarily large ones, uniformly across sites.
+This gives $N$ of order $Q$ without assuming equal loads, and
+$R(Q)/Q\to w_*-\tau>0$.
+
+\paragraph{Full inheritance.}
+In the common plan, $n_{qq}=2h(\tau+2h)/(1-qh)^3>0$ forces equal
+loads at $h=H(z)$. Put $v=N-Qh>0$ and $L=Q\sqrt{h(\tau+2h)}$.
+Subtracting $\tau Q$ from $z+Nn(Q/N,h)$ gives
+\[
+ z+3Qh+v+\frac{L^2}{v}
+ =z+QG(h)+\frac{(v-L)^2}{v},
+ \qquad G(h)=3h+2\sqrt{h(\tau+2h)}.
+\]
+At each $z$, the expression falls up to $N_0=Qh+L$ and rises
+thereafter. Compare $\lfloor N_0\rfloor$ and $\lceil N_0\rceil$,
+discarding counts at or below $Qh$, then minimize over $z$, keeping
+all ties. Rounding up loses at most one hour since $0\le v-L<1$ and
+$v\ge v-L$.
+
+From $H(z)\sim cz^{-a}$ we have $G(H(z))\sim Dz^{-r}$ with
+\[
+ (r,D)=
+ \begin{cases}
+ (a,(3+2\sqrt{2})c) & \tau=0,\\
+ (a/2,2\sqrt{\tau c}) & \tau>0 .
+ \end{cases}
+ \qquad p=\frac{1}{1+r},\qquad T=(rDQ)^p .
+\]
+Trying $z=T$ and rounding up gives $R(Q)\le(1+1/r+o(1))T=o(Q)$.
+Hence every optimal $z$ diverges, since bounded depth leaves $G$ bounded
+away from zero. At $u=z/T$ the lower bound $(z+QG)/T$ equals
+$u+(1+o(1))u^{-r}/r$. The upper bound keeps $u$ away from zero and
+infinity, and the limiting expression has its unique minimum at one.
+Thus $z\sim T$ and $R(Q)\sim(1+1/r)T$. The target $N_0$ is of order
+$Qz^{-r}$, hence of order $T$, so $N\sim N_0$. Substituting $a=1/2,2$
+gives the last two rows and site shares $1/N$. In every row, if
+$C(Q)$ is of order $Q^\alpha$, inverting the two bounding powers gives
+capacity of order $m^{1/\alpha}$.
+
+\paragraph{Local staffing under full inheritance.}
+At the optimum $L$ is of order $T$ and $|v-L|\le1$, so $v\sim L$. By \eqref{mod:staff},
+\[
+ n=1+\frac{Q(\tau+2h)}{v},\qquad
+ n-\frac{\tau Q}{N}=1+\frac{2Qh}{v}+\frac{\tau Q^2h}{Nv}.
+\]
+At $\tau=0$, $v\sim\sqrt{2}Qh$ gives $n\to1+\sqrt{2}$.
+At fixed $\tau>0$, $h\to0$, so $Qh=o(L)$ and $N\sim v\sim L$.
+The last two terms on the right tend to zero and one respectively.
+Processing takes $Qh/N=o(1)$ hours per site.
+
+\paragraph{Splits.}
+Under open access equal loads give exactly the shares $k/N$ by regrouping
+$k$ sites. For the mixed examples in Figure~\ref{shr:fig} and the text,
+one can check all counts up to any feasible overhead bound since each
+site costs at least one hour above delivery.
+With $x=1+z$, $q=Q/N$ and $b=(2N+\tau Q)q$, minimize
+$N+x-1+b/(x^2-q)$ for $x\ge1$, $x^2>q$. The derivative
+$1-2bx/(x^2-q)^2$ is strictly increasing, so use the feasible left
+endpoint if optimal and otherwise bisect for its zero. Under open access
+at fixed depth, each half can use the same best count.
+It therefore suffices to search even totals with equal loads.
+
+Under internal sharing consolidate all outsiders to obtain the lower
+bound $C(sQ)+C((1-s)Q)$, attained by two owners. The delivery terms
+cancel in the difference from $C(Q)$. The equivalent for $R$ yields
+the stated premium uniformly on compact subintervals of $(0,1)$ since
+both outputs diverge uniformly. Its coefficient is strictly positive as
+$0<p<1$. If all shares are at most $1-\delta$ for some $\delta>0$,
+accumulate owners until first reaching $\delta/2$. Both this block and
+its complement have share at least $\delta/2$. Consolidating within
+blocks can only save hours, so even the original plan pays at least a
+positive fraction of $R$ extra for large $Q$. At $\tau=0$, $R=C$.
+At $\tau>0$, $\lfloor\sqrt Q\rfloor$ equal owners optimizing separately
+each have diverging output and unit cost tending to $\tau$, just as
+one owner does.
+
+\paragraph{Free setup.}
+Without setup, $n/q=(\tau+h)/(1-qh)$ strictly increases in $q$
+at finite depth. With perfect copying, splitting always saves hours.
+Equal loads tending to zero approach $\tau Q+\min_{z\ge0}\{z+QH(z)\}$
+with one library. This minimum exists by continuity and growth in $z$.
+A local staffing floor $\ell>0$ replaces $n$ by $\max\{\ell,n\}$ since
+each extra unit offers $1-qh>0$ hours after review and can idle.
+Like positive setup, this bounds site counts and restores compactness.
+A single reservation outside reviews leaves the saving from splitting intact.

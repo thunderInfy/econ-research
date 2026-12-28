@@ -1,0 +1,149 @@
+\section{When exceptions cross sites}\label{sec:review}
+
+Keep the setup hour, development costs and all local duties. Now let
+a fraction $\epsilon\in[0,1]$ of each site's exceptions require half
+an hour of review from every operator at every other site of the
+firm. Ownership sets the scope of review by assumption. If a merged firm
+could keep reviews separate while pooling software, it could avoid
+the extra work.
+
+Under all three access rules, each operator at site $i$ spends
+$q_i h_i+\epsilon\sum_{j\ne i}q_jh_j$ hours reviewing, where
+$h_i$ is the mean task miss rate and the sum runs over the owner's other sites.
+Developers remain exempt. The site still needs $1+\tau q_i+q_i h_i$
+hours for setup, delivery and processing.
+
+With imitation, the deepest cutoff in a sharing group need not have
+the largest actual bill. Build it once by the cheaper method for the
+whole task, without splicing methods across layers. This costs at most
+the largest bill on that task. Extending coverage to lagging sites
+saves processing there and cuts reviews wherever their exceptions travel.
+Under internal sharing all sites thus use the firm's library.
+With $h_i=H(z)$ each operator spends at least
+$\epsilon B H(z)$ hours on reviews, however many
+sites divide the firm's $B$ jobs. Hiring more staff adds reviewers with
+the same obligation.
+
+Write $F(B)$ for minimum hours at one firm with internal sharing.
+At given development $z$ and site count $N$ within that firm, equal
+loads minimize hours. Review leaves less time for ordinary work at a
+busier site, so moving a job there grows progressively more expensive
+when $\epsilon<1$. With equal loads each operator spends
+$[\epsilon+(1-\epsilon)/N]BH(z)$ hours reviewing. More sites dilute
+only the local part. We choose development and the integer site count
+to obtain $F(B)$, then divide $Q$ among firms to minimize the sum
+of their bills.
+
+\begin{proposition}\label{rev:ownership}
+Suppose only sites of the same firm can share a library. Fix
+$0<\epsilon<1$ and $\tau\ge0$. In every labor minimum, pure teams
+without imitation have a uniform bound on jobs and sites per firm.
+Mixed teams have one owner at every $Q>0$. Pure teams with any fixed
+finite imitation multiplier $K$ have one owner for all sufficiently
+large $Q$. In all three cases the largest site's share of jobs tends
+to zero.
+\end{proposition}
+
+For a pure team without imitation, misses on the weak task alone imply
+$H_P(z)\ge 1/(2\sqrt{1+2z})$. Keeping $\epsilon B H(z)<1$ thus requires
+development hours growing at least quadratically in firm output.
+Separate firms can always repeat a small operation at bounded hours
+per job. The largest owner's share therefore vanishes along with the largest site's. Even a
+small fixed review fraction suffices, though no common bound on firm
+output holds as $\epsilon$ falls to zero.
+
+Keep $0<\epsilon<1$ and take $H(z)=(1+z)^{-a}$. For $0<a<1$ the same
+feasibility argument bounds firm size. For $a\ge1$, doubling
+output requires at most doubling $1+z$ to keep the number of exceptions
+fixed. With the same sites and review fractions, the firm spreads
+installation and processing over twice as many jobs. Hours per job
+strictly fall even at $a=1$. The argument works for any proportional
+increase in output, so one owner minimizes hours at every output.
+The mixed technology has exactly $a=2$.
+
+With finite $K$, a pure team
+may still use its native method at small outputs. Any sufficiently
+large firm must develop far enough to make imitation worthwhile.
+Its miss rate then follows a shifted inverse square law, and average
+cost eventually falls below that of every smaller firm.
+
+At $\epsilon=1$ another site saves no reviews. Internal sharing then uses one
+site per firm and gives the same production choices as rebuilding.
+At $\epsilon=0$ we recover Section~\ref{sec:sharing}, including eventual
+common ownership under internal sharing even without imitation. With
+independent builds or open copying, separating sites preserves access
+to software and strictly saves review time whenever $\epsilon>0$.
+Each site then has its own owner. At $\epsilon=0$ all groupings tie under
+these two rules.
+
+\newpage
+\paragraph{When can two libraries take less work than one?}
+Compare a single firm with two firms each supplying half the jobs.
+With internal sharing each firm chooses its library and site count
+afresh. Figure~\ref{rev:fig} measures the change $2F(Q/2)-F(Q)$
+relative to $F(Q)$. A negative value rules out one owner. A positive
+value alone leaves open whether another split would save hours.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/premium.pdf}
+\caption{Internal sharing without imitation. Each panel holds the
+fraction of exceptions sent to other sites of the firm fixed. The
+curves join illustrative calculations at selected volumes.}
+\label{rev:fig}
+\end{figure}
+
+Take 5,000 invoices, three minutes of delivery per job and a 1\%
+review fraction. With one type and no imitation, a single firm runs
+270 sites. It spends 1,490.19 hours developing software because even
+a small miss rate on the weak task ties up operators across all 270
+sites. Halving $B$ doubles the upper bound
+$1/(\epsilon B)$ on the miss rate.
+Each firm can stop before the most expensive layers of difficulty
+and run 170 sites on just 616.79 hours of development.
+
+The two libraries together save 256.61 hours of development. Operators
+save another 151.95 hours reviewing other sites' exceptions. The 70
+extra sites and less complete coverage add 168.10 hours of setup,
+processing and local review. The net saving is 240.46 hours, or
+7.85\% of the single firm's bill. With both types, specialists can
+cover hard cases cheaply. Splitting production takes the site count
+from 21 to 15 per firm and \emph{adds} 44.20 hours (12.46\%).
+All differences use unrounded hours. The inputs are illustrative. The plotted
+points do not establish a unique crossing.
+
+\paragraph{How large are the gains at scale?}
+Under internal sharing with $0<\epsilon<1$, mixed teams incur
+overhead of order $Q^{1/2}$ at $\tau=0$ and $Q^{2/3}$ at
+$\tau>0$. Splitting production equally between two owners raises
+overhead by a positive limiting percentage in either case. At
+$\tau=0$ this is the percentage increase in total hours as well.
+Indeed, any plan within a vanishing percentage of the minimum then
+requires the largest owner's share to approach one.
+With positive delivery hours, both plans approach $\tau$ hours per
+job. Even a growing number of owners can come arbitrarily close to
+the minimum in percentage terms. The same comparisons hold for fixed
+finite $K$.
+
+\paragraph{The boundary case.}
+With internal sharing and $0<\epsilon<1$, take $H(z)=(1+z)^{-1}$.
+One owner strictly minimizes hours at every output. Even at zero
+delivery cost, the percentage penalty for two equal owners vanishes.
+Both plans approach $(\sqrt{\epsilon}+\sqrt{\tau})^2>\tau$ hours per job. Merely knowing
+$H(z)\sim 1/z$ cannot guarantee one owner. A cheaper way to cover
+easy cases can make it worthwhile to repeat a small firm indefinitely
+(Appendix~\ref{app:review}).
+
+\paragraph{What can a finite experiment reveal?}
+Fix $\tau\ge0$ and an upper bound on market output. For all sufficiently
+large finite $K$, pure teams have exactly the same minimum and optimal
+plans as without imitation throughout this range. One bound on $K$
+works for all $\epsilon\in[0,1]$ and all three access rules.
+Empty prefixes carry no method labels. A feasible
+plan using small separate sites puts a ceiling on what anyone would
+spend to imitate. The native method is cheaper at every positive cutoff
+that imitation could reach on that budget. Even observing all optimal
+development choices and ownership patterns throughout the experiment
+would then leave open whether the largest owner's share under internal
+sharing with $0<\epsilon<1$ eventually vanishes or reaches one.
+Appendix~\ref{app:review} gives the proofs.

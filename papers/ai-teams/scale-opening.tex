@@ -1,0 +1,81 @@
+\begin{abstract}
+How many teams should process a given volume of work, and when
+should one firm own them all? We minimize paid hours when AI developers
+build reusable software and operators review exceptions. Sharing software
+while keeping reviews local can give the system increasing returns even
+when a single team faces decreasing returns. Independent owners can
+achieve the same savings if they can use the same library. If sharing
+stops at the firm boundary and ownership extends review duties, the
+answer depends on who can develop the software. With one AI type,
+efficient firm output can stay bounded. With two complementary types,
+one firm can serve the whole market at least cost. Costly imitation
+can reverse the first conclusion while leaving every optimal choice
+unchanged over any given finite range of outputs.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Ten teams process 1,000 invoices. They use the same software to read
+unfamiliar layouts and match invoices to purchase orders. Each team
+reviews its own exceptions. Could the teams have ten different owners
+without adding an hour of work?
+
+With two complementary AI models and three minutes of delivery per
+invoice, the ten teams minimize labor in our example. Each handles
+100 invoices. Together they use 97.12 hours, including development.
+If independent firms can share the library freely, each team can have
+its own owner at that cost. If only affiliates can share, even a split
+between two firms handling 500 invoices each raises the minimum to
+118.95 hours. Each firm builds a simpler library and runs seven teams
+to cope with the extra exceptions.
+
+The team that reviews an invoice, the system that uses a library and
+the firm that owns a set of teams can thus have quite different sizes.
+Opening another team saves review hours because fewer operators have
+to read each report. Bringing two teams under one owner saves development
+hours if it lets them use each other's work. But if the merger also
+makes them read each other's reports, even developing the software
+twice can be cheaper.
+
+\paragraph{Relation to equilibrium concentration.}
+Imas, Koh and Legg~\cite{ikl} study how advances in AI coordination
+change equilibrium as demand grows. In their Proposition~3, human
+supply is fixed and one AI type is available in unlimited copies at
+positive rent. An infinitesimal AI firm's unit cost is below maximum
+willingness to pay. Industry inputs and outputs add across complete
+firm recipes, which can carry fractional weights. Under Assumption~1(v),
+output at large sizes follows a power law uniformly across workforce
+compositions. Mixing in other types changes the exponent by at most
+a constant times their share. Below an AI-only exponent of one, the
+largest active firm's capacity share vanishes. Above one, almost all
+output comes from firm types capable of serving nearly the whole market.
+
+In their task model (\S7.1, Theorem~3), optimal assignment gives
+constant returns because feasible allocations scale in both directions.
+Their extension applies an exogenous multiplier for size and mean
+coordination to optimized output. Here returns follow from what
+developers can automate and whose time an exception takes. We hold
+output fixed and minimize labor. With open access, adding the costs
+of self-contained firms would count common development more than once.
+Our ownership results describe the firms needed to attain a labor
+minimum. They leave equilibrium prices and entry open.
+
+\paragraph{What can teams share?}
+Garicano and Wu~\cite[\S4.1]{gw} explain how codification lets specialists
+acquire knowledge once for repeated use. A merger can spare two firms
+duplicate investment in an intangible \cite[p.~49]{ceep}.
+In Jiang and Rubinton~\cite[eqs.~(11) and (17)]{jr}, firms weigh software
+savings across establishments against management costs and lost sales
+at existing sites. In Li et al.~\cite[\S3.5, eq.~(14)]{li}, independent
+firms use one AI system, so labor savings across firms guide the choice
+of accuracy.
+
+We keep the invoice tasks and the cost of developing each routine
+fixed. Section~\ref{sec:model} asks how far one team can expand by
+hiring developers and operators. Section~\ref{sec:sharing} lets the
+same work move across teams and varies access to software. With local
+review, free copying can make a single producing owner either essential
+or dispensable, depending on who has access. In Section~\ref{sec:review}
+we consider internal sharing when some exceptions also require review
+throughout the firm. A developer's weakness on just one task can then
+limit firm size, even if only one report in a hundred travels.

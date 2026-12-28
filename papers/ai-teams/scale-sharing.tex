@@ -1,0 +1,176 @@
+\section{Replication, software access and ownership}\label{sec:sharing}
+
+Firms can now run many sites. Both tasks and local review stay the
+same. All sites can hire either the same single type or, in the mixed
+case, both types. We set imitation aside until Section~\ref{sec:review}.
+How much development must a new site repeat?
+
+We choose a positive integer number $N$ of sites, their loads $q_i>0$
+summing to $Q$, and an owner for each whole site. Jobs and paid hours
+remain divisible. Each site pays for setup even when it inherits
+everything. We measure the largest operating
+share by $\max_i q_i/Q$ and the largest
+producing owner's share by $\max_f B_f/Q$, where $B_f$ sums the loads
+of firm $f$'s sites. A firm can supply every job even if its largest
+site supplies a vanishing fraction.
+
+A system is a group $G$ of sites entitled to use one library.
+With \emph{rebuilding}, each site is a group. With \emph{internal
+sharing}, all sites of the same firm form a group. With \emph{open access},
+the entire market forms one group. In the last two cases sites
+inherit the group's software in full. Let $z_{id}$ be the minimum hours
+to reach site $i$'s chosen cutoff on task $d$. This cost rises with
+the cutoff. Group $G$ builds the deepest prefix on each task once,
+even if different sites lead on the two tasks. Minimum total hours
+and hours above delivery are
+\[
+ C(Q)=\min\left\{\sum_G\sum_{d=1}^2\max_{i\in G}z_{id}
+                    +\sum_i n_i\right\},
+ \qquad R(Q)=C(Q)-\tau Q ,
+\]
+where $n_i$ follows \eqref{mod:staff} at the site's mean miss rate.
+We call $R$ overhead. Each group counts development once regardless
+of which firm employs the developers.
+
+\begin{table}[htbp]
+\centering
+\caption{Efficient scale with local review}\label{shr:scale}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sites $N$} & \multicolumn{2}{c}{Jobs per site}
+ & \multicolumn{2}{c}{Overhead $R$} & \multicolumn{2}{c}{Exponent $\gamma$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Delivery time $\tau$ & $0$ & $>0$ & $0$ & $>0$ & $0$ & $>0$ & $0$ & $>0$\\
+\midrule
+Pure, integrated & $1$ & $1$ & $Q$ & $Q$ & $Q^2$ & $Q^2$ & $1/2$ & $1/2$\\
+Pure, rebuild & $Q$ & $Q$ & $1$ & $1$ & $Q$ & $Q$ & $1$ & $1$\\
+Mixed, rebuild or integrated & $1$ & $1$ & $Q$ & $Q$ & $Q^{1/2}$ & $Q^{2/3}$ & $2$ & $1$\\
+Pure, inherit & $Q^{2/3}$ & $Q^{4/5}$ & $Q^{1/3}$ & $Q^{1/5}$ & $Q^{2/3}$ & $Q^{4/5}$ & $3/2$ & $1$\\
+Mixed, inherit & $Q^{1/3}$ & $Q^{1/2}$ & $Q^{2/3}$ & $Q^{1/2}$ & $Q^{1/3}$ & $Q^{1/2}$ & $3$ & $1$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+The first three pairs give orders of magnitude as $Q$ grows for every
+optimal plan and every site. Overhead is in hours. A total budget of $m$ hours buys aggregate capacity of order
+$m^\gamma$ jobs. Under open access several owners can supply it. Integration requires one site.
+Inheritance covers internal sharing and open access.
+\end{minipage}
+\end{table}
+
+Consider first a site that must rebuild. With one type available, a large
+site needs development hours of order $q^2$ just to keep up with reviews
+on the weak task. Replicating sites of bounded size lets the market
+expand at asymptotically constant returns. With both types, a site can
+double its load at unchanged review time per worker by multiplying
+$1+z$ by $\sqrt{2}$. Hours per job fall and one site wins at every output.
+
+Inheritance changes the return to development. An extra hour spent on the
+weak task can now save review time at every site. A common library with
+miss rate $H$ needs more than $QH$ sites to handle reviews. Spread jobs
+evenly across $\lceil 2QH\rceil$ sites and each local worker spends at
+most half an hour reviewing. At zero delivery time, a bounded staff per
+site then suffices. Even in the pure case, balancing the common build
+$z$ against local hours of order $Q/\sqrt z$ gives total hours of order
+$Q^{2/3}$. Sharing alone lifts the pure capacity exponent to $3/2$.
+Mixing raises it to $3$ (Table~\ref{shr:scale}). Both exceed the
+supercooperation threshold in \cite{ikl}.
+
+With positive delivery time, even workers hired for delivery must
+review exceptions. This raises the value of opening another site to
+reduce review time. Under inheritance both technologies approach
+$\tau$ hours per job. Mixing speeds the decline in overhead per job from
+order $Q^{-1/5}$ to $Q^{-1/2}$. Pure sites that rebuild pay a persistent
+premium per job.
+
+\paragraph{How much staff does a site need?}
+Under full inheritance, every optimal site approaches $1+\sqrt{2}$
+operating hours at $\tau=0$, with either technology. A larger library
+lets each team handle more jobs with almost unchanged staffing.
+At fixed $\tau>0$ each site employs $\tau Q/N+2+o(1)$ hours.
+Staffing now grows without bound even as the site's share of jobs
+vanishes. One of the two hours above delivery pays for setup. The other
+covers processing and review, mostly review by the growing delivery
+staff (Appendix~\ref{app:sharing}).
+
+\begin{proposition}\label{shr:owners}
+Internal sharing and open access have identical minimum hours and
+efficient site plans. In each such plan sites have equal loads and
+their individual shares tend to zero as $Q$ grows. Internal sharing
+requires one producing owner whenever the plan uses positive development,
+as every optimum eventually does. For a plan with zero development,
+any grouping works. Open access and rebuilding each permit every
+grouping of their respective optimal sites.
+\end{proposition}
+
+One owner can install the best solution to each task everywhere. A merger
+then saves any duplicate development and cuts local hours at every site
+that lacked either solution. Under open access independent firms can
+already make these savings, even with one owner per site. Under these rights a prescribed
+share $0<s<1$ costs nothing extra exactly when $sN$ is an integer for
+some optimal count.
+
+\paragraph{Exact and approximate savings.}
+Let $p$ be the overhead exponent under inheritance.
+Giving one firm a fixed share $0<s<1$ under internal sharing adds
+\[
+ C(sQ)+C((1-s)Q)-C(Q)
+ \sim \bigl[s^p+(1-s)^p-1\bigr]R(Q).
+\]
+The extra hours grow under either floor. As a fraction of total hours
+they vanish only with positive delivery time. Then even a growing number
+of equal owners can approach the minimum in percentage terms. At zero
+delivery time any plan within a vanishing percentage of minimum hours
+requires the largest owner's share to approach one.
+
+For example, under internal sharing with mixed teams and $\tau=0$,
+$p=1/3$. Two equal firms eventually use about $2^{2/3}-1$, or 59\%,
+more hours than one. At positive delivery time $p=1/2$. The same split
+then adds about 41\% to overhead, a shrinking share of total hours
+because delivery alone grows linearly with output.
+
+These results use a positive setup cost at every site. With local
+review and full inheritance, removing setup makes every further
+subdivision worthwhile. No finite count attains the infimum. Any
+positive setup time restores existence. So does reserving a positive
+block of specialist hours at each site, paid even when idle. The
+specialist can do ordinary work and must review local exceptions.
+A single reservation shared across sites outside local reviews adds
+only a common bill. Appendix~\ref{app:sharing} gives the arguments.
+
+\newpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/ownership.pdf}
+\caption{Splitting mixed production equally. Teams are sites ($N$).
+The common miss rate is $H_M(z)=(1+z)^{-2}$.
+Percentages use total hours before the split. Differences are computed
+before rounding.}\label{shr:fig}
+\end{figure}
+
+\paragraph{Doubling the order.}
+Return to the mixed teams in the introduction. At 1,000 invoices
+and three minutes of delivery each, forcing one site would cost
+129.96 hours. Ten sites cut that bill to 97.12. Doubling the order
+to 2,000 invoices raises delivery time from 50 to 100 hours.
+The remaining hours rise much less, from 47.12 to 64.86
+(Figure~\ref{shr:fig}).
+
+One firm runs 14 teams at 9.28 operating hours apiece. Adding 34.90
+hours of common development brings
+the total to 164.86 hours, using unrounded values. Under open access
+each of two owners can run seven sites with 64.98 operating hours.
+Who employs the developers remains unspecified.
+
+With internal sharing
+each firm faces the original 1,000 jobs, builds a shallower library
+and runs ten sites. The split adds
+29.39 hours (17.8\%). Without delivery it costs fewer hours (24.20)
+but a larger fraction of the bill (57.8\%).
+At $\tau=0.01$ hours per job and the same $Q=2{,}000$, an equal split
+under open access raises the count from nine to ten and adds about
+0.003 hours. This small penalty comes from assigning whole teams.
+Nine equal teams cannot supply two equal shares.
