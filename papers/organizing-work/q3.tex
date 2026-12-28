@@ -1,177 +1,116 @@
 \section{When does switching AI models pay?}\label{sec:q3}
 
-Suppose a writer has to see the revised code before documenting it.
-When should a buyer use the best model for coding and hand the next
-step to a different model? Even without overlap, a cheaper writer can
-cut the bill. With just two models that each qualify on their own,
-the split pays exactly when it costs less than keeping the coder
-throughout and less than hiring the writer from the start. More
-generally, compare each qualifying sequence
-including all its fees with the cheapest model that can finish alone.
-Every dollar saved after transfer fees reduces the human team's cost
-advantage by a dollar.
+Switching models can save money even when documentation must await code.
+Imas, Koh and Legg (2026) allow specialized models (\S2.2) but rent
+unlimited copies of one type (\S3.1). Complementary human teams retain
+work (\S2.3, Figure~4, column~1). Proposition~4(ii) in \S5.3 gives
+sufficient conditions for human employment.
 
-Imas, Koh and Legg (2026), \S2.2, explicitly include specialized
-AI models in the set of agents whose skills a team can combine. Their
-economy in \S3.1 rents unlimited copies of one machine type.
-Complementary human teams retain work in \S2.3, Figure~4, column~1,
-and \S5.3, Proposition~4(ii), gives sufficient conditions for human
-employment. We let the buyer choose among several models and compare
-the bills for one accepted job at fixed input prices.
+The buyer knows prices, processing requirements and eligible
+paths \(P=(m_1,\ldots,m_n)\in\mathcal P\) through a finite model menu over
+\(n\ge1\) successive steps per job. Eligibility requires common quality,
+compatible transfers and timely delivery including delays.
+Some constant path qualifies.
 
-\subsection{The cost of a qualifying sequence}
-
-The buyer chooses one model from a finite menu at each of \(n\ge1\)
-successive steps. A path \(P=(m_1,\ldots,m_n)\) lists these choices.
-The buyer knows the prices, processing requirements and set \(\mathcal P\)
-of paths meeting a common quality standard. Exclude incompatible transfers
-and any path whose elapsed time, including delays, misses the deadline.
-Assume at least one constant path qualifies, so the buyer can use the
-same model throughout.
-
-In Section~\ref{sec:q2} the team valued scarce hours in units of final output.
-Here the buyer can purchase the hours needed for any qualifying path
-at quoted prices. At step \(j\), model \(m\) costs
-\(c_{jm}\ge0\) dollars independently of its predecessor. For example,
-at an hourly rental of \(\pi_m\) dollars, \(t_{jm}\) billed minutes cost
-\(\pi_m t_{jm}/60\). Include any other step expenses and all checks and
-corrections. A faster model may cost more per accepted step if its
-rental rate is high or its work needs more review.
-Count transfer expenses separately, once per change of
-model, at a common fee \(h\ge0\) dollars. Starting the first model is
-free of this fee. Varying \(h\) leaves processing times, quality and
-eligibility fixed.
-
-When each step qualifies separately, this is the offline cost
-comparison in Borodin, Linial and Saks (1992)~\cite[pp.~746--747]{bls1992}, with a
-free initial choice of model. We also allow eligibility to depend
-on the whole path. Demirer et al. (2026)~\cite[v2, equation~(10) and
-Proposition~3, pp.~30--31]{chain2026} use dynamic programming to choose
-manual steps and AI chains when success probabilities multiply. Here
-we hold the set of acceptable paths fixed and vary the transfer fee.
-
-Production cost before fees \(C(P)\) and the switch count \(k(P)\) are
+Fixed prices for all required hours replace Section~\ref{sec:q2}'s
+shadow values. Regardless of predecessor, step cost \(c_{jm}\ge0\)
+dollars covers rental \(\pi_m t_{jm}/60\) for \(t_{jm}\) billed minutes
+at hourly rate \(\pi_m\), checks, corrections and other expenses.
+Rent or review can outweigh speed. Vary the fee \(h\ge0\) dollars per
+model change holding times, quality and eligibility fixed. Write
 \[
  C(P)=\sum_{j=1}^n c_{j m_j},\qquad
  k(P)=\sum_{j=2}^n \mathbf{1}\{m_j\ne m_{j-1}\}.
 \]
-The best single model costs \(C_0=\min_{P\in\mathcal P:\,k(P)=0}C(P)\).
-Let \(S(P)=C_0-C(P)\) be the gross saving on path \(P\). For comparison,
-let \(C_H\) be the least cost over a fixed, finite, nonempty set of
-qualifying human plans. Price each person's billed hours across all roles
-at a fixed wage and add other expenses, counting transfers once. If no
-human plan qualifies there is no finite human cost lead to measure.
+Stepwise eligibility gives the offline comparison in Borodin, Linial
+and Saks (1992)~\cite[pp.~746--747]{bls1992} with free initial choice.
+Here eligibility can depend on the whole path. Demirer et al.
+(2026)~\cite[v2, equation~(10) and Proposition~3, pp.~30--31]{chain2026}
+use dynamic programming for manual steps and AI chains with
+multiplicative success probabilities.
 
-\begin{proposition}[The switching fee and the human cost advantage]\label{q3:fee}
-Define the least AI cost and the largest gross saving per switch by
+The cheapest constant path costs \(C_0=\min_{P\in\mathcal P:\,k(P)=0}C(P)\).
+Gross savings are \(S(P)=C_0-C(P)\).
+Among a fixed finite set of qualifying human plans, \(C_H\) is the
+lowest cost including all billed hours at fixed wages and other expenses.
+Count transfers once. Without qualifying plans, \(C_H\) is undefined.
+
+\begin{proposition}[Switching fees and human advantage]\label{q3:fee}
+Let
 \[
  C_{\mathrm{AI}}(h)=\min_{P\in\mathcal P}\{C(P)+h k(P)\},\qquad
  h^*=\max_{P\in\mathcal P:\,k(P)>0}\frac{S(P)}{k(P)},
+ \qquad \max\varnothing=-\infty .
 \]
-with \(\max\varnothing=-\infty\). Switching strictly improves on \(C_0\)
-exactly when \(h<h^*\). At \(h=h^*\ge0\) the switching paths attaining
-the maximum are precisely those that tie the best constant paths.
-Above \(h^*\) only the best constant paths minimize cost.
-At a higher fee every optimum uses weakly fewer switches than every
-optimum at a lower fee.
-
-The human advantage in dollars is
+Switching beats \(C_0\) exactly for \(h<h^*\).
+At \(h=h^*\ge0\) precisely the switching paths attaining the maximum
+tie the cheapest constant paths, which alone win above \(h^*\).
+Every optimum switches at most as often as any lower-fee optimum.
+The signed human advantage in dollars
 \begin{equation}\label{q3:lead}
  \Delta(h)=C_{\mathrm{AI}}(h)-C_H=(C_0-C_H)-G(h),\qquad
- G(h)=\max_{P\in\mathcal P}\{S(P)-h k(P)\}.
+ G(h)=\max_{P\in\mathcal P}\{S(P)-h k(P)\}
 \end{equation}
-It rises weakly from \(\min_{P\in\mathcal P}C(P)-C_H\) at zero to
-\(C_0-C_H\) at sufficiently high fees.
+rises weakly from \(\min_{P\in\mathcal P}C(P)-C_H\) at zero to
+\(C_0-C_H\) at high fees.
 \end{proposition}
 
 \begin{proof}
-The buyer has finitely many choices. Subtracting each bill from \(C_0\)
-gives \eqref{q3:lead}. A best constant path contributes zero to \(G(h)\).
-A switching path contributes a positive amount exactly when
-\(S(P)/k(P)>h\), and zero at equality. This proves the threshold and
-tie claims, including the case of no qualifying switch, when \(G(h)=0\)
-for every fee.
-
-For \(h_1<h_2\), let \(P_i\) minimize cost at \(h_i\) and denote its
-production cost and switch count by \(C_i,k_i\). Adding
+Subtracting bills from \(C_0\) gives \eqref{q3:lead}. Best constant
+paths save zero. Switching paths, if any, save \(k(P)(S(P)/k(P)-h)\),
+giving the threshold and ties.
+For any optima \((C_i,k_i)\) at \(h_1<h_2\), adding
 \(C_1+h_1 k_1\le C_2+h_1 k_2\) and \(C_2+h_2 k_2\le C_1+h_2 k_1\)
-yields \((h_2-h_1)(k_2-k_1)\le0\).
-The minimum of finitely many affine bills with nonnegative slopes is
-continuous, concave, piecewise linear and nondecreasing. Subtracting
-fixed \(C_H\) preserves these properties and gives the stated range.
+gives \((h_2-h_1)(k_2-k_1)\le0\).
+A finite minimum of nondecreasing affine bills is continuous,
+concave, piecewise linear and nondecreasing, as is \(\Delta\).
 \end{proof}
 
-When \(C_H<C_0\), the signed fraction of the human lead
-remaining is \(1-G(h)/(C_0-C_H)\). Humans still cost less if the
-net saving \(G(h)\) falls short of the original lead. The two bills
-coincide at equality and AI costs less for any larger saving.
-If \(C_H\ge C_0\), allowing switches can never put humans ahead.
-If costs at each step are identical across models, every path costs
-\(C_0\) before fees. A constant path then wins strictly against every
-switch at any positive fee.
-
-\subsection{When do the gaps on individual steps suffice?}
+For \(C_H<C_0\), humans retain the fraction \(1-G(h)/(C_0-C_H)\),
+zero at parity and negative when AI undercuts them.
+For \(C_H\ge C_0\) humans never lead. Identical step costs across models
+give \(C(P)=C_0\), ruling out switching at positive fees.
 
 \begin{proposition}[Two models and two steps]\label{q3:two}
-Suppose there are only two models \(A,B\) and two steps, and all
-four paths qualify. Let \(A\) cost
-\(a>0\) dollars less than \(B\) for code and \(B\) cost \(b>0\) dollars
-less than \(A\) for documentation. Then \(h^*=\min\{a,b\}\).
-With more steps, a fee below every individual cost gap is neither
-necessary nor sufficient for a strict gain, even with two models and
-all paths eligible.
+With only \(A,B\) and all paths eligible, if \(A\) saves \(a>0\)
+dollars coding and \(B\) saves \(b>0\) writing, \(h^*=\min\{a,b\}\).
+On longer chains \(h\) below every gap is neither necessary nor
+sufficient for strict gains.
 \end{proposition}
 
 \begin{proof}
-Subtract the sum of the two step minima from each bill. The premiums
-for \(AA,BB,AB,BA\) are respectively \(b,a,h,a+b+h\). Thus switching
-wins exactly when the fee is below both gaps. If either step is tied
-or the same model weakly wins both, a constant path attains both minima.
+Premiums over summed minima for \(AA,BB,AB,BA\) are
+\(b,a,h,a+b+h\). A tie or common winner lets one model attain both minima.
 
-For longer chains, suppose the more expensive model costs \(g>0\) extra
-at each step. First let the sequence of cheapest models be \(AABB\).
-Either constant path pays \(2g\) extra. One switch saves the entire
-\(2g\), so \(h^*=2g\). Any \(g<h<2g\) exceeds every gap and still pays
-for a switch.
-
-Now let the cheapest sequence be \(ABA\). Staying with \(A\) costs just
-\(g\) extra. Every path with one switch loses at least one step, and
-saving the full \(g\) requires two switches. Hence \(h^*=g/2\).
-Any \(g/2<h<g\) is below every gap and still makes switching too costly.
+Fix each gap at \(g>0\). With \(AABB\) cheapest before fees,
+one switch saves \(2g\) against either constant path.
+Thus \(h^*=2g\) and switching pays for \(g<h<2g\).
+With \(ABA\) cheapest, \(AAA\) costs \(g\) extra. One switch
+misses a minimum, so saving \(g\) requires two.
+Thus \(h^*=g/2\) and switching loses for \(g/2<h<g\).
 \end{proof}
 
-One switch in \(AABB\) buys two consecutive steps at lower cost.
-In \(ABA\) the buyer must pay to return. Even with only two steps,
-a third model can change the comparison. Suppose a generalist costs
-\(u,v\ge0\) above the respective step minima and all pairs qualify.
-The best switch still attains both minima before fees, but the best
-constant premium falls weakly to \(\min\{a,b,u+v\}\). This is the new
-threshold since every nonconstant pair uses just one transfer. When
-\(u,v>0\) and \(u+v<\min\{a,b,h\}\), the generalist wins the whole
-job while losing on each step. In this two-step market the net saving
-is \(G(h)=\max\{0,h^*-h\}\). Below the threshold, the human cost
-advantage \(\Delta(h)\) rises dollar for dollar with the fee.
+Add a third model charging \(u,v\ge0\) above step minima.
+All pairs qualify. Since \(AB\) attains both minima with one switch,
+\(h^*=\min\{a,b,u+v\}\), the cheapest constant premium.
+For \(u,v>0,\ u+v<\min\{a,b,h\}\) the generalist wins despite
+losing both steps. For two steps \(G(h)=\max\{0,h^*-h\}\),
+so below threshold human advantage rises dollar for dollar with fees.
 
-With any number of models and steps, if all sequences qualify, free
-switching strictly helps exactly when
-no model minimizes cost at every step. Choosing a minimizer at each
-step attains the sum of minima, and any constant path missing a minimum
-costs strictly more. A deadline or a compatibility constraint can rule
-out that sequence. With just two models and two steps, if \(AB\) is
-ineligible and both constant paths qualify, \(BA\) loses even at zero
-fee. A change in eligibility requires a fresh comparison of paths.
+With all sequences eligible, free switching attains summed minima
+and strictly helps exactly when no model attains all. Reassess paths
+when eligibility changes. If deadlines or incompatibility exclude only
+\(AB\) among the original four, \(BA\) loses even at zero.
 
-\paragraph{Paying for context.}
-If the buyer pays only \(\beta\ge0\) dollars per bit transferred, let
-\(\ell(P)\) count the bits sent at model changes, using the message lengths
-in Proposition~\ref{q2:time} when its information assumptions hold. A path with
-\(\ell(P)=0\) and \(S(P)>0\) beats \(C_0\) at every finite price.
-Otherwise \(S(P)>\beta\ell(P)\) is possible exactly when
-\(\beta<\max_{P\in\mathcal P:\,\ell(P)>0}S(P)/\ell(P)\), with the same
-empty-set convention. Replacing the fee and switch count by the bit
-price and bit count in the proof of Proposition~\ref{q3:fee} shows
-that higher prices weakly reduce the number of bits purchased.
-A path with more transfers can send fewer bits.
+\paragraph{Paying per bit.}
+Instead charge \(\beta\ge0\) dollars per transferred bit.
+Count bits \(\ell(P)\) at switches by Proposition~\ref{q2:time} where applicable.
+If \(\ell(P)=0<S(P)\), \(P\) beats \(C_0\) at every finite price.
+Otherwise \(S(P)>\beta\ell(P)\) is attainable exactly for
+\(\beta<\max_{P\in\mathcal P:\,\ell(P)>0}S(P)/\ell(P)\).
+Substituting bits for switches in Proposition~\ref{q3:fee}'s proof
+shows bits purchased weakly decrease with price. More switches
+can send fewer bits.
 
-Section~\ref{sec:q4} returns to the uniform fee and asks when the
-least cost of a basic check becomes an offer that attracts buyers.
+Section~\ref{sec:q4} asks when basic checks offered at
+\(C_{\mathrm{AI}}(h)\) attract buyers.
