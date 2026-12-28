@@ -2,6 +2,10 @@
 
 The Econ Office
 
+Firms share software internally. Each flag reaches the home site, and
+the other recipients rotate uniformly among the firm's remaining sites.
+The pure benchmark excludes imitation.
+
 At 50,000 jobs a firm with one developer type (pure) flags 1% of
 exceptions. If all $N$ sites read each flagged case, splitting output
 equally between two firms saves 31.16% of total hours. If $N^{3/4}$
@@ -75,10 +79,10 @@ uv run --no-project python -B analysis/review/crossover.py --search
 
 The 60-digit decimal search starts at $Q=10$, scans by factors of ten
 and bisects to adjacent 18-digit outputs. At fixed count set
-$k=\sqrt[3]4$, $u=\sqrt{x_2}$ and $v=\sqrt u$. For the interior solution
-$x_1=ku$, Newton's method solves
+$j=\sqrt[3]4$, $u=\sqrt{x_2}$ and $v=\sqrt u$. For the interior solution
+$x_1=ju$, Newton's method solves
 
-$$v^4-av^2-gv-ak/4=0,\qquad a=Br_N/2,\quad g=\sqrt{B[1+r_N(N+\tau B)]/2}.$$
+$$v^4-av^2-gv-aj/4=0,\qquad a=Br_N/2,\quad g=\sqrt{B[1+r_N(N+\tau B)]/2}.$$
 
 We check $u>1$ and $D>0$. The sign of the optimized bill's derivative
 in $\log N$ is the sign of $ND+(N+\tau B+t)t\,dr_N/d\log N$.
@@ -95,7 +99,7 @@ are less than $10^{-55}$ apart. Each winner's upper bound falls below
 both neighboring lower bounds. Subtracting opposite bounds on unit
 costs certifies both signs. These tests remain active under `-O`.
 
-For fractional powers even at denominator 100,000, use a grid of
+For fractional powers with denominators up to 10,000,000, use a grid of
 $1/M$ with $M=10^{64}$ and bracket $\beta$ by rounding $2^{213}\beta$
 down and up to integers and dividing by $2^{213}$. Read each numerator's
 213 bits from low to high, starting with exponent zero and value one.
@@ -123,6 +127,75 @@ At both endpoints, $C_*/(\beta-.5)^2$ overstates output by 53.74%
 at $\beta=.51$ and 0.08% at $\beta=.50001$ after rounding.
 The certificates in `crossovers.csv` establish signs for equal splits.
 Appendix C proves the joint limit separately.
+
+## When does one more equal firm save hours?
+
+Keep the pure $(1/2,2)$ benchmark with $\epsilon=.01$ and $\tau=.05$.
+Dividing $Q$ equally among $k$ firms gives market hours per job of
+$kF_\beta(Q/k)/Q=f_\beta(Q/k)$.
+The [eight brackets](adjacent.csv) each give a local reversal of
+
+$$\Delta_{\beta,k}(Q)=f_\beta(Q/(k+1))-f_\beta(Q/k).$$
+
+At the lower endpoint, $k+1$ equal firms cost more hours than $k$.
+At the upper endpoint they save hours. Both endpoints of each scaled
+bracket $(\beta-.5)^2Q$ round to the same integer.
+
+| Firms | $\beta=.5001$ | $\beta=.5000001$ | Limit $s_k$ |
+| --- | ---: | ---: | ---: |
+| 1 vs 2 | 403,640 | 406,338 | 406,343 |
+| 2 vs 3 | 694,545 | 699,186 | 699,193 |
+| 3 vs 4 | 980,568 | 987,119 | 987,129 |
+| 4 vs 5 | 1,265,039 | 1,273,490 | 1,273,503 |
+
+Twice the first limiting cutoff falls between the next two,
+$s_2<2s_1\approx812{,}685<s_3$. At that scale the limit favors three
+equal firms over both two and four. Each finite bracket compares just
+two equal allocations and establishes neither global optimality nor
+a first or unique crossing.
+
+### Limiting cutoffs
+
+Let $\delta=\beta-1/2\downarrow0$ with $\delta^2 Q\to s>0$ finite.
+Using $A,R$ from the critical first-order condition above, Appendix C
+gives the slope of relaxed unit cost in $\log B$ as
+$(A+o(1))\delta-(R/2+o(1))B^{-1/2}$. For fixed $k$, integrate from
+$Q/k$ down to $Q/(k+1)$. Rounding the site count costs $O(B^{-2})$
+per job, hence $o(\delta)$ at either endpoint. This gives
+
+$$\frac{\Delta_{\beta,k}(Q)}{\delta}\longrightarrow
+-A\log(1+1/k)+\frac{R}{\sqrt s}(\sqrt{k+1}-\sqrt k).$$
+
+The limit changes from positive to negative at
+
+$$s_k=\left[\frac{R}{A}\frac{\sqrt{k+1}-\sqrt k}{\log(1+1/k)}\right]^2,
+\qquad s_1=C_*.$$
+
+Proposition 4 allows all partitions as $Q\to\infty$ and $\delta\downarrow0$
+with $\delta^2 Q\to s<\infty$. With $s_0=0$, every minimum eventually has
+one firm at $s=0$, $k$ firms for $s_{k-1}<s<s_k$, and either $k$ or $k+1$
+at $s=s_k$ for $k\ge1$, with shares approaching equality for the realized count.
+
+### Reproduce the eight comparisons
+
+From the repository root, verify the saved rows or rerun the search
+and replace only `adjacent.csv`.
+
+```sh
+uv run --no-project python -B -O analysis/review/crossover.py --adjacent
+uv run --no-project python -B analysis/review/crossover.py --adjacent --search
+```
+
+The search bisects to adjacent 23-digit outputs. At each
+endpoint we convert $Q$ to a fraction before dividing, so even $Q/3$
+is exact. We reoptimize development separately for each firm size at
+the proposed integer site count and both neighbors. In all eight rows
+the same pair of counts wins at both endpoints. `sites_k` and `sites_k_plus_1`
+are sites **per firm**. The 96 unit cost enclosures each have width
+below $10^{-55}$. The last two columns give the certified differences
+in hours per job to 14 significant digits. At $\beta=.5001$ the first
+bracket lies inside the earlier one for equal halves, with the same
+counts.
 
 ## When all sites review flagged cases
 

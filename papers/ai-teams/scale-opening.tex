@@ -1,83 +1,104 @@
 \begin{abstract}
-We minimize paid hours at fixed output when only affiliated AI teams
-can share software. Each team must flag a fixed fraction \(0<\epsilon<1\)
-of exceptions and read its own flags. A flag's reach counts the teams
-that read it, including the home team even in a one-team firm.
-Additional recipients rotate uniformly among the other teams in the
-firm. Under power laws, if average reach grows faster with team
-count than the miss rate falls with development hours, efficient firm
-output stays bounded. If misses fall faster, one firm eventually handles
-nearly all jobs as each team's share vanishes. At equal rates, ownership
-can depend on how much coverage the first development hours buy.
+When does narrower reporting justify building the same software twice?
+Only AI teams with a common owner can share software. Teams must flag
+a fixed fraction of exceptions for review by the home team and a
+uniformly rotating set of other teams in the firm. We minimize paid
+hours at fixed output. Under power laws, efficient firm output stays
+bounded if a flag's average reach grows faster with team count than
+the miss rate falls with development hours. If misses fall faster,
+one owner eventually handles nearly all jobs while each team's share
+vanishes. In our invoice example with one AI type and no imitation,
+let the reporting exponent approach the miss exponent from above.
+Halving the shrinking gap roughly quadruples the market size at
+break-even between one firm and two equal firms. At twice this
+limiting scale, every optimum eventually has three firms, each
+handling close to a third of the invoices.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Ten teams process 1,000 invoices. They use the same software to read
-unfamiliar layouts and match invoices to purchase orders. Each team
-reviews its own exceptions. Could the teams have ten different owners
-without adding an hour of work?
+Ten sites process 1,000 invoices. Each site is an operating team that
+takes an hour to set up and reviews its own exceptions. Software reads
+layouts and matches orders. One firm can own many sites. Could ten
+owners do this as cheaply as one?
 
-Yes, if the software is open to all. Suppose two complementary AI
-models are available and delivery takes three minutes per invoice.
-Ten teams handling 100 each minimize labor at 97.12 hours, including
-development. If only affiliates can share, one owner achieves that
-minimum. Two firms handling 500 each need 118.95 hours. Each builds
-a simpler library and runs seven teams.
+Yes, with open access to the software. At three minutes of delivery
+per invoice, ten teams mixing two complementary AI types minimize labor
+at 97.12 hours, including development. If only affiliates can share, one owner
+achieves this. Two firms handling 500 each need 118.95 hours.
 
-When is it worth building twice? Suppose an owner can share software
-across its teams and must circulate flags among them. Teams flag 1\% of
-exceptions. Operators read all local exceptions and incoming flags.
-A split can narrow circulation but leave more misses. Divisions free
-to share software and block outside reviews lose this reason to split.
+Now the same ownership boundary governs software sharing and compulsory
+reporting. Teams flag 1\% of exceptions. Each flag reaches \(N^\beta\)
+of the firm's \(N\) teams on average, including home. Other recipients
+rotate uniformly. Operators read all local exceptions and incoming
+flags. With fewer readers, separate firms can afford more misses and
+build simpler libraries. Sharing software across divisions while
+keeping reviews local removes this motive to split.
 
-In Proposition~\ref{rev:ownership} a flag reaches \(N^\beta\) of the
-firm's \(N\) teams on average, home included. Other recipients rotate
-uniformly. With both AI types one owner minimizes hours at every
-output. With one type and no imitation, the weaker task eventually
-absorbs most development hours. Quadrupling them roughly halves misses per job.
+Mixed teams still need one owner at every output. For pure teams using
+one type \((2,1/2)\) without imitation, one owner eventually wins at
+\(\beta\le1/2\). For every fixed \(\beta>1/2\), efficient output per firm
+stays bounded (Proposition~\ref{rev:ownership}). At \(\beta=.51\)
+one firm running 33,067,991 sites breaks even with two equal firms
+near 2.643 billion invoices. Other splits could cost less.
 
-Setup takes an hour per team. At bounded cost per job, teams and
-development hours can grow at most proportionally to output.
-If quadrupling teams more than doubles reach, review eventually
-exhausts each operator's time. Efficient firm output stays bounded
-for fixed \(\beta>1/2\). At \(\beta\le1/2\) one owner eventually minimizes
-hours. Just above \(1/2\) one owner can still beat every split at very large volumes.
+Across markets let \(\delta=\beta-1/2\downarrow0\) and output \(Q\to\infty\)
+with \(\delta^2 Q\to s<\infty\). Proposition~\ref{rev:counts} gives the
+first cutoff \(C_*\) for scaled market output \(s\). Eventually one owner
+beats \emph{every} split below it and equal halves save hours above it.
+At \(s=C_*\) the result only narrows the count to one or two.
+
+At \(s=2C_*\), market output satisfies \(Q\sim2C_*/\delta^2\) as \(\delta\downarrow0\).
+Each half is itself at the threshold. Two and four equal firms tie
+to first order in \(\delta\) per job. Three equal firms beat both,
+and every optimum eventually has three firms with shares tending to
+one third. Doubling a particular numerical break-even need not give
+this result.
+
+Why the delay? The weak task eventually absorbs almost all development
+hours. Quadrupling them roughly halves misses per job. At \(\beta=1/2\)
+quadrupling teams doubles reach, offsetting that gain. One owner's
+saving over halves falls as \(Q^{-1/2}\) per job. Processing and local
+review contribute at this order, as do development and residual misses
+on the stronger task. Wider reporting favors halves by order \(\delta\)
+near the crossover. Lowering the stronger task's exponent from two
+to one keeps the boundary but shifts the scale from \(\delta^{-2}\) to \(\delta^{-4}\).
 
 \paragraph{Efficient firm size.}
-At \(\beta=1/2\), more coverage in the first development hours can
-let small firms beat the limiting unit cost without changing miss
-rates at high budgets. Van Zandt and
-Radner~\cite[Theorem~2, p.~561, definitions on pp.~559--560]{vr}
-use this cost comparison to bound efficient firm size in forecasting
-with aggregation delays.
-
+At \(\beta=1/2\) every finite firm in both examples costs more per job
+than the limit, as our count result assumes. Better coverage in the first
+development hours can reverse this comparison and bound firm size.
+Van Zandt and Radner~\cite[Theorem~2, p.~561, definitions on pp.~559--560]{vr}
+use this test in forecasting with aggregation delays.
 Lindbeck and Snower~\cite[\S2.1, pp.~5--6, eqs.~(1)--(3)]{ls} model
 output and transaction costs as different powers of plant count.
-They choose how many plants to integrate to maximize profit. Here
-the weaker task sets the threshold for the reporting exponent.
+
+Panzar~\cite[Proposition~15 and n.~25, p.~36]{p} reports the classical
+result that strictly U-shaped average cost confines the efficient firm
+count to the integers bracketing output divided by minimum efficient scale.
+In a related allocation problem, Bobtcheff, Gollier and
+Zeckhauser~\cite[Proposition~4 and Appendix~E]{bgz} show that under
+restrictions on marginal benefits, identical funded projects receive
+equal amounts and their number rises at successive budget thresholds.
+Here task investment and compulsory review determine the scale and
+sequence of ownership changes across arbitrary partitions with integer
+site counts.
 
 \paragraph{Who can reuse the software?}
-Codifying knowledge permits reuse \cite[\S4.1]{gw}. A merger can
-avoid duplicate investment \cite[p.~49]{ceep}, though management costs
-and lost sales at existing sites can offset software savings
-\cite[eqs.~(11) and (17)]{jr}. When independent firms share AI, labor
-savings across users can guide the choice of accuracy \cite[\S3.5, eq.~(14)]{li}.
+Codification permits reuse \cite[\S4.1]{gw}. Mergers can avoid duplicate
+investment \cite[p.~49]{ceep}, though management costs and lost sales
+can offset savings \cite[eqs.~(11) and (17)]{jr}. With shared AI, labor
+savings across firms can guide the choice of accuracy \cite[\S3.5, eq.~(14)]{li}.
 
 \paragraph{Relation to equilibrium concentration.}
-Imas, Koh and Legg~\cite{ikl} study equilibrium as demand grows.
-They allow fractional replication of producers feasible at their stated
-size. Human supply is fixed. One AI type rents in unlimited quantities
-at a positive price, and an infinitesimal AI firm's unit cost lies below
-maximum willingness to pay. Under the assumptions of their
-Proposition~3, an AI-only output
-exponent below one implies a vanishing capacity share for the largest
-active firm.
-Above one, almost all output comes from firm types capable of serving
-nearly the whole market. Their baseline task model has constant
-returns \cite[\S7.1 and Appendix~A.4, Lemma~4]{ikl}. The extension
-scales optimized output by a factor for size and mean coordination.
-
-We minimize hours at fixed output. With local review, one owner sharing
-internally and ten with open access can deliver the same invoice capacity
-on the same budget. Equilibrium ownership remains open.
+Imas, Koh and Legg~\cite{ikl} study growing demand with fixed human
+supply, unlimited AI of one type at positive rent and fractional
+replication of feasible producers. An infinitesimal AI firm's unit
+cost falls below maximum willingness to pay. In their Proposition~3,
+an AI-only output exponent below one gives the largest active firm a
+vanishing capacity share. Above one, almost all output comes from firm
+types capable of serving nearly the whole market. Their baseline task model has
+constant returns \cite[\S7.1 and Appendix~A.4, Lemma~4]{ikl}.
+With local review, one firm sharing internally and ten with open access
+can deliver the same invoice capacity on the same budget. Minimizing
+hours at fixed output leaves equilibrium ownership open.

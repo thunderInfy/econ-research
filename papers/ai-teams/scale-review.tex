@@ -108,49 +108,87 @@ takes the count from 21 sites to 15 per firm and \emph{adds} 44.20
 hours (12.46\%). All differences use unrounded hours.
 
 \paragraph{When does a split pay?}
-For pure teams with $\epsilon=.01$ and $\tau=.05$, an equal split
-at $\beta=3/4$ adds 11.80\% at 5,000 jobs
-and 0.25\% at 50,000, then saves 9.67\% at 500,000. Reoptimizing at
-each volume, we find a switch from extra hours to savings near
-52,560 jobs. At $\beta=.51$ we find one near 2.643 billion.
-A saving rules out one owner. Extra hours for equal halves leave
-other splits open.
+For pure teams with $\epsilon=.01$ and $\tau=.05$, equal halves at
+$\beta=.75$ add 11.80\% at 5,000 jobs and 0.25\% at 50,000, then save
+9.67\% at 500,000. Reoptimizing at each volume, we find a switch to
+savings near 52,560 jobs. At $\beta=.51$ we find one near 2.643 billion.
+A saving rules out one owner. Extra hours for equal halves leave other
+splits open.
 
-Keep the pure $(2,1/2)$ technology without imitation. At $\beta=1/2$,
-wider circulation of flags offsets the fall in misses as the firm grows.
-One firm's advantage over equal halves falls like $Q^{-1/2}$ per job.
-Processing and local review contribute at this order, as do development
-and residual misses on the stronger task. Just above $1/2$, write
-$\delta=\beta-1/2$. On the crossover scale, steeper growth in reach
-shifts minimized paid hours per job in favor of equal halves by order
-$\delta$. The change in review hours alone also depends on how many
-exceptions the two firms leave uncovered.
+Proposition~\ref{rev:ownership} bounds firm output for each fixed
+$\beta>a$. To see how many firms minimize hours just above $a$, keep
+paid development, internal sharing and uniform rotation without imitation.
+Output is divisible and site counts are integers. Fix $0<\epsilon<1$
+and $\tau\ge0$. Take task miss rates $(1+2z_d)^{-a_d}$ with exponents
+$(a,a)$ or $(a,b)$, where $0<a<1$ and $a<b<\infty$. Write
+$\delta=\beta-a\downarrow0$. Set $m=a$ for identical tasks and
+$m=\min\{a,(b-a)/(1+b)\}$ otherwise.
 
-The effects balance near $Q=C_*/\delta^2$ (Appendix~\ref{app:review}).
-Fix $\epsilon$ and $\tau$ and let $\delta\downarrow0$ and $Q\to\infty$
-with $\delta^2Q\to s<\infty$. If $0\le s<C_*$, one owner eventually
-uses strictly fewer hours than \emph{any} split among two or more firms.
-If $s>C_*$, even equal halves eventually save hours. At $s=C_*$ the
-net difference per job for equal halves is $o(\delta)$, leaving the
-winner open. If a nontrivial partition minimizes
-along such a sequence, it eventually has exactly two firms, each with
-share approaching one half.
+At $\beta=a$, write $f_a(B)$ for minimized hours per job and $M_*$
+for their limit. The premium at large $B$ satisfies
+$f_a(B)-M_*\sim RB^{-m}$. Processing and local
+review contribute at order $B^{-a}$. With unequal tasks, development
+and residual misses on the stronger task contribute at order
+$B^{-(b-a)/(1+b)}$. The slower decay sets the premium. Both terms
+enter $R$ when the powers match.
 
-At $\epsilon=.01$ and $\tau=.05$, $C_*\approx406{,}342.5$.
-The formula overstates the numerical break-even volume by 54 percent at
-$\beta=.51$ and 0.08 percent at $\beta=.50001$. Neither calculation
-establishes a first or unique crossing.
+Near break-even, splitting equally among $k$ firms adds about
+$R(k^m-1)Q^{-m}$ to the premium per job. Faster growth in flag reach
+favors the split by about $A\delta\log k$ per job. Observed review
+hours alone cannot measure this saving in optimized costs because firms
+also adjust coverage. Appendix~\ref{app:review} derives $A,R>0$ and
+proves the result.
 
-Even the stronger task can absorb enough development to delay a split.
-Take task miss rates $(1+2z_d)^{-a_d}$ with exponents $0<a<1$ and $b>a$.
-As $\beta\downarrow a$, a break-even volume for equal halves grows
-as a positive constant times $(\beta-a)^{-1/m}$, where
-$m=\min\{a,(b-a)/(1+b)\}$. Identical tasks give $m=a$.
-With $a=1/2$ and $b=1$ the inverse square becomes an inverse fourth
-power. The comparison against every partition above is proved for
-the pure $(2,1/2)$ example. At $\beta=a$ every finite firm there pays
-strictly more per job than the limit, ruling out spin-offs of bounded
-size near the crossover.
+\begin{proposition}[Efficient firm counts and shares]\label{rev:counts}
+Suppose every finite firm costs more per job at $\beta=a$ than the
+limit, $f_a(B)>M_*$ for all $0<B<\infty$. Define the increasing cutoffs
+\[
+ s_0=0,\qquad
+ s_k=\left[\frac RA\,\frac{(k+1)^m-k^m}{\log(1+1/k)}\right]^{1/m}
+ \quad(k\ge1),\qquad s_1=C_*.
+\]
+Let $Q\to\infty$ and $\delta\downarrow0$ with $\delta^{1/m}Q\to s<\infty$.
+In every labor minimum, the number $n$ of firms eventually equals one
+if $s=0$ and equals $k$ if $s_{k-1}<s<s_k$. At $s=s_k$ for $k\ge1$,
+eventually $n\in\{k,k+1\}$. The limit leaves the winner open.
+Shares approach equality for the realized count in every case,
+$\max_f|B_f/Q-1/n|\to0$.
+\end{proposition}
+
+For these task miss rates, $\epsilon\le1/2$ suffices for the gap.
+For the pure invoice pair $(1/2,2)$ it holds at every admissible
+$\epsilon$. The gap lets a large firm absorb
+a bounded load more cheaply than a separate firm can supply it.
+Even a growing spin-off with a vanishing share loses more in economies
+of scale than it saves by narrowing circulation. For two unequal positive
+limiting shares, either merging the firms or dividing their combined
+output equally saves hours. Integer site counts can still affect the
+exact division at finite output.
+
+Even without the gap, equal halves break even at some
+$Q\sim C_*\delta^{-1/m}$. At $a=1/2$, lowering $b$ from two to one
+turns the inverse square into an inverse fourth power.
+For pure invoice teams let $Q\to\infty$ and $\delta\downarrow0$ with
+$\delta^2Q\to s<\infty$. One owner eventually beats every split if
+$0\le s<C_*$. If $s>C_*$, even equal halves eventually save hours.
+At $s=C_*$ the difference per job for equal halves is $o(\delta)$.
+
+With $\epsilon=.01$ and $\tau=.05$, $C_*\approx406{,}342.5$.
+The formula $C_*/\delta^2$ overstates the numerical break-even volume
+by 54 percent at $\beta=.51$ and 0.08 percent at $\beta=.50001$.
+At $\delta=10^{-4}$ we find a local reversal near $\delta^2Q=694{,}545$.
+Three equal firms switch from costing more than two equal firms to costing less.
+These comparisons establish neither global optimality nor a first or
+unique crossing.
+
+Why do three firms win at twice the first limiting cutoff? At these parameters,
+\[
+ s_2\approx699{,}193<2s_1\approx812{,}685<s_3\approx987{,}129.
+\]
+In the limit, the reduction in optimized cost from narrower reporting
+outweighs forgone scale economies for the third owner and falls short
+for the fourth. This comparison settles the count across all partitions
+because Proposition~\ref{rev:counts} rules out unequal limiting shares.
 
 \paragraph{How much does the split cost at scale?}
 For $a>\beta$, overhead grows as a constant times $Q^p$, with

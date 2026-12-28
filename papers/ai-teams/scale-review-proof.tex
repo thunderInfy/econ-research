@@ -300,7 +300,7 @@ coefficient, reserving $R(Q)$ for market overhead.
 
 Write $f_\beta(B)=F_\beta(B)/B$ in \eqref{rev:firm}. First allow real
 $N\ge1$ and denote the minimum per job by $\bar f_\beta(B)$.
-Consider $B\to\infty$ with $\delta B^m$ bounded. Set
+Consider $B\to\infty$ with $\delta B^m$ bounded, allowing $\delta=0$. Set
 $y=N/B$, $v=B^{-a}$, $r=B^{-\rho}$ and $u=\delta\log B$.
 Use the weak task's depth $x=(1+2z_{\rm weak})/(2B)$ as the choice variable.
 By Appendix~\ref{app:model}, at large $z$ the strong task has
@@ -309,8 +309,8 @@ $1+2z_{\rm strong}=j(2Bx)^{1-\rho}$. Hence
  z/B=x+jx(2x)^{-\rho}r-1/B,\qquad
  H(z)=v \eta,\qquad \eta=c x^{-a}\bigl[1+j^{-b}(2x)^{-\rho}r\bigr].
 \]
-For identical tasks use $x=(1+z)/B$. At large $B$, $\bar f_\beta(B)+1/B$
-equals $V(v,r,u,\delta)$, the minimum over feasible $x,y$ of
+For identical tasks use $x=(1+z)/B$. For the large-$B$ choices with
+both tasks funded, the relaxed bill per job plus $1/B$ is
 \[
  x+jx(2x)^{-\rho}r+
  \frac{y+\tau+v \eta}
@@ -326,9 +326,13 @@ $x\sim z/B$. Since $u\to0$, the objective converges uniformly to $g$
 on these compact ranges. All optima approach its unique minimizer on
 $x,y>0$, $S<1$. Indeed, in log inputs the geometric series for $1/D_0$
 expresses $g$ as a sum of convex exponentials, with positive definite
-Hessian from $x+y$. The implicit function theorem applied to the
-first-order conditions thus gives a smooth branch of minima near zero,
-with $V(0)=M_*$ from the threshold problem.
+Hessian from $x+y$.
+
+The implicit function theorem gives a unique smooth branch of stationary
+points through this optimum. Let $V(v,r,u,\delta)$ be the value of the
+displayed objective on that branch, so $V(0)=M_*$. By compactness all
+relaxed minima along the paths above eventually lie on the branch,
+hence $\bar f_\beta(B)=V(v,r,u,\delta)-1/B$.
 Rounding the relaxed count changes $y$ by at most $1/B$, so stationarity
 and bounded second derivatives give $0\le f_\beta-\bar f_\beta=O(B^{-2})$.
 
@@ -343,7 +347,10 @@ Processing and local review contribute $V_v(0)$. Development and
 remaining misses on the strong task contribute $V_r(0)$. Put
 $R=\mathbf1_{\{m=a\}}V_v(0)+\mathbf1_{\{m=\rho\}}V_r(0)$, so both
 contributions count at equality. Both $A$ and $R$ are positive.
-At fixed $\beta$, since $m<1$,
+At $\delta=0$, Taylor expansion of $V$ and the rounding bound give
+$f_a(B)-M_*\sim RB^{-m}$ since $m<1$. The errors below vanish uniformly
+as $B\to\infty$ for bounded $\delta B^m$, including $\delta=0$.
+Differentiating the relaxed minimum in $\log B$ at fixed $\beta$ gives
 \[
  \frac{d\bar f_\beta}{d\log B}
  =\delta V_u-avV_v-\rho rV_r+1/B
@@ -357,66 +364,96 @@ $Q\to\infty$ and $\delta^{1/m}Q\to s\in(0,\infty)$,
  \longrightarrow -A\log 2+(2^m-1)R s^{-m},
  \qquad C_*=\left(\frac{(2^m-1)R}{A\log 2}\right)^{1/m}.
 \]
-The limit is positive below $C_*$ and negative above it, where halving
-saves hours. Any two fixed positive scales straddling $C_*$ thus bracket
-a zero by continuity for small $\delta$. Shrinking the brackets gives
-zeros with $\delta^{1/m}Q\to C_*$, without identifying a first or unique zero.
-For $(a,b)=(1/2,2)$ we have $m=a=\rho=1/2$. At
-$(\epsilon,\tau)=(.01,.05)$ the first-order conditions give
+The limit changes from positive to negative at $C_*$. By continuity,
+any fixed positive scales straddling $C_*$ bracket a zero for small
+$\delta$. Shrinking the brackets gives zeros with $\delta^{1/m}Q\to C_*$
+without identifying a first or unique zero. For $(a,b)=(1/2,2)$,
+$m=a=\rho=1/2$. At $(\epsilon,\tau)=(.01,.05)$ the first-order conditions give
 $A\simeq .030774$, $R\simeq32.82666$ and $C_*\simeq406{,}342.5$.
 
-For $H_P$ and any fixed $\epsilon,\tau$ as above, one owner eventually
-strictly beats every nontrivial partition if $Q\to\infty$ and
-$\limsup\delta^2 Q<C_*$. Consider any sequence with $Q\to\infty$,
-$\limsup\delta^2Q\le C_*$ and at least two firms in an optimal partition.
-The largest firm's output must diverge. Indeed $f_\beta(Q)\to M_*$,
-while the finite comparison for $H_P$ and
-monotonicity in $\beta$ give, for every fixed $K>0$,
+\paragraph{Efficient firm counts and shares.}\label{rev:countproof}
+Keep the general assumptions for the scale of the split and impose
+$f_a(B)>M_*$ for all finite $B>0$. We proved this for $H_P$ at every
+$0<\epsilon<1$. For all these powers $\epsilon\le1/2$ suffices.
+Indeed $H(z)\ge c(z+1)^{-a}$ with equality for identical tasks.
+Otherwise the weak task alone contributes at least $(1+2z)^{-a}/2$.
+At $\beta=a$ put
+$J=z+N$, $\lambda=r_N H(z)$ and $\lambda_0=\epsilon c N^{a-1}(z+1)^{-a}$.
+Then $\lambda/\lambda_0\ge1+N^{-a}\ge1+1/J$. Along the ray
+\[
+ g\left(\frac{z+1}{t},\frac Nt\right)
+ =\frac{J+1}{t}+\frac{\tau+N\lambda_0}{1-\lambda_0 t},
+ \qquad 0<t<1/\lambda_0,
+\]
+the minimum satisfies
+\[
+ M_*\le\left(\sqrt{\lambda_0(J+1)}+\sqrt{\tau+N\lambda_0}\right)^2
+ <\left(\sqrt{\lambda J}+\sqrt{\tau+H(z)+N\lambda}\right)^2=U(z,N).
+\]
+Since a finite plan attains $F_a(B)$, this proves the strict gap.
+
+In the limit of Proposition~\ref{rev:counts}, $\delta^{1/m}Q\to s\in[0,\infty)$,
+take any minimizing partition into $n$ firms with shares $p_i$.
+
+For fixed $K>0$, monotonicity in $\beta$, continuity and $F_a(0)=1$ give
 \[
  \inf_{0<B\le K}\{F_\beta(B)-M_*B\}
- \ge\min_{0\le B\le K}\{F_{1/2}(B)-M_*B\}>0
+ \ge\min_{0\le B\le K}\{F_a(B)-M_*B\}>0 .
 \]
-by continuity and $F_{1/2}(0)=1$. This also gives a uniform gap per
-job on that range. Even the smallest firm's output must diverge.
+This also gives a gap per job, so the largest load diverges as $f_\beta(Q)\to M_*$.
 Absorbing a bounded load $\ell$ into the largest costs $M_*\ell+o(1)$
 since $(B\bar f_\beta(B))'=M_*+o(1)$ there and rounding costs $O(1/B)$
-hours. This beats the separate bill even if $\ell\to0$.
+hours. The absolute gap excludes bounded loads even if $\ell\to0$.
 
-Let the smallest and largest firms together supply $B$, in shares
-$p,1-p$ with $p\le1/2$. Put
+For a pair with output $B$ and smaller fraction $p\le1/2$, put
 \[
- L(p)=\sqrt p+\sqrt{1-p}-1,\qquad
+ L_m(p)=p^{1-m}+(1-p)^{1-m}-1,\qquad
  \mathcal H(p)=-p\log p-(1-p)\log(1-p).
 \]
-Integrate the slope from each load to $B$ before expanding the bills.
-Since $pB\to\infty$ and $\delta^2 B$ is bounded, the errors in the
-coefficients are uniformly small throughout both intervals, even when
-$p\to0$. Weighting by loads gives
+Integrate the slope from each load to $B$. The coefficient errors vanish
+uniformly since $pB\to\infty$ and $\delta B^m=O(1)$. Weighting by loads
+and rounding gives
 \[
  F_\beta(pB)+F_\beta((1-p)B)-F_\beta(B)
- =(R+o(1))\sqrt B\,L(p)-(A+o(1))\delta B\,\mathcal H(p)+O(1/(pB)).
+ =(R+o(1))B^{1-m}L_m(p)-(A+o(1))\delta B\,\mathcal H(p)+O(1/(pB)).
 \]
-For $p<1/2$ set $w=\tfrac12\log((1-p)/p)$. Then
+Since $L_m(p)\ge p^{1-m}-p\ge(1-2^{-m})p^{1-m}$, rounding is negligible
+relative to $B^{1-m}L_m(p)$ and $\mathcal H/L_m$ is bounded with limit
+zero at zero. If $n\to\infty$ along a subsequence, the two smallest
+firms have $B/Q\to0$, hence $\delta B^m\to0$. Merging them strictly
+saves hours. Thus $n$ stays bounded. If a share tends to zero, pairing
+the smallest and largest gives $p\to0$, again making a merger cheaper.
+
+Take a subsequence with fixed count and positive limiting shares.
+Integrating from each $p_i Q$ to $Q$ gives
 \[
- \frac{L'(p)}{\mathcal H'(p)}
- =\frac{\sqrt{2\cosh w}\sinh(w/2)}{2w}
+ \frac{\sum_i F_\beta(p_i Q)-F_\beta(Q)}{Q^{1-m}}
+ =R\left(\sum_i p_i^{1-m}-1\right)+A s^m\sum_i p_i\log p_i+o(1).
 \]
-increases strictly in $w>0$, so decreases in $p$. Its average on
-$(0,p)$ weighted by $\mathcal H'$ is $L(p)/\mathcal H(p)$, which
-therefore decreases strictly to $(\sqrt2-1)/\log2$.
-Since $L(p)\ge\sqrt p-p$, dividing the merger saving by $\sqrt B\,L(p)$
-leaves a lower bound of
+Comparison with each fixed finite partition by the same formula shows
+that the limiting shares minimize this objective over all finite partitions.
+
+The reduction to equal positive shares also follows from Sakai and
+Iwata~\cite[Theorem~4, eqs.~(64) and (104)]{si} with constant conditioning
+and order $1-m$, using concavity of the power $1-m$. We give a direct
+proof to show how a merger or a reallocation can save hours.
+
+For a pair of total share $d$, the excess over merging is
+$R d^{1-m} L_m(p)-A s^m d\,\mathcal H(p)$. For $0<p<1/2$ put
+$w=\tfrac12\log((1-p)/p)$. Then
 \[
- R-A\delta\sqrt B\,\frac{\log2}{\sqrt2-1}+o(1)
- =R\bigl(1-\sqrt{\delta^2 B/C_*}\bigr)+o(1).
+ \frac{L_m'(p)}{\mathcal H'(p)}
+ =(1-m)(2\cosh w)^m\frac{\sinh(mw)}{w}
 \]
-As $B\le Q$, merging strictly saves hours if $\limsup\delta^2 Q<C_*$,
-contradicting optimality.
-If $\delta^2Q\to C_*$ and a nontrivial partition minimizes along the
-sequence, avoiding a saving requires $B/Q\to1$ and, by strict decrease
-of $L/\mathcal H$, $p\to1/2$. A third firm would be at least as large
-as the smallest. Thus eventually there are exactly two firms with
-shares tending to one half. This does not identify a winner at equality.
+increases strictly in $w>0$ by the series for $\sinh$, hence decreases
+strictly in $p$. The excess is thus strictly concave in $\mathcal H$
+on $[0,\log 2]$. Merging or equalizing strictly improves any unequal
+positive pair. Equal shares give $R(k^m-1)-A s^m\log k$, so $k+1$
+beats $k$ exactly for $s>s_k$. The secant slopes of $e^{mt}$ from
+$\log k$ to $\log(k+1)$ increase strictly to infinity, hence so do
+the cutoffs. At $s=s_k$ for $k\ge1$ only $k$ and $k+1$ minimize. Elsewhere
+the count is unique. This proves the claims by subsequences, including
+eventual single ownership if $Q\to\infty$ and $\limsup\delta^{1/m}Q<s_1$.
 
 \paragraph{Other rights and endpoints.}
 With rebuilding or open access, giving each site a separate owner
