@@ -1,13 +1,15 @@
 \section{Does a critical exponent still govern industry scale?}\label{sec:q6}
 
-When firms can rent several kinds of AI, what determines whether a growing
-market supports ever larger teams? Under the power law below, the
-largest exponent of total output across \emph{all} AI-only mixes governs
-the answer. Below one, least-cost teams stay bounded in size even with
-the multiple productivity peaks of the fifth question. Above one, almost
-every active team's capacity approaches the size of the entire market.
-At one, even knowing productivity at both extremes of scale can leave
-either outcome possible.
+When firms can rent several kinds of AI, which teams supply the
+market at least cost as market output $Q$ grows? Under the uniform
+power law and mixing bound below, the largest exponent of total
+output across \emph{all} AI-only mixes governs the answer. Below one,
+active teams stay bounded in size even with the multiple productivity
+peaks of Section~\ref{sec:q5}. Above one, the ratio of each active
+complete firm's capacity to $Q$ converges to one uniformly outside
+sets of zero activity. The result concerns the ratio and gives no
+rate for the absolute gap. At one, even knowing productivity at both
+extremes of scale can leave either outcome possible.
 
 A fixed human population can supply only a small fraction of a large
 team. If every AI mix scales less than proportionally, large teams
@@ -23,11 +25,21 @@ equilibrium the largest capacity share vanishes below one and a
 concentration index tends to one above it. We allow the AI mix to
 change with market size and bound each active capacity share at minimum
 cost. These shares measure integrated production units, regardless of
-ownership.
+ownership. We allow fractional activity weights but require each
+complete firm to fit both human supplies and market output before
+applying its weight.
+
+Growth in $Q$ requires a separate argument. In the demand model of
+Section~\ref{q6:demand}, expanding demand makes efficient output grow
+if some fixed AI-only method costs less per unit than the highest
+willingness to pay. A finite team can pass this test even when
+arbitrarily small producers cannot. Above one the test holds
+automatically for positive willingness to pay.
 
 \subsection{The industry and its technology}
 
-Consider one period and a homogeneous good. An industry chooses team
+Consider one period and a homogeneous good. The different quality
+requirements of Section~\ref{sec:q4} play no role here. An industry chooses team
 sizes, compositions and activity levels to deliver $Q>0$ units at minimum
 resource cost. Technology, supplies and input costs are known. Inputs are
 measured in agent-periods and costs in currency. Each human type
@@ -49,7 +61,7 @@ An integrated team of size $m>0$ has capacity $F(m,x)=mB(m,x)$.
 Set $F(0,x)=0$. Average product $B$ is finite, strictly positive and
 jointly continuous, including at zero where we write $L(x)=B(0,x)$.
 We take capacity as given. It can embody a choice of communication
-process at each size, as in the fifth question. The basic task
+process at each size, as in Section~\ref{sec:q5}. The basic task
 technology of Imas, Koh and Legg (2026), \S7.1, Theorem~3 and
 Appendix~C.1--C.3, Theorem~4, optimizes time assignments under constant
 returns. The aggregate task allocation there leaves the division across
@@ -58,13 +70,17 @@ firms indeterminate.
 \paragraph{Which teams fit?}
 At output $Q$ the menu has two kinds of activity $f$. Write $(H_f,R_f)$
 for the inputs and $q_f$ for the output per unit of activity.
-A complete firm $f=(m,x)\in\mathcal F^+$ uses $mx$ and produces
+A recipe specifies a size and a mix of inputs. A complete firm
+$f=(m,x)\in\mathcal F^+$ uses $mx$ and produces
 $q_f=F(m,x)$. It must satisfy
 \[
        m>0,\qquad mh\le\mu,\qquad F(m,x)\le Q .
 \]
 Both staffing and market fit apply to a whole firm \emph{before}
-multiplication by its weight. An atomistic activity
+multiplication by its weight. For instance, a firm needing twice the
+human supply is ineligible even at weight one half.
+
+An atomistic activity
 $f=(0,x)\in\mathcal F^0$ can use any $x\in X$. Intensity $t$ represents
 many tiny units using $tx$ in total and producing $tL(x)$. Thus
 $(H_f,R_f)=x$ and $q_f=L(x)$ per unit of intensity. This coefficient
@@ -130,7 +146,11 @@ $A=1$.
 
 \subsection{Cost and supporting prices at a given output}
 
-A producer price $p\ge0$ and wages $w\ge b$ support a feasible plan if
+At a given output, a cost minimizer has a simple test for whether
+to use a recipe. Value scarce human inputs at wages that include a
+premium for scarcity. Every recipe in use must then break even and
+no available recipe can make a profit. Formally, a producer price
+$p\ge0$ and wages $w\ge b$ support a feasible plan if
 \[
  \begin{aligned}
  p q_f&\le w\cdot H_f+r\cdot R_f
@@ -165,7 +185,9 @@ compactness.
 
 \paragraph{Attainment.}
 The same replacement lets us discard recipes costing more than $\bar c$
-per unit. With atomistic recipes at $m=0$, the rest form the compact set
+per unit. To express all recipes per unit of input, identify atomistic
+recipes with $m=0$. The retained set is compact in the product topology
+on $[0,\bar c Q/d_0]\times X$. It is given by the closed conditions
 \[
  0\le m\le\bar c Q/d_0,\quad x\in X,\quad mh\le\mu,\quad
  mB(m,x)\le Q,\quad d(x)\le\bar c B(m,x).
@@ -201,7 +223,8 @@ The generator inequalities give support with $w=b+\lambda$ and
 $p\le\bar c$, which covers discarded recipes as well. At any minimizer
 the integrated revenue inequality and the staffing bound must both
 hold with equality in value, since $pQ=C(Q)+\lambda\cdot\mu$.
-This gives active equality and each scarcity condition.
+This identity also gives $p>0$ because $C(Q)>0$. We obtain active
+equality and each scarcity condition.
 
 \paragraph{Shrinking firms and rescaling weights.}
 For $Q_2>Q_1>0$, take a finite minimizer at $Q_2$. Shrink each complete
@@ -365,9 +388,9 @@ average product, and every AI mix there has the same unit cost. Any
 probability distribution over those mixes at that size is optimal with
 $I_Q=1$. Even exact concentration leaves the recipe undetermined.
 The index also assigns the same value to independent teams whether
-they have separate owners or a common owner, as in the seventh question.
+they have separate owners or a common owner, as in Section~\ref{sec:q7}.
 
-\subsection{When growing demand raises efficient output}
+\subsection{When growing demand raises efficient output}\label{q6:demand}
 
 Let inverse demand $P$ be continuous and Lipschitz, strictly decreasing
 and positive on $[0,D_0)$ and zero from $D_0>0$ onward. At demand scale
@@ -396,6 +419,41 @@ Imas, Koh and Legg (2026), Theorem~1 and Appendix~A.1.2, connect
 supported efficiency to equilibrium through replacement contracts in
 their economy. Our conclusions for several AI types concern supported
 efficiency and do not establish equilibrium implementation.
+
+\newpage
+\paragraph{Expanding demand with a fixed efficient quantity.}
+Without the viability condition even a large increase in demand can
+leave a single human pair supplying the whole market. Take the
+composition-independent technology $\widetilde B$ in
+Proposition~\ref{q5:extension}, so $g=0$. Its unique global maximum
+is $p^*=13/16$ at size two. The initial line never exceeds $3/4$.
+The two process curves peak at two and ten, respectively, with the
+second peak only $81/100$. Between four and five the interpolation
+is a convex combination of values strictly below $p^*$.
+
+Take one human type with supply two and reservation wage $b$, and one
+AI type at rent $r$, with
+\[
+ b/p^*<P(0)<r/p^*,\qquad Q_0=2p^*.
+\]
+Every plan uses at least $Q/p^*$ inputs, of which at most two can be
+human. Thus
+\[
+ C(Q)\ge
+ \begin{cases}
+ bQ/p^*, & Q\le Q_0,\\
+ 2b+r(Q-Q_0)/p^*, & Q\ge Q_0 .
+ \end{cases}
+\]
+The human pair attains both bounds at $Q_0$. For sufficiently large
+$N$, marginal willingness to pay through $Q_0$ is at least
+$P(Q_0/N)>b/p^*$, while everywhere it is below $r/p^*$. Integrating
+these inequalities on either side of $Q_0$ shows that surplus at
+every other quantity is strictly smaller. Equality in cost at $Q_0$
+requires only human inputs, all at the unique productivity maximum.
+Hence every efficient industry uses the pair with weight one and
+$I_{Q_0}=1$. The limit for $g<1$ in Proposition~\ref{q6:strict}
+requires growing output, which fails here.
 
 \subsection{Why continuity of the exponent is insufficient}
 
@@ -492,7 +550,8 @@ still gives $I_{Q_{N_k}^*}\le0.9+0.1/\beta<1$ for large $k$.
 
 If average product approaches a positive constant, a finite team may
 already do better. The comparison with replication also arises in
-Van Zandt and Radner (2001), \S4.4 and Theorem~2. They partition an
+Van Zandt and Radner (2001)~\cite[\S4.4 and Theorem~2,
+pp.~559--561, 568]{vr2001}. They partition an
 integer number of information sources. Strictly declining average cost
 favors one firm. In their computation problem with quadratic loss and
 independent, regular processes, a finite procedure beating limiting
@@ -558,7 +617,7 @@ of capacity $Q$ each supply the market at cost $rQ$. Giving the complete
 firm weight $v\in[0,1]$ and supplying the balance atomistically yields
 $I_Q=v$.
 
-The seventh question asks which exponents can arise when output counts completed
+Section~\ref{sec:q7} asks which exponents can arise when output counts completed
 jobs of fixed quality. Normalize time per agent to one. If every plan
 uses at least $\tau>0$ units of aggregate time per job, uniformly over
 sizes, methods and mixes, then $\tau q\le m$ for any feasible output

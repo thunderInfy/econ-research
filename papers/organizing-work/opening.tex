@@ -1,43 +1,51 @@
 \begin{abstract}
 An AI service can expand a market even when every new buyer hires a
 human specialist. Former clients switch to AI, freeing specialist time
-for jobs the service cannot do. With unchanged specialist sales and no
-exits, AI sales count new buyers exactly. We derive sharp bounds on how
+for jobs the service cannot do. We call buyers new if they buy only at
+the second of two dates. With unchanged specialist sales and no exits,
+AI sales count new buyers exactly. We derive sharp bounds on how
 many enter through specialists, even given the distribution of job
 values. We link assignment, entry and scale by asking whose scarce
-time each completed job requires. Assigning workers to their strongest
-tasks can lose nearly all attainable output. We bound the loss given
-task imbalance and relative skills. Suppose some mix of rentable AI
-types yields faster-than-linear output growth in team size. Under a
-uniform power law and restrictions on mixing, capacity then concentrates
-in least-cost industries as market output grows. Bounded hours per
+time each completed job requires. With two complementary tasks, assigning
+workers to their strongest tasks can lose nearly all attainable output.
+We bound the loss given task imbalance and relative skills. Suppose
+some mix of rentable AI types yields faster-than-linear output growth
+in team size. Under a uniform power law and a bound on how mixing
+changes the exponent, capacity then concentrates as market output
+grows. This result concerns cost minimization with fractional copies
+of teams that individually fit the market and available inputs.
+Bounded hours per
 member and a uniform positive time requirement per job preclude
 superlinear growth.
 \end{abstract}
 
-\section*{Introduction}
+\frontheading{Introduction}
 
 A software firm cannot afford a specialist to review its code.
 A cheaper AI service enters and fails the firm's quality test.
-Why can the firm now afford its first review? Clients who need only a basic
+Why can the firm now afford a review? Clients who need only a basic
 check switch to AI. Specialists cut their price to fill the vacated
 slots. In our model, every new buyer can be a firm whose work the AI
-cannot do.
+cannot do. A new buyer here bought nothing at the first date and buys
+at the second. We need no information about earlier purchases.
 
 Whose scarce time does the next completed job require? We compare
 linked models of how teams divide the work, what they can offer
 buyers at a given cost and how many colleagues must participate
-as the team grows.
+as the team grows. We take specialist capacity as given when tracing
+buyers. To study capacity itself we let teams choose how to organize
+production. The comparisons do not form a single equilibrium model.
 
-Sections~1 and~2 ask how to allocate divisible hours.
-Imas, Koh and Legg (2026) measure competence using average skills in
-their opening example and allow optimal specialization in their task
-model. We use their comparative advantage rule to evaluate simpler
-assignments. When final output is the harmonic mean of code and
-documentation, a shortage of documentation raises
-the marginal value of writing. A worker who codes faster than she
-writes may still give up less code per page than her colleagues.
-She should write when the page is worth more than the forgone code.
+To allocate divisible hours, start with the workers who give up the
+least code per page of documentation. Assign them to writing until
+the next page would cost more code than it is worth at the margin.
+Even a worker who codes faster than she writes can fall on the writing
+side of this cutoff. Imas, Koh and Legg (2026)~\cite{oi2026} use average
+skills in their opening example and allow optimal specialization in
+their task model. Section~\ref{sec:q1} uses their comparative advantage
+rule when output is the harmonic mean of code and documentation.
+Some optimum splits at most one worker's time. Splitting everyone's
+time equally guarantees more than half the optimum.
 
 Assigning everyone to their stronger task can lose nearly all attainable
 output even with both tasks staffed. We bound the loss sharply given
@@ -45,52 +53,59 @@ the ratio of task totals and the smallest relative skill advantage
 among workers assigned to the more abundant task. With two workers
 who have equal hours and lead on different tasks, giving each task
 to its fastest worker guarantees more than half the optimum.
-Delegation draws on both workers' time. At the optimum the fastest
+Section~\ref{sec:q2} allows delegation to draw on both workers' time.
+At the optimum the fastest
 coder may spend the day writing documentation and guiding a colleague
 who does all the coding.
 
 For one indivisible job, identical AI copies save time if the overlap
 on independent tasks exceeds the delay from merging results. Even on
-a serial job, switching models can cut the bill. Section~3 applies
+a serial job, switching models can cut the bill. Section~\ref{sec:q3} applies
 the comparison of processing and switching costs in Borodin, Linial
-and Saks (1992) to sequences that meet the buyer's standard and
+and Saks (1992)~\cite{bls1992} to sequences that meet the buyer's standard and
 deadline. At fixed wages and rental rates, each dollar saved after
 transfer fees reduces the human team's cost advantage by a dollar.
 
 In our example suppliers can repeat the cheapest qualifying sequence
 for basic checks without specialist time. With unlimited inputs,
-constant unit costs and free entry, they offer each check at cost.
+constant unit costs and free entry, they can offer each check at cost.
 Imas, Koh and Legg (2026) illustrate AI serving a previously empty
-niche. Section~4 follows buyers within one market. With every slot
+niche. Section~\ref{sec:q4} follows buyers within one market. With every slot
 still filled and no exits, counting purchases gives one entrant per
 AI sale. Suppose AI undercuts the new, lower specialist price.
 How many entrants hire specialists?
 Under strict demand crossings, prices and sales admit any positive
 mass up to the smaller of AI sales and specialist capacity. The upper
 bound is familiar from transition tables, as in Capéau, De Sadeleer
-and Maes (2026). We construct histories that clear the market at both
+and Maes (2026)~\cite{cdm2026}. We construct histories that clear the market at both
 dates. Given a compatible distribution of job values, the sharp bound
 replaces AI sales with the mass of buyers whose values lie between
 the two specialist prices.
 
 What determines the number of slots? As in Caliendo and
-Rossi-Hansberg (2012), discrete organizational choices can generate
-several productivity peaks. In Section~5 everyone must read an update
+Rossi-Hansberg (2012)~\cite{cr2012}, discrete organizational choices can generate
+several productivity peaks. In Section~\ref{sec:q5} everyone must read an update
 on each colleague's work. A shared specification takes time to prepare
 but saves each reader time. Switching to it can restore growth in
 output per member even though total output eventually levels off.
 
-Section~6 asks which teams supply a growing market at least cost.
+Section~\ref{sec:q6} asks which teams minimize cost as market output grows.
 Suppose total output follows a power law at large sizes, uniformly
 across compositions, and mixing changes the exponent at a bounded
-rate. Imas, Koh and Legg (2026) establish the two strict cases for
-one rentable AI type. With several types, take the largest exponent
-across AI-only mixes. Below one, active teams have bounded capacity.
-Above one, the ratio of team capacity to market output approaches one
-uniformly across active teams, up to sets of zero activity. At one,
+rate. Imas, Koh and Legg (2026) establish what happens on either
+side of an exponent of one for a single rentable AI type. With
+several types, take the largest exponent
+across AI-only mixes. Allow fractional copies only after checking that
+a complete firm can be staffed and its output fits the market.
+Below one, active firms have bounded capacity. Above one, the ratio
+of capacity to market output approaches one uniformly across active
+firms, up to sets of zero activity. At one,
 either outcome is possible even with matching limiting productivities.
+Expanding demand makes efficient output grow if some fixed AI-only
+method costs less per unit than the highest willingness to pay.
+Without that condition, output can stay fixed.
 
-Section~7 derives capacity from each member's hours. If hours per member
+Section~\ref{sec:q7} derives capacity from each member's hours. If hours per member
 are bounded and every job requires at least some fixed amount of total
 time across all methods and sizes, output can grow at most linearly
 in team size. These limits concern integrated teams. One owner can

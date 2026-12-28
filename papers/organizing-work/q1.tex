@@ -41,13 +41,25 @@ Changing one task's units without adjusting $H$ changes the problem
 and can even reverse which task counts as a worker's strength.
 
 This is the two-task case of Imas, Koh and Legg (2026), \S7.1, with
-constant returns, input masses measured in hours and CES parameter
+constant returns, input masses measured in hours and constant elasticity
+of substitution (CES) parameter
 $\rho=-1$. Their Appendix~A.4, Lemma~4 and its proof (TASK-SET and
 BEST-TASK), establish positive, unique optimal task totals and assignment
 by marginal value times productivity for general CES tasks. Here the
 relative marginal value of writing in units of code is
 $H_Y/H_X=(X/Y)^2$. Producing a unit of writing costs worker $i$ exactly
 $r_i$ units of code. Comparing these quantities gives the cutoff.
+
+The same allocation problem arises in dividing goods. Treat each
+worker's time as a divisible good and the two tasks as recipients
+whose payoffs are their task totals. Since $H$ increases in both
+positive totals, an optimum is efficient. Every efficient pair of
+totals admits an allocation without cycles \cite[Lemma~1(a), p.~4]{bmsy2017}.
+Two workers sharing both tasks would form a cycle. The ratio cutoff
+and a constructive bound on sharing also follow from
+\cite[accepted manuscript v3, Corollary~2.4 and Lemma~2.5, pp.~10--11]{ss2022}.
+We give the argument for these rates to identify which ties permit
+multiple splits and to measure the cost of simpler assignments.
 
 \begin{proposition}[Comparative advantage]\label{q1:cutoff}
 The optimal totals $(X^*,Y^*)$ exist, are unique and are both positive.
@@ -73,7 +85,10 @@ At positive totals,
 A positive return requires $t_i=1$ at an
 optimum and a negative return requires $t_i=0$.
 
-For any $s>0$ and feasible totals $(U,V)$, direct subtraction gives
+To see why the cutoff suffices, value a unit of writing at $s^2$
+units of code. For any $s>0$ and feasible totals $(U,V)$, this
+valuation, scaled to agree with $H$ when $U=sV$, bounds actual
+output from above. Direct subtraction gives
 \begin{equation}\label{q1:gap}
  \frac{2(U+s^2 V)}{(1+s)^2}-H(U,V)
  =\frac{2(U-sV)^2}{(1+s)^2(U+V)} .
@@ -123,6 +138,10 @@ Dividing every hour equally gives total output $H(A/2,B/2)=F/2$ in
 \eqref{q1:technology}. This is why their constant-returns comparison
 gives $F\le 2F^{\mathrm T}$, where $F^{\mathrm T}$ is the maximum
 under free allocation. The factor of two converts output units.
+This is the uniform division calculation in
+\cite[full version v1, Appendix~C.1, Lemma~27, p.~32]{hlsw2025}.
+Each task receives half what it would get from the entire roster,
+even when $A$ and $B$ differ.
 
 Consider mirror specialists with rates $(a,b)$ and $(b,a)$, where
 $a>b>0$, each with $c>0$ productive hours. Specialization yields
@@ -174,8 +193,9 @@ The bound is sharp for each such $(R,q)$. There is no positive
 uniform guarantee even with both tasks staffed and a fixed strict
 advantage on each worker's stronger task.
 
-\item \emph{Task leaders.} With two workers and equal productive hours,
-choose a fastest worker for each task, requiring distinct workers.
+\item \emph{Task leaders.} Suppose two workers have equal productive
+hours and distinct leaders exist. Assign each task to a fastest worker
+on that task, using a different worker for each.
 Let $\beta$ be the coder's writing rate divided by the writer's writing
 rate. This assignment is optimal exactly when $\beta\le1/R$.
 Otherwise $E=G(R,R/\beta)$. Given only $R$, the sharp guarantee is
@@ -298,14 +318,21 @@ At $\eta=2$ a single equally skilled worker loses all output at
 either endpoint.
 \end{proof}
 
+The bound is sharp for rounding this worker while holding all other
+assignments fixed. Reassigning other workers as well may give a better
+plan with no splits.
+
 \paragraph{When should a coder write?}
 Take the rates $(9,1)$ and $(1,9)$ from Imas, Koh and Legg (2026),
-\S2.1, Table~1. With one productive hour each, the pair and two
+\S2.1, Table~1. With one productive hour each, the pair and two hypothetical
 $(5,5)$ generalists both score five per worker under averaging before
 scaling. Equal time gives each pair five units of \emph{total} output.
-Free allocation raises the specialists' total to nine, an $80\%$ gain,
-and leaves the generalists at five. Allowing for coordination, the specialists win
-exactly when their productive hours exceed $5/9$ of the generalists'.
+Free allocation raises the specialists' total to nine and leaves the
+generalists at five. The four extra units are an $80\%$ gain over the
+five from equal time. Measured against the optimum of nine, the loss
+from equal time is $4/9$. Allowing for coordination, with equal
+productive hours within each pair, the specialists win exactly when
+their productive hours exceed $5/9$ of the generalists'.
 
 Now give one writer and $N\ge1$ coders one productive hour each.
 Assigning everyone to their strength gives $(9N,9)$. By
@@ -334,6 +361,5 @@ $(0.1)^2/4=0.0025$, or $0.25\%$ of output.
 
 All these comparisons hold productive hours fixed across assignments.
 When delegating or reviewing a task takes time from other workers,
-moving one worker can change
-several time budgets. Question two considers those assignment-dependent
-costs.
+moving one worker can change several time budgets.
+Section~\ref{sec:q2} charges those hours to the participants.

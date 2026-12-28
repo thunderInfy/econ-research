@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype,fancyhdr,xcolor}
+\usepackage{hyperref}
+
+\newcommand{\papertitle}{Whose Time Does the Next Job Require?}
+\newcommand{\papersubtitle}{Specialization and Scale in AI Teams}
+\newcommand{\byline}{The Econ Office}
+\definecolor{ink}{RGB}{21,66,99}
+\hypersetup{
+  pdftitle={\papertitle\space\papersubtitle},
+  pdfauthor={\byline},
+  colorlinks,allcolors=ink,bookmarksnumbered
+}
+
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\small\itshape\nouppercase{\topmark}}
+\fancyhead[R]{\small\byline}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{sectionstart}{%
+  \fancyhead[L]{\small\itshape\nouppercase{\leftmark}}}
+\newcommand{\freshpage}{\clearpage\thispagestyle{sectionstart}}
+\newcommand{\frontheading}[1]{%
+  \section*{#1}\markboth{#1}{}\addcontentsline{toc}{section}{#1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries \papertitle\\[.2em]\papersubtitle\par}
+  \vspace{.8em}
+  {\large \byline\par}
+\end{center}
+
+\input{opening}
+\input{q1}
+\input{q2}
+\input{q3}
+\input{q4}
+\input{q5}
+\freshpage
+\input{q6}
+\input{q7}
+\freshpage
+\input{closing}
+\freshpage
+\input{references}
+\end{document}

@@ -3,18 +3,19 @@
 Suppose a writer has to see the revised code before documenting it.
 When should a buyer use the best model for coding and hand the next
 step to a different model? Even without overlap, a cheaper writer can
-cut the bill. If both models qualify on their own, the split must
-cost less than keeping the coder throughout and less than hiring the
-writer from the start. More generally, compare each qualifying sequence
+cut the bill. With just two models that each qualify on their own,
+the split pays exactly when it costs less than keeping the coder
+throughout and less than hiring the writer from the start. More
+generally, compare each qualifying sequence
 including all its fees with the cheapest model that can finish alone.
 Every dollar saved after transfer fees reduces the human team's cost
 advantage by a dollar.
 
-Imas, Koh and Legg (2026), Section~2.2, explicitly include specialized
+Imas, Koh and Legg (2026), \S2.2, explicitly include specialized
 AI models in the set of agents whose skills a team can combine. Their
-economy in Section~3.1 rents unlimited copies of one machine type.
-Complementary human teams retain work in Section~2.3, Figure~4, column~1,
-and Section~5.3, Proposition~4(ii), gives sufficient conditions for human
+economy in \S3.1 rents unlimited copies of one machine type.
+Complementary human teams retain work in \S2.3, Figure~4, column~1,
+and \S5.3, Proposition~4(ii), gives sufficient conditions for human
 employment. We let the buyer choose among several models and compare
 the bills for one accepted job at fixed input prices.
 
@@ -28,7 +29,7 @@ and any path whose elapsed time, including delays, misses the deadline.
 Assume at least one constant path qualifies, so the buyer can use the
 same model throughout.
 
-In Question Two the team valued scarce hours in units of final output.
+In Section~\ref{sec:q2} the team valued scarce hours in units of final output.
 Here the buyer can purchase the hours needed for any qualifying path
 at quoted prices. At step \(j\), model \(m\) costs
 \(c_{jm}\ge0\) dollars independently of its predecessor. For example,
@@ -40,6 +41,14 @@ Count transfer expenses separately, once per change of
 model, at a common fee \(h\ge0\) dollars. Starting the first model is
 free of this fee. Varying \(h\) leaves processing times, quality and
 eligibility fixed.
+
+When each step qualifies separately, this is the offline cost
+comparison in Borodin, Linial and Saks (1992)~\cite[pp.~746--747]{bls1992}, with a
+free initial choice of model. We also allow eligibility to depend
+on the whole path. Demirer et al. (2026)~\cite[v2, equation~(10) and
+Proposition~3, pp.~30--31]{chain2026} use dynamic programming to choose
+manual steps and AI chains when success probabilities multiply. Here
+we hold the set of acceptable paths fixed and vary the transfer fee.
 
 Production cost before fees \(C(P)\) and the switch count \(k(P)\) are
 \[
@@ -56,7 +65,7 @@ human plan qualifies there is no finite human cost lead to measure.
 \begin{proposition}[The switching fee and the human cost advantage]\label{q3:fee}
 Define the least AI cost and the largest gross saving per switch by
 \[
- C_{\rm AI}(h)=\min_{P\in\mathcal P}\{C(P)+h k(P)\},\qquad
+ C_{\mathrm{AI}}(h)=\min_{P\in\mathcal P}\{C(P)+h k(P)\},\qquad
  h^*=\max_{P\in\mathcal P:\,k(P)>0}\frac{S(P)}{k(P)},
 \]
 with \(\max\varnothing=-\infty\). Switching strictly improves on \(C_0\)
@@ -68,7 +77,7 @@ optimum at a lower fee.
 
 The human advantage in dollars is
 \begin{equation}\label{q3:lead}
- \Delta(h)=C_{\rm AI}(h)-C_H=(C_0-C_H)-G(h),\qquad
+ \Delta(h)=C_{\mathrm{AI}}(h)-C_H=(C_0-C_H)-G(h),\qquad
  G(h)=\max_{P\in\mathcal P}\{S(P)-h k(P)\}.
 \end{equation}
 It rises weakly from \(\min_{P\in\mathcal P}C(P)-C_H\) at zero to
@@ -148,14 +157,14 @@ switching strictly helps exactly when
 no model minimizes cost at every step. Choosing a minimizer at each
 step attains the sum of minima, and any constant path missing a minimum
 costs strictly more. A deadline or a compatibility constraint can rule
-out that sequence. In the two-step case, for instance, if \(AB\) is
+out that sequence. With just two models and two steps, if \(AB\) is
 ineligible and both constant paths qualify, \(BA\) loses even at zero
 fee. A change in eligibility requires a fresh comparison of paths.
 
 \paragraph{Paying for context.}
 If the buyer pays only \(\beta\ge0\) dollars per bit transferred, let
 \(\ell(P)\) count the bits sent at model changes, using the message lengths
-in Question Two when its information assumptions hold. A path with
+in Proposition~\ref{q2:time} when its information assumptions hold. A path with
 \(\ell(P)=0\) and \(S(P)>0\) beats \(C_0\) at every finite price.
 Otherwise \(S(P)>\beta\ell(P)\) is possible exactly when
 \(\beta<\max_{P\in\mathcal P:\,\ell(P)>0}S(P)/\ell(P)\), with the same
@@ -164,14 +173,5 @@ price and bit count in the proof of Proposition~\ref{q3:fee} shows
 that higher prices weakly reduce the number of bits purchased.
 A path with more transfers can send fewer bits.
 
-\paragraph{From cost to a competitive offer.}
-In Question Four, \(r\) is the price of a completed basic job. Suppose
-the qualifying AI paths serve only the basic requirement, draw on no
-scarce specialist slots and can be repeated at constant unit cost with
-unlimited inputs. With interchangeable services, free entry, price
-taking and no further costs or markups, the competitive offer under the
-uniform fee is \(r(h)=C_{\rm AI}(h)\). A higher price invites profitable
-supply, a lower price cannot sustain positive sales, and at cost any
-quantity can break even. With no orders this is an available offer.
-Actual sales also depend on buyer values, quality requirements and
-the supply of specialist slots.
+Section~\ref{sec:q4} returns to the uniform fee and asks when the
+least cost of a basic check becomes an offer that attracts buyers.

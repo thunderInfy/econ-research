@@ -7,7 +7,7 @@ if it frees enough of the expert's time for writing to justify the use
 of the colleague's time. The test values both participants' hours at
 what they could contribute elsewhere on the team.
 
-Imas, Koh and Legg (2026), Section~7.1 and Appendix~A.4, Lemma~4, already
+Imas, Koh and Legg (2026), \S7.1 and Appendix~A.4, Lemma~4, already
 allow each agent to divide time optimally across tasks. In their
 constant-returns task technology, an hour goes to a task where its marginal
 product is highest. We allow several people or models to contribute to
@@ -31,6 +31,11 @@ A joint call costs each attendee the time spent on it. Every method
 requires some time from at least one participant. We count coordination
 once, in these hours, and omit any separate scale factor.
 
+For example, in the referral model of Ide and Talamàs (2025)~\cite[\S{}III.A,
+Figures~1--2]{it2025}, only unresolved problems use a solver's time.
+Here the menu can charge review time on every unit or only on a
+specified fraction of a steady flow.
+
 With constant hours per unit, divisible work and no further scheduling
 constraints, the team chooses quantities \(q_{dm}\) to maximize final
 output \(L(z)\). Task totals \(z_d\) and hours used \(u_i\) satisfy
@@ -38,7 +43,7 @@ output \(L(z)\). Task totals \(z_d\) and hours used \(u_i\) satisfy
  z_d=\sum_{m\in M_d}q_{dm},\qquad
  u_i(q)=\sum_{d=1}^n\sum_{m\in M_d}a_{idm}q_{dm}\le T_i,\qquad q_{dm}\ge0 .
 \]
-Use the constant elasticity of substitution aggregator
+Use the CES aggregator
 \(L(z)=(n^{-1}\sum_d z_d^\rho)^{1/\rho}\) for \(\rho<1\), with the
 geometric mean at \(\rho=0\) and continuous values on the boundary.
 
@@ -96,7 +101,10 @@ use costs exactly the marginal product of the task at these shadow
 values. Several methods can tie even if the team uses only one.
 With new budgets \(T'_i\) and unchanged methods, the same argument bounds
 output by \(\sum_i\lambda_i T'_i\). These are private values, with no
-wage determination here.
+wage determination here. This is the same pricing logic as in
+Kelly (1997)~\cite[corrected version, \S2, equations~(7)--(9)]{kelly1997}.
+A route uses several links and pays the sum of their shadow costs.
+Here the hours required from each participant weight those costs.
 
 Spare time has zero shadow value. The converse can fail. Suppose every
 method requires equal hours from the same two participants. The smaller
@@ -105,7 +113,7 @@ can carry the entire shadow value since only the sum of their values
 enters the method costs.
 
 \paragraph{Free assignment.}
-To recover Question One, keep only solo methods at hourly rates
+To recover Section~\ref{sec:q1}, keep only solo methods at hourly rates
 \(x_i,y_i>0\) for code and writing, with any fixed overhead already
 deducted from \(T_i\). Let \(X,Y\) denote the respective task totals.
 At \(\rho=-1\), output is \(H(X,Y)=2XY/(X+Y)\) for positive totals.
@@ -121,7 +129,7 @@ attains equality. Participant \(i\) codes full time if
 \(x_i/y_i>(X/Y)^2\), writes full time below that cutoff and can split
 at equality. Tied workers give up the same writing per unit of code,
 so filling their required code total in any order leaves at most one
-worker splitting time.
+worker splitting time, as in Proposition~\ref{q1:cutoff}.
 
 \paragraph{A strict case for delegation.}
 Give \(A\) and \(B\) one hour each. Keep all four solo methods, including
@@ -158,13 +166,18 @@ and \(3/4<1\). The fastest coder spends ten minutes giving instructions,
 ten checking the code and forty writing. The assignment of roles survives
 small changes in all four rates and in the guidance technology.
 
+These hours describe a steady flow. While $B$ codes, $A$ can check
+previous work and brief $B$ on the next job. For one indivisible job
+with ten minutes of instructions before an hour of coding and ten
+minutes of review afterward, delivery takes eighty minutes.
+
 \subsection{How soon can one job be delivered?}
 
 Doubling every time budget doubles maximum output at fixed methods,
 since quantities can scale up or down in the same proportion.
 This throughput calculation leaves open how long a customer must wait.
 Imas, Koh and Legg (2026),
-Section~7.2, footnote~38, distinguish the value of faster completion
+\S7.2, footnote~38, distinguish the value of faster completion
 from the scale estimate they discuss.
 
 Consider one indivisible code change and one documentation update.
@@ -202,7 +215,8 @@ avoids every delay, so a split ties exactly when all its delays vanish.
 
 At given \(\xi\), two distinct required actions must have distinct
 messages. A message of length \(\ell\) allows \(2^\ell\) possibilities.
-For each \(\xi\), agree on an ordering of the possible actions and send
+The sender can compute \(\xi=g(s)\) from the state. For each \(\xi\),
+agree on an ordering of the possible actions and send
 the action's index starting at zero, padded to \(\ell^*\) bits. If
 every set has one action the empty message suffices.
 \end{proof}
@@ -230,3 +244,5 @@ access reverses the ranking at common setup times and transmission rates
 without changing anyone's training. Shared training alone therefore leaves
 the comparison open. If the recipient must acquire the file for this
 job, its time and expense belong in the comparison.
+On a chain, identical copies cannot shorten processing time. Different
+models may still lower the cost of completing the chain.

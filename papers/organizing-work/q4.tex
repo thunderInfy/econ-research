@@ -1,17 +1,25 @@
-\section{Who buys for the first time?}\label{sec:q4}
+\section{Who gains access when AI enters?}\label{sec:q4}
 
 A firm that cannot use AI can finally afford a specialist when a former
 client switches to AI. The switch frees a slot, and the specialist cuts
 the price to fill it. If every slot stays filled and no buyer leaves,
-AI sales count first-time buyers exactly. Yet every AI customer could be
-a former client and every first-time buyer could hire a specialist.
+AI sales count new buyers exactly. Yet every AI customer could be
+a former client and every new buyer could hire a specialist.
 
-Imas, Koh and Legg (2026), Sections~2.1--2.3 (Figure~4, column~1),
+Imas, Koh and Legg (2026), \S\S2.1--2.3, Figure~4 (column~1) and Table~4,
 illustrate how AI firms can serve a previously unserved niche while all human workers
 remain in the deep market. We ask who gains access within one market.
-We define entry by a buyer's purchases at two dates.
-An expansion of aggregate demand, as in Question Six, need not tell us
+An entrant abstains at the first date and buys at the second,
+regardless of purchases before those dates.
+An expansion of aggregate demand, as in Section~\ref{sec:q6}, need not tell us
 which customers bought before.
+
+Capacity matters for this comparison. Farronato and Fradkin
+(2022)~\cite[pp.~1810--1813, Table~6B and Appendix Table~E19]{ff2022}
+compare accommodation markets with and without a new supplier,
+allowing hotels to adjust prices. On high-occupancy nights hotel
+sales in the two scenarios agree at the reported precision. In our
+model we can say exactly when unchanged sales let us count entrants.
 
 \subsection{Prices and buyer histories}
 
@@ -32,20 +40,22 @@ and all AI orders are served. Any clearing split of indifferent buyers
 is admissible.
 
 \paragraph{From production cost to an offer.}
-Question Three gives a minimum cost per qualifying job. To obtain a
-competitive offer, fix a finite nonempty menu $\mathcal P$ of AI paths
-that meet only the basic standard. Suppose suppliers can repeat any path
+Take the qualifying paths $\mathcal P$ in Section~\ref{sec:q3} to meet
+only the basic standard. Suppose suppliers can repeat any path
 at constant unit cost with unlimited inputs at fixed prices and without
 using specialist slots. Let $C(P)\geq 0$ cover all costs per job on path $P$
 except a fee $h\geq 0$ for each of its $k(P)$ model changes. With free
-entry, price taking and interchangeable services, the available offer is
+entry, price taking and interchangeable services, define the available
+break-even offer by
 \[
-  r(h)=\min_{P\in\mathcal P}\{C(P)+h k(P)\}.
+  r(h)=C_{\mathrm{AI}}(h)=\min_{P\in\mathcal P}\{C(P)+h k(P)\}.
 \]
-A higher price invites profitable entry. A lower one loses money on each
-sale. At $r(h)$ a minimizing path breaks even at any volume. With zero
-sales there is no transaction price to observe. Imas, Koh and Legg (2026),
-Section~3.2, use $r$ for machine rental. Here $C(P)$ includes rental costs
+At positive sales a higher price could be profitably undercut and a
+lower price would lose money on every job. At $r(h)$ a minimizing path
+breaks even at any volume. With zero sales a higher posted price might
+also attract no buyers. No transaction then reveals the offer.
+Imas, Koh and Legg (2026),
+\S3.2, use $r$ for machine rental. Here $C(P)$ includes rental costs
 and $r$ is the price per completed job.
 
 \paragraph{Two benchmark prices.}
@@ -151,7 +161,9 @@ For $r<p_1$, only $T(c)$ sell at $c$. Nobody exits, yet AI sales exceed
 entry by the $H-T(c)$ idle slots.
 
 With full occupancy and $r<p_1$, spending changes by
-$rA-(p_0-p_1)H$. AI spending may exceed or fall short of savings on specialist jobs.
+$rA-(p_0-p_1)H$. For $0<r<p_1$, AI spending may exceed or fall
+short of savings on specialist jobs. Proposition~\ref{q4:bounds}
+shows why we can vary $A$ at fixed prices and $H$ across markets.
 Buyers weakly gain. Measuring gains requires values, and total surplus
 also depends on resource costs. Inferring employment from completed jobs
 would require a staffing model.
@@ -161,7 +173,17 @@ would require a staffing model.
 An observer sees $0<r<p_1<p_0$, specialist sales $H$ at both dates
 and AI sales $A$, but cannot link purchases or see requirements.
 By Proposition~\ref{q4:prices}, $s$ buyers enter indirectly by hiring
-specialists and $A-s$ directly by buying AI. What reveals the split?
+specialists and $A-s$ directly by buying AI. Observing $r<p_1$ matters.
+A fall in the specialist price alone could reflect an interior price
+tie with $d=0$ and no switches.
+
+Before imposing market clearing, a switch can involve at most the
+smaller of the two groups, former specialist clients and current AI
+buyers. This is the marginal bound on transitions in Capéau,
+De Sadeleer and Maes (2026)~\cite[v4, Proposition~3, equation~(49),
+p.~29]{cdm2026}. Here a new offer becomes available. Which transitions
+can clear the market at both observed prices, even if we also know
+the entire distribution of values?
 
 \begin{proposition}[Sharp bounds]\label{q4:bounds}
 For the stated price order, prices and sales alone are feasible for any
@@ -254,7 +276,9 @@ only. Positive aggregate density alone permits empty cells.
 \paragraph{What to ask former clients.}
 Ask original specialist clients whether basic service would have
 sufficed. The share answering yes, $s/H$, identifies both channels when
-$r<p_1$. Observing the quality delivered reveals no such distinction.
+$r<p_1$. Receiving high-quality service alone does not establish
+that the buyer required it. Receiving basic service reveals that a
+basic check sufficed.
 At an interior price tie the survey identifies the pool that could
 switch, leaving actual switches subject to Proposition~\ref{q4:prices}.
 
@@ -267,6 +291,6 @@ with high requirements. Each market gains eight completed jobs. In the
 first, seven entrants buy AI and one hires a specialist. In the second,
 four buy AI and four hire specialists.
 
-We fixed specialist capacity at $H$ jobs per period. Questions Five
-through Seven ask how capacity depends on the work process, team size
-and whose time each job requires.
+We fixed specialist capacity at $H$ jobs per period. We now set aside
+these buyer histories and ask how many jobs one team can complete
+when each new member also adds work for others.
