@@ -51,7 +51,7 @@ Setting $t=1$, $d(m)=m-1$ recovers each process in Section~\ref{sec:q5}.
 As degree diverges the bound falls below any fixed positive
 productivity, leaving finitely many candidates. Under balance
 with fixed degree, $(1-a/m)_+$ rises strictly once positive if $a>0$.
-At $a=0$ all sizes tie.
+All sizes tie if $a=0$.
 \end{proof}
 
 \subsection{One update per job}
@@ -97,11 +97,11 @@ attaining the bound.
 
 On finite menus with $t_j,b_j>0$, even mixtures use at least
 $\min_j\{t_j+b_jd_j(m)\}$ hours per job. If every degree diverges,
-so does this minimum, forcing $p\to0$. Infinite menus need uniform
-divergence for this argument.
+so does this minimum, forcing $p\to0$. For infinite menus this
+argument requires $\inf_j\{t_j+b_jd_j(m)\}\to\infty$.
 
-Requiring $m-1$ readers fixes their identities. Allow one chosen
-reader instead in both Section~\ref{sec:q5} processes, holding setup,
+Requiring $m-1$ readers fixes their identities. Let each producer choose
+one reader per job in both Section~\ref{sec:q5} processes, holding setup,
 producer and per-reader times fixed. For $m\ge2$,
 \begin{equation}\label{q7:selective}
  p_{\mathrm{sel}}(m)=
@@ -128,7 +128,7 @@ Along any unbounded sequence, $F(m)\sim Am^\gamma$, $0<A<\infty$, implies $\gamm
 
 Fix a repeatable mix attaining capacity at every feasible positive
 integer size $n\in\mathcal M\ne\varnothing$, respecting indivisible
-types. Allocate at most $m$ inputs among whole independent teams,
+types. Allocate at most $m$ inputs among whole independent teams of this mix,
 each paying setup, with additive outputs and no scarce complementary
 inputs. Maximum output $V(m)$ satisfies
 \begin{equation}\label{q7:limit}
@@ -147,8 +147,9 @@ bounding every partition's output by $p^*\sum_\ell n_\ell$ gives
  \le\frac{V(m)}m\le p^*\le H/\tau .
 \]
 Replication leaves fewer than $n$ inputs idle. Taking the lower limit
-then the supremum proves \eqref{q7:limit}. Maximizing sizes attain
-$p^*$ at every multiple. Without maximizers every partition falls
+then the supremum proves \eqref{q7:limit}. If $n$ attains $p^*$,
+then $V(kn)=knp^*$ for every positive integer $k$.
+Without maximizers every partition falls
 short, even the empty one since then $p^*>0$.
 \end{proof}
 
@@ -158,9 +159,11 @@ equations~(3)--(4)]{fr2020}.
 
 \paragraph{Growth and cost.}
 In \eqref{q7:budgets}, $H=1$ and producer time supplies $\tau=t$.
-At fixed units and quality, Section~\ref{sec:q6}'s supercritical
-AI mix would require diverging average hours $\ge\tau F(m)/m$.
-With bounded hours, time per job cannot exceed $Hm/F(m)\to0$.
+At fixed units and quality, superlinear growth (Section~\ref{sec:q6})
+with a time floor requires average hours per member of at least
+$\tau F(m)/m\to\infty$ at capacity.
+With bounded hours and superlinear output, plans delivering $q_m\sim F(m)$
+use at most $Hm/q_m\to0$ hours per job on average.
 With one hour each and no overhead,
 $t(m)=m^{-\delta}$, $\delta>0$, permits exactly $m^{1+\delta}$ jobs.
 

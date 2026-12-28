@@ -120,7 +120,8 @@ By \eqref{q1:gap},
  1-E=1-\frac{UV(1+s_*)^2}{(U+V)M}.
 \end{equation}
 An empty task gives zero efficiency. Otherwise relabel tasks
-throughout so $R=U/V\ge1$.
+throughout so $R=U/V\ge1$. Own strength compares tasks within
+each worker. Task leadership compares workers within each task.
 
 \begin{proposition}[Sharp efficiency guarantees]\label{q1:rules}
 Hold productive hours fixed.
@@ -136,9 +137,9 @@ Otherwise the sharp bound is
  =1-\frac{(R-\sqrt q)^2}{(R+1)(R+q)} .
 \end{equation}
 Efficiency can approach zero even with fixed strict advantages.
-\item \emph{Task leaders.} Suppose two workers have equal hours
-and each is fastest on a different task, allowing ties. Give each
-the task they lead.
+\item \emph{Task leaders.} On a team of exactly two workers with equal
+productive hours, assign each task to a different fastest worker.
+We allow ties and assume such an assignment exists.
 Let $\beta$ be the coder's writing rate relative to the writer's.
 This is optimal exactly for $\beta\le1/R$. Otherwise $E=G(R,R/\beta)$.
 The sharp bound given $R$ is
@@ -193,7 +194,7 @@ For $R\le(1+\epsilon)\sqrt q$, $\epsilon\ge0$,
 \eqref{q1:bound} gives $1-E\le(1-\sqrt q/R)^2\le
 [\epsilon/(1+\epsilon)]^2$ when $R>\sqrt q$, otherwise zero.
 Changing task units without adjusting $H$ can reverse strengths.
-Resolving ties preserves $U+V$, so minimize $|U-V|$ since
+Resolving own-strength ties preserves $U+V$, so minimize $|U-V|$ since
 $4UV=(U+V)^2-(U-V)^2$. If ties can split, balance satisfies
 the cutoff. If infeasible, give all tied hours to the scarcer task.
 
@@ -220,8 +221,9 @@ By \eqref{q1:gap} the fractional loss is
  =\frac{uv\,\Delta^2}{1+(u-v)\Delta}.
 \]
 Denominators equal $(X+Y)/(X^*+Y^*)>0$ after rounding.
-Weighting endpoints $\Delta=-t,1-t$ by $1-t,t$ gives numerator
-$uv\,t(1-t)$ and denominator one. Their ratio bounds the smaller loss.
+At $\Delta=-t,1-t$, weight numerators and denominators separately
+by $1-t,t$. The resulting sums are $uv\,t(1-t)$ and one.
+Their ratio bounds the smaller loss.
 
 For $0<\eta<2$ split $(\eta,\eta)$ equally alongside specialized
 mirror workers with $0<b<a=1-\eta/2$, one hour each. Totals $(1,1)$
@@ -244,4 +246,4 @@ Then $(81,27)$ gives $H^*=81/2$. Own strengths give $(243,9)$
 and $243/14$, just $3/7$ of optimum. Equal time gives $(122,18)$
 and $1098/35$. Extra pages from coders outweigh lost code and
 half the writer's pages. Section~\ref{sec:q2} lets delegation
-and review change several workers' time budgets.
+and review draw on several workers' fixed time budgets.

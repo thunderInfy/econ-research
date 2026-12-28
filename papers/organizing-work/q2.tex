@@ -64,7 +64,7 @@ Strong duality and complementary slackness give
 \eqref{q2:values}. Conversely, concavity, feasibility,
 \eqref{q2:values} and homogeneity give
 \[
- L(z')\le p\cdot z'\le\sum_i\lambda_i T_i=p\cdot z=L(z).
+ L(z')\le p\cdot z'\le\sum_i\lambda_i T_i=p\cdot z=L(z). \qedhere
 \]
 \end{proof}
 
@@ -93,7 +93,8 @@ one worker (Proposition~\ref{q1:cutoff}).
 
 \paragraph{Strict delegation.}
 Give \(A,B\) one hour each. Retain all self-checked solo methods.
-With \(\alpha>0\) hours of instruction and review by \(A\) per unit,
+With \(A\) alone preparing instructions and reviewing for
+\(\alpha>0\) hours in total per unit,
 \(B\) needs less rework and codes at rate \(\gamma\).
 Suppose \(x_A>\gamma>x_B>0,\ y_A>y_B>0,\ \alpha\gamma<1\).
 Let \(B\) code throughout while \(A\) guides and writes. Then
@@ -120,21 +121,23 @@ exhausting both budgets on the two methods attaining equality in
 For \((x_A,y_A)=(5/2,3)\), \((x_B,y_B)=(3/4,1/2)\),
 \(\gamma=2,\ \alpha=1/6\), \(X=Y=2\).
 The inequalities \eqref{q2:strict}, \(5/2<3\) and \(3/4<1\),
-survive small rate and guidance changes. The fastest coder spends
-ten minutes briefing, ten reviewing and forty writing.
+survive small rate and guidance changes. In steady production
+the fastest coder spends forty minutes per hour writing.
 
 \subsection{Delivery time}
 
 Doubling budgets doubles steady output since quantities scale both ways.
-While \(B\) codes, \(A\) can review earlier jobs and brief for later ones.
-One indivisible job takes eighty minutes with briefing before coding
-and review afterward. Imas, Koh and Legg (2026), \S7.2,
+While \(B\) codes, \(A\) can review earlier batches and prepare later ones.
+A single two-unit batch takes 80 minutes. First \(A\) prepares instructions
+for 10 minutes, then \(B\) codes for 60 and \(A\) reviews for 10.
+Imas, Koh and Legg (2026), \S7.2,
 footnote~38, distinguish faster completion from their scale estimate.
 
 \begin{proposition}[Overlap and information]\label{q2:time}
-Copies have ample time and process tasks sequentially. Two independent
-tasks ready now take known \(t_1,t_2\ge0\) minutes on either copy.
-Splitting, then merging for \(\delta\ge0\) minutes, saves
+Two identical AI copies are available now with ample time. Each processes
+one task at a time. Two independent indivisible tasks ready now take known
+\(t_1,t_2\ge0\) minutes on either copy. Each runs on one copy.
+Running them in parallel, then merging for \(\delta\ge0\) minutes, saves
 \(\min\{t_1,t_2\}-\delta\) minutes. On chains with identical processing times across copies
 and nonnegative transfer delays, one copy is weakly fastest.
 
@@ -164,7 +167,7 @@ and padding to \(\ell^*\) bits (none if all sets are singletons).
 Speeding both copies by \(\sigma>1\) leaves savings
 \(\min\{t_1,t_2\}/\sigma-\delta\) at fixed merge time.
 Only the faster route meets deadlines at or after its finish
-but before the other's. Active billing charges
+but before the other's. At original speeds, active billing charges
 \((t_1+t_2)/60\) instance-hours plus zero to \(2\delta/60\) for merging
 (passive waiting to both working throughout). Reserving both costs
 two instance-hours per elapsed hour.
@@ -175,4 +178,5 @@ is \(\tau+\ell^*/\nu\). Finer information weakly shrinks action sets.
 Naming one of four interface versions takes two bits without context,
 none with the current file. At common setup and speed, swapping access
 between human and copy reverses their ranking without retraining.
-Count file acquisition time and expense.
+Shared training alone cannot rank transfer costs. Count file
+acquisition time and expense.

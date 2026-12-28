@@ -1,14 +1,19 @@
 \begin{abstract}
-With specialist sales unchanged and no exits, AI sales count new
-buyers exactly, even if every new buyer hires a specialist. We derive
-sharp bounds on entry through specialists even given the distribution
-of job values. The scarce input is the time each job requires from
-particular people or models. With two complementary tasks, assigning everyone
-to their stronger task can sacrifice nearly all output. At industry
-scale, suppose output grows faster than team size for some rentable
-AI mix. Under a uniform power law and a bound on how mixing changes
-the exponent, cost minimization then concentrates capacity as market
-output grows.
+When AI first enters a market with one job per buyer per date,
+unchanged specialist sales and no exits make AI sales equal the
+number of new buyers (those buying only at the second date).
+Yet every new buyer may hire a specialist. When AI strictly undercuts
+the lower specialist price, we derive sharp bounds on entry through
+specialists even given the distribution of job values.
+Within teams, assigning everyone to their stronger task can lose nearly
+all attainable output even with both complementary tasks staffed.
+Suppose output follows a uniform power law in team size, mixing
+changes the exponent at a bounded rate and some rentable AI mix has
+exponent above one. As market output grows, cost minimization drives
+the ratio of each active integrated team's capacity to market output
+to one. Fractional replication requires the whole team to fit the
+market and available inputs. Bounded hours per member and a uniform
+positive time requirement per job preclude superlinear growth.
 \end{abstract}
 
 \frontheading{Introduction}
@@ -18,12 +23,12 @@ A cheaper AI service arrives but fails the firm's quality test.
 Why can the firm now afford a review? Other clients switch to AI
 for basic checks. Specialists cut their price to fill the vacant slots.
 
-Whose time does the next job require? We take up seven questions
-about Imas, Koh and Legg (2026)~\cite{oi2026} in separate models.
-Sections~\ref{sec:q1} and~\ref{sec:q2} ask what a team sacrifices
-for another page of documentation. We start with their optimal
-assignment of divisible hours, then charge participants for delegation
-and review. We distinguish sustained output from delivery time.
+We study seven questions about Imas, Koh and Legg (2026)~\cite{oi2026}
+in separate models.
+What does another page of documentation cost in code?
+Sections~\ref{sec:q1} and~\ref{sec:q2} extend their allocation of
+divisible hours to include delegation and review, distinguishing
+sustained output from delivery time.
 
 Can complementary AI models undercut humans at fixed wages and rents?
 Section~\ref{sec:q3} applies the processing and switching cost comparison in Borodin, Linial
@@ -34,11 +39,9 @@ repeat basic checks without specialist time. Which buyer transitions
 within the bounds of Capéau, De Sadeleer and Maes (2026)~\cite{cdm2026}
 clear the market at both dates?
 
-In Section~\ref{sec:q5} growing teams choose how to inform colleagues.
-Discrete choices can produce several productivity peaks, as in
-Caliendo and Rossi-Hansberg (2012)~\cite{cr2012}.
-Section~\ref{sec:q6} takes technology as given. How does the largest
-output exponent across rentable AI mixes affect cost-minimizing team
-size? Each firm must fit the market and available inputs before
-fractional replication. Section~\ref{sec:q7} derives limits on growth
-from who must read each update and how long each job takes.
+In Section~\ref{sec:q5} choosing how to inform colleagues can produce
+several productivity peaks, as discrete choices do in Caliendo and
+Rossi-Hansberg (2012)~\cite{cr2012}. Section~\ref{sec:q6} relates
+cost-minimizing team size to the largest output exponent across rentable
+AI mixes. Section~\ref{sec:q7} derives growth limits from reading
+obligations and time per job.

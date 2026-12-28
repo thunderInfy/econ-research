@@ -8,9 +8,10 @@ Aggregate demand growth (Section~\ref{sec:q6}) need not reveal buyer histories.
 \subsection{Prices and buyer histories}
 
 Follow a fixed finite mass of buyers with one job each per date.
-Buyers know their fixed dollar value $v\ge0$ and minimum quality
-(basic or high), prices and which offers qualify. They maximize
-$v$ minus price among qualifying offers or abstain for zero.
+Each buyer knows their dollar value $v\ge0$ and minimum quality
+(basic or high), both fixed across dates. Knowing prices and which
+offers qualify, buyers maximize $v$ minus price among qualifying
+offers or abstain for zero.
 Extra quality adds nothing and switching is free.
 
 Initially only specialists sell. Each date all $H>0$ specialist slots
@@ -32,7 +33,8 @@ identify $r(h)$ since higher quotes may also attract nobody.
 
 Let $B(p),T(p)$ count basic and high requirements among buyers
 with $v\ge p$, respectively. Put $D=B+T$. Assume $T(0)>H$ and
-atomless values. Abstention ties are negligible and demands continuous.
+atomless values. We ignore null sets, including abstention ties.
+Demands are continuous.
 Since demands vanish at infinity, $D(p_0)=T(p_1)=H$ has solutions.
 Assume strict crossings (each demand exceeds $H$ below its price
 and falls short above) and $B(p_1)>0$. Thus $p_0$, the initial
@@ -41,7 +43,8 @@ price, and $p_1$ are unique with $0<p_1<p_0$.
 \begin{proposition}[Prices and entry]\label{q4:prices}
 Nobody exits. AI sales count entrants (those buying only at date two).
 Indirect entrants hire specialists. Their mass equals that of former
-clients switching to AI. Set $s=B(p_0)$ and $d=T(r)-T(p_0)$.
+clients switching to AI. Write $A=A(r)$ for AI sales,
+$s=B(p_0)$ and $d=T(r)-T(p_0)$.
 \begin{center}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -77,9 +80,9 @@ High  & $p_1\leq v<p_0$   & None       & Specialist & $s$\\
 \bottomrule
 \end{tabular}
 \end{center}
-At ties, $d$ entrants require specialists. Switching $z\le s$ former
-basic clients leaves $z-d$ slots for basic entrants, feasible exactly when
-$0\le z-d\le B(r)-s=A-d$, forcing $z=s$ at $p_1$ and $z=0$ at $p_0$.
+At ties, $d$ entrants require specialists. With $z\le s$ switchers,
+basic entrants can fill $z-d$ slots exactly when $0\le z-d\le B(r)-s=A-d$.
+Thus $z=s$ at $p_1$ and $z=0$ at $p_0$.
 \end{proof}
 
 If $B(p_1)=0$, uniqueness gives $p_0=p_1$. The formulas hold,
@@ -102,8 +105,8 @@ halve from $1$ to $1/2$ or remain $1$.
 Farronato and Fradkin (2022)~\cite[pp.~1810--1813, Table~6B and Appendix Table~E19]{ff2022}
 report equal hotel sales to stated precision on high-occupancy
 nights with and without a new supplier, allowing repricing.
-For any allocations starting without AI, entry $E$ minus exits $X$
-equals the change in purchases. With $S_i$ occupied specialist slots,
+Starting without AI, let $E$ count entrants, $X$ exits and $S_i$
+occupied specialist slots. Counting purchases gives
 \[
  E-X=S_1+A-S_0,\qquad E=A\quad\Longleftrightarrow\quad S_0-S_1=X.
 \]
@@ -121,12 +124,11 @@ Surplus also depends on resource costs. Employment requires a staffing model.
 \subsection{What prices and sales reveal}
 
 Observe $0<r<p_1<p_0$, unchanged specialist sales $H$ and AI sales
-$A$, without linked purchases or requirements. A specialist price
-cut alone permits an interior tie with $d=z=0$. $r<p_1$
-forces $z=s$. Switchers count toward both sales totals, giving
-the transition bound $s\le\min\{H,A\}$ of Capéau, De Sadeleer and
+$A$, without linked purchases or requirements. A specialist price cut
+alone permits an interior tie with $d=z=0$. Here $r<p_1$ forces $z=s$.
+Switchers count in both sales totals, giving the transition bound
+$s\le\min\{H,A\}$ of Capéau, De Sadeleer and
 Maes (2026)~\cite[v4, Proposition~3, equation~(49), p.~29]{cdm2026}.
-Which histories clear?
 
 \begin{proposition}[Sharp bounds]\label{q4:bounds}
 Any $H,A>0$ are feasible. Indirect and direct entry are exactly
@@ -186,13 +188,14 @@ after AI arrives. Allowing multiple prices, take $0<x<A$ in the
 first construction. Strict crossings exclude zero.
 
 Positive density almost everywhere in all three bands for each
-type forces positive cells, hence $0<s<U$. Given $\mu$, require
-that density condition in aggregate and $0<M<A<M+L$.
+type forces positive cells, hence $0<s<U$. Given $\mu$, retain top
+mass $H$ and require that density in aggregate and $0<M<A<M+L$.
 The same constructions work, with neither endpoint attained.
 Aggregate positivity alone permits empty cells.
 
 Ask original clients, “Would basic service have sufficed?”
-Basic service reveals that it sufficed. High quality leaves that open.
+Buying basic service reveals a basic requirement. Buying high quality
+is consistent with either requirement.
 For $r<p_1$ the share answering yes, $s/H$, identifies both channels.
 At interior ties it identifies only potential switchers
 (Proposition~\ref{q4:prices}).
@@ -203,4 +206,4 @@ Markets with $s=1$ and $s=4$ match prices, sales, value distributions and
 share $13/21$ requiring high quality. Both gain eight jobs, with
 seven versus four entrants buying AI.
 
-How does capacity vary with team size?
+How does team size affect capacity?

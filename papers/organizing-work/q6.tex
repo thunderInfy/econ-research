@@ -1,13 +1,13 @@
 \section{Does a critical exponent still govern industry scale?}\label{sec:q6}
 
-Should suppliers expand teams or replicate them as output $Q$ grows?
 Imas, Koh and Legg (2026), \S\S4.3 and 5.2, Proposition~3, study
-equilibrium under expanding demand with one rentable type. If the output
-exponent is below one, the largest capacity share vanishes. Above
-one their concentration index approaches one. With several types we bound
-each active firm's capacity share at minimum cost, allowing multiple
-productivity peaks (Section~\ref{sec:q5}). Demand growth need not raise
-output (Section~\ref{q6:demand}).
+equilibrium under expanding demand with one rentable type. If the
+output exponent is below one, the largest capacity share vanishes.
+Above one their concentration index approaches one.
+With several types and possibly
+multiple productivity peaks (Section~\ref{sec:q5}), we bound each active
+firm's capacity share at minimum cost for given output $Q$.
+Demand growth need not raise $Q$ (Section~\ref{q6:demand}).
 
 \subsection{Which teams fit?}
 
@@ -19,7 +19,7 @@ reservation wages $b_i>0$. AI types $j=1,\ldots,J$, $1\le J<\infty$,
 rent without limit at $r_j>0$, generalizing the single rent and common
 reservation wage in Imas, Koh and Legg (2026), \S\S3.1--3.3.
 
-The simplex $X$ of human and AI shares $x=(h,a)$ distinguishes labels
+The simplex $X$ of human and AI shares $x=(h,a)$ distinguishes types
 even at identical capabilities. Technology may ignore labels.
 Monetary cost per input is $d(x)=b\cdot h+r\cdot a\ge d_0=\min_X d>0$.
 Write $\rho(z)=d(z)$ on AI-only mixes $Z=\{x\in X:h=0\}$.
@@ -54,7 +54,7 @@ $C(0)=0$, minimum resource cost under aggregate staffing is
 Use Assumption~1(i),(v) including footnote~13 of
 Imas, Koh and Legg (2026), \S3.1, on $X$, dropping differentiability, capability
 monotonicity at fixed mass and quasiconcavity of productivity in size (ii)--(iv).
-For continuous $A>0$, $\gamma\ge0$ and finite $K_\gamma$, assume
+Let $A>0$ and $\gamma\ge0$ both be continuous. For finite $K_\gamma$, assume
 \[
  F(m,x)=A(x)m^{\gamma(x)}(1+e(m,x)),\qquad
  \sup_{x\in X}|e(m,x)|\to0\quad(m\to\infty),
@@ -72,9 +72,9 @@ Under their Assumption~2 competence affects levels while the scale
 factor depends only on size and mean coordination. By (ii) and
 Appendix~A.2.1, coordination's marginal effect on log output rises
 with size. Integrating at fixed competence gives a growing log output
-advantage for higher coordination. A lower exponent would send it to $-\infty$. A pure type with highest
-coordination therefore attains $g$, though rents and levels can favor
-mixtures among ties.
+advantage for higher coordination. A lower exponent would send it to $-\infty$.
+Thus a pure AI type with highest coordination among AI types attains
+$g$. Rents and levels can favor mixtures among ties.
 
 If skills affect scale, take AI skills $(1,2),(2,1)$ and human skills
 in $[1,2]^2$. For overall means $\bar y_1,\bar y_2$ set
@@ -104,13 +104,13 @@ bounds feasible cost below by $pQ-(w-b)\cdot\mu$, attained under
 support. Since the menu changes with $Q$, $p$ need equal neither
 $C'(Q)$ nor buyers' willingness to pay.
 
-For every minimizer and any available AI-only unit cost $u$,
+For any minimizer and available AI-only unit cost $u$,
 \begin{equation}\label{q6:ceiling}
  D_f/q_f\le u\qquad\sigma\text{-almost everywhere}.
 \end{equation}
 Replacing any positive weight of violations with equal output from
 that AI recipe saves money and weakly reduces human use.
-Under support $D_f/q_f\le p\le u$.
+Under support $D_f/q_f\le p\le u$ on active recipes.
 
 \paragraph{Attainment.}
 Atomistic AI offers $\bar c=\min_Z\rho/L>0$ by compactness.
@@ -204,7 +204,7 @@ Then $C(Q)=(c+o(1))Q^\alpha$, $I_Q\to1$ and
 $\sigma(\mathcal F^+)\to1$. For every $\varepsilon>0$, eventually
 $\sigma$-almost every activity is a complete firm with
 $s_f>1-\varepsilon$ and normalized AI mix within $\ell^1$ distance
-$\varepsilon$ of $M$.
+$\varepsilon$~of~$M$.
 \end{enumerate}
 \end{proposition}
 
@@ -247,8 +247,8 @@ If $\gamma(z_0)<g$, a persistent exponent gap sends \eqref{q6:ratio}
 to infinity. Otherwise \eqref{q6:rate} bounds the exponential below
 by $1-o(1)$, giving lower limit at least
 $\rho(z_0)A(z_0)^{-\alpha}\ge c$, strictly above $c$ outside $M$.
-Thus no sequence stays below $c-\varepsilon$ for fixed
-$\varepsilon>0$. On the closed set $\operatorname{dist}_1(z,M)\ge\delta>0$
+For fixed $\varepsilon>0$ no sequence stays below $c-\varepsilon$.
+On the closed set $\operatorname{dist}_1(z,M)\ge\delta>0$
 even a sequence approaching $c$ is impossible, giving a uniform
 margin $\kappa_\delta>0$.
 Large capacity also forces large size.
@@ -270,9 +270,10 @@ bound. Since $\int_{\mathcal F^+}s_f\,d\sigma=1$, total weight
 tends to one, as does $I_Q$ by output averaging.
 \end{proof}
 
-Imas, Koh and Legg (2026), Appendix~A.2.3, Lemmas~2 and~3,
-bound aggregate concentration loss above one with single-type
-coefficient $\rho(z)A(z)^{-1/g}$. Fractional replacement gives
+In Imas, Koh and Legg (2026), Appendix~A.2.3, Lemma~2 bounds firm
+size for $g<1$. For $g>1$, Lemma~3 bounds aggregate concentration
+loss with single-type coefficient $\rho(z)A(z)^{-1/g}$.
+Fractional replacement gives
 \eqref{q6:squeeze} even at vanishing weights, without a rate for
 the absolute capacity gap. Indivisibility could prevent replacement.
 Without market fit, weight $Q/F(m,z_*)$ drives cost to zero at
@@ -356,8 +357,9 @@ Even a vanishing exponent gain multiplies $\log m$ in log output.
 One human can roughly quadruple output yet lose almost the entire
 gain after a five percent expansion.
 
-Take one human and one AI type, both at unit cost.
-Mean coordination $t$ equals human share (AI zero, human one).
+Take one human type of supply one and one AI type, both at unit cost.
+Rescale coordination levels 1 (AI) and 2 (human) to 0 and 1.
+Write $v$ for rescaled coordination and $t$ for its mean, the human share.
 Set
 \[
  n_1=4,\qquad n_{k+1}=n_k^{k+1},\qquad
@@ -375,7 +377,7 @@ $[1/2,1]$, constant outside. Define
 Productivity rises strictly from one and output is nondecreasing
 in coordination. At positive mass the cutoff suppresses the gain
 locally near pure AI, giving continuous differentiability.
-Adding coordination type $v$ has continuous first variation
+Adding type $v$ has continuous first variation
 $F_m+F_t(v-t)/m$. Thus parts (i)--(iv) of Assumption~1 in
 Imas, Koh and Legg (2026), \S3.1, hold.
 

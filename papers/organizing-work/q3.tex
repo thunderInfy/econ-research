@@ -1,6 +1,6 @@
 \section{When does switching AI models pay?}\label{sec:q3}
 
-Switching models can save money even when documentation must await code.
+Even when documentation must await code, switching models can cut costs.
 Imas, Koh and Legg (2026) allow specialized models (\S2.2) but rent
 unlimited copies of one type (\S3.1). Complementary human teams retain
 work (\S2.3, Figure~4, column~1). Proposition~4(ii) in \S5.3 gives
@@ -31,9 +31,10 @@ multiplicative success probabilities.
 
 The cheapest constant path costs \(C_0=\min_{P\in\mathcal P:\,k(P)=0}C(P)\).
 Gross savings are \(S(P)=C_0-C(P)\).
-Among a fixed finite set of qualifying human plans, \(C_H\) is the
-lowest cost including all billed hours at fixed wages and other expenses.
-Count transfers once. Without qualifying plans, \(C_H\) is undefined.
+The AI threshold needs no human plan. If any human plans qualify
+in a fixed finite menu, \(C_H\) is their minimum cost including
+billed hours at fixed wages and other expenses.
+Count transfers once.
 
 \begin{proposition}[Switching fees and human advantage]\label{q3:fee}
 Let
@@ -46,7 +47,7 @@ Switching beats \(C_0\) exactly for \(h<h^*\).
 At \(h=h^*\ge0\) precisely the switching paths attaining the maximum
 tie the cheapest constant paths, which alone win above \(h^*\).
 Every optimum switches at most as often as any lower-fee optimum.
-The signed human advantage in dollars
+When a human plan qualifies, the signed human advantage in dollars
 \begin{equation}\label{q3:lead}
  \Delta(h)=C_{\mathrm{AI}}(h)-C_H=(C_0-C_H)-G(h),\qquad
  G(h)=\max_{P\in\mathcal P}\{S(P)-h k(P)\}
