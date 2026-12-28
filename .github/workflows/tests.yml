@@ -1,9 +1,24 @@
 name: tests
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v6
+      - name: Install Tectonic 0.17.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz
+          curl -fsSL --retry 3 -o "$archive" \
+            "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/$archive"
+          echo "1a715688baf591e650c8aeb160ae934e181685eecbb38b317de30b269ac5d606  $archive" | sha256sum --check
+          mkdir tectonic-bin
+          tar -xzf "$archive" -C tectonic-bin
+          tectonic-bin/tectonic --version
+          echo "$RUNNER_TEMP/tectonic-bin" >> "$GITHUB_PATH"
       - run: python3 -I tools/check.py
