@@ -94,6 +94,25 @@ def check_analysis():
         check_tables(results, comparison)
 
 
+def check_bundled_figures():
+    paper = PAPERS / "ai-teams"
+    if not paper.exists():
+        return
+
+    # The website builds from an archive of the paper directory alone.
+    for name, folder in (
+        ("productivity.pdf", COMPOSITION),
+        ("ownership.pdf", INHERITANCE),
+        ("premium.pdf", REVIEW),
+    ):
+        bundled = paper / "figures" / name
+        source = folder / name
+        if not bundled.is_file():
+            raise RuntimeError(f"missing bundled figure {bundled}")
+        if bundled.read_bytes() != source.read_bytes():
+            raise RuntimeError(f"{bundled} differs from {source}")
+
+
 def build(paper):
     if not (paper / "main.tex").is_file():
         raise RuntimeError("missing main.tex")
@@ -166,6 +185,7 @@ def main():
 
     try:
         check_analysis()
+        check_bundled_figures()
     except (OSError, RuntimeError, ValueError, csv.Error, subprocess.CalledProcessError) as error:
         print(f"analysis: {error}", file=sys.stderr)
         return False
