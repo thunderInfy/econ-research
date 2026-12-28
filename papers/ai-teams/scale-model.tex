@@ -1,83 +1,73 @@
 \section{Capabilities and the scale of one team}\label{sec:model}
 
-The market needs \(Q>0\) jobs of fixed quality in one period.
-A site is one operating team handling a divisible flow \(q\) of jobs.
-Start with one site and its own library. Every invoice requires both
-tasks, reading the layout and matching the order. A layout routine
-works on every invoice of that format. On each task the fraction of cases harder
-than \(X\geq 0\) is \(e^{-X}\) at every site. Sites cannot sort jobs by
-difficulty. We minimize paid hours. Teams can hire divisible masses of
-each available AI type at the same hourly rent, with no supply limit. Each unit of mass supplies one hour.
-Development and operations can overlap within the period.
+We minimize paid hours for \(Q>0\) jobs of fixed quality in one period.
+Start with one site, an operating team handling a divisible flow \(q\)
+of jobs with its own software library. Each invoice requires reading
+the layout and matching the order. One routine can read every invoice
+of a given format. Sites cannot sort jobs by difficulty. On each task
+at every site, a fraction \(e^{-X}\) of cases exceed difficulty \(X\ge0\).
+
+Teams can hire unlimited amounts of each available AI type at a common
+hourly rent. Each unit of divisible staff supplies one hour. Development
+and operations can overlap.
 
 \paragraph{Building the library.}
 Type \(j\) needs \((e^{X/a_{jd}}-1)/2\) hours to cover task \(d\) through
 difficulty \(X\), where \(a_{jd}>0\) measures capability. All types cover
-the same nested prefixes, from easiest to hardest.
-Developers can split the layers, each working at most an hour. A layer costs
-\(e^{X/a_{jd}}\,dX/(2a_{jd})\) hours, so the most capable available type
-is cheapest throughout.
+cases in the same order, easiest first. Developers can divide the
+work on this prefix into layers. Assume each task has a most capable
+available type. Its capability is \(a_d=\max_j a_{jd}\) and it is
+cheapest at every layer.
 
-Let \(a_d=\max_j a_{jd}\) over available types. In \(z_d\) hours the best reaches
-\(X=a_d\log(1+2z_d)\), leaving \(e^{-X}=(1+2z_d)^{-a_d}\) uncovered.
-At \(z=z_1+z_2\) hours the lowest mean miss rate is
-\[
- H(z)=\min_{z_1,z_2\geq 0,\ z_1+z_2=z}
-       \frac{(1+2z_1)^{-a_1}+(1+2z_2)^{-a_2}}{2}.
-\]
-For large \(z\), \(H(z)\sim c z^{-a}\), where \(a=\min\{a_1,a_2\}\).
-With unequal capabilities the weaker task eventually absorbs almost
-all development hours and still accounts for most exceptions.
+In \(z_d\) hours this type leaves a fraction \((1+2z_d)^{-a_d}\) of cases
+uncovered. Let \(H(z)\) be the lowest mean miss rate across tasks
+achievable by dividing \(z=z_1+z_2\) hours between them. For large \(z\),
+\(H(z)\sim c z^{-a}\), where \(a=\min\{a_1,a_2\}\). When capabilities
+differ, the weaker task eventually takes almost all development hours
+and still accounts for most misses.
 
-Take two types with capabilities \((2,1/2)\) and \((1/2,2)\).
-A pure team has access to just one type. A mixed team can hire both
-and splits development equally between the two specialists. Thus
-\[
- H_P(z)\sim 1/\sqrt{8z},\qquad H_M(z)=(1+z)^{-2}.
-\]
-At large cutoffs \(X\), the weak developer needs about \(e^{3X/2}\)
-times as many hours as the specialist.
+Consider types \((2,1/2)\) and \((1/2,2)\). A pure team has just one
+type and \(H_P(z)\sim1/\sqrt{8z}\). On its weak task it needs about
+\(e^{3X/2}\) times the specialist's hours at large cutoffs \(X\).
+A mixed team can hire both and achieves \(H_M(z)=(1+z)^{-2}\) by
+dividing development equally between specialists.
 
 For the alternatives in Section~\ref{sec:review}, let \(S_d(X)\) be the
-continuous survival function, the fraction of cases harder than \(X\).
-Let \(C_d(X)\) be the minimum paid hours of divisible work to build
-the prefix through \(X\). Assume \(C_d\) is continuous, strictly increasing
-and unbounded with \(C_d(0)=0\). Under the same budget \(H(z)\) minimizes
-the mean of \(h_1(z_1)\) and \(h_2(z_2)\), where \(h_d(u)=S_d(C_d^{-1}(u))\).
+fraction of cases harder than \(X\) and \(C_d(X)\) the minimum hours
+of divisible work to cover cases through \(X\). Both are continuous,
+and \(C_d\) increases strictly from zero to infinity. We minimize
+the same mean using task miss rates \(h_d(u)=S_d(C_d^{-1}(u))\).
 Pareto survival \((1+X)^{-p}\) and cost \((1+X)^q-1\), \(p,q>0\), give
-\(h_d(u)=(1+u)^{-p/q}\). At \(p/q=a_d\) this matches the original power
-exponent with a different normalization. The smaller task exponent
-governs \(H\) (Appendix~\ref{app:model}).
+\(h_d(u)=(1+u)^{-p/q}\). At \(p/q=a_d\) only the normalization changes.
+Again the smaller exponent governs \(H\) (Appendix~\ref{app:model}).
 
 \paragraph{Operating the site.}
-The types are interchangeable in operations. Deployment takes one staff
-hour per site even with an empty library. Delivery takes
-\(\tau\geq 0\) hours per job. Each missed task generates a separate
-exception. Operators split half an hour of processing per exception. Every
-unit of operating staff spends half an hour reviewing it, including
-delivery staff. Developers are exempt even when idle. Reviews stay local here
-and in Section~\ref{sec:sharing}.
+Types are interchangeable in operations. Setup takes one hour even with an
+empty library. Delivery takes \(\tau\ge0\) hours per job. Each missed
+task creates an exception. Processing it takes half an hour in total.
+Review takes half an hour per operator, including delivery staff.
+Developers are exempt even when idle. Review stays local through
+Section~\ref{sec:sharing}.
 
-At mean miss rate \(h\) there are \(2qh\) exceptions. With staff mass
-\(n\), each unit spends \(qh\) hours reviewing and can take an equal
-share \((1+\tau q+qh)/n\) of the other work. Hence minimum staffing solves
+At mean miss rate \(h\), each operator spends \(qh\) hours reviewing
+the \(2qh\) exceptions. Dividing the other work evenly among \(n\)
+units of staff gives minimum staffing
 \begin{equation}\label{mod:staff}
  n=1+\tau q+(1+n)qh
    =1+\frac{q(\tau+2h)}{1-qh},\qquad qh<1.
 \end{equation}
-At \(qh\geq 1\), even a new hire loses the entire hour to review.
+At \(qh\ge1\) even a new hire has no time left after review.
 At \(\tau=0\) covered jobs take no further labor. Outsourcing delivery
-to workers exempt from review would add just \(\tau Q\) hours to this benchmark.
+to exempt workers would add just \(\tau Q\) hours to this benchmark.
 
 \paragraph{Integrated capacity.}
-An integrated team minimizes \(z+n\) for one site at given \(q\) with \(h=H(z)\).
-Let \(q_{\max}(m)\) be the largest output affordable on a budget of
-\(m\) paid hours. Its capacity exponent is
+An integrated firm runs one site. At output \(q\) it minimizes \(z+n\)
+with \(h=H(z)\). Write \(q_{\max}(m)\) for its maximum output on \(m\)
+paid hours. Its capacity exponent is
 \(\gamma=\lim_{m\to\infty}\log q_{\max}(m)/\log m\).
 In \emph{Organizing Intelligence}~\cite{ikl}, AI is supercooperative
-when the output exponent of a firm composed solely of that AI exceeds
-one. We apply the same threshold to integrated capacity. Above it,
-jobs per hour grow without bound.
+if a firm using only that AI has output exponent above one. We apply
+this threshold to \(\gamma\). Above it, jobs per hour grow without bound.
 
 \begin{proposition}\label{mod:scale}
 For a positive, continuous, decreasing miss rate \(H(z)\sim c z^{-a}\)
@@ -87,45 +77,44 @@ fixed positive delivery cost. In the example, mixing raises \(\gamma\)
 from \(1/2\) to \(2\) at \(\tau=0\) and from \(1/2\) to \(1\) at \(\tau>0\).
 \end{proposition}
 
-Doubling output halves the ceiling \(1/q\) on the miss rate. Even rare
-cases must eventually enter the library. Keeping review at a fixed
-fraction of each hour takes development of order \(q^{1/a}\).
-This bill grows more slowly than output exactly when \(a>1\).
-With \(\tau>0\), delivery alone requires at least \(\tau q\) staff,
-so preventing one exception saves at least \(\tau q/2\) hours of review.
-The mixed team develops more routines. Hours above the delivery floor
-grow as \(q^{2/3}\), compared with \(q^{1/2}\) at \(\tau=0\)
-(Appendix~\ref{app:model}).
+Doubling output halves the ceiling \(1/q\) on the miss rate. Holding
+review time per operator fixed takes development of order \(q^{1/a}\),
+sublinear in output exactly when \(a>1\).
 
-More generally, with zero delivery time and no imitation, mixing alone
-crosses the supercooperation threshold exactly when
-\[
- \max_j\min_d a_{jd}\ \leq\ 1\ <\ \min_d\max_j a_{jd}.
-\]
-Each type has a weak task at or below one, yet every task has some
-type above one. Any positive \(\tau\) caps jobs per hour at \(1/\tau\).
+Compare integrated firms at zero delivery time, with all operators
+reviewing and no imitation. Mixing alone crosses the supercooperation
+threshold exactly when both conditions hold. Each type has at least
+one task with capability at most one, so no single-type firm exceeds
+the threshold. Each task has some type with capability strictly above
+one, so a firm free to mix exceeds it. The test needs no single type
+whose weaker capability is highest among all types.
+
+Delivery requires at least \(\tau q\) staff when \(\tau>0\), capping
+jobs per hour at \(1/\tau\). Avoiding one exception saves at least
+\(\tau q/2\) review hours. At large \(q\) the mixed team spends more
+hours on development than at \(\tau=0\). Its hours above delivery grow
+as \(q^{2/3}\) instead of \(q^{1/2}\) (Appendix~\ref{app:model}).
 
 \paragraph{Who must review?}
-At one integrated site without imitation, require \(n^\alpha\) units of
-staff to review each exception, \(0\le\alpha\le1\). Rotate reviews evenly
-over the divisible flow and allow self-review. At fixed quality and time
-per review the team prefers the fewest reviewers allowed. At \(\tau=0\)
+Suppose \(n^\alpha\) units of staff must review each exception,
+\(0\le\alpha\le1\). Rotate reviews evenly and allow self-review.
+At fixed quality and time per review the team prefers the fewest
+reviewers allowed. At one site without imitation or delivery time,
 our pure and mixed exponents are \(3/2-\alpha\) and \(3-\alpha\)
-(Appendix~\ref{app:model}). Mixing crosses the threshold exactly when
-\(\alpha\ge1/2\), with pure exponent one at equality.
-With one rotating reviewer (\(\alpha=0\)) even the pure
-exponent exceeds one. All other results use \(\alpha=1\) within each
-site, while \(\beta\) in Section~\ref{sec:review} governs how many sites
-review a flagged case.
+(Appendix~\ref{app:model}). Mixing alone crosses the threshold exactly
+when \(\alpha\ge1/2\), with pure exponent one at equality. With one
+rotating reviewer (\(\alpha=0\)) both exceed one. All other results
+use \(\alpha=1\) within sites. In Section~\ref{sec:review}, \(\beta\)
+governs how many sites review a flag.
 
 \paragraph{Fixed payroll shares.}
-Equal shares attain the mixed minimum. Any other fixed positive
-shares raise cost by at most a constant factor (Appendix~\ref{app:model}).
-The exponent thus jumps when one type disappears. Assumption~1(v)
-of \cite{ikl} requires a uniform power law across mixes at large sizes
+Equal shares attain the mixed minimum. Other fixed positive shares
+raise costs by at most a constant factor (Appendix~\ref{app:model}).
+The exponent jumps when one type disappears. Assumption~1(v) of
+\cite{ikl} requires a uniform power law across mixes at large sizes
 and bounds the exponent change by a constant times the added type's
-share. Setup also precludes the positive productivity at infinitesimal
-size in part~(i).
+share. Setup precludes the positive productivity at infinitesimal
+size required by part~(i).
 
 \paragraph{Imitation.}
 Let a pure team imitate the specialist on its weak task at \(K\ge1\)
@@ -134,18 +123,18 @@ At high enough cutoffs imitation beats the native method for any
 finite \(K\). Both teams then have \(a=2\), erasing the exponent gain
 from mixing.
 
-In Figure~\ref{mod:fig}B the pure team uses its own method at 30 jobs.
-The dot marks the switch to imitation at 199.42 hours (30.71 jobs).
-The methods tie there. Just before
-the switch, jobs per hour fall on the solid curve and rise on the
-dashed curve despite matching long-run output powers. The solid curve
-then turns up. The kink in pure capacity and the dip in jobs per hour
-violate differentiability and average-product quasiconcavity
-\cite[Assumption~1(ii) and (iv)]{ikl}.
+In Figure~\ref{mod:fig}B (\(K=100,\ \tau=.05\)) the pure team uses
+its own method at 30 jobs. At the dot (199.42 hours, 30.71 jobs) the
+methods tie and the team switches to imitation. Despite equal long-run
+exponents, jobs per hour fall on the solid curve and rise on the
+dashed curve just before the switch. The solid curve then turns up.
+The kink in capacity and dip in jobs per hour violate differentiability
+and average-product quasiconcavity \cite[Assumption~1(ii) and (iv)]{ikl}.
 
-At 1,000 jobs the pure team with imitation uses 11.83 times the mixed
-team's hours. We compute this ratio from costs at equal output.
-The curves have separate indices, so vertical gaps cannot give this ratio.
+At these parameters the pure team with imitation needs 11.83 times
+the mixed team's hours for 1,000 jobs. This ratio compares costs at
+equal output. Vertical gaps compare jobs per hour at equal hours,
+with each curve indexed to its own starting value.
 
 \begin{figure}[!htbp]
 \centering

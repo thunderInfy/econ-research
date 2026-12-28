@@ -1,39 +1,42 @@
 \section{When exceptions cross sites}\label{sec:review}
 
-A firm supplies $B$ of the market's $Q$ jobs at $N\ge1$ sites with
-one setup hour each.
-Every operator reviews every local exception. Each site must flag
-a fraction $0<\epsilon<1$ of exceptions for review by $N^\beta$
-distinct teams on average, including the home team, $0\le\beta\le1$.
-Each review takes half an hour from every operator on the receiving
-team. The home team reads each report once. Developers are exempt.
+Splitting a firm can mean building the same routines twice. It can
+also reduce the number of teams that review each flagged exception.
+With fewer reports to read, operators can handle more misses, so each
+firm can build a simpler library.
 
-Each source must rotate recipients uniformly among the other sites.
-Mix adjacent integer counts as needed over the divisible flow.
-For $N>1$ each other site thus sees a fraction
-$w_N=\epsilon(N^\beta-1)/(N-1)$ of the source's exceptions.
+A firm supplies $B$ of the market's $Q$ jobs at $N\ge1$ sites.
+Every operator reviews every local exception. Each site flags a
+fraction $0<\epsilon<1$ of its exceptions for review by $N^\beta$
+distinct teams on average, including the home team, where
+$0\le\beta\le1$. Each operator on a receiving team spends half an
+hour per report, counting the home review only once. Developers are exempt.
+
+Each source rotates recipients uniformly among the other sites,
+mixing adjacent integer counts as needed over the divisible flow.
 At $\beta=0$ reviews stay local. At $\beta=1$ every flag reaches
-every team in the firm. The exponent $\beta$ is independent of the
-within-site rule in Section~\ref{sec:model}.
+every team in the firm.
 
-Only sites of the same owner can share software. All use the library
-with the lowest mean miss rate $H(z)$ attainable in $z$ paid development
-hours. Equal loads minimize staffing for given $B,z,N$. Each operator
-then has $D$ hours left after review, where
+Under internal sharing, the firm spends $z$ development hours once
+and uses the best library at every site. For given $B,z,N$, equal
+loads minimize staffing. Each operator then has $D$ hours left for
+setup, delivery and processing. The firm's minimum bill is $F(B)$, where
 \[
  r_N=\frac{1-\epsilon}{N}+\epsilon N^{\beta-1},
- \qquad D=1-r_N B H(z)>0.
+ \qquad D=1-r_NBH(z),
+ \qquad
+ F(B)=\min_{z,N}\left\{z+\frac{N+\tau B+BH(z)}{D}\right\}.
 \]
-The firm minimizes $z+(N+\tau B+BH(z))/D$ over $z\ge0$ and positive
-integer $N$. Call this minimum $F(B)$. We minimize the sum of firms'
-hours over all finite partitions of $Q$ into positive loads.
+The firm chooses $z\ge0$ and a positive integer $N$ with $D>0$.
+We minimize total hours over all finite partitions of $Q$ into positive loads.
 
+\paragraph{Can one firm keep growing?}
 Separate firms can repeat a small operation at bounded hours per job.
-To compete, a growing firm must keep both $z$ and $N$ at most
-proportional to $B$. For $H(z)\sim c z^{-a}$, double jobs, development
-and sites together. The miss rate falls by a factor approaching $2^a$.
-Flags reach $2^\beta$ times as many teams on average. Review time per
-operator on flags changes by a factor approaching $2^{\beta-a}$.
+To compete, a growing firm can increase sites and development at most
+in proportion to output. Suppose $H(z)\sim c z^{-a}$ and double all
+three together. The miss rate falls by a factor approaching $2^a$,
+while each flag reaches $2^\beta$ times as many teams. Review time
+per operator on flags thus changes by a factor approaching $2^{\beta-a}$.
 
 \begin{proposition}\label{rev:ownership}
 Under internal sharing and uniform rotation, fix $0<\epsilon<1$,
@@ -47,181 +50,219 @@ For $H(z)\sim c z^{-a}$ with $a,c>0$, the largest owner's share tends
 to zero for $a<\beta$ and to one for $a>\beta$. In both cases the
 largest site's share tends to zero.
 
-Under the same power law at $a=\beta$, unit cost $F(B)/B$ tends to a limit above $\tau$.
-If a finite firm beats that limit, jobs and sites per firm stay bounded.
-If every finite firm costs strictly more per job, even the smallest
-firm's output diverges. A finite minimum equal to the limit leaves
-this test inconclusive.
+At $a=\beta$ under the same power law, unit cost $F(B)/B$ tends to
+a limit above $\tau$. If a finite firm beats that limit, jobs and sites
+per firm stay bounded. If every finite firm costs strictly more per
+job, even the smallest firm's output diverges. A finite minimum equal
+to the limit leaves this test inconclusive.
 \end{proposition}
 
-For $a>\beta$, it is feasible to make review per operator and overhead
-per job vanish together. At zero delivery cost, review per operator
-need not vanish at the optimum. For $a<\beta$, even proportional growth
-in sites and development eventually requires more than an hour of
-review per operator. Logarithmic
-factors can give opposite limits for $z^\beta H(z)$ at the same
-exponent (Appendix~\ref{app:model}).
+For $a<\beta$, even proportional growth in sites and development
+eventually requires more than an hour of review per operator.
+For $a>\beta$, the firm can make both review per operator and overhead
+per job vanish, though at $\tau=0$ an optimum need not drive review
+per operator to zero. Logarithmic factors can give opposite limits
+for $z^\beta H(z)$ at the same exponent (Appendix~\ref{app:model}).
 
-Firm growth alone leaves the number of owners open. Under the power law with
-$a>\beta$, one owner strictly minimizes hours at large $Q$ if
-$\beta<1$ or $\tau>0$. At $(\beta,\tau)=(1,0)$ it suffices that
-$-zH'(z)/H(z)>1$ eventually.
+Under the power law with $a>\beta$, one owner strictly minimizes hours
+at large $Q$ if $\beta<1$ or $\tau>0$. At $(\beta,\tau)=(1,0)$ it
+suffices that $-zH'(z)/H(z)>1$ eventually. Overhead grows as a constant
+times $Q^p$, with $p=1/(1+a-\beta)$ at $\tau=0$ and $p=2/(2+a-\beta)$
+at fixed $\tau>0$. Two equal firms raise overhead by a fraction
+approaching $2^{1-p}-1$. As a share of total hours the increase is
+the same at $\tau=0$ and vanishes at $\tau>0$ because delivery alone
+costs $\tau Q$.
 
 \paragraph{Who owns the invoice teams?}
 Without imitation, $H_P(z)\sim1/\sqrt{8z}$. Pure firms have bounded
 output exactly when $\beta>1/2$. For $\beta\le1/2$ one owner strictly
 minimizes hours at large $Q$. Mixed teams require one owner at every
 output, and pure teams with any fixed finite imitation multiplier $K$
-require one eventually, for every $\beta$. In all three examples the
+require one eventually, for every $\beta$. In all three cases the
 largest site's share vanishes.
 
-Free isolation restores local review. With compulsory reports, routing matters.
-At $\beta=1/3$, $N\ge8$, sending every outside flag to a designated
-team would require at least $\epsilon BH(z)$ hours per operator there,
-ruling out large efficient pure firms without imitation (Appendix~\ref{app:review}).
+Free isolation restores local review. With compulsory reports, routing
+matters. At $\beta=1/3$ and $N\ge8$, always including one designated
+team among recipients would require at least $\epsilon BH(z)$ hours
+per operator there. That would rule out large efficient pure firms
+without imitation (Appendix~\ref{app:review}).
+
+\paragraph{When does a split pay?}
+In Figure~\ref{rev:fig} each firm flags $\epsilon=.01$ of exceptions,
+spends $\tau=.05$ hours per invoice on delivery and chooses its own
+library and integer site count. The left panel compares pure and
+mixed teams when all sites read every flag. The right shows what
+happens to pure teams as fewer sites receive each report.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/premium.pdf}
-\caption{Internal sharing without imitation. Lines join selected outputs.
-All teams read each flag on the left ($\beta=1$). The right panel compares
-$\beta=1/2$, $3/4$ and $1$ for pure teams, repeating the $\beta=1$
-benchmark over a different output range.}
+\caption{Internal sharing without imitation. We report $2F(Q/2)-F(Q)$
+as a percentage of the one-owner bill $F(Q)$. Lines join selected
+outputs. The panels cover different output ranges.}
 \label{rev:fig}
 \end{figure}
 
-Figure~\ref{rev:fig} gives the change in hours from splitting output
-equally between two firms, $2F(Q/2)-F(Q)$, as a percentage of $F(Q)$.
-Each firm chooses its own library and integer site count.
-
 At 5,000 invoices with $\beta=1$, a single pure firm runs
-270 sites and spends 1,490.19 hours on development. Halving $B$
-doubles the upper bound $1/(\epsilon B)$ on the miss rate. Each firm
-can leave harder cases to operators and run 170 sites on just 616.79
-development hours.
+270 sites and spends 1,490.19 hours on development. Halving $B$ doubles
+the upper bound $1/(\epsilon B)$ on the miss rate. Each new firm runs
+170 sites on just 616.79 development hours.
 
-Together they save 256.61 hours of development and 151.95 hours
-reviewing other sites' exceptions. The 70 extra sites and lower
-coverage add 168.10 hours of setup, processing and local review.
-The net saving is 240.46 hours (7.85\%). With both types, the split
-takes the count from 21 sites to 15 per firm and \emph{adds} 44.20
-hours (12.46\%). All differences use unrounded hours.
+Together they save 256.61 development hours and 151.95 hours reviewing
+other sites' exceptions. The 70 extra sites and lower coverage add
+168.10 hours of setup, processing and local review. The net saving
+is 240.46 hours (7.85\%). All differences use unrounded hours.
 
-\paragraph{When does a split pay?}
-For pure teams with $\epsilon=.01$ and $\tau=.05$, equal halves at
-$\beta=.75$ add 11.80\% at 5,000 jobs and 0.25\% at 50,000, then save
-9.67\% at 500,000. Reoptimizing at each volume, we find a switch to
-savings near 52,560 jobs. At $\beta=.51$ we find one near 2.643 billion.
-A saving rules out one owner. Extra hours for equal halves leave other
-splits open.
+With both types, specialists can cover both tasks cheaply. A single
+firm already has few exceptions to circulate. Splitting duplicates
+development with little scope to save on reviews. It takes the count
+from 21 sites to 15 per firm and \emph{adds} 44.20 hours (12.46\%).
 
-Proposition~\ref{rev:ownership} bounds firm output for each fixed
-$\beta>a$. To see how many firms minimize hours just above $a$, keep
-paid development, internal sharing and uniform rotation without imitation.
-Output is divisible and site counts are integers. Fix $0<\epsilon<1$
-and $\tau\ge0$. Take task miss rates $(1+2z_d)^{-a_d}$ with exponents
-$(a,a)$ or $(a,b)$, where $0<a<1$ and $a<b<\infty$. Write
-$\delta=\beta-a\downarrow0$. Set $m=a$ for identical tasks and
-$m=\min\{a,(b-a)/(1+b)\}$ otherwise.
+For pure teams at $\beta=.75$, equal halves add 11.80\% at 5,000 jobs
+and 0.25\% at 50,000, then save 9.67\% at 500,000. With the same
+$\epsilon=.01$ and $\tau=.05$, we find a switch to savings near
+52,560 jobs at $\beta=.75$ and near 2.643 billion at $\beta=.51$.
+A saving rules out one owner. Extra hours for equal halves leave
+other splits open.
 
-At $\beta=a$, write $f_a(B)$ for minimized hours per job and $M_*$
-for their limit. The premium at large $B$ satisfies
-$f_a(B)-M_*\sim RB^{-m}$. Processing and local
-review contribute at order $B^{-a}$. With unequal tasks, development
+\paragraph{When the two powers match.}
+At $\beta=1/2$, every finite pure firm without imitation pays more
+per job than the limit. This alone implies that even the smallest
+firm grows without bound. Appendix~\ref{app:review} shows that unit
+cost eventually falls strictly even with integer site counts. Hence
+one owner eventually serves all jobs with bounded loads per team.
+Even at $\tau=0$, a growing number of equal firms can approach the
+minimum in percentage terms if output per firm diverges.
+
+A better first hour of development can reverse this conclusion.
+Keep $H_P$ available and add a method that cuts the miss rate linearly
+from one to $H_P(T)$ in one hour, then stops improving ($T>1$).
+The lower of the two rates is continuous and nonincreasing. It equals
+$H_P(T)$ at one hour and $H_P(z)$ for $z\ge T$. One site spending one
+development hour can handle $1/\sqrt{H_P(T)}$ jobs at unit cost
+approaching $\tau$ as $T$ rises. This beats the unchanged limit for
+sufficiently large fixed $T$, bounding firm size.
+
+\paragraph{How many firms?}
+For each fixed $\beta>a$, Proposition~\ref{rev:ownership} bounds firm
+output, so the number of firms grows without bound. How large must
+the market be to justify a second or third library when $\beta$ barely
+exceeds $a$? Let $\delta=\beta-a$ shrink as the market grows.
+Keep paid development, internal sharing and uniform rotation without
+imitation, with fixed $0<\epsilon<1$ and $\tau\ge0$. Output remains
+divisible and site counts are integers.
+
+Take task miss rates $(1+2z_d)^{-a_d}$ with exponents $(a,a)$ or
+$(a,b)$, where $0<a<1$ and $a<b<\infty$. At $\beta=a$, write $f_a(B)$
+for minimum hours per job and $M_*$ for their limit. The premium
+$f_a(B)-M_*$ is asymptotic to $RB^{-m}$. Processing all exceptions and reviewing
+unflagged ones locally contribute at order $B^{-a}$. The reach of
+flags already includes home reviews. With unequal tasks, development
 and residual misses on the stronger task contribute at order
-$B^{-(b-a)/(1+b)}$. The slower decay sets the premium. Both terms
+$B^{-(b-a)/(1+b)}$. The slower decay sets $m$, so $m=a$ for identical
+tasks and $m=\min\{a,(b-a)/(1+b)\}$ otherwise. Both contributions
 enter $R$ when the powers match.
 
-Near break-even, splitting equally among $k$ firms adds about
-$R(k^m-1)Q^{-m}$ to the premium per job. Faster growth in flag reach
-favors the split by about $A\delta\log k$ per job. Observed review
-hours alone cannot measure this saving in optimized costs because firms
-also adjust coverage. Appendix~\ref{app:review} derives $A,R>0$ and
-proves the result.
+Near break-even, splitting into $k$ equal firms raises the premium
+by about $R(k^m-1)Q^{-m}$ per job. Narrower reporting saves about
+$A\delta\log k$ per job. This term measures how the optimized total
+bill responds to wider reach. Counting extra reads at unchanged
+staffing misses the cost of replacing lost operating time. The extra
+operators hired to do that work must also review. As firms adjust
+coverage, gross review hours can change too. Appendix~\ref{app:review}
+derives $A,R>0$.
 
 \begin{proposition}[Efficient firm counts and shares]\label{rev:counts}
-Suppose every finite firm costs more per job at $\beta=a$ than the
-limit, $f_a(B)>M_*$ for all $0<B<\infty$. Define the increasing cutoffs
+Suppose $f_a(B)>M_*$ for every finite $B>0$. Define the increasing cutoffs
 \[
  s_0=0,\qquad
  s_k=\left[\frac RA\,\frac{(k+1)^m-k^m}{\log(1+1/k)}\right]^{1/m}
  \quad(k\ge1),\qquad s_1=C_*.
 \]
 Let $Q\to\infty$ and $\delta\downarrow0$ with $\delta^{1/m}Q\to s<\infty$.
-In every labor minimum, the number $n$ of firms eventually equals one
+In every labor minimum the number $n$ of firms eventually equals one
 if $s=0$ and equals $k$ if $s_{k-1}<s<s_k$. At $s=s_k$ for $k\ge1$,
-eventually $n\in\{k,k+1\}$. The limit leaves the winner open.
-Shares approach equality for the realized count in every case,
-$\max_f|B_f/Q-1/n|\to0$.
+eventually $n\in\{k,k+1\}$. In every case shares approach equality
+for the realized count, $\max_f|B_f/Q-1/n|\to0$.
 \end{proposition}
 
-For these task miss rates, $\epsilon\le1/2$ suffices for the gap.
+For these powers $\epsilon\le1/2$ suffices for the strict gap.
 For the pure invoice pair $(1/2,2)$ it holds at every admissible
-$\epsilon$. The gap lets a large firm absorb
-a bounded load more cheaply than a separate firm can supply it.
-Even a growing spin-off with a vanishing share loses more in economies
-of scale than it saves by narrowing circulation. For two unequal positive
-limiting shares, either merging the firms or dividing their combined
-output equally saves hours. Integer site counts can still affect the
-exact division at finite output.
+$\epsilon$. The gap lets a large firm absorb a bounded load more
+cheaply than a separate firm can supply it. Without the gap, comparing
+large firms alone cannot rule out small producers. A growing firm
+with a vanishing share loses more in scale economies than it saves
+through narrower reporting. For two unequal positive limiting shares, either merging
+the firms or dividing their combined output equally saves hours.
+Integer site counts can still affect the exact division at finite output.
 
 Even without the gap, equal halves break even at some
 $Q\sim C_*\delta^{-1/m}$. At $a=1/2$, lowering $b$ from two to one
 turns the inverse square into an inverse fourth power.
-For pure invoice teams let $Q\to\infty$ and $\delta\downarrow0$ with
-$\delta^2Q\to s<\infty$. One owner eventually beats every split if
-$0\le s<C_*$. If $s>C_*$, even equal halves eventually save hours.
-At $s=C_*$ the difference per job for equal halves is $o(\delta)$.
 
-With $\epsilon=.01$ and $\tau=.05$, $C_*\approx406{,}342.5$.
-The formula $C_*/\delta^2$ overstates the numerical break-even volume
-by 54 percent at $\beta=.51$ and 0.08 percent at $\beta=.50001$.
-At $\delta=10^{-4}$ we find a local reversal near $\delta^2Q=694{,}545$.
-Three equal firms switch from costing more than two equal firms to costing less.
-These comparisons establish neither global optimality nor a first or
-unique crossing.
+\paragraph{Why three at twice the first cutoff?}
+For pure invoice teams $m=1/2$. Let $Q\to\infty$ and $\delta\downarrow0$
+with $\delta^2Q\to s<\infty$. One owner eventually
+beats every split if $0\le s<C_*$. If $s>C_*$, even equal halves
+eventually save hours. At $s=C_*$ the difference per job for equal
+halves is $o(\delta)$. At $2s_1$ each half is at the first cutoff,
+so two and four equal firms tie to first order in $\delta$ per job.
 
-Why do three firms win at twice the first limiting cutoff? At these parameters,
-\[
- s_2\approx699{,}193<2s_1\approx812{,}685<s_3\approx987{,}129.
-\]
-In the limit, the reduction in optimized cost from narrower reporting
-outweighs forgone scale economies for the third owner and falls short
-for the fourth. This comparison settles the count across all partitions
-because Proposition~\ref{rev:counts} rules out unequal limiting shares.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/counts.pdf}
+\caption{Each step gives the eventual firm count at limiting scaled
+output $s$. At each pair of open circles Proposition~\ref{rev:counts}
+allows either adjacent count without implying that both occur at
+finite output. The plot stops at 1.5 million for display only.}
+\label{rev:countsfig}
+\end{figure}
 
-\paragraph{How much does the split cost at scale?}
-For $a>\beta$, overhead grows as a constant times $Q^p$, with
-$p=1/(1+a-\beta)$ at $\tau=0$ and $p=2/(2+a-\beta)$ at fixed $\tau>0$.
-Two equal firms raise overhead by a fraction approaching $2^{1-p}-1$.
-At zero delivery time the same percentage applies to total hours.
-At $\tau>0$ the percentage increase in total hours vanishes because
-delivery takes $\tau Q$ hours.
+With $\epsilon=.01$ and $\tau=.05$, $s_1\approx406{,}342.5$.
+The diamond at $2s_1$ in Figure~\ref{rev:countsfig} lies between
+$s_2$ and $s_3$. Narrower reporting pays for the third library but
+falls short of paying for a fourth. Across all partitions, every
+optimum eventually has three firms with shares approaching one third.
 
-\paragraph{When the two powers match.}
-At $\beta=1/2$, every finite pure firm without imitation pays more per
-job than the limit. This comparison alone shows that even the smallest
-firm grows without bound. Appendix~\ref{app:review} also proves that
-unit cost eventually falls strictly even with integer site counts.
-Hence one owner eventually serves all jobs with bounded loads per team.
-Even at $\tau=0$, a growing number of equal firms can approach the
-minimum in percentage terms if output per firm diverges.
+For equal halves, $C_*/\delta^2$ overstates the numerical break-even
+volume by 54 percent at $\beta=.51$ and 0.08 percent at $\beta=.50001$.
+At $\delta=10^{-4}$, we find a local reversal near $\delta^2Q=694{,}545$
+where three equal firms go from costing more than two equal firms to
+costing less. Neither comparison identifies a first or unique crossing.
 
-Now keep $H_P$ available and add a method that cuts the miss rate
-linearly from one to $H_P(T)$ in one hour, then stops improving
-($T>1$). The lower of the two rates is continuous and nonincreasing.
-It equals $H_P(T)$ at one hour and $H_P(z)$ for $z\ge T$.
-One site spending one development hour can handle $1/\sqrt{H_P(T)}$
-jobs at unit cost approaching $\tau$ as $T$ rises. This beats the
-unchanged limit for sufficiently large fixed $T$, bounding firm size.
+\paragraph{How much do the savings matter?}
+Consider two illustrative volumes with $\delta^2Q=800{,}000$, inside the
+limiting three-firm interval and slightly below the diamond.
+Pure teams share internally without imitation, rotate recipients
+uniformly, flag 1\% of exceptions and spend three minutes delivering
+each invoice. We compare $k=1,2,3,4$ equal firms with three equal firms.
+Each firm reoptimizes its library and integer site count.
+
+At $\beta=.51$ and 8 billion invoices, one firm adds about 140 hours
+per million invoices and two add 35. Four beat three, reversing the
+limiting ranking. They save 10.54 hours per million, about 0.010\% of
+the three firms' full bill. Figure~\ref{rev:fig}'s 7.85\% saving uses
+the one-owner bill.
+
+At $\beta=.5001$ and 80 trillion invoices, two and four firms each
+cost less than six extra minutes per million invoices. For four,
+that still adds up to 7.6 million hours. Consolidation raises the
+largest owner's share from a third to 100\% for 56.36 million extra
+hours, just 0.00071\% of the three firms' full bill.
+
+At fixed positive scaled output, the saving from narrower reporting
+and the loss of scale economies per job shrink with $\delta$, while
+unit cost approaches a positive limit. A large change in concentration can
+therefore cost little as a share of the bill. Modest organizational
+costs outside the model could change the ranking. These equal splits
+leave the best finite partition open.
 
 \paragraph{What can a finite experiment reveal?}
-Fix $\tau$ and bound $Q$ above. For sufficiently large finite $K$,
-pure teams have the same minima and optimal plans as without imitation
-throughout this range, uniformly over $\beta,\epsilon\in[0,1]$ and all
-three access rules. Separate small sites cap affordable development.
-The native method costs less at every positive cutoff that imitation
-could reach on that budget. Yet with internal sharing, $0<\epsilon<1$ and $\beta>1/2$,
-the largest owner's share eventually reaches one with imitation and tends to
-zero without it. Appendix~\ref{app:review} covers proofs and other
-routing and access rules.
+For fixed $\tau$ and bounded $Q$, sufficiently large finite $K$ gives
+pure teams the same minima and optimal plans as without imitation,
+uniformly over $\beta,\epsilon\in[0,1]$ and all three access rules.
+Separate small sites cap affordable development. The native method
+costs less at every positive cutoff that imitation could reach on
+that budget. Yet with internal sharing, $0<\epsilon<1$ and $\beta>1/2$,
+the largest owner's share eventually reaches one with imitation and
+tends to zero without it (Appendix~\ref{app:review}).

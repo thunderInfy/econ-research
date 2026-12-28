@@ -343,7 +343,8 @@ At the limiting optimum, the envelope formula gives
  \qquad V_r(0)=(jx+Aj^{-b})(2x)^{-\rho}.
 \]
 The first-order conditions give $x=aA$ and $y=(1-a)AD_0$.
-Processing and local review contribute $V_v(0)$. Development and
+$V_v(0)$ covers processing all exceptions and reviewing unflagged
+ones locally. Flagged home reviews count toward reach. Development and
 remaining misses on the strong task contribute $V_r(0)$. Put
 $R=\mathbf1_{\{m=a\}}V_v(0)+\mathbf1_{\{m=\rho\}}V_r(0)$, so both
 contributions count at equality. Both $A$ and $R$ are positive.
@@ -433,11 +434,30 @@ Integrating from each $p_i Q$ to $Q$ gives
 Comparison with each fixed finite partition by the same formula shows
 that the limiting shares minimize this objective over all finite partitions.
 
-The reduction to equal positive shares also follows from Sakai and
-Iwata~\cite[Theorem~4, eqs.~(64) and (104)]{si} with constant conditioning
-and order $1-m$, using concavity of the power $1-m$. We give a direct
-proof to show how a merger or a reallocation can save hours.
+Equal positive shares also follow from Sakai and
+Iwata~\cite[Theorem~4, eqs.~(64) and (104)]{si}. The sentence after
+(104) extends the lower bound to orders below $1/2$. Take constant
+conditioning and $\alpha=1-m$. For some integer $k\ge1$ write the entropy as
+\[
+ h=-\sum_i p_i\log p_i=\lambda\log k+(1-\lambda)\log(k+1),
+ \qquad 0\le\lambda\le1 .
+\]
+The lower bound and strict concavity of $x^\alpha$ give
+\[
+ \sum_i p_i^\alpha
+ \ge \bigl[\lambda k^{m/\alpha}+(1-\lambda)(k+1)^{m/\alpha}\bigr]^\alpha
+ \ge \lambda k^m+(1-\lambda)(k+1)^m .
+\]
+For $0<\lambda<1$ the second inequality is strict. Since the entropy
+term is linear in $h$, the objective then exceeds the weighted average
+of its values at the equal splits among $k$ and $k+1$ firms.
+At $h=\log k$, Jensen's inequality gives
+\[
+ \sum_i p_i^\alpha=\sum_i p_i e^{m\log(1/p_i)}\ge e^{mh}=k^m,
+\]
+with equality only for equal positive shares.
 
+We give a direct proof to show how a merger or a reallocation can save hours.
 For a pair of total share $d$, the excess over merging is
 $R d^{1-m} L_m(p)-A s^m d\,\mathcal H(p)$. For $0<p<1/2$ put
 $w=\tfrac12\log((1-p)/p)$. Then
@@ -487,7 +507,7 @@ plans therefore coincide throughout the experiment, despite opposite
 eventual ownership under internal sharing for $\beta>1/2$ and
 $0<\epsilon<1$.
 
-\paragraph{Integer search for Figure~\ref{rev:fig}.}
+\paragraph{Integer search for Figure~\ref{rev:fig} and the finite comparisons.}
 Without imitation Appendix~\ref{app:model} gives $x_2=x_1$ when
 mixed and $\sqrt{x_2}=\max\{1,x_1/\sqrt[3]{4}\}$ when pure.
 In both cases $-H'=2/x_1^3$. At each count bisect for the smallest
@@ -498,13 +518,22 @@ of affine functions in $\log N,\log x_1,\log x_2$. The feasible
 domain is convex. Expanding $1/D$ geometrically gives the same form
 for cost up to a constant, strictly convex from $N,x_1/2,x_2/2$.
 Interpolating optimal triples proves strict convexity after minimizing
-over log depths. Cost thus falls then rises, possibly starting at its
-minimum. Double counts to bracket the first nondecreasing adjacent
-pair, then use binary search, reoptimizing at each count. Bound
-fractional powers by intervals and refine to separate adjacent bills.
-For the sign brackets, \texttt{analysis/review} uses rational bounds
-on $N^\beta$ (repeated square roots for dyadic exponents) and on
-optimized costs at the chosen count and both neighboring integers.
+over log depths. Two adjacent integers can tie at the minimum.
+For Figure~\ref{rev:fig}, \texttt{review.py} doubles counts and then
+uses binary search for the first rise, reoptimizing at each count.
+Disjoint cost intervals certify a strict comparison. If the intervals
+overlap, the program increases precision from 24 to 48 and then 96
+decimal places. If the comparison remains unresolved, as it must at
+an exact tie, the program raises an error.
+
+For the reported reversal brackets, \texttt{analysis/review} uses
+rational bounds on $N^\beta$ (repeated square roots for dyadic
+exponents) and on optimized costs. These certify that each chosen
+count strictly beats both neighbors and that the cost differences
+have opposite signs at the two endpoints. For the illustrations
+at $\delta^2 Q=800{,}000$, we apply the same bounds at $B=Q/k$
+and compare hours per job with those at $B=Q/3$.
+
 Outside reviews take $w_N(1-1/N)t(N+\tau B+t)/D$ staff hours.
 At $\beta=1$, $\epsilon=.01$, $\tau=.05$, splitting 5,000 jobs
 equally changes total hours by $-240.46$ when pure and $+44.20$

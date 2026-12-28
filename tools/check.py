@@ -86,8 +86,9 @@ def check_analysis():
     # test_review regenerates and compares every results.csv field in memory.
     check_experiment(REVIEW, ("test_review.py", "review.py", "plot.py", "results.csv",
                               "test_crossover.py", "crossover.py", "crossovers.csv",
-                              "adjacent.csv"),
-                     ("premium.pdf",))
+                              "adjacent.csv", "test_counts.py", "counts.py",
+                              "test_magnitudes.py", "magnitudes.py", "magnitudes.csv"),
+                     ("premium.pdf", "counts.pdf"))
     with TemporaryDirectory() as scratch:
         results = Path(scratch, "results.csv")
         comparison = Path(scratch, "comparison.csv")
@@ -106,6 +107,7 @@ def check_bundled_figures():
         ("productivity.pdf", COMPOSITION),
         ("ownership.pdf", INHERITANCE),
         ("premium.pdf", REVIEW),
+        ("counts.pdf", REVIEW),
     ):
         bundled = paper / "figures" / name
         source = folder / name

@@ -1,6 +1,12 @@
-# When do two owners save hours?
+# Review across sites and firm counts
 
 The Econ Office
+
+Run all commands from the repository root. We used uv 0.13.4 and
+Python 3.12.15, with Matplotlib 3.11.2 for plotting. The calculations
+and tests use only the standard library.
+
+## Figure 3. When do two owners save hours?
 
 Firms share software internally. Each flag reaches the home site, and
 the other recipients rotate uniformly among the firm's remaining sites.
@@ -13,18 +19,91 @@ sites read it, the split costs an extra 0.25%. With $\sqrt N$ sites
 it costs an extra 12.74%. Each firm chooses its own site count and
 library. With both types (mixed), the split costs extra at every
 volume tested.
-[Figure](premium.pdf) and [results](results.csv).
 
-We measure $2F(Q/2)-F(Q)$ and divide by the **total** one-owner bill for
-the percentage. A negative value rules out single ownership. A positive
+Let $F(Q)$ be one firm's minimum paid hours for $Q$ jobs. [Figure 3](premium.pdf)
+reports the split premium $2F(Q/2)-F(Q)$ as a percentage of the full
+one-owner bill $F(Q)$. A negative value rules out single ownership. A positive
 value leaves other partitions open. The strongest assumption is that the
 firm boundary dictates who reviews. An owner able to isolate teams while
 sharing software could avoid this tradeoff. These are illustrative fixed
 outputs. For the equilibrium question see Imas, Koh and Legg (2026).
 
+Run [`review.py`](review.py) to regenerate [results.csv](results.csv),
+then run the tests and draw Figure 3 with [`plot.py`](plot.py).
+
+```sh
+uv run --no-project python -B analysis/review/review.py
+uv run --no-project python -B -m unittest discover -s analysis/review -v
+uv run --no-project --with matplotlib==3.11.2 python -B analysis/review/plot.py
+cp analysis/review/premium.pdf papers/ai-teams/figures/premium.pdf
+```
+
+## Figure 4. Limiting firm counts
+
+[Figure 4](counts.pdf) uses pure invoice teams with task exponents
+$(1/2,2)$, internal sharing, uniform rotation and no imitation. Firms
+flag $\epsilon=.01$ of exceptions and delivery takes $\tau=.05$ hours
+per invoice. Each flag reaches $N^\beta$ sites on average, including home.
+
+As $\delta=\beta-1/2$ falls to zero and market output $Q$ grows without
+bound, the horizontal axis gives $s=\lim\delta^2Q$ in scaled invoices
+per period. [`counts.py`](counts.py) uses `benchmark` in
+[`crossover.py`](crossover.py) to compute Proposition 4's limiting
+cutoffs. At each $s_k$ the open circles mark the two possible firm
+counts, $k$ and $k+1$. The limit leaves the winner unresolved.
+The diamond lies strictly inside the
+three-firm interval, $s_2<2s_1\approx812{,}685<s_3$. The plot ends at
+$1{,}500{,}000$, inside the five-firm interval and before $s_5$.
+
+Regenerate the diagram and copy it into the paper's figures folder.
+
+```sh
+uv run --no-project --with matplotlib==3.11.2 python -B analysis/review/counts.py
+cp analysis/review/counts.pdf papers/ai-teams/figures/counts.pdf
+```
+
+### Finite bills for one to four equal firms
+
+Under the same assumptions, [magnitudes.csv](magnitudes.csv) compares
+$k=1,2,3,4$ equal firms in each of two markets. Both use
+$\delta^2Q=800{,}000$, below the diamond in Figure 4. At $\beta=.51$
+and 8 billion invoices, four firms save 10.537261 hours per million
+invoices relative to three. At $\beta=.5001$ and 80 trillion invoices,
+four firms cost 0.095019 extra hours per million.
+
+At fixed scaled output, changing $\beta$ changes both the reach of
+flags and the load $Q/k$ per firm. Narrower reporting outweighs the
+loss of scale from adding a fourth firm only in the first market.
+The finite calculations omit unequal shares and counts above four,
+so they cannot establish a global minimum. One volume per exponent
+also leaves the crossover location open.
+
+Each firm handles $Q/k$ divisible invoices. Write $T_k=kF_\beta(Q/k)$
+for the full market bill in paid hours per period, including delivery.
+The CSV gives sites per firm and
+$T_k/Q$ hours per invoice. For $D_k=T_k-T_3$, the last three columns
+give $10^6D_k/Q$ hours per million invoices, $100D_k/T_3$ percent of
+the full three-firm bill and $D_k$ total hours. Positive changes cost
+hours and negative changes save them. All changes use unrounded bills.
+Figure 3 uses the one-owner bill as its denominator.
+
+[`magnitudes.py`](magnitudes.py) uses an approximate 60-digit `Decimal` search
+to propose integer site counts. It then uses exact fractions for $Q/k$,
+including thirds, and reoptimizes development at each proposed count
+and both neighbors. Rational bounds certify the winning integer count
+for each load, the signs and the displayed rounding.
+
+Verify all eight saved rows with Python optimizations enabled. The
+optional second command replaces the CSV and checks it again.
+
+```sh
+uv run --no-project python -B -O analysis/review/magnitudes.py
+uv run --no-project python -B analysis/review/magnitudes.py --write
+```
+
 ## How many sites review each flagged case?
 
-Delivery takes $\tau=1/20$ hour per job in both panels. The right panel
+Delivery takes $\tau=1/20$ hour per job in both panels of Figure 3. The right panel
 holds the flagged fraction at $\epsilon=1/100$ and varies the number of
 sites $N^\beta$ that review a flagged case. The entries below give the
 percentage change in total hours for pure teams.
@@ -68,9 +147,8 @@ digits, with rounding checked against rational bounds.
 
 ### Reproduce the brackets
 
-From the repository root, the first command verifies the saved CSV.
-The second searches from scratch and replaces it. Both use only the
-Python standard library.
+The first command verifies the saved CSV. The second searches from
+scratch and replaces it.
 
 ```sh
 uv run --no-project python -B -O analysis/review/crossover.py
@@ -148,11 +226,8 @@ bracket $(\beta-.5)^2Q$ round to the same integer.
 | 3 vs 4 | 980,568 | 987,119 | 987,129 |
 | 4 vs 5 | 1,265,039 | 1,273,490 | 1,273,503 |
 
-Twice the first limiting cutoff falls between the next two,
-$s_2<2s_1\approx812{,}685<s_3$. At that scale the limit favors three
-equal firms over both two and four. Each finite bracket compares just
-two equal allocations and establishes neither global optimality nor
-a first or unique crossing.
+Each finite bracket compares just two equal allocations and establishes
+neither global optimality nor a first or unique crossing.
 
 ### Limiting cutoffs
 
@@ -176,10 +251,9 @@ with $\delta^2 Q\to s<\infty$. With $s_0=0$, every minimum eventually has
 one firm at $s=0$, $k$ firms for $s_{k-1}<s<s_k$, and either $k$ or $k+1$
 at $s=s_k$ for $k\ge1$, with shares approaching equality for the realized count.
 
-### Reproduce the eight comparisons
+### Reproduce the eight adjacent brackets
 
-From the repository root, verify the saved rows or rerun the search
-and replace only `adjacent.csv`.
+Verify the saved rows or rerun the search and replace only `adjacent.csv`.
 
 ```sh
 uv run --no-project python -B -O analysis/review/crossover.py --adjacent
@@ -199,7 +273,7 @@ counts.
 
 ## When all sites review flagged cases
 
-The left panel holds $\beta=1$ and $\epsilon=1/100$ fixed and compares
+The left panel of Figure 3 holds $\beta=1$ and $\epsilon=1/100$ fixed and compares
 technologies. The other flag rates below use the same $\beta$.
 
 | Technology | Flagged fraction | Jobs | One owner | Two owners | Change in hours | Change in % |
@@ -305,14 +379,7 @@ versus 406 sites for 7,000 pure jobs without cross-site reviews).
 At the two intermediate exponents the smallest gap exceeds 0.0000019
 hour (4,422 versus 4,421 sites at 118,569 pure jobs and $\beta=3/4$).
 
-## Reproduce `results.csv` and Figure 3 from the repository root
-
-```sh
-uv run --no-project python -B analysis/review/review.py
-uv run --no-project python -B -m unittest discover -s analysis/review -v
-uv run --no-project --with matplotlib==3.11.2 python -B analysis/review/plot.py
-cp analysis/review/premium.pdf papers/ai-teams/figures/premium.pdf
-```
+## Figure 3 data and tests
 
 All 258 rows in `results.csv` come from this model. The CSV records the flagged fraction
 as `e` and the exponent as `beta`. The right panel uses 17 log-spaced
@@ -328,4 +395,3 @@ them to integer powers and force refinement on either side of a one-site
 to two-site switch. An independent search varies both task budgets directly
 using the fraction of reports from each other site. We also check the mixed
 2,000-job split against the [inheritance benchmarks](../inheritance/README.md).
-Tested with Python 3.12.15.
