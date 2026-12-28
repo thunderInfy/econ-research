@@ -1,13 +1,89 @@
 #!/usr/bin/env python3
-"""Build each papers/<name>/main.tex with paths relative to its directory."""
+"""Build the papers and check the numerical experiments."""
 
+import csv
+import math
 import re
 import subprocess
 import sys
+from itertools import zip_longest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-PAPERS = Path(__file__).resolve().parents[1] / "papers"
+ROOT = Path(__file__).resolve().parents[1]
+PAPERS = ROOT / "papers"
+INHERITANCE = ROOT / "analysis/inheritance"
+COMPOSITION = ROOT / "analysis/composition"
+
+
+def check_experiment(folder, required, module, writer, output, figures):
+    # Discovery can silently succeed with zero tests if a suite disappears.
+    for name in ("README.md", *required):
+        path = folder / name
+        if not path.is_file() or not path.stat().st_size:
+            raise RuntimeError(f"missing or empty {path}")
+    python = [sys.executable, "-I", "-B"]
+    subprocess.run([*python, "-m", "unittest", "discover", "-s", folder],
+                   cwd=ROOT, check=True)
+    # Each generator imports its own solver.py. Only expose its directory.
+    code = f"""import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from {module} import {writer}
+{writer}(Path(sys.argv[2]))
+"""
+    subprocess.run([*python, "-c", code, folder, output], cwd=ROOT, check=True)
+    for name in figures:
+        pdf = folder / name
+        data = pdf.read_bytes()
+        if not (data.startswith(b"%PDF-") and b"/Type /Page " in data
+                and re.search(rb"startxref\s+\d+\s+%%EOF\s*\Z", data)):
+            raise RuntimeError(f"invalid PDF: {pdf}")
+
+
+def check_tables(results, comparison):
+    # Inheritance uses exact rationals. Composition prints 12 significant
+    # digits, so allow one last-place rounding difference in computed values.
+    if results.read_bytes() != (INHERITANCE / results.name).read_bytes():
+        raise RuntimeError(f"stale {results.name}")
+    with comparison.open() as fresh, (COMPOSITION / comparison.name).open() as saved:
+        rows = zip_longest(csv.reader(fresh), csv.reader(saved))
+        for line, (expected, actual) in enumerate(rows, 1):
+            if expected is None or actual is None or len(expected) != len(actual):
+                raise RuntimeError(f"stale {comparison.name} line {line}: row or column count")
+            for col, (a, b) in enumerate(zip(expected, actual), 1):
+                if a == b:
+                    continue
+                # Only q and the fields from z1 onward involve floating-point arithmetic.
+                if line > 1 and (col == 2 or col >= 7) and math.isclose(
+                        float(a), float(b), rel_tol=1e-11):
+                    continue
+                raise RuntimeError(f"stale {comparison.name} line {line}, column {col}: {b} != {a}")
+
+    with results.open() as source:
+        single = {(r["tau"], r["Q"]): float(r["total"]) for r in csv.DictReader(source)
+                  if r["rho"] == "1" and r["teams"] == "1"}
+    with comparison.open() as source:
+        mixed = {(r["tau"], r["q"]): float(r["m"]) for r in csv.DictReader(source)
+                 if r["team"] == "mixed"}
+    for tau in ("0", "0.05"):
+        for q in ("1", "10", "100", "1000", "10000"):
+            key = tau, q
+            if key not in single or key not in mixed or not math.isclose(
+                    single[key], mixed[key], rel_tol=1e-11):
+                raise RuntimeError(f"single-team cost mismatch at tau={tau}, q={q}")
+
+
+def check_analysis():
+    print("Checking numerical experiments", flush=True)
+    with TemporaryDirectory() as scratch:
+        results = Path(scratch, "results.csv")
+        comparison = Path(scratch, "comparison.csv")
+        check_experiment(INHERITANCE, ("test_inheritance.py", "figures.py"),
+                         "experiment", "write", results, ("teams.pdf", "ownership.pdf"))
+        check_experiment(COMPOSITION, ("test_solver.py",),
+                         "compare", "table", comparison, ("imitation.pdf", "productivity.pdf"))
+        check_tables(results, comparison)
 
 
 def build(paper):
@@ -73,13 +149,18 @@ def check(paper, name):
 
 def main():
     papers = sorted(path for path in PAPERS.glob("*") if path.is_dir())
+    results = [check(paper, f"papers/{paper.name}/main.tex") for paper in papers]
     if not papers:
         with TemporaryDirectory() as scratch:
             paper = Path(scratch)
             write_smoke_test(paper)
-            return check(paper, "LaTeX smoke test")
+            results.append(check(paper, "LaTeX smoke test"))
 
-    results = [check(paper, f"papers/{paper.name}/main.tex") for paper in papers]
+    try:
+        check_analysis()
+    except (OSError, RuntimeError, ValueError, csv.Error, subprocess.CalledProcessError) as error:
+        print(f"analysis: {error}", file=sys.stderr)
+        return False
     return all(results)
 
 

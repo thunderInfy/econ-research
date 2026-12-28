@@ -4,9 +4,6 @@ import csv
 from math import exp
 from pathlib import Path
 
-import matplotlib as mpl
-import matplotlib.pyplot as plt
-
 from solver import branch, pure, root, switch
 
 HERE = Path(__file__).resolve().parent
@@ -15,8 +12,8 @@ CAPS = (5, 10, 100)
 INK, BLUE, ORANGE, GREEN = "#25334A", "#1264A0", "#B64519", "#00786A"
 
 
-def table():
-    with (HERE / "comparison.csv").open("w", newline="") as output:
+def table(path=HERE / "comparison.csv"):
+    with path.open("w", newline="") as output:
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow("tau,q,team,K,method,side,z1,z2,H,n,m,m_per_q,q_per_m,"
                         "cost_over_mixed,output_elasticity".split(","))
@@ -46,11 +43,15 @@ def grid(start, end, count=240):
 
 
 def save(fig, name):
+    import matplotlib.pyplot as plt
+
     fig.savefig(HERE / name, metadata={"CreationDate": None, "Creator": "The Econ Office"})
     plt.close(fig)
 
 
 def ratios():
+    import matplotlib.pyplot as plt
+
     fig, axes = plt.subplots(2, 1, figsize=(6.5, 4.95), sharex=True)
     fig.subplots_adjust(left=.115, right=.965, top=.95, bottom=.105, hspace=.21)
     for ax, tau, letter in zip(axes, TAUS, "AB"):
@@ -86,6 +87,8 @@ def scale(m, gamma):
 
 
 def products():
+    import matplotlib.pyplot as plt
+
     fig, axes = plt.subplots(2, 2, figsize=(6.5, 5.0))
     fig.subplots_adjust(left=.113, right=.96, top=.855, bottom=.115,
                         hspace=.43, wspace=.26)
@@ -128,6 +131,8 @@ def products():
 
 
 if __name__ == "__main__":
+    import matplotlib as mpl
+
     mpl.rcdefaults()
     mpl.rcParams.update({
         "pdf.fonttype": 42, "font.size": 9, "axes.titlesize": 10,
