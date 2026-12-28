@@ -111,12 +111,50 @@ At $\tau>0$, $\lfloor\sqrt Q\rfloor$ equal owners optimizing separately
 each have diverging output and unit cost tending to $\tau$, just as
 one owner does.
 
-\paragraph{Free setup.}
+\paragraph{Small and zero setup.}
+Fix $Q>0$ and $\tau\ge0$ with full inheritance, local reviews,
+no imitation and no staffing minimum. Replace the setup hour by
+$\sigma>0$. As before, positive setup bounds the count at any
+feasible bill, and all sites use the best common library. Staffing
+$n=\sigma+q[\tau+(1+\sigma)h]/(1-qh)$ is strictly convex in $q$,
+so loads are equal. With $h=H(z)$, put
+\[
+ J(z)=z+Qh,\qquad v=N-Qh>0,\qquad
+ A_\sigma(z)=Q\sqrt{h[\tau+(1+\sigma)h]} .
+\]
+Completing the square, total hours are
+\[
+ \tau Q+J(z)+2\sigma Qh+2\sqrt{\sigma}\,A_\sigma(z)
+ +\sigma\frac{(v-A_\sigma(z)/\sqrt{\sigma})^2}{v}.
+\]
+For either technology, development plus expected processing hours
+is strictly convex in the two task investments and diverges with
+their sum. Thus $J$ has a unique minimizing depth $z_0$, possibly
+zero. There, rounding $Qh+A_\sigma(z_0)/\sqrt{\sigma}$ up costs at
+most $\sigma$, since the rounding error is below one and at most $v$.
+As $\sigma\downarrow0$ this trial approaches $\tau Q+J(z_0)$.
+Since $J(z)\ge z$ and all correction terms are nonnegative,
+optimal depths stay bounded and by continuity converge to $z_0$.
+
+At each optimal depth, cost falls then rises around the continuous
+count, so $|v-A_\sigma(z)/\sqrt{\sigma}|\le1$. Hence
+\[
+ \sqrt{\sigma}\,N\longrightarrow A_0(z_0)>0,\qquad
+ n=\sigma+\frac{Q[\tau+(1+\sigma)h]}{v}\longrightarrow0 .
+\]
+This holds at fixed volume. The staffing limits above instead
+hold setup fixed at one hour as $Q$ grows.
+
 Without setup, $n/q=(\tau+h)/(1-qh)$ strictly increases in $q$
 at finite depth. With perfect copying, splitting always saves hours.
 Equal loads tending to zero approach $\tau Q+\min_{z\ge0}\{z+QH(z)\}$
 with one library. This minimum exists by continuity and growth in $z$.
-A local staffing floor $\ell>0$ replaces $n$ by $\max\{\ell,n\}$ since
+
+\paragraph{Reserved staff.}
+Suppose each site must pay for a block of $\ell>0$ specialist hours
+even when idle. The specialist can do ordinary work and must review
+local exceptions. This floor replaces $n$ by $\max\{\ell,n\}$ since
 each extra unit offers $1-qh>0$ hours after review and can idle.
 Like positive setup, this bounds site counts and restores compactness.
-A single reservation outside reviews leaves the saving from splitting intact.
+A single reservation shared across sites outside local reviews adds
+only a common bill and leaves the saving from splitting intact.

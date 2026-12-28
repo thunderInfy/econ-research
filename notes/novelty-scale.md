@@ -21,8 +21,9 @@ each site hires more staff to handle a shrinking share of jobs?
 
 ## What the concentration result needs
 
-In [Imas, Koh and Legg (2026)](https://arxiv.org/pdf/2611.05417v1#page=47),
-§7.1, Theorem 3, optimal task assignment has constant returns because
+In [Imas, Koh and Legg (2026)](https://arxiv.org/pdf/2611.05417v1#page=48),
+§7.1 and [Appendix A.4, Lemma 4](https://arxiv.org/pdf/2611.05417v1#page=80),
+optimal task assignment has constant returns because
 allocations scale both ways. The extension before Proposition 7 multiplies
 optimal output by $S(m,\bar y_*)/m$. Size and mean coordination thus
 affect returns while preserving assignment rankings within a team.

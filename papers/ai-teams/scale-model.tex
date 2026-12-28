@@ -62,8 +62,6 @@ At \(\tau=0\) covered jobs take no further labor. Outsourcing delivery
 to workers exempt from review would add just \(\tau Q\) hours to this benchmark.
 
 \paragraph{Integrated capacity.}
-The task technology supplies the miss-rate powers. Assignment selects
-the bottleneck, and the review rule translates it into a limit on output.
 An integrated team minimizes \(z+n\) for one site at given \(q\) with \(h=H(z)\).
 Let \(q_{\max}(m)\) be the largest output affordable on a budget of
 \(m\) paid hours. Its capacity exponent is
@@ -111,12 +109,13 @@ mixed exponents are \(3/2-\beta\) and \(3-\beta\)
 reviewer (\(\beta=0\)) even the pure exponent exceeds one. All other results use \(\beta=1\).
 
 \paragraph{Fixed payroll shares.}
-Any fixed positive shares of both types preserve the mixed exponent
-in this example. Equal shares attain the
-minimum. Other shares can raise cost by at most a fixed factor
-(Appendix~\ref{app:model}). The jump in the exponent when one type
-disappears violates Assumption~1(v) of \cite{ikl}. The setup hour rules out the
-positive productivity at infinitesimal size required by part~(i).
+Equal shares attain the mixed minimum. Any other fixed positive
+shares raise cost by at most a constant factor (Appendix~\ref{app:model}).
+The exponent thus jumps when one type disappears. Assumption~1(v)
+of \cite{ikl} requires a uniform power law across mixes at large sizes
+and bounds the exponent change by a constant times the added type's
+share. Setup also precludes the positive productivity at infinitesimal
+size in part~(i).
 
 \paragraph{Imitation.}
 Let a pure team imitate the specialist on its weak task at \(K\ge1\)
@@ -125,24 +124,26 @@ At high enough cutoffs imitation beats the native method for any
 finite \(K\). Both teams then have \(a=2\), erasing the exponent gain
 from mixing.
 
-In Figure~\ref{mod:fig} the solid curves in A and B coincide until
-the pure team in B switches. At \(\tau=0.05\) and \(K=100\) it uses
-its own method at 30 jobs. The methods tie near 30.71 jobs (199.42
-hours). Only a team restricted to one type faces this switch.
-The mixed team costs less. Pure capacity has a kink and jobs per hour
-fall then rise, violating differentiability and average-product
-quasiconcavity in Assumption~1(ii) and (iv) of \cite{ikl}.
-The dashed curve in B rises throughout. Even at 1,000 jobs the pure
-team with imitation spends 11.83 times the mixed team's hours.
+In Figure~\ref{mod:fig}B the pure team uses its own method at 30 jobs.
+The dot marks the switch to imitation at 199.42 hours (30.71 jobs).
+The methods tie there. Just before
+the switch, jobs per hour fall on the solid curve and rise on the
+dashed curve despite matching long-run output powers. The solid curve
+then turns up. The kink in pure capacity and the dip in jobs per hour
+violate differentiability and average-product quasiconcavity
+\cite[Assumption~1(ii) and (iv)]{ikl}.
+
+At 1,000 jobs the pure team with imitation uses 11.83 times the mixed
+team's hours. We compute this ratio from costs at equal output.
+The curves have separate indices, so vertical gaps cannot give this ratio.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.94\linewidth]{figures/productivity.pdf}
-\caption{Jobs per paid hour at one site. Each curve is indexed to one at
-two hours. Solid lines use local review. Uncapped means imitation is
-unavailable. The dot marks the switch to imitation. Dashed lines use
-\cite[\S2.1]{ikl}, with mean coordination \(\bar y_*\) set to our
-output exponent \(\gamma\) (\(1/2,1,2,1\) in panels A through D).
-Hours use a log scale, as do the lower panels' vertical axes.}
+\caption{Jobs per paid hour at one site, indexed separately to one at
+two hours. The solid curves in A and B coincide until B switches.
+Dashed lines use \cite[\S2.1]{ikl} with mean coordination \(\bar y_*=\gamma\)
+(\(1/2,1,2,1\) in A through D). Hours and the lower panels' vertical
+axes use log scales.}
 \label{mod:fig}
 \end{figure}

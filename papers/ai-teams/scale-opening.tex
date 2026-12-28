@@ -29,36 +29,37 @@ between two firms handling 500 invoices each raises the minimum to
 118.95 hours. Each firm builds a simpler library and runs seven teams
 to cope with the extra exceptions.
 
-The team that reviews an invoice, the system that uses a library and
-the firm that owns a set of teams can thus have quite different sizes.
-Opening another team saves review hours because fewer operators have
-to read each report. Bringing two teams under one owner saves development
-hours if it lets them use each other's work. But if the merger also
-makes them read each other's reports, even developing the software
-twice can be cheaper.
-
 \paragraph{Relation to equilibrium concentration.}
 Imas, Koh and Legg~\cite{ikl} study how advances in AI coordination
-change equilibrium as demand grows. In their Proposition~3, human
-supply is fixed and one AI type is available in unlimited copies at
-positive rent. An infinitesimal AI firm's unit cost is below maximum
-willingness to pay. Industry inputs and outputs add across complete
-firm recipes, which can carry fractional weights. Under Assumption~1(v),
-output at large sizes follows a power law uniformly across workforce
-compositions. Mixing in other types changes the exponent by at most
-a constant times their share. Below an AI-only exponent of one, the
-largest active firm's capacity share vanishes. Above one, almost all
-output comes from firm types capable of serving nearly the whole market.
+change equilibrium as demand grows. Their industry can replicate a
+complete producer fractionally. Each producer must be feasible at
+its stated size before its inputs and output receive a weight.
+Human supply is fixed and one AI type rents in unlimited quantities
+at a positive price. An infinitesimal AI firm's unit cost lies below
+maximum willingness to pay.
+Under the assumptions of their Proposition~3, if the AI-only output
+exponent is below one, the largest active firm's capacity share
+vanishes. Above one, almost all output comes from firm types capable
+of serving nearly the whole market.
 
-In their task model (\S7.1, Theorem~3), optimal assignment gives
-constant returns because feasible allocations scale in both directions.
-Their extension applies an exogenous multiplier for size and mean
+We hold volume fixed and minimize paid hours. Each operating team
+needs its own staff, but several teams can use one library. With
+local reviews, changing who can copy the software leaves optimal
+team sizes and aggregate jobs per hour identical under the two
+sharing rules. Yet internal sharing requires a single producing
+owner whenever the teams invest in software, while open access
+permits a different owner for each team. Even when delivery time
+bounds productivity, the same efficient scale of production can
+thus support very different degrees of concentration. Adding the
+costs of self-contained producers would count shared development
+more than once. We leave equilibrium prices and entry open.
+
+In the baseline task model \cite[\S7.1 and Appendix~A.4, Lemma~4]{ikl},
+optimal assignment gives constant returns because feasible
+allocations scale in both directions.
+The extension applies an exogenous multiplier for size and mean
 coordination to optimized output. Here returns follow from what
-developers can automate and whose time an exception takes. We hold
-output fixed and minimize labor. With open access, adding the costs
-of self-contained firms would count common development more than once.
-Our ownership results describe the firms needed to attain a labor
-minimum. They leave equilibrium prices and entry open.
+developers can automate and whose time an exception takes.
 
 \paragraph{What can teams share?}
 Garicano and Wu~\cite[\S4.1]{gw} explain how codification lets specialists
@@ -70,12 +71,8 @@ at existing sites. In Li et al.~\cite[\S3.5, eq.~(14)]{li}, independent
 firms use one AI system, so labor savings across firms guide the choice
 of accuracy.
 
-We keep the invoice tasks and the cost of developing each routine
-fixed. Section~\ref{sec:model} asks how far one team can expand by
-hiring developers and operators. Section~\ref{sec:sharing} lets the
-same work move across teams and varies access to software. With local
-review, free copying can make a single producing owner either essential
-or dispensable, depending on who has access. In Section~\ref{sec:review}
-we consider internal sharing when some exceptions also require review
-throughout the firm. A developer's weakness on just one task can then
-limit firm size, even if only one report in a hundred travels.
+Opening another team saves review hours because fewer operators read
+each report. If a merger lets teams share software but also requires
+them to read each other's reports, developing the software twice can
+be cheaper. A developer's weakness on just one task can then limit
+firm size even if only one report in a hundred travels.
