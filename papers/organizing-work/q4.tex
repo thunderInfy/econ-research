@@ -95,18 +95,15 @@ For $r>p_0$ nobody switches.
 \end{proposition}
 
 \begin{proof}
-At a specialist price $p<r$, specialists face demand $D(p)$, so clearing
-requires $p=p_0$. At $p>r$ demand falls to $T(p)$, forcing
-$p=p_1$. At $p=r$ the slots can clear exactly when $T(r)\leq H\leq D(r)$,
-equivalently $p_1\leq r\leq p_0$. Give $H-T(r)$ slots to willing basic
-buyers and send the rest to AI. Atomlessness permits this split.
-These cases give the stated price and sales.
+For $p<r$, clearing requires $D(p)=H$, hence $p=p_0$. For $p>r$,
+$T(p)=H$ forces $p=p_1$. A tie clears exactly when $T(r)\leq H\leq D(r)$,
+equivalently $p_1\leq r\leq p_0$. Atomlessness lets us give $H-T(r)$
+slots to willing basic buyers and send the rest to AI.
 
-The cheapest qualifying price weakly falls for both groups, so every
-former client still buys. Each switch therefore opens one
-slot for an entrant. The other entrants and the switchers together
-account for all AI sales. For $r<p_1$, basic buyers who trade strictly
-prefer AI to a specialist. Writing $A=A(r)$, the histories of all who ever buy are
+The cheapest qualifying price weakly falls for both groups, so nobody
+exits. Each switch frees a slot for an entrant. The remaining entrants
+and the switchers buy AI. For $r<p_1$, basic buyers who trade strictly
+prefer AI. The table covers all who ever buy, with $A=A(r)$.
 \begin{center}
 \begin{tabular}{@{}llllr@{}}
 \toprule
@@ -122,29 +119,37 @@ High  & $p_1\leq v<p_0$   & None       & Specialist & $s$\\
 The last row has mass $T(p_1)-T(p_0)=H-T(p_0)=B(p_0)$. All others abstain twice.
 
 At a tie, $d$ entrants require specialists and $b=B(r)-s$ have basic
-jobs, with $b+d=A(r)$. If $z$ former clients switch, $z\leq s$ and
-$0\leq z-d\leq b$. Conversely, choose any such $z$ former basic clients
-for AI. Give their slots to the $d$ high-requirement entrants and
-$z-d$ basic entrants. The remaining $b+d-z$ entrants buy AI. At $p_1$,
-$d=s$ forces every former basic client to switch. At $p_0$ there are no
-entrants and hence no switches. Above $p_0$ the initial allocation persists.
+jobs, with $b+d=A(r)$. Thus $z\leq s$ and $0\leq z-d\leq b$.
+Conversely, any such $z$ former basic clients can switch, freeing slots
+for $d$ high-requirement and $z-d$ basic entrants. The remaining $b+d-z$ buy AI.
+At $p_1$, $d=s$ forces all former basic clients to switch.
+At or above $p_0$ nobody enters or switches.
 \end{proof}
 
-For $r<p_1$, treating the list of AI customers as the list of entrants
-makes two offsetting errors. It includes $s$ former clients and misses
-the $s$ new clients who take their slots.
+For $r<p_1$, AI buyers include $s$ former clients and exclude the $s$
+entrants who replace them.
 
-If we allow $B(p_1)=0$, uniqueness gives $p_1=p_0$. The price and sales formulas
-still apply and all entry is direct through AI. With atoms in values,
-buyers at a cutoff may abstain. Even unchanged prices can then conceal
-exits unless we specify who trades.
+If $B(p_1)=0$, uniqueness gives $p_1=p_0$. Prices and sales still follow
+the formulas, with all entry through AI. With atoms, abstention at a
+cutoff can hide exits even at unchanged prices.
 
-A lower transfer fee weakly reduces $r(h)$ and weakly raises entry.
-A path with no transfers can keep the offer unchanged. Even a price cut
-entirely above $p_0$ produces no sales. For a cut within $[p_1,p_0]$,
-additional sales equal the mass of both groups between the new and old
-prices. Below $p_1$ only basic buyers count. For a cut spanning several
-regimes, add the increments. Sales stay flat exactly when each is zero.
+A transfer fee cut weakly lowers $r(h)$ and weakly raises total entry.
+If path $P$ stays strictly cheapest, the offer falls exactly when
+$k(P)>0$. For values between offers, count both groups in $[p_1,p_0]$,
+only basic buyers below $p_1$ and nobody above $p_0$. Sales rise by
+the sum of these counts and stay flat exactly when each is zero.
+
+As $r$ falls, both bounds on entry through specialists weakly rise
+across regimes (Proposition~\ref{q4:prices}). So does $z$ if we always
+choose the lower bound. With ties at both offers the ranges can overlap.
+
+Take $H=1$ and value densities one on $[0,2]$ for high requirements
+and four on $[7/4,9/4]$ for basic, zero elsewhere. The strict crossings
+are $p_0=2$ and $p_1=1$. Compare two second-date offers from this same
+baseline. At $r=7/4$, $A=5/4$ and $z\in[1/4,1]$. At $r=3/2$, $A=3/2$
+and $z\in[1/2,1]$. Choosing the upper endpoint at $7/4$ and the lower
+at $3/2$ cuts indirect entry from $1$ to $1/2$. This change in the
+split among indifferent buyers is optional. Both offers also clear at $z=1$.
 
 \paragraph{When AI sales miscount entrants.}
 For any two allocations starting without AI, let $S_0,S_1$ be occupied
