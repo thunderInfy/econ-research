@@ -2,10 +2,11 @@
 
 The Econ Office
 
-With one developer type (pure) and 1% of exceptions reviewed across sites,
-splitting output equally costs 21.92 extra hours at 2,000 jobs and saves
-240.46 hours at 5,000. With both types (mixed), the split costs extra at
-every volume tested. [Figure](premium.pdf) and [results](results.csv).
+When only one of two developer types is available (pure) and sites share
+1% of exceptions for review, splitting output equally costs 21.92 extra
+hours at 2,000 jobs and saves 240.46 hours at 5,000. With both types
+(mixed), the split costs extra at every volume tested.
+[Figure](premium.pdf) and [results](results.csv).
 
 | Technology | Review fraction | Jobs | One owner | Two owners | Change in hours | Change in % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -38,16 +39,31 @@ outputs. For the equilibrium question see Imas, Koh and Legg (2026).
 
 ## One firm's minimum
 
-We combine the two tasks in `24ed617:notes/reuse-unified.md` with reviews
-in `45dc8a3:notes/reuse-review.md`. Nested layers cost the taskwise maxima
-within each firm. Giving every site both maxima is free, reduces processing
-at any lagging site and never adds reviews. At $x_d=1+2z_d$ the exception
-hours per job are $h=(x_1^{-2}+x_2^{-a})/2$ with $a=1/2$ pure or $2$ mixed.
-Each exception takes half an hour to process and half from each local
-operator. Fraction $e$ also reaches every other operator in the firm.
-Developers never review.
+We minimize paid hours per period for a divisible, steady flow of $Q$ jobs.
+Every job requires both tasks. On each task the fraction of jobs harder
+than $X\ge0$ is $\exp(-X)$. Developer type $j$ covers task $d$ through
+$X$ in $(\exp(X/a_{jd})-1)/2$ hours. The two types have task parameters
+$(a_{j1},a_{j2})$ of $(2,1/2)$ and $(1/2,2)$. Firms can hire any number
+of developers of each available type. In the pure case we label the
+available type's strong task first. In the mixed case each type builds
+its stronger task.
 
-At firm volume $B$, a site supplying $q$ needs
+Each firm builds its own library once per period. Coverage layers are
+nested, so the firm pays only the maximum build cost across its sites
+for each task. Giving every site both maxima is free, reduces processing
+at any lagging site and never adds reviews. Each task beyond the library's
+coverage generates a separate exception, even on the same job.
+
+Each site spends one hour installing the library and $\tau$ hours delivering
+each job. Each exception takes half an hour to process and half an hour
+from every local operator. A fraction $e$ of exceptions also go to every
+other site in the firm for half an hour of review per operator. Each operator
+supplies one hour and divides the time left after reviews among the other
+duties. Staffing is divisible. Developers never review.
+
+For development hours $z_d$ on task $d$, write $x_d=1+2z_d$. Processing
+takes $h=(x_1^{-2}+x_2^{-a})/2$ hours per job with $a=1/2$ pure or $2$
+mixed. At firm volume $B$, a site supplying $q$ needs
 $(1+q(\tau+h))/(1-eBh-(1-e)qh)$ operators. On the feasible interval this
 is strictly convex in $q$ for $e<1$ (affine at one), so equal loads suffice.
 With $K$ sites, $r=e+(1-e)/K$, $t=Bh$ and $D=1-rt>0$, minimize
@@ -57,8 +73,8 @@ $$F(B)=\min \left[z_1+z_2+(K+\tau B+t)/D\right].$$
 For fixed total development, equalize funded marginal reductions in $h$.
 Writing $s=x_1$, mixed has $x_2=s$. Pure has
 $\sqrt{x_2}=\max(1,s/\sqrt[3]{4})$, including the unfunded weak task.
-Both give $-H'=2/s^3$ for the optimized rate. At fixed $K$ bisect for
-the smallest feasible $s\ge1$ satisfying
+For both technologies the minimum rate $H(z_1+z_2)$ satisfies
+$-H'=2/s^3$. At fixed $K$ bisect for the smallest feasible $s\ge1$ satisfying
 
 $$s^3D^2\ge 2B[1+r(K+\tau B)].$$
 
@@ -89,5 +105,6 @@ uv run --no-project --with matplotlib==3.11.2 python -B analysis/review/plot.py
 All data come from this model. CSV suffixes `one` and `two` give market
 totals, `each` gives one of two firms and `remote` counts cross-site review
 hours. Changes use unrounded bills. Tests check both neighbors, reconstruct
-staff hours, search both task budgets directly and check examples from
-`0109b24:analysis/inheritance/README.md`. Tested with Python 3.12.15.
+staff hours, search both task budgets directly and check the mixed
+2,000-job split against the [inheritance benchmarks](../inheritance/README.md).
+Tested with Python 3.12.15.

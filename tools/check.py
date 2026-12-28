@@ -14,17 +14,27 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT / "papers"
 INHERITANCE = ROOT / "analysis/inheritance"
 COMPOSITION = ROOT / "analysis/composition"
+REVIEW = ROOT / "analysis/review"
+PYTHON = [sys.executable, "-I", "-B"]
 
 
-def check_experiment(folder, required, module, writer, output, figures):
+def check_experiment(folder, required, figures):
     # Discovery can silently succeed with zero tests if a suite disappears.
-    for name in ("README.md", *required):
+    for name in ("README.md", *required, *figures):
         path = folder / name
         if not path.is_file() or not path.stat().st_size:
             raise RuntimeError(f"missing or empty {path}")
-    python = [sys.executable, "-I", "-B"]
-    subprocess.run([*python, "-m", "unittest", "discover", "-s", folder],
+    subprocess.run([*PYTHON, "-m", "unittest", "discover", "-s", folder],
                    cwd=ROOT, check=True)
+    for name in figures:
+        pdf = folder / name
+        data = pdf.read_bytes()
+        if not (data.startswith(b"%PDF-") and b"/Type /Page " in data
+                and re.search(rb"startxref\s+\d+\s+%%EOF\s*\Z", data)):
+            raise RuntimeError(f"invalid PDF: {pdf}")
+
+
+def generate_table(folder, module, writer, output):
     # Each generator imports its own solver.py. Only expose its directory.
     code = f"""import sys
 from pathlib import Path
@@ -32,13 +42,7 @@ sys.path.insert(0, sys.argv[1])
 from {module} import {writer}
 {writer}(Path(sys.argv[2]))
 """
-    subprocess.run([*python, "-c", code, folder, output], cwd=ROOT, check=True)
-    for name in figures:
-        pdf = folder / name
-        data = pdf.read_bytes()
-        if not (data.startswith(b"%PDF-") and b"/Type /Page " in data
-                and re.search(rb"startxref\s+\d+\s+%%EOF\s*\Z", data)):
-            raise RuntimeError(f"invalid PDF: {pdf}")
+    subprocess.run([*PYTHON, "-c", code, folder, output], cwd=ROOT, check=True)
 
 
 def check_tables(results, comparison):
@@ -76,13 +80,17 @@ def check_tables(results, comparison):
 
 def check_analysis():
     print("Checking numerical experiments", flush=True)
+    check_experiment(INHERITANCE, ("test_inheritance.py", "figures.py"),
+                     ("teams.pdf", "ownership.pdf"))
+    check_experiment(COMPOSITION, ("test_solver.py",), ("imitation.pdf", "productivity.pdf"))
+    # test_review regenerates and compares every results.csv field in memory.
+    check_experiment(REVIEW, ("test_review.py", "review.py", "plot.py", "results.csv"),
+                     ("premium.pdf",))
     with TemporaryDirectory() as scratch:
         results = Path(scratch, "results.csv")
         comparison = Path(scratch, "comparison.csv")
-        check_experiment(INHERITANCE, ("test_inheritance.py", "figures.py"),
-                         "experiment", "write", results, ("teams.pdf", "ownership.pdf"))
-        check_experiment(COMPOSITION, ("test_solver.py",),
-                         "compare", "table", comparison, ("imitation.pdf", "productivity.pdf"))
+        generate_table(INHERITANCE, "experiment", "write", results)
+        generate_table(COMPOSITION, "compare", "table", comparison)
         check_tables(results, comparison)
 
 
