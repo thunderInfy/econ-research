@@ -12,23 +12,20 @@ Development and operations can overlap within the period.
 
 \paragraph{Building the library.}
 Type \(j\) needs \((e^{X/a_{jd}}-1)/2\) hours to cover task \(d\) through
-difficulty \(X\), where \(a_{jd}>0\) measures capability. Everyone covers
-the same cases in the same order, from easiest to hardest. These prefixes
-are nested, so duplicating a cutoff adds no coverage. Developers can
-divide the layers of difficulty among themselves, each taking at most
-an hour of work. A layer costs
+difficulty \(X\), where \(a_{jd}>0\) measures capability. All types cover
+the same nested prefixes, from easiest to hardest.
+Developers can split the layers, each working at most an hour. A layer costs
 \(e^{X/a_{jd}}\,dX/(2a_{jd})\) hours, so the most capable available type
 is cheapest throughout.
 
 Let \(a_d=\max_j a_{jd}\) over available types. In \(z_d\) hours the best reaches
-\(X=a_d\log(1+2z_d)\). The two exponentials give a power law for misses,
-\(e^{-X}=(1+2z_d)^{-a_d}\). At \(z=z_1+z_2\) hours the lowest mean miss rate is
+\(X=a_d\log(1+2z_d)\), leaving \(e^{-X}=(1+2z_d)^{-a_d}\) uncovered.
+At \(z=z_1+z_2\) hours the lowest mean miss rate is
 \[
  H(z)=\min_{z_1,z_2\geq 0,\ z_1+z_2=z}
        \frac{(1+2z_1)^{-a_1}+(1+2z_2)^{-a_2}}{2}.
 \]
-Once both tasks receive funding, their marginal reductions in misses
-agree. For large \(z\), \(H(z)\sim c z^{-a}\), where \(a=\min\{a_1,a_2\}\).
+For large \(z\), \(H(z)\sim c z^{-a}\), where \(a=\min\{a_1,a_2\}\).
 With unequal capabilities the weaker task eventually absorbs almost
 all development hours and still accounts for most exceptions.
 
@@ -40,6 +37,17 @@ and splits development equally between the two specialists. Thus
 \]
 At large cutoffs \(X\), the weak developer needs about \(e^{3X/2}\)
 times as many hours as the specialist.
+
+For the alternatives in Section~\ref{sec:review}, let \(S_d(X)\) be the
+continuous survival function, the fraction of cases harder than \(X\).
+Let \(C_d(X)\) be the minimum paid hours of divisible work to build
+the prefix through \(X\). Assume \(C_d\) is continuous, strictly increasing
+and unbounded with \(C_d(0)=0\). Under the same budget \(H(z)\) minimizes
+the mean of \(h_1(z_1)\) and \(h_2(z_2)\), where \(h_d(u)=S_d(C_d^{-1}(u))\).
+Pareto survival \((1+X)^{-p}\) and cost \((1+X)^q-1\), \(p,q>0\), give
+\(h_d(u)=(1+u)^{-p/q}\). At \(p/q=a_d\) this matches the original power
+exponent with a different normalization. The smaller task exponent
+governs \(H\) (Appendix~\ref{app:model}).
 
 \paragraph{Operating the site.}
 The types are interchangeable in operations. Deployment takes one staff
@@ -98,15 +106,17 @@ Each type has a weak task at or below one, yet every task has some
 type above one. Any positive \(\tau\) caps jobs per hour at \(1/\tau\).
 
 \paragraph{Who must review?}
-At one integrated site without imitation, require \(n^\beta\) units of
-staff to review each exception, \(0\le\beta\le1\). Rotate reviews evenly
-over the divisible flow and allow self-review. The requirement matters
-because at fixed quality and time per review the team would choose the
-fewest reviewers allowed. In our example at \(\tau=0\), the pure and
-mixed exponents are \(3/2-\beta\) and \(3-\beta\)
+At one integrated site without imitation, require \(n^\alpha\) units of
+staff to review each exception, \(0\le\alpha\le1\). Rotate reviews evenly
+over the divisible flow and allow self-review. At fixed quality and time
+per review the team prefers the fewest reviewers allowed. At \(\tau=0\)
+our pure and mixed exponents are \(3/2-\alpha\) and \(3-\alpha\)
 (Appendix~\ref{app:model}). Mixing crosses the threshold exactly when
-\(\beta\ge1/2\), with pure exponent one at equality. With one rotating
-reviewer (\(\beta=0\)) even the pure exponent exceeds one. All other results use \(\beta=1\).
+\(\alpha\ge1/2\), with pure exponent one at equality.
+With one rotating reviewer (\(\alpha=0\)) even the pure
+exponent exceeds one. All other results use \(\alpha=1\) within each
+site, while \(\beta\) in Section~\ref{sec:review} governs how many sites
+review a flagged case.
 
 \paragraph{Fixed payroll shares.}
 Equal shares attain the mixed minimum. Any other fixed positive

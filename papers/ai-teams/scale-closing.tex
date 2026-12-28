@@ -1,21 +1,24 @@
 \section{Implications}\label{sec:implications}
 
-Even as each team handles a shrinking share of invoices, one firm
-may own them all. The labor case for a merger depends on which
-software the teams could already share and which new reports they
-would have to review.
+Site shares need not shrink. Suppose instead that $X/2$ hours per task
+leave a fraction $e^{-X}$ uncovered on two identical tasks. Convexity
+gives equal spending and $H(z)=e^{-z}$. Under internal sharing and
+uniform rotation, one owner runs one site at every output for any
+$\tau\ge0$, even with local review alone. Replace $N\ge2$ sites by one.
+Adding $\log N$ development hours divides misses by $N$. Since
+$r_N\ge1/N$, the review denominator weakly increases and operations save
+at least $N-1>\log N$ hours. At one site, multiplying output by $b>1$
+and adding $\log b$ development hours keeps the number of exceptions
+fixed. Relative to proportional replication, the firm saves at least
+$b-1>\log b$ paid staffing hours, so unit cost falls strictly.
 
-For an invoice processor adding a site, record the hours spent rebuilding
-existing checks and the minutes operators at older sites spend reviewing
-the new site's exceptions. Compare an internal rollout with one at an
-independent firm handling a similar mix of invoices. These records
-could reveal immediate labor savings. Even a complete history of
-production choices could miss a way to imitate a specialist that
-becomes economical only beyond the largest volume observed.
-
-The cost comparison leaves open who finances and owns the software,
-which firms enter in equilibrium, what prices they charge, whether
-they have market power and how welfare changes.
+For similar invoices, measure how miss rates fall with paid development
+hours. Record which checks a new site rebuilds and where each site's
+flags travel. For pure teams under internal sharing and uniform reporting
+with $0<\epsilon<1$ and $\beta>1/2$, costly imitation of a specialist
+can leave every optimal choice unchanged over any given bounded output
+range yet reverse the eventual ownership result. Equilibrium entry,
+prices and welfare remain open.
 
 \paragraph{Reproduction.}
 See the READMEs for code and checks in

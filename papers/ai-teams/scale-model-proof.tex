@@ -1,8 +1,8 @@
 \section{Development and integrated capacity}\label{app:model}
 
 \paragraph{Assignment.}
-Without imitation the objective defining \(H\) is strictly convex.
-At its minimum the marginal reductions
+With the original exponentials and no imitation, the objective defining
+\(H\) is strictly convex. At its minimum the marginal reductions
 \(a_d(1+2z_d)^{-1-a_d}\) agree on funded tasks and are no larger on
 unfunded tasks. Both allocations diverge as \(z\to\infty\), since a
 bounded allocation would retain a positive marginal return while the
@@ -16,6 +16,25 @@ Thus \(x_{\rm weak}\sim 2z\), and \(b(1+a)/(1+b)>a\) makes the strong
 task's misses negligible. This gives \(c=2^{-1-a}\), including
 \(2^{-3/2}\) for the pure example. The common marginal return equals
 \(-H'(z)\), so in both cases \(-zH'(z)/H(z)\to a\).
+
+\paragraph{Other difficulty and cost curves.}
+Since \(z_d\le z\), \(h_d(z_d)\ge h_d(z)\). An equal split gives
+the upper bound in
+\[
+ \tfrac12\max_d h_d(z)\le H(z)\le \tfrac12\sum_{d=1}^2 h_d(z/2).
+\]
+If \(h_d(u)=u^{-a_d+o(1)}\), both bounds give
+\(H(z)=z^{-a+o(1)}\) with \(a=\min_d a_d\).
+
+Let \(\beta\) be the reporting exponent in Section~\ref{sec:review}
+and take \(0<\kappa<\beta\le1\). On both tasks set \(C_d(X)=e^X-1\)
+and \(S_d(X)=e^{-\beta X}(1+\kappa X)^{\pm1}\), using the same sign.
+Both survivals decrease since their log derivatives are
+\(-\beta\pm\kappa/(1+\kappa X)<0\). Thus
+\(h_d(u)=(1+u)^{-\beta}(1+\kappa\log(1+u))^{\pm1}\).
+Both signs give \(a=\beta\). With the plus sign the lower bound implies
+\(z^\beta H(z)\to\infty\). With the minus sign the upper bound implies
+\(z^\beta H(z)\to0\).
 
 \paragraph{Proof of Proposition~\ref{mod:scale}.}
 By \eqref{mod:staff}, minimum integrated hours \(m(q)\) satisfy
@@ -58,19 +77,19 @@ team has \(z\sim\sqrt q\) and \(n\sim q^{1/4}\) at zero cost. At positive
 cost it has \(z\sim(2\tau q^2)^{1/3}\) and \(n\sim\tau q\).
 
 \paragraph{Rotating review.}
-With \(n^\beta\) reviewers, total work requires \(1+\tau q+(1+n^\beta)qH(z)\le n\).
+With \(n^\alpha\) reviewers, total work requires \(1+\tau q+(1+n^\alpha)qH(z)\le n\).
 To see sufficiency, place staff on a circle of circumference \(n\ge1\).
 Distribute exception starting points uniformly and assign each review
-to the clockwise arc of length \(n^\beta\). This equalizes review time.
+to the clockwise arc of length \(n^\alpha\). This equalizes review time.
 Split other work evenly.
-Since \(n+z\le m\), \(q\le n^{1-\beta}/H(z)\le m^{1-\beta}/H(m)\) and \(\tau q\le m\).
+Since \(n+z\le m\), \(q\le n^{1-\alpha}/H(z)\le m^{1-\alpha}/H(m)\) and \(\tau q\le m\).
 Taking \(n=z=m/2\) yields
 \[
- q=\frac{m/2-1}{\tau+(1+(m/2)^\beta)H(m/2)}
-   \asymp \frac{m}{\tau+m^{\beta-a}}.
+ q=\frac{m/2-1}{\tau+(1+(m/2)^\alpha)H(m/2)}
+   \asymp \frac{m}{\tau+m^{\alpha-a}}.
 \]
-Thus \(\gamma=1+a-\beta\) at \(\tau=0\) and
-\(\gamma=\min\{1,1+a-\beta\}\) at fixed \(\tau>0\).
+Thus \(\gamma=1+a-\alpha\) at \(\tau=0\) and
+\(\gamma=\min\{1,1+a-\alpha\}\) at fixed \(\tau>0\).
 
 \paragraph{Fixed shares.}
 Equal shares attain the mixed optimum by splitting operations evenly.

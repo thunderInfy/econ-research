@@ -1,16 +1,15 @@
 \begin{abstract}
-How many teams should process a given volume of work, and when
-should one firm own them all? We minimize paid hours when AI developers
-build reusable software and operators review exceptions. Sharing software
-while keeping reviews local can give the system increasing returns even
-when a single team faces decreasing returns. Independent owners can
-achieve the same savings if they can use the same library. If sharing
-stops at the firm boundary and ownership extends review duties, the
-answer depends on who can develop the software. With one AI type,
-efficient firm output can stay bounded. With two complementary types,
-one firm can serve the whole market at least cost. Costly imitation
-can reverse the first conclusion while leaving every optimal choice
-unchanged over any given finite range of outputs.
+We minimize paid hours for a fixed output. With local review, open
+access to software allows a separate owner for each active site.
+Suppose only affiliates can share. Each team must flag a fixed
+fraction \(0<\epsilon<1\) of exceptions for review by teams rotating
+uniformly within the firm. Under power laws, compare how fast the
+miss rate falls with development hours and how fast the average
+number of teams per flag rises with the firm's team count.
+If review spreads faster, efficient output per firm stays bounded.
+If misses fall faster, the largest firm handles nearly all jobs at
+large volumes even as each team's share vanishes. At equal rates,
+the cost of automating easy cases can decide ownership.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -21,58 +20,62 @@ reviews its own exceptions. Could the teams have ten different owners
 without adding an hour of work?
 
 With two complementary AI models and three minutes of delivery per
-invoice, the ten teams minimize labor in our example. Each handles
-100 invoices. Together they use 97.12 hours, including development.
-If independent firms can share the library freely, each team can have
-its own owner at that cost. If only affiliates can share, even a split
-between two firms handling 500 invoices each raises the minimum to
-118.95 hours. Each firm builds a simpler library and runs seven teams
-to cope with the extra exceptions.
+invoice, ten teams handling 100 each minimize labor at 97.12 hours,
+including development. Open access allows ten owners at that cost.
+If only affiliates can share, two firms handling 500 each need 118.95
+hours. Each builds a simpler library and runs seven teams.
+
+Each site is one team. Every operator reviews all local exceptions.
+At fixed coverage, splitting work evenly cuts review per operator
+but costs a setup hour per new site. Now keep sharing internal and
+require each site to flag one exception in a hundred. Reviews rotate
+uniformly among the firm's other teams. Every operator on a receiving
+team reads the flag.
+
+How far can flags travel before it pays to duplicate software?
+A fixed budget per job lets sites and development hours grow at most
+in proportion to output. With one AI type and no imitation, quadrupling
+development roughly halves misses per job at large budgets. Suppose
+teams per flag grow on average as a power of site count. If quadrupling
+sites more than doubles that average, review overwhelms operators
+even with proportional spending. Efficient firm output stays bounded.
+
+Up to and including the square root threshold, one owner eventually
+handles all jobs in our example (Section~\ref{sec:review}). At the
+threshold a flag reaches two of four sites or four of sixteen, home
+included. Jobs per site stay bounded. Faster early progress can let
+small firms beat the large firm's limiting unit cost even with
+identical miss rates at high budgets.
 
 \paragraph{Relation to equilibrium concentration.}
 Imas, Koh and Legg~\cite{ikl} study how advances in AI coordination
-change equilibrium as demand grows. Their industry can replicate a
-complete producer fractionally. Each producer must be feasible at
-its stated size before its inputs and output receive a weight.
-Human supply is fixed and one AI type rents in unlimited quantities
-at a positive price. An infinitesimal AI firm's unit cost lies below
-maximum willingness to pay.
-Under the assumptions of their Proposition~3, if the AI-only output
-exponent is below one, the largest active firm's capacity share
-vanishes. Above one, almost all output comes from firm types capable
-of serving nearly the whole market.
+change equilibrium as demand grows. They allow fractional replication of
+producers feasible at their stated size. Human supply is fixed and one
+AI type rents in unlimited quantities at a positive price. An infinitesimal
+AI firm's unit cost lies below maximum willingness to pay.
+Under the assumptions of their Proposition~3, an AI-only output
+exponent below one implies a vanishing capacity share for the
+largest active firm.
+Above one, almost all output comes from firm types capable of serving
+nearly the whole market.
 
-We hold volume fixed and minimize paid hours. Each operating team
-needs its own staff, but several teams can use one library. With
-local reviews, changing who can copy the software leaves optimal
-team sizes and aggregate jobs per hour identical under the two
-sharing rules. Yet internal sharing requires a single producing
-owner whenever the teams invest in software, while open access
-permits a different owner for each team. Even when delivery time
-bounds productivity, the same efficient scale of production can
-thus support very different degrees of concentration. Adding the
-costs of self-contained producers would count shared development
-more than once. We leave equilibrium prices and entry open.
+We minimize paid hours at fixed output. With local review, internal
+sharing and open access give the same optimal team sizes and aggregate
+jobs per hour. When teams invest in software, internal sharing requires
+one producing owner while open access allows one per team.
 
 In the baseline task model \cite[\S7.1 and Appendix~A.4, Lemma~4]{ikl},
-optimal assignment gives constant returns because feasible
-allocations scale in both directions.
-The extension applies an exogenous multiplier for size and mean
-coordination to optimized output. Here returns follow from what
-developers can automate and whose time an exception takes.
+allocations scale both ways, giving constant returns. The extension
+multiplies optimized output by an exogenous factor for size and mean coordination.
+Here returns depend on what developers automate and who reviews.
 
 \paragraph{What can teams share?}
 Garicano and Wu~\cite[\S4.1]{gw} explain how codification lets specialists
-acquire knowledge once for repeated use. A merger can spare two firms
-duplicate investment in an intangible \cite[p.~49]{ceep}.
-In Jiang and Rubinton~\cite[eqs.~(11) and (17)]{jr}, firms weigh software
-savings across establishments against management costs and lost sales
-at existing sites. In Li et al.~\cite[\S3.5, eq.~(14)]{li}, independent
-firms use one AI system, so labor savings across firms guide the choice
-of accuracy.
-
-Opening another team saves review hours because fewer operators read
-each report. If a merger lets teams share software but also requires
-them to read each other's reports, developing the software twice can
-be cheaper. A developer's weakness on just one task can then limit
-firm size even if only one report in a hundred travels.
+reuse knowledge. Mergers can avoid duplicate investment in intangibles
+\cite[p.~49]{ceep}. In Jiang and Rubinton~\cite[eqs.~(11) and (17)]{jr},
+firms weigh software savings against management costs and lost sales
+at existing sites. In Li et al.~\cite[\S3.5, eq.~(14)]{li}, labor
+savings across independent firms guide the choice of accuracy for a
+shared AI system. Here the extra review duties imposed by a merger
+can cost more than duplicating software. If divisions could share software and
+freely block outside reviews, divestiture would save no review hours.
