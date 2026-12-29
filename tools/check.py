@@ -15,6 +15,7 @@ PAPERS = ROOT / "papers"
 INHERITANCE = ROOT / "analysis/inheritance"
 COMPOSITION = ROOT / "analysis/composition"
 REVIEW = ROOT / "analysis/review"
+ROBUSTNESS = ROOT / "analysis/robustness"
 PYTHON = [sys.executable, "-I", "-B"]
 
 
@@ -97,19 +98,25 @@ def check_analysis():
         check_tables(results, comparison)
 
 
+def check_replication():
+    if sys.implementation.name != "cpython" or sys.version_info[:2] != (3, 12):
+        raise RuntimeError("replication requires CPython 3.12")
+    subprocess.run([*PYTHON, ROBUSTNESS / "run.py"], cwd=ROOT, check=True)
+
+
 def check_bundled_figures():
     paper = PAPERS / "ai-teams"
-    if not paper.exists():
-        return
+    figures = paper / "figures"
 
     # The website builds from an archive of the paper directory alone.
-    for name, folder in (
-        ("productivity.pdf", COMPOSITION),
-        ("ownership.pdf", INHERITANCE),
-        ("premium.pdf", REVIEW),
-        ("counts.pdf", REVIEW),
+    for destination, folder, name in (
+        (figures, COMPOSITION, "productivity.pdf"),
+        (figures, INHERITANCE, "ownership.pdf"),
+        (figures, REVIEW, "premium.pdf"),
+        (figures, REVIEW, "counts.pdf"),
+        (paper, ROBUSTNESS / "scale", "scale-paths.tex"),
     ):
-        bundled = paper / "figures" / name
+        bundled = destination / name
         source = folder / name
         if not bundled.is_file():
             raise RuntimeError(f"missing bundled figure {bundled}")
@@ -123,7 +130,8 @@ def build(paper):
 
     with TemporaryDirectory() as output:
         result = subprocess.run(
-            ["tectonic", "--untrusted", "--keep-logs", "--outdir", output, "main.tex"],
+            ["tectonic", "--untrusted", "--keep-logs", "--keep-intermediates",
+             "--outdir", output, "main.tex"],
             cwd=paper,
         )
         if result.returncode:
@@ -190,6 +198,7 @@ def main():
     try:
         check_analysis()
         check_bundled_figures()
+        check_replication()
     except (OSError, RuntimeError, ValueError, csv.Error, subprocess.CalledProcessError) as error:
         print(f"analysis: {error}", file=sys.stderr)
         return False

@@ -1,7 +1,7 @@
 """Compare four equal allocations at each of two fixed invoice volumes.
 
-The Econ Office. Model calculations from Section 4 and Appendix C of
-When Do AI Teams Belong in One Firm? Pure teams share internally without
+The Econ Office. Model calculations from Section 7.4 and Appendix H.6 of
+Specialization, Coordination, and the Size of AI Firms. Pure teams share internally without
 imitation and rotate outside reviews uniformly. Positive changes mean
 more hours than three equal firms, negative changes mean savings.
 These finite comparisons do not identify the best partition or a cutoff.

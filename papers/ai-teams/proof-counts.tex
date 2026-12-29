@@ -1,0 +1,498 @@
+\section{Proof of Proposition~\ref{rev:counts} and Corollary~\ref{rev:countswitch}}\label{app:counts}
+
+We first expand the minimum unit cost of
+one firm near $\beta=a$. We then compare all partitions of the
+market. The second step is needed because an expansion for a fixed
+number of large, equal firms cannot exclude many small producers.
+
+\subsection{The Cost of One Large Firm}\label{rev:crossoverproof}
+
+We use the assumptions of Section~\ref{sec:counts}. For unequal
+exponents $0<a<b<\infty$ with $a<1$, define
+\[
+ \begin{gathered}
+ \delta=\beta-a\downarrow0,\qquad \rho=\frac{b-a}{1+b},\\
+ \mu=\min\{a,\rho\},\qquad j=(b/a)^{1/(1+b)},\qquad c=2^{-1-a}.
+ \end{gathered}
+\]
+
+For identical exponents $0<a<1$, we have $H(z)=(1+z)^{-a}$,
+$c=1$, and $\mu=a$. We omit all terms for the stronger task
+(those involving $\rho$, $r$, or $j$ below).
+
+For the moment the site count can be any real $N\ge1$. Let
+$\bar f_\beta(B)$ be the resulting minimum cost per job in
+\eqref{eq:firm}. We consider $B\to\infty$ with $\delta B^\mu$
+bounded, including $\delta=0$. The variables
+\[
+ y=N/B,\qquad v=B^{-a},\qquad r=B^{-\rho},\qquad
+ u=\delta\log B
+\]
+separate the site count per job from the three changes in cost
+due to local work, the stronger task, and the reach of a flag.
+The other choice variable is the weak task's coverage parameter
+$x=(1+2z_{\rm weak})/(2B)$.
+By Appendix~\ref{app:model}, at large $z$ the strong task has
+$1+2z_{\rm strong}=j(2Bx)^{1-\rho}$. Hence
+\[
+ \begin{gathered}
+ z/B=x+jx(2x)^{-\rho}r-1/B,\\
+ H(z)=v \eta,\qquad \eta=c x^{-a}\bigl[1+j^{-b}(2x)^{-\rho}r\bigr].
+ \end{gathered}
+\]
+For identical tasks $x=(1+z)/B$. When both tasks receive funding,
+write $G$ for the relaxed bill per job plus $1/B$,
+\[
+ x+jx(2x)^{-\rho}r+
+ \frac{y+\tau+v \eta}
+ {1-\eta[(1-\epsilon)v/y+\epsilon e^u y^{a-1+\delta}]} .
+\]
+At $v=r=u=\delta=0$ the expression reduces to $g=x+(y+\tau)/D_0$ with
+$D_0=1-S$, $S=\epsilon c x^{-a}y^{a-1}$. Fix any finite bound on $\delta B^\mu$. Then
+$u=O(B^{-\mu}\log B)\to0$ uniformly. A fixed interior trial,
+rounding $N$ up if needed, bounds $z/B,y$ above at every
+optimum. Since $N^\delta\ge1$ and $H(z)\ge c(1+z)^{-a}$
+as shown below, feasibility requires
+\[
+ ((1+z)/B)^a y^{1-a}>\epsilon c .
+\]
+Thus both scaled inputs stay away from zero, and $y/D$ in the
+bill keeps $D$ away from zero even at $\tau=0$. In particular
+$z$ diverges, both tasks receive funding eventually by
+Appendix~\ref{app:model}, and $x\sim z/B$. On this input box
+$D-D_0\to0$ uniformly. All optima therefore lie in a common
+compact interior set on which $G\to g$ uniformly.
+
+The same bounds give compact sublevel sets for $g$ on $x,y>0$,
+$S<1$. In log inputs this domain is a half-plane. Expanding
+$1/D_0$ as a geometric series expresses $g$ as a sum of convex
+exponentials, with positive definite Hessian from $x+y$.
+The series and its derivatives converge uniformly on compact
+interior sets. Hence $g$ has a unique minimizer. Every limit
+of optimal inputs does at least as well as each fixed interior
+trial and so equals this minimizer.
+
+\paragraph{The Error from Rounding the Site Count.}
+At stationarity the ordinary Hessian is congruent to the
+log-input Hessian. Treating $v,r,u,\delta$ as independent
+parameters near zero, the implicit function theorem gives
+a unique smooth branch of stationary
+points through this optimum. Let $V(v,r,u,\delta)$ be the value of $G$ on that branch, so $V(0)=M_*$. By compactness all
+relaxed minima along the paths above eventually lie on the branch,
+hence $\bar f_\beta(B)=V(v,r,u,\delta)-1/B$.
+Rounding the relaxed count leaves positive slack and changes $y$ by at most $1/B$, so stationarity
+and bounded second derivatives give $0\le f_\beta-\bar f_\beta=O(B^{-2})$.
+
+The cost per job lost to rounding is of smaller order than the
+terms in \eqref{eq:premium}. We will also use the corresponding
+bound of $O(1/B)$ on the error in a firm's total hours.
+
+\subsection{Coefficients and Break-Even Scale}
+\label{app:coeff}
+
+The envelope formula permits differentiation with respect to the
+four parameters while holding the optimizing inputs fixed. At the
+limiting optimum, subscripts denote partial derivatives and we have
+\[
+ \begin{aligned}
+ A=V_u(0)&=\frac{(y+\tau)S}{D_0^2},\\
+ V_v(0)&=\frac{cx^{-a}}{D_0}+A\frac{1-\epsilon}{\epsilon y^a},\\
+ V_r(0)&=(jx+Aj^{-b})(2x)^{-\rho}.
+ \end{aligned}
+\]
+The first-order conditions give $x=aA$ and $y=(1-a)AD_0$.
+$V_v(0)$ covers processing all exceptions and reviewing unflagged
+ones locally. Flagged home reviews count toward reach. Development and
+remaining misses on the strong task contribute $V_r(0)$. Hence
+$R=\mathbf1_{\{\mu=a\}}V_v(0)+\mathbf1_{\{\mu=\rho\}}V_r(0)$. Both terms
+contribute at equality. Both $A$ and $R$ are positive.
+
+At $\delta=0$, a Taylor expansion of $V$ and the rounding bound give
+$f_a(B)-M_*\sim RB^{-\mu}$ because $\mu<1$. To compare firms with
+different loads, the useful quantity is the change in unit cost
+under a proportional increase in $B$. At fixed $\beta$,
+\begin{equation}\label{eq:slope}
+\begin{aligned}
+ \frac{d\bar f_\beta}{d\log B}
+ &=\delta V_u-avV_v-\rho rV_r+1/B\\
+ &=(A+o(1))\delta-(\mu R+o(1))B^{-\mu}.
+ \end{aligned}
+\end{equation}
+Here $V_\delta(0)=A\log y$ need not vanish, but $\delta$ stays
+fixed in this derivative. The errors vanish uniformly for bounded $\delta B^\mu$ as $B\to\infty$.
+Integration over a fixed ratio of outputs avoids any need to treat
+the common term of order $\delta\log B$ as negligible.
+
+Let $\Delta_\beta(Q)=f_\beta(Q/2)-f_\beta(Q)$. Integrating
+\eqref{eq:slope} between $Q/2$ and $Q$ and including the rounding
+errors gives, for $Q\to\infty$ and $\delta^{1/\mu}Q\to s\in(0,\infty)$,
+\[
+ \begin{aligned}
+ \frac{\Delta_\beta(Q)}{\delta}
+ &=\frac{f_\beta(Q/2)-f_\beta(Q)}{\delta}\\
+ &\longrightarrow -A\log 2+(2^\mu-1)R s^{-\mu},\\
+ C_*&=\left(\frac{(2^\mu-1)R}{A\log 2}\right)^{1/\mu}.
+ \end{aligned}
+\]
+The limit changes from positive to negative at $C_*$. By continuity,
+any fixed positive scales straddling $C_*$ bracket a zero for small
+$\delta$. Shrinking the brackets gives zeros with $\delta^{1/\mu}Q\to C_*$
+without identifying a first or unique zero. For $(a,b)=(1/2,2)$,
+$\mu=a=\rho=1/2$. At $(\epsilon,\tau)=(0.01,0.05)$ the first-order conditions give
+$A\simeq 0.030774$, $R\simeq32.82666$ and $C_*\simeq406{,}342.5$.
+
+\subsection{The Strict Cost Gap at Finite Output}\label{rev:countproof}
+
+The partition argument uses $f_a(B)>M_*$ at every finite $B>0$.
+Appendix~\ref{app:pure} establishes this for $H_P$ and all
+$0<\epsilon<1$. For the full family of task functions,
+$\epsilon\le1/2$ is sufficient.
+Indeed $H(z)\ge c(z+1)^{-a}$ with equality for identical tasks.
+Otherwise the weak task alone contributes at least $(1+2z)^{-a}/2$.
+At $\beta=a$ let
+$J=z+N$, $\lambda=r_N H(z)$ and $\lambda_0=\epsilon c N^{a-1}(z+1)^{-a}$.
+For $\epsilon\le1/2$,
+$\lambda/\lambda_0\ge1+N^{-a}\ge1+1/J$. Along the ray
+\[
+ g\left(\frac{z+1}{t},\frac Nt\right)
+ =\frac{J+1}{t}+\frac{\tau+N\lambda_0}{1-\lambda_0 t},
+ \qquad 0<t<1/\lambda_0,
+\]
+the minimum satisfies
+\[
+ \begin{aligned}
+ M_*&\le\left(\sqrt{\lambda_0(J+1)}+\sqrt{\tau+N\lambda_0}\right)^2\\
+ &<\left(\sqrt{\lambda J}+\sqrt{\tau+H(z)+N\lambda}\right)^2=U(z,N).
+ \end{aligned}
+\]
+Here $U$ minimizes unit cost over loads at fixed inputs
+(\supref{app:replication}). Since a finite plan attains $F_a(B)$, this proves the strict gap.
+
+\subsection{Excluding Small Firms and Vanishing Shares}
+
+Along any sequence in Proposition~\ref{rev:counts} let $k_Q$ be
+the number of firms in a minimizing partition and $p_i$ their
+shares. To exclude a firm with bounded output we need a gap in
+total hours even for a load that approaches zero.
+For fixed $K>0$, monotonicity in $\beta$, continuity and $F_a(0)=1$ give
+\[
+ \inf_{0<B\le K}\{F_\beta(B)-M_*B\}
+ \ge\min_{0\le B\le K}\{F_a(B)-M_*B\}>0 .
+\]
+Dividing the margin by $K$ also gives a gap per job. The one-firm
+trial has $f_\beta(Q)\to M_*$, so the largest load diverges.
+Absorbing a bounded load $\ell$ into the largest costs $M_*\ell+o(1)$
+since $(B\bar f_\beta(B))'=M_*+o(1)$ there and rounding costs $O(1/B)$
+hours. Both estimates are uniform over the increment by
+\eqref{eq:slope} and $B+\ell\le Q$. The absolute gap excludes
+bounded loads even if $\ell\to0$.
+
+For a pair of firms with combined output $B$, let $0<p\le1/2$
+be the smaller firm's share of that output. In a comparison with
+a merger, the two leading terms reflect
+the loss of economies of scale and the benefit of narrower reporting.
+The functions
+\[
+ \begin{aligned}
+ L_\mu(p)&=p^{1-\mu}+(1-p)^{1-\mu}-1,\\
+ \mathcal H(p)&=-p\log p-(1-p)\log(1-p)
+ \end{aligned}
+\]
+measure the respective changes. Here $\mathcal H$ is binary entropy
+in natural units. We integrate \eqref{eq:slope} from each load to $B$.
+The coefficient errors vanish uniformly because $pB\to\infty$
+and $\delta B^\mu=O(1)$. Weighting by loads and rounding gives
+\[
+ \begin{aligned}
+ &F_\beta(pB)+F_\beta((1-p)B)-F_\beta(B)\\
+ &\quad =(R+o(1))B^{1-\mu}L_\mu(p)\\
+ &\qquad -(A+o(1))\delta B\,\mathcal H(p)+O(1/(pB)).
+ \end{aligned}
+\]
+Indeed, for $q=p,1-p$ the two integrated factors, weighted
+by $qB$, are $B^{1-\mu}(q^{1-\mu}-q)/\mu$ and $qB\log(1/q)$.
+Each is nonnegative, so taking the supremum of each coefficient
+error separately suffices even if $p\to0$.
+The bound $L_\mu(p)\ge p^{1-\mu}-p\ge(1-2^{-\mu})p^{1-\mu}$ makes
+rounding negligible relative to $B^{1-\mu}L_\mu(p)$. Since $\mathcal H(p)\le p(1+\log(1/p))$, the ratio
+$\mathcal H/L_\mu$ is bounded and tends to zero as $p\downarrow0$.
+
+If $k_Q\to\infty$ along a subsequence, the two smallest
+firms have $B/Q\le2/k_Q\to0$, hence $\delta B^\mu\to0$. Merging them strictly
+saves hours. Thus $k_Q$ stays bounded. If a share tends to zero, pairing
+the smallest and largest gives $p\to0$, again making a merger cheaper.
+
+\subsection{The Limiting Partition Problem}
+
+Along a subsequence with a fixed firm count and positive limiting
+shares, integration from each $p_iQ$ to $Q$ yields
+\begin{equation}\label{eq:part}
+\begin{aligned}
+ \frac{\sum_i F_\beta(p_i Q)-F_\beta(Q)}{Q^{1-\mu}}
+ &=R\left(\sum_i p_i^{1-\mu}-1\right)\\
+ &\quad {}+A s^\mu\sum_i p_i\log p_i+o(1).
+ \end{aligned}
+\end{equation}
+The expansion also holds for any fixed finite partition. Comparing
+the optimum with each such partition shows that the limiting shares
+minimize the right side without the error term.
+
+\paragraph{Why Unequal Shares Can Be Improved.}
+For a pair of total share $d$, the excess over merging is
+$R d^{1-\mu} L_\mu(p)-A s^\mu d\,\mathcal H(p)$. For $0<p<1/2$ let
+$w=\tfrac12\log((1-p)/p)$. Then
+\[
+ \frac{L_\mu'(p)}{\mathcal H'(p)}
+ =(1-\mu)(2\cosh w)^\mu\frac{\sinh(\mu w)}{w}
+\]
+increases strictly in $w>0$ by the series for $\sinh$, hence decreases
+strictly in $p$. The excess is thus strictly concave in $\mathcal H$
+on $[0,\log 2]$. The endpoints correspond to one firm handling
+the pair's output and to an equal split. At least one endpoint
+therefore strictly improves on any interior split.
+
+\paragraph{The Optimal Count.}
+With $k$ equal shares, \eqref{eq:part} reduces in the limit to
+$R(k^\mu-1)-A s^\mu\log k$. Adding a firm strictly reduces this
+expression exactly when $s>s_k$. The secant slopes of $e^{\mu t}$
+from $\log k$ to $\log(k+1)$ increase strictly to infinity, so
+the cutoffs in \eqref{eq:steps} do too. Only $k$ and $k+1$
+minimize at $s=s_k$, and the count elsewhere is unique.
+
+The secant slope from $\log 2$ to $\log 4$ is $2^\mu$ times
+the first slope. It averages the next two slopes with strictly
+positive weights, giving $s_2<2s_1<s_3$.
+Any sequence violating the count or share conclusion would have a
+subsequence of the kind just analyzed, a contradiction. In particular,
+one owner eventually suffices if $Q\to\infty$ and
+$\limsup\delta^{1/\mu}Q<s_1$.
+
+\subsection{An Alternative Argument Using Entropy}
+
+Equal positive shares also follow from Sakai and
+Iwata~\cite[Theorem~4, eqs.~(64) and (104)]{si}. The sentence after
+(104) extends the lower bound to orders below $1/2$. With constant
+conditioning and $\alpha=1-\mu$, the entropy lies between the logs of
+two consecutive integers. For some $k\ge1$ and $0\le\lambda\le1$,
+\[
+ h=-\sum_i p_i\log p_i=\lambda\log k+(1-\lambda)\log(k+1).
+\]
+The lower bound and strict concavity of $x^\alpha$ give
+\[
+ \begin{aligned}
+ \sum_i p_i^\alpha
+ &\ge \bigl[\lambda k^{\mu/\alpha}+(1-\lambda)(k+1)^{\mu/\alpha}\bigr]^\alpha\\
+ &\ge \lambda k^\mu+(1-\lambda)(k+1)^\mu .
+ \end{aligned}
+\]
+For $0<\lambda<1$ the second inequality is strict. Since the entropy
+term is linear in $h$, the objective then exceeds the weighted average
+of its values at the equal splits among $k$ and $k+1$ firms.
+At $h=\log k$, Jensen's inequality gives
+\[
+ \sum_i p_i^\alpha=\sum_i p_i e^{\mu\log(1/p_i)}\ge e^{\mu h}=k^\mu,
+\]
+with equality only for equal positive shares.
+
+\subsection{When a Finite Firm Ties or Beats the Limit}
+\label{app:countbound}
+
+For the first claim of Corollary~\ref{rev:countswitch}, suppose
+a plan at $\beta=a$ supplies $q>0$ at unit cost at most $M_*$.
+For $0\le\delta\le d$ with $d>0$ small, its slack stays positive.
+At fixed inputs its unit cost is at most $M_*+C\delta$ by
+smoothness. Replicate the plan $\lfloor B/q\rfloor$ times
+and use the same inputs for any positive remainder. This costs
+at most $M_*+C(\delta+1/B)$ per job, enlarging $C$ if necessary.
+For the whole range $a\le\beta\le1$, copies of a small one-site
+plan give a common unit cost ceiling at large $B$.
+
+Any firm in a market optimum must match or beat its replacements.
+Under the common ceiling $z=O(B)$ and $N\asymp B$ by the
+feasibility bound in \supref{rev:crossoverproof}. Thus
+$\epsilon BH(z)N^{a-1}$ is bounded below by a positive constant.
+At the firm's inputs, raising the exponent from $a$ to $\beta$
+reduces slack by
+\[
+ D_a-D_\beta=\epsilon BH(z)N^{a-1}(N^\delta-1).
+\]
+Since $D_a,D_\beta\le1$ and $N/B$ is bounded below, the extra
+hours per job are at least a positive constant times
+$N^\delta-1\ge\delta\log N$. Reoptimizing at $a$ can only lower
+the comparison bill. By \eqref{eq:premium}, for such large firms and
+some $c_1>0$ independent of $\delta$,
+\[
+ f_\beta(B)\ge f_a(B)+c_1\delta\log B
+ \ge M_*+\tfrac R2 B^{-\mu}+c_1\delta\log B .
+\]
+For $\delta\le d$ this exceeds the replication bound uniformly,
+even at equality and zero gap, since $\mu<1$. For $\delta\ge d$
+it exceeds the common ceiling eventually. This proves the uniform
+load bound. The positive correction in \eqref{eq:premium} is
+essential to this argument at a tie. The general power asymptote
+in \supref{app:boundary} alone does not supply it.
+
+\subsection{A Single Switch Near Each Fixed Cutoff}
+\label{app:countswitch}
+
+Now impose strict separation and fix $k\ge1$. Let $I$ be a closed
+interval about $s_k$ inside $(s_{k-1},s_{k+1})$ with $s_k$ in its
+interior. For $n=k,k+1$, let $P_n$ be a small closed convex
+neighborhood of the uniform vector in the $n$-share simplex,
+bounded away from zero in each coordinate. Take $P_1=\{(1)\}$.
+For fixed $\delta>0$ write $t=s_Q$ and $Q=t\delta^{-1/\mu}$.
+Set
+\[
+ W(t,p)=\sum_i p_i f_\beta(p_iQ),\qquad
+ W_n(t)=\min_{p\in P_n} W(t,p).
+\]
+For all sufficiently small $\delta$, these sets contain every
+globally optimal partition throughout $I$. Otherwise a sequence
+of violations with $\delta\downarrow0$ has a subsequence with
+$t$ converging in $I$, contradicting Proposition~\ref{rev:counts}.
+This holds however small the fixed neighborhoods. Both restricted
+values are continuous by compactness and continuity of the bills.
+Their minimum is the global unit cost, even if an unrestricted
+losing count would prefer a very small firm.
+
+\paragraph{Slopes with Integer Sites.}
+For $B=p_iQ$ in these sets, $B^{-\mu}\asymp\delta$ and
+$B^{-1}=o(\delta)$ uniformly. All minimizing scaled inputs
+lie near the same interior optimum by \supref{rev:crossoverproof}.
+There the Hessian of $G$ in $x,y$ has a uniform positive lower
+bound. Taylor's formula at the relaxed minimum and the
+$O(B^{-2})$ rounding loss place \emph{every} minimizing integer
+plan within $O(B^{-1})$ of the relaxed inputs, including at ties.
+
+Vary $\log B$ keeping a minimizing plan's development and sites
+fixed. The coverage parameters before division by $B$ stay fixed,
+so the derivative of this trial's unit bill is
+\[
+ \delta G_u-avG_v-\rho rG_r+1/B-xG_x-yG_y .
+\]
+At the relaxed optimum the last two terms vanish and the result
+is \eqref{eq:slope}. Bounded second derivatives give an
+$O(B^{-1})$ difference at any active integer plan. For fixed
+$\delta$, the integer minimum is locally Lipschitz in $\log B$.
+Indeed, uniform slack permits reuse of an optimizer in either
+direction over small changes, with bounded trial derivatives.
+Where the minimum is differentiable, its derivative equals that
+of any such trial touching it from above.
+
+Consequently for each fixed $p$ in either set, almost everywhere
+on $I$,
+\[
+ \frac{1}{\delta}\frac{d W(t,p)}{d\log t}
+ = A-\mu R t^{-\mu}\sum_i p_i^{1-\mu}+o(1)
+\]
+with a uniform error. At equality of shares the sum is $n^\mu$.
+Shrink the neighborhoods so every sum for $k+1$ exceeds every
+sum for $k$ by a fixed positive amount. For $t'>t$ in $I$,
+$p\in P_{k+1}$ and $q\in P_k$, integration gives some $c_2>0$
+independent of these choices with
+\[
+ \begin{aligned}
+ W(t',p)-W(t,p)
+ &\le W(t',q)-W(t,q)\\
+ &\quad{}-c_2\delta\log(t'/t).
+ \end{aligned}
+\]
+Take $p$ minimizing at $t$ and $q$ minimizing at $t'$.
+The left side bounds the change in $W_{k+1}$ from above,
+and the first difference on the right bounds the change in
+$W_k$ from below. Hence $W_{k+1}-W_k$ decreases strictly.
+By Proposition~\ref{rev:counts} its endpoint signs are positive
+then negative for small gaps. Its unique zero $t_k(\delta)$
+is the switch in global counts. Applying the same endpoint
+argument on arbitrarily small intervals gives $t_k(\delta)\to s_k$.
+Approaching the switch from either side at vanishing distance,
+or following it exactly, gives all three possibilities.
+This comparison is local and gives no first crossing over all $Q$.
+
+\newpage
+\subsection{The Switch for Pure Invoices}
+\label{app:countshift}
+
+Take $(a,b)=(1/2,2)$, so $a=\rho=\mu=1/2$. Write
+$u=\delta\log Q$ and evaluate the following derivatives at
+$(0,0,u,0)$,
+\[
+ A(u)=V_u,\qquad R(u)=V_v+V_r,\qquad
+ \gamma=-\left.\frac{d}{du}\log\frac{R(u)}{A(u)}\right|_{u=0}.
+\]
+Thus $A(0)=A$ and $R(0)=R$. At load $p_iQ$, the two powers are
+$v=r=\delta/\sqrt{tp_i}$ and the log parameter is
+$u+\delta\log p_i$. Expanding about the same $u$ for all firms gives
+\[
+ \begin{aligned}
+ W(t,p)&=V(0,0,u,0)+\delta V_\delta(0,0,u,0)\\
+       &\quad{}+\delta\,J(t,u,p)+O(\delta^2),\\
+ J(t,u,p)&=A(u)\sum_i p_i\log p_i
+          +\frac{R(u)}{\sqrt t}\sum_i\sqrt{p_i}.
+ \end{aligned}
+\]
+The remainder is uniform on $I$ and both share sets because
+all increments are $O(\delta)$ and second derivatives are bounded. The shift $-1/B$ is $O(\delta^2)$ and rounding costs
+$O(\delta^4)$ per job.
+
+At equal shares and $(t,u)=(s_k,0)$ the Hessian of $J$ is
+diagonal with entries
+$n[A-\mu(1-\mu)R(n/s_k)^\mu]$. Both counts give positive entries
+because the secant slope in \eqref{eq:steps} satisfies
+\[
+ As_k^\mu/R>\mu k^\mu>\mu(1-\mu)(k+1)^\mu ,
+\]
+using $(1-\mu)2^\mu<1$. Shrink $I$ and the two neighborhoods
+once more. By continuity $J$ is strictly convex there for small
+$u$, and symmetry makes equal shares stationary on the simplex.
+Thus its minimum uses equal shares. The uniform remainder
+bounds the error in the minimized bill even if actual shares
+differ.
+
+\newpage
+At $t=t_k(\delta)$ subtract the two minima and divide by
+$\delta$. With $L_k=\log(1+1/k)$ this gives
+\[
+ \frac{R(u)}{\sqrt t}(\sqrt{k+1}-\sqrt k)-A(u)L_k=O(\delta).
+\]
+Using \eqref{eq:steps} and taking logs yields
+\[
+ \begin{aligned}
+ \log\frac{t_k(\delta)}{s_k}
+ &=2\log\frac{R(u)/A(u)}{R/A}+O(\delta)\\
+ &=-2\gamma\delta\log(s_k/\delta^2)+O(\delta).
+ \end{aligned}
+\]
+Indeed $u=\delta\log(t/\delta^2)=\delta\log(s_k/\delta^2)+O(\delta)$
+uniformly on $I$, and $u^2=o(\delta)$.
+
+\paragraph{Why the Switch Comes Earlier.}
+Set $E=\epsilon e^u$ in the flagged term only. The coefficient
+on unflagged home review remains $1-\epsilon$. Reoptimize the
+limiting objective at each $u$. Writing $S=Ec/\sqrt{xy}$ and
+$D_0=1-S$, the conditions in \supref{app:coeff} give
+\[
+ \begin{gathered}
+ x=A(u)/2=Ec/(S\sqrt{D_0}),\qquad y=xD_0,\\
+ Ec(2-3S)\sqrt{D_0}=\tau S^2 .
+ \end{gathered}
+\]
+For $\tau>0$, $0<S<2/3$. The left side of the last equation
+has positive $u$ derivative and negative $S$ derivative, while
+the right side increases in $S$. Hence $S'>0$ and
+$y=\tau S/(2-3S)$ has positive derivative, as does $x=y/D_0$.
+For $\tau=0$, $S=2/3$ and both inputs grow proportionally to $E$.
+Substitution gives
+\[
+ \frac{R(u)}{A(u)}
+ =\frac{c}{2y\sqrt{x}}+\frac{1-\epsilon}{E\sqrt y}
+  +\frac{j/2+j^{-2}}{\sqrt{2x}} .
+\]
+Every term has negative derivative, so $\gamma>0$.
+The switch therefore lies strictly below $s_k$ for sufficiently
+small gaps. At the exact $Q=s_k/\delta^2$ the larger count wins.
+For example, at $(\epsilon,\tau)=(0.01,0.05)$ the unrounded
+$s_1$ is about $406{,}342.503424$. Holding $\delta^2 Q$ at
+$406{,}342.5$ instead eventually gives one firm by
+Proposition~\ref{rev:counts}. All switch statements fix $k$
+and the other primitives.

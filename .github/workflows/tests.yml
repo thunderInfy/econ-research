@@ -21,4 +21,4 @@ jobs:
           tar -xzf "$archive" -C tectonic-bin
           tectonic-bin/tectonic --version
           echo "$RUNNER_TEMP/tectonic-bin" >> "$GITHUB_PATH"
-      - run: python3 -I tools/check.py
+      - run: uv run --no-project --python cpython@3.12 python3 -I tools/check.py

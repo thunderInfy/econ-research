@@ -1,0 +1,218 @@
+\section{The Efficient Number of Firms Near the Threshold}\label{sec:counts}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.90\linewidth]{figures/counts.pdf}
+\caption{Efficient firm counts as the reporting exponent approaches
+the miss exponent from above. Each horizontal segment gives the
+eventual count for a limiting value of $s$. At each cutoff only the
+two adjacent counts remain possible. The diamond marks twice the
+first cutoff, which lies inside the three-firm interval. The axis
+ends at 1.5 million for display.}
+\label{rev:countsfig}
+\Description{The staircase rises from one to five. The second and third
+cutoffs are about 699,193 and 987,129. Twice the first cutoff is
+812,685, between them.}
+\end{figure*}
+
+Our planner minimizes paid hours for fixed divisible output $Q$.
+If we allowed fractional copies as in \cite[\S3.3, pp.~21--22]{ikl},
+hours per job would average
+$f_\beta(B)$ across firms by output share. Weight $Q/B$ on a
+cheapest plan would attain $\min_{0<B\le Q} f_\beta(B)$. We require
+whole firms with integer sites. The count alone implies nothing
+about competitive prices, market power or employment.
+
+For fixed $\beta>a$, Proposition~\ref{rev:ownership} bounds each
+firm's output, so the count grows without bound. When does a
+second or third firm pay if $\beta$ barely exceeds $a$?
+We let $\delta=\beta-a$ fall to zero as $Q$ grows.
+
+\subsection{The Cost of a Second Library}
+
+We retain internal sharing. Each flag reaches its source, and
+the other recipients rotate uniformly among the remaining sites.
+Fix the task exponents, flag rate $0<\eps<1$ and delivery time
+$\tau\ge0$ throughout the comparison. Development is paid
+and there is no imitation. The task miss rates are
+$(1+2z_d)^{-a_d}$ with exponents $(a,a)$ or $(a,b)$, where $0<a<1$
+and, for unequal tasks, $a<b<\infty$.
+
+At $\beta=a$, two costs determine how fast a large firm's
+unit cost approaches $M_*$. Processing exceptions and reviewing
+unflagged cases locally cost order $B^{-a}$ per job. A flag's
+reach already includes its source. With unequal tasks,
+development on the stronger task and the effect of its remaining
+misses on flagged review each contribute order $B^{-\rho}$ per
+job, where $\rho=(b-a)/(1+b)$. The slower decline
+determines the premium,
+\begin{equation}\label{eq:premium}
+ f_a(B)-M_*\sim R B^{-\mu},\quad
+ \mu=\begin{cases}
+ a & a_1=a_2,\\
+ \min\{a,\rho\} & a_1\ne a_2.
+ \end{cases}
+\end{equation}
+Both contributions enter the positive coefficient $R$ if they have
+the same order. For the pure invoice tasks $(1/2,2)$, both decline
+as $B^{-1/2}$. Reducing the stronger exponent from two to one leaves
+the ownership threshold at $1/2$ but lowers $\mu$ to $1/4$.
+
+For fixed $k$ as $Q$ grows with $\delta Q^\mu$ bounded, splitting
+equally raises the small-scale premium by about
+$R(k^\mu-1)Q^{-\mu}$ per job. Narrower reporting contributes
+a saving of about $A\delta\log k$ per job in optimized cost.
+Here $A>0$ measures how the optimized cost per job responds
+to a proportional increase in the reach of flags at the boundary.
+This includes the cost of replacing time lost to review. Newly
+hired operators must themselves review. \supref{app:counts}
+derives both coefficients from \eqref{eq:firm}.
+
+For two firms, the two effects balance when
+$R(2^\mu-1)Q^{-\mu}\approx A\delta\log 2$. The output scale is
+$\delta^{-1/\mu}$. Halving a small gap roughly quadruples
+this scale for pure invoices and multiplies it
+by sixteen for $(1/2,1)$.
+
+\subsection{Cutoffs for All Partitions}
+
+Strict separation means that at $\beta=a$ every finite firm
+costs more per job than the limit. For these tasks $\eps\le1/2$
+suffices. For pure invoices it holds for every $0<\eps<1$.
+
+\begin{proposition}[Efficient Firm Counts and Shares]\label{rev:counts}
+Under the assumptions of Section~\ref{sec:counts}, suppose
+$f_a(B)>M_*$ for every finite $B>0$. Let $s_0=0$ and define
+\begin{equation}\label{eq:steps}
+ s_k=\left[\frac{R}{A}
+       \frac{(k+1)^\mu-k^\mu}{\log(1+1/k)}\right]^{1/\mu},
+ \quad k\ge1.
+\end{equation}
+The cutoffs increase strictly to infinity. As $Q\to\infty$ and $\delta\downarrow0$
+with $\delta^{1/\mu}Q\to s<\infty$, the number $k_Q$ of firms in
+every optimal partition eventually satisfies
+\[
+  \begin{cases}
+    k_Q=1 & \text{if }s=0,\\
+    k_Q=k & \text{if }s_{k-1}<s<s_k,\\
+    k_Q\in\{k,k+1\} & \text{if }s=s_k,\ k\ge1 .
+  \end{cases}
+\]
+In each case the shares approach equality for the realized count,
+$\max_f |B_f/Q-1/k_Q|\to0$.
+\end{proposition}
+
+With strict separation the largest firm can absorb any bounded
+load at a saving. Even a growing firm with a vanishing share
+loses more from small scale than it saves on review. For any unequal
+pair of positive limiting shares, at least one of merging the
+pair and equalizing its shares strictly reduces the scaled
+limiting cost difference in \eqref{eq:part}. Equal splits then rank by
+$R(k^\mu-1)-A s^\mu\log k$, giving \eqref{eq:steps}.
+
+Even a finite tie at the boundary lets small firms avoid the
+premium in \eqref{eq:premium} by replication. Write
+$s_Q=\delta^{1/\mu}Q$ for current scaled output.
+
+\begin{corollary}[Firm Size and Changes in Ownership]\label{rev:countswitch}
+For the task functions in this section, if $f_a(B)\le M_*$ at
+some finite $B>0$, all optimal firm loads are bounded uniformly
+in $Q$ and $\beta\in[a,1]$.
+
+Under strict separation, fix $k\ge1$. In a fixed neighborhood of
+$s_k$, for every sufficiently small $\delta>0$, the globally
+efficient count switches once as $s_Q$ rises. Only $k$ is optimal
+below the switch, both $k$ and $k+1$ there, and only $k+1$ above.
+The switch tends to $s_k$. For pure invoices it approaches from
+below, so at $s_Q=s_k$ exactly, $k+1$ eventually wins.
+\end{corollary}
+
+In the second case $s_Q\to s_k$ allows either count or a tie.
+Fixing $s_Q$ at a rounded value can change the answer.
+\supref{app:countbound} proves the load bound,
+\supref{app:countswitch} proves local uniqueness and
+\supref{app:countshift} derives the shift for pure invoices.
+
+\subsection{Why Three Firms at Twice the First Cutoff?}
+
+Write $C_*=s_1$. Even without the strict gap, one firm and two
+equal firms break even at some $Q\sim C_*\delta^{-1/\mu}$.
+Their cost difference changes sign (\supref{app:coeff}).
+The sign change alone establishes neither a first crossing over
+all output levels nor uniqueness.
+
+For pure invoice teams, $\mu=1/2$ and $s$ is the limit of
+$\delta^2 Q$. For $s<C_*$ one firm eventually beats every split.
+For $C_*<s<\infty$ even two equal firms eventually beat one.
+At $s=C_*$
+the difference per job between these two plans is $o(\delta)$.
+At $s=2C_*$ each half of the market is itself at the first cutoff.
+Consequently two and four equal firms tie to first order in
+$\delta$ per job.
+
+Three firms beat both to first order.
+With $\eps=0.01$ and $\tau=0.05$, $C_*\approx406{,}342.5$,
+so $2C_*\approx812{,}685$ lies between $s_2$ and $s_3$
+(Figure~\ref{rev:countsfig}). At this scale, the gain from
+narrower reporting exceeds the small-scale premium for the
+third firm but falls short for the fourth. The ordering
+$s_2<2s_1<s_3$ holds for every $\mu$ here (\supref{app:counts}).
+Under strict separation, every optimum eventually has three
+firms with shares tending to one third when
+$\delta^{1/\mu}Q\to 2s_1$.
+
+\subsection{Savings at Finite Output}
+
+The limiting formula can be inaccurate even at large volumes.
+We compare specified equal splits here with the cutoffs in
+\supref{app:cutoffs}.
+For equal halves, $C_*/\delta^2$ exceeds a computed break-even
+volume by $53.74\%$ at $\beta=0.51$ and $0.08\%$ at $\beta=0.50001$.
+At $\delta=10^{-4}$, three equal firms overtake two near
+$\delta^2 Q=694{,}545$, below the limiting cutoff $s_2$
+(Tables~\ref{tab:crossings} and~\ref{tab:adjacent}).
+
+\begin{table}[ht]
+\caption{Extra hours per million invoices relative to three equal
+firms at $\delta^2 Q=800{,}000$. Negative entries are savings.
+Both use the pure teams in Figure~\ref{rev:countsfig}.}
+\label{tab:magnitudes}
+\Description{With eight billion invoices four firms save about 10.54
+hours per million. With eighty trillion they cost about 0.095 extra
+hours per million.}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Equal firms & $Q=8$ billion & $Q=80$ trillion\\
+ & $\beta=0.51$ & $\beta=0.5001$\\
+\midrule
+1 & $+139.922$ & $+0.705$\\
+2 & $+35.248$ & $+0.085$\\
+3 & $0.000$ & $0.000$\\
+4 & $-10.537$ & $+0.095$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:magnitudes} compares two markets at the same scaled
+output in the limiting three-firm interval. In the smaller market
+four equal firms beat three by about $0.010\%$ of the three firms'
+total hours. In the larger market three firms beat both two and
+four by less than six minutes per million invoices. For four firms
+that difference still amounts to 7.6 million hours over the whole
+market. These comparisons leave the best finite partition open.
+
+Even when equal halves cost more than one firm, moving 44 invoices
+from one half to the other can save a tiny amount over both plans
+(\supref{app:unequal}). This rules out one owner without establishing
+that the unequal pair is efficient.
+
+At 80 trillion invoices, moving from three equal firms to one
+raises the largest share from one third to the whole market.
+The extra 56.36 million hours amount to $0.00071\%$ of the
+three firms' total. At fixed positive scaled output and fixed firm counts,
+the premium and the reporting benefit per job both vanish with
+$\delta$, while unit costs tend to the same positive limit.
+Even modest organizational costs outside the
+model could change the ranking.

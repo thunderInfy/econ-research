@@ -1,0 +1,123 @@
+\section{Discussion and Conclusion}\label{sec:implications}
+
+Imas, Koh and Legg~\cite{ikl} show in \emph{Organizing Intelligence}
+how a team of human specialists can outperform an AI model that
+matches the average worker. Their task model already lets workers
+divide the work according to their strengths
+\cite[\S7.1, pp.~46--48]{ikl}. With free transfers, our coder and
+writer produce more than two generalists with the same average
+skills. Once review takes time, the advantage depends on how often
+work reaches the right desk. Sending a coding job to the coder
+can still save the pair time even when two generalists who avoid
+handoffs produce more (Section~\ref{ta:transfer}).
+Advice can also save time and go unused if the adviser gives up
+more valuable work (\supref{ta:help}).
+
+AI models can specialize too. In our competitive example human
+specialists work alongside generalist models. Replacing those
+models with an AI coder and an AI writer at the same hourly rent
+preserves average skills across the two offers. Both humans lose
+their work as output rises along the same demand curve.
+With constant returns, unrestricted dispatch, positive trade and
+no review, every
+equilibrium requires human labor exactly when a human at outside
+pay can do at least one task more cheaply than any rental.
+If humans match the cheapest rental on some task and beat it on
+none, the market can clear with or without human work. The
+original exit test includes the value of coordination and implies
+exit at equality under its assumptions on preferred size and
+strict concavity (\supref{ta:prices}).
+
+Now let buyers choose human production before dispatch.
+Each model must receive half of each task ordered from AI. Firms pay for machine time spent giving
+instructions, returning work and checking results. A human
+specialist can match that full cost by doing the task directly
+even while handoffs still save the models time. In the separate
+example with compulsory human review, the same number of human
+hours can go entirely to checking machine output or entirely
+to direct production (\supref{ta:checks}).
+
+The original prediction about concentration turns on the
+long-run exponent of machine output in hours
+\cite[Proposition~3, p.~33]{ikl}. The authors study equilibrium
+as demand grows. We minimize cost for successively larger orders,
+allowing fractional copies of each feasible production plan.
+Under the conditions of Section~\ref{cap:menu}, the threshold
+is one for the largest long-run exponent among machine mixes.
+Below one, even the largest active plan can supply only a
+vanishing share of the market.
+Above one, plans
+capable of serving nearly the whole market account for almost
+all output. When skills affect returns to scale, a mix can cross that
+threshold even if neither model does so alone.
+
+Early gains in coordination and output per hour do not tell us
+which outcome to expect. Productivity can later fall. The original
+theorem leaves open the case in which machine output grows in
+proportion to hours in the long run. Here two technologies with
+identical coordination at every size and the same limiting
+productivity favor different team sizes. Temporary relief from the
+cost of dividing attention makes a team of fixed size worth
+repeating. Without that relief, only a team large enough to serve
+the whole market minimizes cost in our example, although smaller
+teams can come close in percentage terms (Section~\ref{sc:main}).
+
+Team capacity alone cannot tell us how many teams share an owner
+\cite[Appendix~B.1, p.~88]{ikl}.
+In our invoice example, many small sites can save hours under one
+owner by sharing software. With local review, open access lets
+independent owners keep exactly the same sites and costs
+(\supref{app:sharing}). Requiring sites to review one another's
+exceptions can make a split worthwhile even if each firm must
+develop its own software. The savings depend on who reads the
+reports (\supref{app:routes}) and how quickly development reduces
+exceptions (\supref{app:review}). Over any bounded range of orders,
+sufficiently costly imitation of a specialist leaves optimal plans
+unchanged. The same option can favor one owner at larger volumes
+(\supref{app:finite}).
+
+Our examples are hypothetical. We take sharing rights and review
+duties as given. How firms induce teams to share knowledge and
+check work remains open. Minimizing hours for a given order leaves
+entry, prices and welfare undetermined. The rental comparisons
+tell us who works in each example. They leave open whether
+employment changes continuously or abruptly as AI improves
+\cite[Proposition~5, p.~42]{ikl} and how much reorganization
+contributes to wage changes \cite[Proposition~6, p.~44]{ikl}.
+
+\hypertarget{markets}{}%
+\paragraph{Previously Unserved Markets.}
+In the original example AI serves a niche that human specialists
+leave unserved because they earn more in a larger market
+\cite[Figure~4, column~1 and Appendix~E.2--E.4, pp.~103--105]{ikl}.
+Our invoice model takes orders as given. Sales alone cannot tell
+us whether new buyers used AI directly or hired specialists
+whose clients switched to AI. We would need purchase histories,
+prices and records of specialist availability to distinguish
+these routes. Attributing new purchases to greater affordability
+also requires a credible comparison without the offer and evidence
+that buyers could not afford work of the required quality at
+the old price.
+
+\paragraph{Reproducibility.}
+See \href{\repo/tree/\revision/analysis}{\texttt{analysis/}}
+at commit \texttt{\shortrevision} for code and instructions.
+For the invoice calculations (\supref{app:numeric}), see
+\analysisdir{composition} for productivity and imitation,
+\analysisdir{inheritance} for local review and
+\analysisdir{review} for cross-site review and firm counts.
+
+For assignment, human participation, scale, capacity, routing
+and the unequal split, see \analysisdir{robustness}.
+With CPython 3.12, run the following command from the
+checkout root.\par
+\noindent\texttt{python3 -IB analysis/robustness/run.py}\par
+\noindent This compares 19 regenerated files byte for byte
+and checks the handoff calculation. In \texttt{participation/},
+see \texttt{equal\_rents.py} for the generalist comparison and
+\texttt{handoff.py} for the 304-second tie.
+
+\paragraph{Acknowledgments.}
+Language models, including Opus 5.6 and GPT Astra 6.3, assisted with
+mathematical modeling, derivation and verification of theoretical
+results, experimental design and execution, and manuscript preparation.

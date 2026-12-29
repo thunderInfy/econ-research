@@ -1,0 +1,417 @@
+\section{Coordination and Scale}\label{sc:proof}
+
+\subsection{Which Technologies Qualify?}
+
+Take all probability measures $\nu$ on $[\ell,U]^3$ with
+$0<\ell<U<\infty$. Use the parameters and limits in
+Section~\ref{sc:main}, with $d$ real. For a nonzero capability measure, $m$ is
+its mass and $\nu$ is the measure divided by $m$. Set $F(0)=0$
+and $S=F/L$. In this appendix we call $B$ strictly quasiconcave
+when its value between any two distinct sizes strictly exceeds
+the smaller endpoint value.
+
+\begin{lemma}[Technology Conditions]\label{sc:conditions}
+Equation~\eqref{sc:family} satisfies Assumptions~1(i)--(iii)
+and~2 of \cite[pp.~17--19]{ikl}. For Assumption~1(v) the necessary
+and sufficient condition is $1+\ell-c+d-h\ge0$. Put
+$G(x)=D(x,z)-z$, independent of $z$. Assumption~1(iv) holds
+exactly when, for every $0\le x<y$,
+\begin{equation}\label{sc:shape}
+ [\ell,U]\cap(-G(y),-G(x))=\varnothing,
+\end{equation}
+where a reversed interval is empty.
+\end{lemma}
+
+\begin{proof}
+The drift in $xk$ integrates $d(1-e^{-s})$ from $0$ to $x$.
+The loss $hJ$ integrates $h(1-e^{-2(s-T)})$ from $T$ to $x$
+when $x>T$ and is zero earlier. Dividing by $x$ shows that
+\[
+ \ell+\min(0,d)-h\le k\le U+\max(0,d).
+\]
+A positive lower bound suffices for the interpretation as
+coordination. Only the primitive coordinates must lie in the box.
+Both $J$ and $R$ vanish through $T$, with right derivatives
+$1-v^2$ and $v(1-v)(3v-1)$ equal to zero at $T$. Thus both
+functions are continuously differentiable. The derivative $R_x$
+is at most $1/2$ since $v(1-v)\le1/4$ and $3v-1\le2$.
+The marginal log attention cost is at least $c/2$.
+
+Near zero $x-1+u=O(x^2)$ and, even if $M=0$, $J$ and $R$
+are $O(x^2)$. Hence $k\to z$ and $B\to L$ uniformly over mixes.
+Mass and the three coordinate integrals are weakly continuous
+on bounded masses. Their ratios give continuous means away from
+zero. These facts give the positive jointly continuous extension
+of $B$ and continuity of $F$ also at zero.
+
+Differentiating $xk$ and using $d x/d\log m=1-u$ gives
+\eqref{sc:elastic} and
+\begin{equation}\label{sc:slope}
+ \begin{aligned}
+ D={}&z-c+\phi p u^p+d(1-u)\\
+     &{}-h(1-v^2)+bv(1-v)(3v-1).
+ \end{aligned}
+\end{equation}
+Here $v=1$ before the join, so the same expression holds on
+both sides. At $m>0$ adding a unit of profile $y=(y_1,y_2,y_*)$
+changes each mean to first order by its deviation divided by
+$m$. The variation density is
+\[
+ D_yF=B\left[\varepsilon_F+
+ \sum_{j=1}^2(\partial_j\log L)(y_j-a_j)+x(y_*-z)\right].
+\]
+Indeed the partial derivative in mass at fixed means is
+$B\varepsilon_F$. Differentiability in mass and the three
+integrals now gives the first variation against each admissible
+finite signed direction by integration of this density. It is
+jointly continuous away from zero, including at $m=M>0$.
+
+First-order stochastic dominance at fixed mass weakly raises
+each mean. Both skill partials of $L$ are positive and
+$\partial_z\log S=x>0$ for $m>0$, so output weakly increases.
+The marginal value of $z$ strictly increases with $m$, with
+limit zero at zero. For $j\ne i$ the ratio
+$\partial_i L/\partial_j L=(a_i/a_j)^{\rho-1}$ falls strictly
+in $a_i$ at fixed $a_j$, also at the geometric mean.
+Thus the separation of $L$ and $S$ gives both requirements of
+Assumption~2. The equal-mass comparison places no sign restriction
+on the value of adding a different worker.
+
+For $x>T$, collect the coefficient of $x$ and the constant term
+in $\log B$. With $A$ and $\gamma$ depending on composition,
+\begin{equation}\label{sc:power}
+ \begin{aligned}
+ \gamma&=1+z-c+d-h,\\
+ A&=L\exp\{\phi-d+h(T+1/2)\},\\
+ \log\frac{F}{A m^\gamma}
+ &=(\gamma-1)\log(1+1/m)\\
+ &\quad{}-\phi u^p+du-hv^2/2+bR .
+ \end{aligned}
+\end{equation}
+Since $v=(1+M)u$ here, this log error and the relative
+error are $O(m^{-\min\{1,p\}})$ uniformly over mixes at
+fixed parameters. Both coefficients are continuous and $A>0$.
+Replacing share $\lambda$ by any other composition changes
+$\gamma$ by at most $(U-\ell)\lambda$. The limit of
+$\log F/\log m$ pins down $\gamma$ uniquely. Nonnegativity
+everywhere is equivalent to the stated test at $\ell$.
+The additional limit $\varepsilon_F\to\gamma$ follows from
+\eqref{sc:slope}. A level approximation alone would not justify
+differentiating the remainder.
+
+Finally, a strict valley in $\log B$ requires a negative slope
+followed by a positive one by the mean value theorem. Conversely,
+these two signs force the minimum between the observations to
+lie strictly below both endpoint values. Since $x$ rises with $m$,
+quasiconcavity excludes exactly these signs. They occur at $x<y$
+if and only if $-G(y)<z<-G(x)$. Every such $z$ in the box is
+attainable by a point mass. This proves \eqref{sc:shape}.
+\end{proof}
+
+\subsection{Preferred Size and Market Fit}\label{sc:choice}
+
+Preferred sizes maximize $B$ over $m\ge0$, allowing atomistic
+production at zero. Write $m^*=\infty$ if no finite maximizer
+exists \cite[\S4.4, p.~27]{ikl}. For $\gamma<1$ a maximizer
+exists in a bounded interval since $B(0)>0$ and $B\to0$.
+For $\gamma>1$ productivity diverges. Under \eqref{sc:shape}
+it cannot fall anywhere, since subsequent growth would create
+a valley. At $\gamma=1$ compare finite values with $A$.
+
+\paragraph{Slopes and Ordering.}
+Strictly decreasing $D$ suffices for strict quasiconcavity.
+This holds for $d=b=0$, or for $p=1$, $b=0$ and $d<\phi$,
+since the positive power term then falls strictly and the
+delayed loss weakly increases. It also holds at $p=1$, $M=0$
+and $\phi-d>2b$. In that case $v=u$ and
+\[
+ \frac{dD}{du}=\phi-d+2hu+b(-9u^2+8u-1)
+ \ge\phi-d-2b>0
+\]
+by the endpoint minimum of the concave quadratic.
+
+With $D$ strictly decreasing, an initial slope
+$z-c+\phi p\le0$ gives size zero. For positive initial slope,
+a negative limiting slope gives a unique interior root of $D$.
+Otherwise productivity rises forever. At $b=d=h=0$, the interior
+case $0<c-z<\phi p$ gives
+\begin{equation}\label{sc:peak}
+ \begin{aligned}
+ m^*&=\left(\frac{\phi p}{c-z}\right)^{1/p}-1,\\
+ \log(B^*/L)&=\phi-\frac{c-z}{p}
+ \left(1+\log\frac{\phi p}{c-z}\right).
+ \end{aligned}
+\end{equation}
+These follow by solving $\phi p u^p=c-z$ and substituting.
+At $p=c=1$ they recover \cite[Appendix~D.1, (CES-SCALE)
+and (CES-PEAK), p.~93]{ikl}. In particular $z=1$ gives an
+unattained ceiling $Le^\phi$. At $p=1$, $b=h=0$ and $d<\phi$,
+collecting terms replaces $\phi,z$ by $\phi-d,z+d$ in the
+constant-coordination curve. In \eqref{sc:base}, $\gamma=z$. The harmonic case $\rho=-1$ with
+$\phi=7/4$ gives the illustration in \cite[\S2.1, pp.~4--5]{ikl}.
+
+For the ordering of preferred sizes we follow
+\cite[Appendix~A.2.1, p.~64]{ikl}. Changing $L$ alone leaves
+preferences unchanged. Increasing
+$z$ by $\Delta>0$ adds $\Delta x$ to $\log B$, holding $L$ fixed.
+Adding the two maximizing inequalities gives
+$\Delta(x_{\rm new}-x_{\rm old})\ge0$ for any finite maximizers.
+An unattained preference at the lower $z$ also stays infinite
+since each finite size is beaten by a larger one. Along a smooth
+branch of interior maxima away from the join with $D_x<0$,
+implicit differentiation gives
+\[
+ \frac{dm^*}{dz}=-\frac{1+m^*}{D_x}
+ =\frac{1+m^*}{p(c-z)}\quad\text{in \eqref{sc:peak}},
+\]
+where the first expression applies generally at such peaks.
+This response holds shares fixed. With machine share $s$, the
+direct response to machine coordination is $s$ times as large.
+Proposition~2 of \cite[pp.~29--30]{ikl} also allows the share
+to change along an equilibrium selection.
+
+\paragraph{Feasibility.}
+At fixed shares an active firm maximizes feasible productivity
+\cite[Appendix~A.2.1, Step~2, p.~64]{ikl}. For human stocks $\mu_i$ and fixed shares $s_i$ let
+$H=\min_{i:s_i>0}\mu_i/s_i$, taking $H=\infty$ for machines
+alone. Let $m_Q$ be the first size producing $Q$, or infinity
+if none exists. By continuity from zero, every smaller size fits.
+If $m_Q\le H$ is finite, any larger feasible size has
+$B\le Q/m<Q/m_Q$. If $H$ binds earlier, larger sizes already
+violate staffing. Thus we can maximize on
+$[0,\min\{H,m_Q\}]$, interpreted as a ray for an infinite bound.
+For the strictly single-peaked or strictly monotone curves here
+the solution is $\min\{m^*,H,m_Q\}$. A feasible complete recipe
+of capacity $q>0$ requires $Q/q$ copies to serve the market.
+Their combined human use must still fit the stocks.
+
+\subsection{Proof of Theorem~\ref{sc:result}}\label{sc:matched}
+
+\begin{proof}
+For $m\le4$ both delayed terms and their first derivatives are
+zero. Hence the four technologies match in levels and derivatives
+for every mix, using right derivatives in size at zero.
+The exponent ranges in table order are $[.70,1.15]$,
+$[.45,.90]$, $[.55,1]$ and $[.55,1]$. By Lemma~\ref{sc:conditions}
+only shape remains to be checked. In all cases
+$D\ge-.5-.25-5/32>-1$ by \eqref{sc:slope}, so $F$ increases
+strictly at positive sizes and diverges by \eqref{sc:power}.
+
+\emph{The Crossing.}
+At $z=.95$ up to four hours, $D=.15+.1u$ is positive.
+Here $k-.95$ averages $.2(1-e^{-s})$ over $[0,x]$ and
+therefore rises strictly from zero. At four,
+$k=.95+.2(1-.8/\log 5)>1$ and
+$\varepsilon_F=1+.8(.15+.02)=1.136$.
+Thus the positive root of $.15x=.2(1-e^{-x})$ gives the
+unique upward crossing on this interval. On Reverse beyond
+four, the derivative in $x$ of $x(k-1)$ is
+$-.10-.04v+.25v^2$. It changes sign once from positive to
+negative as $v$ falls from one to zero. The numerator starts
+positive and tends to $-\infty$. This gives a single downward
+crossing. On Rise it keeps growing. On the critical pair the
+derivative is $-.04v+.15v^2$, first positive and then negative.
+The limiting numerator $.15(T+1/2)-.2$ is positive.
+
+\emph{Productivity at Every Mix.}
+Subtract $a=.95-z\ge0$ from the machine slope to obtain $D$.
+Before the join this gives $D=z-.8+.1u$, decreasing from
+$z-.70$ to $z-.78$. After it $D=W(v)-a$, where $v=5/(1+m)$
+and
+\[
+ W(v)=.15-h+.02v+hv^2+bv(1-v)(3v-1).
+\]
+For $b=0$ this is increasing in $v$. On Rise the limiting
+slope is $z-.8$, so the preferred size is infinite for $z\ge.8$.
+On Reverse the machine optimum has $m^*=5/v_s-1$ with
+\[
+ .25v_s^2+.02v_s-.10=0,\qquad
+ v_s=\frac{\sqrt{.1004}-.02}{.5}.
+\]
+On Ceiling the machine slope stays positive and tends to zero.
+
+On Overshoot,
+\[
+ W(v)=v(-.13625+.775v-.46875v^2).
+\]
+The quadratic is negative below $1/5$, zero there and positive
+up to one by concavity and the endpoint signs. On $[1/5,1]$
+the derivative $W'$ is concave with endpoint values $.1175$
+and $.0075$, hence positive. Below $1/5$ we already have
+$W-a<0$ at positive $v$. Thus the slope can change sign only
+from positive to negative with increasing size. For machines
+the unique peak is at $v=1/5$, or $m^*=24$.
+
+In particular, for every path $z\le.70$ gives preferred size
+zero. For $.70<z\le.78$ it is $.1/(.8-z)-1$, including four
+at the join. For $z>.78$ the slope at four is positive, so the
+post-join tests give a unique peak at $W(v)=a$ whenever the
+slope turns negative, and strict growth otherwise. This proves
+strict quasiconcavity throughout the box.
+
+For Rise and Reverse the common observation interval can be
+extended to any fixed finite $M\ge4$. The pre-join formula remains
+unchanged. In the post-join slope replace $.02$ by $.1/(1+M)$
+and use $v=(1+M)/(1+m)$. The slope still decreases strictly
+with size, and neither limiting exponent changes.
+
+Equation~\eqref{sc:power} gives identical $A$ and $\gamma$
+at each mix on Ceiling and Overshoot. For machines,
+\[
+ \begin{aligned}
+ A_M&=.9\exp\{.1+.15(\log 5+1/2)\},\\
+ \log(B/A_M)&=-.02v-.075v^2+bv(1-v)^2
+ \quad(m\ge4).
+ \end{aligned}
+\]
+At $v=1/5$ the second line equals $.013$ on Overshoot.
+
+\emph{Cost.}
+Replace every human in a positive-size recipe by machines
+at unchanged mass. A positive human share means a strict cost
+saving and a strict increase in coordination, with both skills
+unchanged. Continuity from zero lets us reduce machine hours
+until capacity equals the old output. This restores market fit
+and preserves the saving. At zero size all mixes have $L=.9$
+and machine intensity is cheapest.
+
+Write $\widehat m=\min\{m^*,m_Q\}$ on the machine curve,
+$\widehat B=B(\widehat m,\nu_M)$ and $q=\widehat m\widehat B$.
+Strict shape and the positive initial slope give a unique
+positive feasible maximizer, with $\widehat B>.9$.
+Every activity therefore costs at least $1/\widehat B$ per
+unit, strictly more except for the chosen recipe. Integrating
+gives the lower bound $Q/\widehat B$. Weight $Q/q$ at that
+recipe attains it with zero human use. Equality forces the
+same choice almost everywhere, with no atomistic
+production. The index is $(Q/q)(q/Q)^2=q/Q$. Strict increase
+of $F$ gives $q=Q$ for infinite preference and
+$q=\min\{Q,q^*\}$ otherwise, also at $Q=q^*$.
+\end{proof}
+
+On Ceiling the plan with $\sqrt Q$ copies of capacity $\sqrt Q$
+has cost ratio $B(m_Q,\nu_M)/B(m_{\sqrt Q},\nu_M)\to1$.
+Both sizes diverge, so both productivities tend to $A_M>0$.
+Its index is $\sqrt Q(\sqrt Q/Q)^2=1/\sqrt Q$.
+
+\subsection{The Scope of the Comparison}
+
+\paragraph{Expanding Demand.}
+To relate fixed output to Proposition~3 of \cite[p.~33]{ikl},
+retain the original equilibrium and demand assumptions
+\cite[\S3.2, p.~20, Theorem~1, p.~25, and Appendix~A.2.3,
+p.~70]{ikl}. In particular let $P_N(y)=P(y/N)$ with nonnegative
+Lipschitz inverse demand strictly decreasing while positive,
+finite saturation and $P(0)>1/.9$. Fix technology and supplies.
+Choose $s>0$ with $P(s)>1/.9$. Atomistic machines can produce
+$Ns$ at unit cost $1/.9$. Equilibrium efficiency therefore gives
+\[
+ P(0)Q_N\ge N\int_0^s [P(y)-1/.9]\,dy
+\]
+for equilibrium output $Q_N$. Hence $Q_N\to\infty$ and cost
+minimization at $Q_N$ transfers our index limits to every such
+equilibrium sequence. This step uses viability and efficiency.
+The fixed-output comparison itself requires no demand curve.
+
+In \cite[Appendix~A.2.3, Lemmas~2--3, pp.~70--72]{ikl} the
+human share is $O(1/m)$. Below one the uniform tail then gives
+vanishing productivity. Above one the mixing bound limits the
+change in exponent times $\log m$ to $O(\log m/m)$, preserving
+the leading machine cost coefficient.
+
+\paragraph{Why the Box Matters.}
+On Overshoot raising the upper bound to $.951$ permits
+$D=.001+W(v)$ after four at $z=.951$. It is positive at
+$v=1$, negative at $.1$ and positive near zero. This violates
+\eqref{sc:shape}. More generally a strict finite fall in
+productivity at a critical mix persists at nearby mixes by
+continuity. Any such mix with $\gamma>1$ must eventually
+recover, violating quasiconcavity. The assumption applies
+even to compositions that never minimize cost.
+
+\paragraph{A Logarithmic Change Outside the Power Assumption.}
+On $[.5,1]^3$ take \eqref{sc:base} with $\rho=-1$, $\phi=.3$
+and multiply $B$ by $(1+x)^r$, $r=\pm.1$. The first variation
+and ordering arguments still apply. Now
+$D=z-1+.3u+r/(1+x)$. For $r=.1$ it strictly decreases.
+For $r=-.1$ the derivative of $(1+x)D$ is
+$z-1-.3xu<0$ for $x>0$. Thus both satisfy strict shape and
+have increasing output since $D\ge-.6$. Both have
+$\log F/\log m\to z$. The ratio $F/m^z$ diverges or vanishes.
+Neither satisfies Assumption~1(v). At $L=z=1$ the positive
+correction gives unbounded productivity. The negative one
+gives a peak at $1+m=3(1+x)$, or $m\simeq8.86784$, followed
+by convergence to zero. With machine and human profiles both
+$(1,1,1)$ and the same prices and supplies as in
+Theorem~\ref{sc:result}, the machine cost argument again
+gives index one in the first case and a vanishing index in
+the second.
+
+\subsection{One Parameter at a Time}\label{sc:single}
+
+Return to the equal shares of Figure~14(a) at machine
+coordination $.93$ \cite[Appendix~D.2, p.~94]{ikl}. Human
+coordination is $.95$, both skill pairs are $(1,1)$ and two
+human hours are available. Thus $z=.94$, $L=1$ and $H=4$.
+Use $[.5,1]^3$, $\rho=-1$, $\phi=.3$, $M=0$, $p=c=1$
+and $b=d=h=0$ except for the indicated change. Composition is
+fixed and prices do not enter.
+
+\begin{table}[t]
+\caption{Hours at equal shares. The last two columns give the
+best size for one recipe subject to staffing and market fit.
+Fractional repetition to fill the order fits the human supply
+in every row at $Q=3$ and in none at $Q=10$.}
+\label{sc:controls}
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Change & $\gamma$ & $B(4)$ & $m^*$ & $Q=3$ & $Q=10$\\
+\midrule
+None & .94 &1.15423&4&2.60843&4\\
+$p=.5$ & .94&1.07173&5.25&2.80828&4\\
+$p=2$ & .94&1.21098&2.16228&2.16228&2.16228\\
+$b=.1$ & .94&1.16910&3.55577&2.57146&3.55577\\
+$c=.95$ & .99&1.25095&29&2.45434&4\\
+$c=1.05$ & .89&1.06499&1.72727&1.72727&1.72727\\
+$d=.2$ &1.14&1.35706&$\infty$&2.36009&4\\
+$d=-.1$ & .84&1.06448&1.5&1.5&1.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All rows meet the exponent test in Lemma~\ref{sc:conditions}
+and one of the decreasing-slope tests in
+Appendix~\ref{sc:choice}. The first four share $B(0)=1$,
+$\gamma=.94$ and $A=e^{.3}$. The peak moves earlier as $p$
+rises from $.5$ to one and then two in these rows. In general,
+at the interior solution in \eqref{sc:peak},
+\[
+ \frac{\partial\log(1+m^*)}{\partial p}
+ =\frac{1-\log(\phi p/(c-z))}{p^2}.
+\]
+A marginal increase in $p$ advances the peak to first order
+only when the logarithm exceeds one. Attention relief raises productivity at every
+positive size and is already fading at four. For $b=.1$,
+$D=-.06+.2u+.4u^2-.3u^3$ is negative at $u=.2$.
+For the other rows \eqref{sc:peak} and its transformed
+version give the preferences or their corner cases.
+
+At size $m$ the $Q/F$ copies use $Q/(2B)$ human hours.
+Even at the highest feasible productivity, filling an order
+of ten would require about $3.68443$ to $4.66538$ human hours
+across the rows. Combining sizes at these fixed shares cannot
+reduce that requirement.
+
+\paragraph{Numerical Precision.}
+Solve $k=1$ on the intervals above. In the controls
+\eqref{sc:slope} gives $D>-1$ at $z=.94$, so output again
+rises along each selected mix. For binding orders, 50-digit
+bisection gives brackets narrower than $10^{-24}$ with strict
+opposite residual signs. We compute plans at the lower endpoint
+($q<Q$, $Q/q>1$), checking feasibility at 80 digits and
+independently at 76 digits without relaxing the caps.
+Only the exact root gives $q=Q$ and $I_Q=1$. Printed sizes
+are rounded. These checks give no interval certificate.

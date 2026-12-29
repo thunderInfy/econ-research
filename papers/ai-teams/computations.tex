@@ -1,0 +1,355 @@
+\twocolumn[%
+\begin{minipage}{\textwidth}
+\section{Numerical Methods and Additional Comparisons}\label{app:numeric}
+\addvspace{\medskipamount}
+\input{figures/individual}
+\par\addvspace{8pt}\null
+\end{minipage}]
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.770\linewidth]{figures/ownership.pdf}
+\caption{Local review of 2,000 invoices with mixed teams. Under open
+access, two owners divide the sites evenly and share one library.
+With internal sharing, each develops a separate library. The
+differences use unrounded market totals. Each library serves all
+sites allowed to use it. Only the open split shares a library
+across owners.}
+\label{shr:fig}
+\Description{At three minutes of delivery per invoice, the two internal
+libraries raise total hours by 29.39. With zero delivery time, the
+increase is 24.20 hours.}
+\end{figure*}
+
+\subsection{Productivity and the Switch to Imitation}
+
+Figure~\ref{mod:fig} illustrates how teams with the same capacity
+exponent can differ over a finite range of hours. The dashed
+reference curves use the average-product function in
+\cite[\S2.1]{ikl} with mean coordination $\bar y_*=\gamma$.
+The exponents in panels A through D are $1/2,1,2,1$, respectively.
+For a budget of $m$ hours the dashed curve is
+$G_\gamma(m)/G_\gamma(2)$, where
+\[
+ G_\gamma(m)=e^{1.75m/(1+m)}(1+m)^{\gamma-1}.
+\]
+
+The solid curves use \eqref{mod:staff}. For each available
+development method we solve for the cost-minimizing allocation.
+Let \(p=\partial n/\partial h\) be the value in operating hours of a
+unit reduction in the mean miss rate. For capability \(b\) and
+cost multiplier \(k\) (one normally, \(K\) for imitation), the
+first-order conditions minimize \(z_d+(p/2)(1+2z_d/k)^{-b}\)
+on each task. The fraction uncovered is
+\(\min\{1,(pb/k)^{-b/(1+b)}\}\).
+Let \(h(p)\) be the mean of the two fractions. Differentiating
+\eqref{mod:staff} and solving for the time left after review gives
+\[
+ qh(p)+\sqrt{q(2+\tau q)/p}=1.
+\]
+The left side falls strictly from infinity to zero as \(p\) increases.
+Staffing is increasing and convex in \(h\), and each miss rate is
+convex in hours, so the conditions suffice for a minimum.
+
+The firm selects the cheaper method at each \(q\). Dividing
+\(q/m(q)\) by its value at two hours gives the plotted index.
+
+For \(K=100\), both methods leave the weak task unfunded at \(p\leq2\).
+The team's own method leaves fewer misses for \(2<p<K^2/8\)
+and more for \(p>K^2/8\). Both roots in \(p\) increase with \(q\) and coincide
+at the crossing of the miss rates. The lower miss rate at common \(p\)
+gives the lower root on either side.
+
+At fixed \(q\), realized \(h\) increases with the root by the preceding
+equation, as does marginal cost \(m'(q)=(\tau+2h)/(1-qh)^2\) on each
+branch. Write $m_P$ for native hours and $m_I$ for imitation hours.
+After the initial tie, $m_P-m_I$ falls to its minimum at
+$p=K^2/8$, then rises and eventually turns positive by the
+large-output bounds. Allowing imitation saves
+$\max\{0,m_P-m_I\}$ hours.
+
+At $\tau=0.05$ the native method costs less at 30 jobs.
+Bisection gives the later tie at $q\simeq30.7082$ and 199.42
+paid hours, with one-sided output elasticities $m/(qm')$ of
+$0.61$ and $1.61$. Capacity has a kink and output per hour
+has a strict local minimum, violating differentiability and
+quasiconcavity, respectively~\cite[Assumption~1(ii) and~(iv)]{ikl}.
+Just before the switch, productivity falls on the solid curve
+and rises on the dashed curve in panel B.
+
+The pure team uses $15.77$ times the mixed team's hours at
+the switch and $11.83$ times as many at 1,000 jobs with imitation.
+These ratios hold output fixed. The graph compares productivity
+at equal hours.
+
+\subsection{Integer Site Counts Under Local Review}
+
+With $N$ sites, setup alone accounts for $N$ hours above delivery.
+Any feasible
+overhead thus bounds the search for Table~\ref{tab:local} and
+Figure~\ref{shr:fig}. For a common mixed library with
+$x=1+z$, $q=Q/N$, and $b=(2N+\tau Q)q$, the overhead at count $N$ is
+\[
+ N+x-1+b/(x^2-q),\qquad x\ge1,\quad x^2>q.
+\]
+The derivative $1-2bx/(x^2-q)^2$ increases strictly. The minimum
+is at the feasible left endpoint if the derivative is nonnegative
+there. Otherwise bisection locates its zero. For an equal split
+under open access, the two owners face identical local problems
+at any common depth. One optimal solution therefore uses the same
+count in both firms. Searching even total counts with equal loads
+suffices.
+
+Doubling the order in Table~\ref{tab:local} raises delivery hours
+from 50 to 100 and overhead from 47.12 to 64.86. One owner runs
+14 sites with 9.28 operating hours each and pays for 34.90 hours of
+development. Under open access two owners each use 64.98 operating
+hours at seven sites. Total hours remain 164.86. The calculation
+leaves open who employs the developers.
+
+With internal sharing each firm chooses ten sites. The split adds
+29.39 hours ($17.8\%$). At zero delivery time it adds fewer hours
+(24.20) but a larger percentage ($57.8\%$). At $\tau=0.01$ and
+$Q=2{,}000$, even open access carries a small cost. The optimal nine
+equal sites cannot be divided evenly. An equal split requires ten
+sites at the constrained minimum and adds about 0.003 hours.
+
+\subsection{Integer Search with Review Across Sites}
+
+In the invoice example let $x_i=1+2z_i$, with the stronger task
+first for a pure team. Without imitation the allocation rule in
+\supref{app:model} gives
+\[
+\begin{aligned}
+ x_2&=x_1 &&\text{for mixed teams},\\
+ \sqrt{x_2}&=\max\{1,x_1/\sqrt[3]{4}\} &&\text{for pure teams}.
+\end{aligned}
+\]
+In both cases $-H'(z)=2/x_1^3$. For fixed $N$, differentiation of
+\eqref{eq:firm} gives the smallest feasible $x_1\ge1$ satisfying
+\[
+ x_1^3D^2\ge2B[1+r_N(N+\tau B)].
+\]
+
+The left side increases for $D>0$, so bisection locates the
+minimum. For real $N\ge1$, $r_Nt$ is a sum of exponentials of affine
+functions of $\log N,\log x_1,\log x_2$, with positive weights.
+The feasible domain is convex in these variables. Expanding $1/D$
+as a geometric series yields the same form for the bill up to a
+constant. The terms $N,x_1/2,x_2/2$ make the objective strictly
+convex. Interpolating optimal triples shows that the minimized
+cost remains strictly convex in $\log N$. Only adjacent integer
+counts can tie at the minimum.
+
+For Figure~\ref{rev:fig}, \texttt{review.py} in \analysisdir{review} doubles the site count
+and then uses binary search for the first rise, reoptimizing at
+each count. If neighboring site counts have overlapping cost
+intervals, precision increases from 24 to 48 and then 96 decimal
+places. An unresolved comparison, including an exact tie, raises
+an error.
+
+With the notation of \supref{app:review}, other sites' exceptions
+require $w_N(1-1/N)t(N+\tau B+t)/D$ hours of review. The remaining
+operating hours cover setup, delivery, processing, and local review.
+
+\clearpage
+\subsection{Break-Even Volumes at Finite Output}\label{app:crossings}
+
+For each integer $k\ge1$, let $T_k(Q)=kF_\beta(Q/k)$ be the hours
+used by $k$ equal firms. At a crossing, $k$ and $k+1$ equal firms
+require the same total hours after each firm optimizes its library
+and site count. We look for an interval of outputs on which
+$T_{k+1}-T_k$ changes sign.
+
+The calculations use pure invoice teams without imitation,
+internal sharing, uniform rotation, a flag rate of $1\%$, and three
+minutes of delivery per invoice. The exponent gap is
+$\delta=\beta-1/2$. For the split from one firm to two,
+Table~\ref{tab:crossings} compares a computed break-even volume with the
+estimate $C_*/\delta^2$ from Section~\ref{sec:counts}.
+
+\addvspace{\medskipamount}\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false,type=table}
+\caption{One firm and two equal firms at break-even. The last
+column gives the percentage by which $C_*/\delta^2$ exceeds the
+computed volume. All values use unrounded inputs.}
+\label{tab:crossings}
+\Description{The limiting estimate exceeds the computed volume by
+53.74 percent at beta 0.51. The excess falls to 0.08 percent
+at beta 0.50001.}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+$\beta$ & Invoices $Q$ & $\delta^2Q$ & Excess \\
+\midrule
+$0.75$    & $5.25600\times10^{4}$  & $3{,}285.0$ & $12{,}269.64\%$\\
+$0.60$    & $2.62135\times10^{6}$  & $26{,}213.5$ & $1{,}450.13\%$\\
+$0.55$    & $3.15155\times10^{7}$  & $78{,}788.8$ & $415.74\%$\\
+$0.51$    & $2.64306\times10^{9}$  & $264{,}305.9$ & $53.74\%$\\
+$0.501$   & $3.84534\times10^{11}$ & $384{,}534.2$ & $5.67\%$\\
+$0.5001$  & $4.03640\times10^{13}$ & $403{,}640.3$ & $0.67\%$\\
+$0.50001$ & $4.06025\times10^{15}$ & $406{,}024.8$ & $0.08\%$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\par\addvspace{\medskipamount}
+
+For example, when $\beta=0.51$ the difference changes sign over
+an interval of width $10^{-8}$ invoices. The lower endpoint is
+$2{,}643{,}058{,}965.33767332$ invoices. A single firm chooses
+33,067,991 sites at both endpoints.
+Each of the two smaller firms chooses 16,604,389. Divisibility of
+output permits a narrow interval even though the number of sites
+must be an integer.
+
+\paragraph{Checking a Change of Sign.}
+At each endpoint we bound $N^\beta$ and optimized costs by rational
+intervals. Repeated square roots give bounds for dyadic exponents.
+For other exponents, neighboring dyadic values give lower and
+upper bounds. At each load the chosen integer count strictly beats
+both neighbors, which suffices by strict convexity in log count.
+
+The upper bound on one bill lies below the lower bound on the other
+at one endpoint. The ordering reverses at the other endpoint.
+Continuity guarantees a crossing inside the interval. This check
+establishes neither uniqueness nor optimality among unequal firms.
+
+\subsection{When Unequal Firms Beat Both Plans}\label{app:unequal}
+
+Keep the pure invoice assumptions of \supref{app:crossings},
+with $(a,b)=(1/2,2)$, $\epsilon=1/100$, $\tau=1/20$ and
+$\beta=5003/10000$. Use the exact endpoints
+\[
+ \begin{gathered}
+ Q_c=4432740874549.75925152162534256827,\\
+ Q_\pm=Q_c\pm10^{-14}.
+ \end{gathered}
+\]
+Let $G=T_2-T_1$ and write
+\[
+ U_{44}(Q)=F_\beta(Q/2-44)+F_\beta(Q/2+44).
+\]
+In total hours, $10^{20}G(Q_-)$ and $-10^{20}G(Q_+)$ both lie
+between $3.217306$ and $3.217307$. Throughout $[Q_-,Q_+]$,
+\[
+ \min\{T_1(Q),T_2(Q)\}-U_{44}(Q)>1.3799\times10^{-11}.
+\]
+Equal halves lose to one firm at $Q_-$ and tie it somewhere
+inside by continuity. The unequal pair beats both throughout.
+The saving is tiny and gives no ranking against other partitions.
+
+\paragraph{Checking the Bills.}
+In order of loads $Q,Q/2,Q/2-44,Q/2+44$, the minimizing site
+counts over the whole interval are
+\[
+ 50102179581,\quad25054298045,\quad25054298044,\quad25054298045.
+\]
+The smaller firm drops one site. Each count beats both neighbors
+by more than $3\times10^{-12}$ hours. To see why this suffices,
+use logs of $N$ and the two coverage factors $1+2z_i$.
+The review fraction is a sum of exponentials of affine functions,
+so the feasible region is convex. Expanding $1/D$ gives the same
+form for the bill plus one, with strict convexity from setup and
+the two coverage factors. Interpolating minimizing triples
+preserves strict convexity of the minimized bill in $\log N$.
+Thus the neighbor checks certify global minima for individual firms.
+
+Let $x=\sqrt{1+2z_{\rm weak}}$ and $j=\sqrt[3]4$. At each
+tested count both tasks receive funding. The strong factor is
+$jx$, and \eqref{eq:firm} gives
+\[
+ \begin{gathered}
+ z=(x^2+jx-2)/2,\qquad H=(1/x+1/(jx)^2)/2,\\
+ 2x^3 D^2=B[1+r_N(N+\tau B)],\qquad D=1-r_NBH .
+ \end{gathered}
+\]
+Indeed $-H'(z)=1/(2x^3)$. On positive slack the left side
+increases strictly in $x$. The verified root has $x>1$ and
+positive slack, so the interior conditions suffice by convexity.
+
+\paragraph{Rational Bounds.}
+In \analysisdir{robustness}, \texttt{counts/verify.py} brackets
+$j$ by cubing and $N^\beta/h_N$ for $h_N=\lfloor\sqrt N\rfloor$
+by comparing trial powers of order $10000$ with
+$N^3(N/h_N^2)^{5000}$. Both brackets have width $10^{-64}$.
+For the power test it rounds inputs and each product down and
+up to multiples of $10^{-92}$, rejecting ambiguous comparisons.
+All subsequent bounds use exact fractions. The root increases
+with $B,r_N$ and decreases with $j$. At the corresponding
+extremes use 205 bisections from $[1,10^6]$, treating nonpositive
+slack as below the root. Bound $z$ and $BH$ separately and divide
+the lower operating numerator by the upper slack, reversing
+endpoints for the upper bill. Subtract opposing bounds, using
+each endpoint separately for the signs and the entire interval
+for the savings and neighbor comparisons.
+
+\newpage
+\subsection{Computing the Limiting Cutoffs}\label{app:cutoffs}
+
+The limiting calculation removes the need to optimize over site
+counts at a sequence of large outputs. At $a=1/2$ the first-order
+conditions in \supref{app:coeff} reduce to one equation for $S$,
+the limiting fraction of each operator's hour spent on review,
+\[
+ (2-3S)\eps c\sqrt{1-S}=\tau S^2,\qquad c=1/\sqrt8 .
+\]
+For $\eps=0.01$ and $\tau=0.05$, the left side decreases and the
+right side increases on $(0,2/3)$. Bisection gives the unique root
+$S\simeq0.268693$. The corresponding development hours and sites
+per job are
+\[
+ x=\frac{\eps c}{S\sqrt{1-S}}\simeq0.015387,\qquad
+ y=x(1-S)\simeq0.011253.
+\]
+Thus $A=2x$. Processing all exceptions and reviewing unflagged
+ones locally contribute about $32.61781$ to $R$. The stronger task contributes
+another $0.20885$. Substitution of the unrounded coefficients
+in \eqref{eq:steps} gives the cutoffs in Figure~\ref{rev:countsfig}.
+\newpage
+
+\addvspace{\medskipamount}\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false,type=table}
+\caption{Scaled output at break-even for adjacent counts of equal
+firms. The middle columns give $\delta^2 Q$ at finite crossings.
+The last column gives the limiting cutoff. Values are rounded
+to the nearest scaled invoice.}
+\label{tab:adjacent}
+\Description{At a gap of one ten-millionth, the four scaled crossings
+lie within thirteen units of their limiting cutoffs.}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Firm counts & $\delta=10^{-4}$ & $\delta=10^{-7}$ & Limit $s_k$\\
+\midrule
+1 and 2 & 403,640 & 406,338 & 406,343\\
+2 and 3 & 694,545 & 699,186 & 699,193\\
+3 and 4 & 980,568 & 987,119 & 987,129\\
+4 and 5 & 1,265,039 & 1,273,490 & 1,273,503\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\par\addvspace{\medskipamount}
+
+Table~\ref{tab:adjacent} shows how the comparison extends to more
+firms. For example, at $\delta=10^{-4}$, three equal firms overtake
+two at a scaled output about 4,648 below $s_2$. At
+$\delta=10^{-7}$, the difference is about seven. The finite
+calculations compare two specified partitions. The limiting
+statement in Proposition~\ref{rev:counts} covers all partitions.
+
+\paragraph{Checking the Size of the Savings.}
+In Table~\ref{tab:magnitudes} the market size is fixed for each
+exponent. The same rational bounds at $B=Q/k$ verify the reported
+changes in hours per million invoices,
+\[
+ 10^6\frac{T_k(Q)-T_3(Q)}{Q}.
+\]
+The percentage changes in hours for Table~\ref{tab:magnitudes} use
+$T_3(Q)$ as the denominator. Table~\ref{tab:crossings} divides the error
+in predicted output by the computed break-even output.
+Figure~\ref{rev:fig} uses $T_1(Q)$ to measure savings from splitting
+one firm in two.

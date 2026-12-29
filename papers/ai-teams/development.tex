@@ -1,0 +1,214 @@
+\section{Development and Single-Site Capacity}\label{app:model}
+
+\subsection{Allocating Development Hours}
+
+Equation~\eqref{eq:miss} has a strictly convex objective for the
+native task functions in Section~\ref{sec:model}. Each budget
+has a unique minimizing split. Mixing the solutions at distinct
+budgets proves strict convexity of $H$. At a minimum, the
+marginal reductions in the mean miss rate,
+\(a_d(1+2z_d)^{-1-a_d}\), agree across funded tasks. An unfunded
+task has no larger marginal return. Thus $H(0)=1$ and
+$H'(0+)=-\max_d a_d=-2$ in both invoice examples. Both
+allocations must diverge
+as \(z\to\infty\). Otherwise one task would retain a positive
+marginal return while the return on the other vanished.
+
+Equal capabilities \(a\) give equal spending and
+\(H(z)=(1+z)^{-a}\). For a strong task with capability \(b\)
+and a weak one with capability \(a<b\), define \(x_d=1+2z_d\).
+The weak task receives funds precisely when
+$b(1+2z)^{-1-b}<a$. Once both tasks receive funding, equality of
+marginal returns gives
+\[
+ x_{\rm strong}=(b/a)^{1/(1+b)}x_{\rm weak}^{(1+a)/(1+b)}.
+\]
+Since \(x_1+x_2=2+2z\) and the exponent on \(x_{\rm weak}\) is below one,
+\(x_{\rm weak}\sim 2z\), and \(b(1+a)/(1+b)>a\) makes the strong
+task's misses negligible in the leading term of \(H\). The weak task
+gives \(c=2^{-1-a}\), including \(2^{-3/2}\) for the pure example.
+Strong-task misses enter the next term (Appendix~\ref{app:counts}).
+The common marginal return equals
+\(-H'(z)\), so in both cases \(-zH'(z)/H(z)\to a\).
+
+\subsection{Other Distributions of Difficulty}
+
+More generally, let \(S_d(X)\) be the fraction of cases harder
+than \(X\) and \(C_d(X)\) the minimum hours of divisible work
+needed to cover cases through \(X\). Both functions are continuous,
+and \(C_d\) increases strictly from zero to infinity. The task
+miss rate after \(u\) hours is \(h_d(u)=S_d(C_d^{-1}(u))\).
+For example, Pareto survival \((1+X)^{-p}\) and development cost
+\((1+X)^q-1\), with \(p,q>0\) local to this example, give
+\(h_d(u)=(1+u)^{-p/q}\). Taking \(p/q=a_d\) preserves the exponent in the baseline model
+with a different normalization.
+
+Since \(z_d\le z\), \(h_d(z_d)\ge h_d(z)\). An equal split gives
+the upper bound in
+\[
+ \tfrac12\max_d h_d(z)\le H(z)\le \tfrac12\sum_{d=1}^2 h_d(z/2).
+\]
+If \(h_d(u)=u^{-a_d+o(1)}\), both bounds give
+\(H(z)=z^{-a+o(1)}\) with \(a=\min_d a_d\).
+
+Let \(\beta\) be the reporting exponent in Section~\ref{sec:review}
+and take \(0<\kappa<\beta\le1\). On both tasks set \(C_d(X)=e^X-1\)
+and \(S_d(X)=e^{-\beta X}(1+\kappa X)^{\pm1}\), using the same sign.
+Both survivals decrease since their log derivatives are
+\(-\beta\pm\kappa/(1+\kappa X)<0\). Thus
+\(h_d(u)=(1+u)^{-\beta}(1+\kappa\log(1+u))^{\pm1}\).
+Both choices have the same log--log exponent \(a=\beta\). With the plus sign the lower bound implies
+\(z^\beta H(z)\to\infty\). With the minus sign the upper bound implies
+\(z^\beta H(z)\to0\).
+
+\subsection{Proof of Proposition~\ref{mod:scale}}\label{app:capacity}
+
+Staffing increases strictly with $h$ at $q>0$, so the planner
+uses $H(z)$. Write \(t=qH(z)\) for the review time per operator.
+By \eqref{mod:staff}, minimum integrated hours \(m(q)\) satisfy
+\[
+ m(q)-\tau q=\min_{z\geq 0,\ t=qH(z)<1}
+       \left\{1+z+(2+\tau q)\frac{t}{1-t}\right\}.
+\]
+Sufficient development makes \(t<1\). The objective diverges as
+\(z\to\infty\) or \(t\uparrow 1\), so a minimum exists.
+Using the optimizer for a larger order at a smaller load strictly
+lowers staffing. Nearby feasible trials and compact cost sublevels
+give continuity. As $q\downarrow0$, zero development gives a bill
+tending to the setup hour. Thus $m(q)$ has an inverse above one hour.
+
+Feasibility forces \(z\to\infty\) as \(q\to\infty\) and
+\(z\geq(1-o(1))(cq)^{1/a}\). Conversely, fixing \(0<t<1\) requires
+\(z\sim(cq/t)^{1/a}\) and \(O(1+\tau q)\) staff. Hence
+\(m(q)\) has order \(q^{1/a}+\tau q\), giving the stated exponents
+by inversion, including \(\gamma=1\) at \(a=1\). Even
+\(H(z)=z^{-a+o(1)}\) suffices for these exponents. Bounding \(H\)
+between \(z^{-a-\delta}\) and \(z^{-a+\delta}\) at large \(z\)
+gives the same conclusion as \(\delta\downarrow0\).
+
+For the constants assume \(H(z)\sim cz^{-a}\).
+If \(\tau=0\) or \(a<1\), let \(t\uparrow1\) after the large-output
+limit. Then \(m(q)-\tau q\sim z\sim(cq)^{1/a}\) at every optimum,
+so optimal \(t\to1\). For \(\tau>0\) and \(a>1\),
+the residual is bounded below by \(z+\tau q^2 H(z)\). Replacing
+\(H(z)\) by its equivalent gives a minimum of \((1+1/a)Z\) at
+\(Z=(ac\tau q^2)^{1/(1+a)}\). At \(Z\), \(t\to0\), so the bound is
+asymptotically attained. Dividing by \(Z\), the lower bound at
+\(z=uZ\) is \(u+(1+o(1))u^{-a}/a\). Its limiting minimum is unique
+at one and neither extreme of \(u\) can minimize. Thus \(z\sim Z\)
+and \(m(q)-\tau q\sim(1+1/a)Z\).
+
+For $\tau>0$ and $H(z)\sim c/z$, put $v=z/q$. A fixed feasible
+review time bounds optimal $m(q)/q$ from above, so $v$ stays
+bounded and $t$ stays away from one. Since $vt\to c$, each limit
+point of $v$ exceeds $c$. At such a limit the bill per job tends
+to $v+\tau v/(v-c)$, and each fixed $v>c$ is feasible eventually.
+The derivative $1-\tau c/(v-c)^2$ gives a unique minimum. Thus
+\[
+ \frac zq\to c+\sqrt{c\tau},\quad
+ \frac{m(q)}q\to(\sqrt c+\sqrt\tau)^2,\quad
+ t\to\frac{\sqrt c}{\sqrt c+\sqrt\tau}.
+\]
+
+For invoices without imitation the optimum is interior at large
+output.
+The first-order condition and \eqref{mod:staff} give
+\[
+ (1-t)^2=(2+\tau q)q(-H'(z)),\qquad
+ n+1=\frac{2+\tau q}{1-t}\sim\sqrt{\frac{(2+\tau q)z}{at}}.
+\]
+The pure team spends \(z\sim q^2/8\) with staffing of order
+\(q\) at zero delivery cost and \(q^{3/2}\) at positive cost. The mixed
+team has \(z\sim\sqrt q\) and \(n\sim q^{1/4}\) at zero cost. At positive
+cost it has \(z\sim(2\tau q^2)^{1/3}\) and \(n\sim\tau q\).
+
+If delivery workers were exempt from review and hired separately,
+the planner could solve the zero-delivery problem and add
+exactly \(\tau q\) hours. The staffing effect above comes from
+including delivery in the pool that reviews.
+
+\subsection{Rotating Reviewers Within a Site}
+
+Suppose a rule requires \(n^\alpha\) units of staff to review each
+exception, where \(0\le\alpha\le1\). With quality held fixed and
+positive time per review, the firm uses the minimum allowed.
+Self-review is permitted. The exponent \(\alpha\) governs the
+staff required to read each exception at one site. The exponent \(\beta\) in
+Section~\ref{sec:review} governs the number of sites that receive
+a flag.
+
+With \(n^\alpha\) reviewers, feasibility requires
+\(1+\tau q+(1+n^\alpha)qH(z)\le n\). A rotation attains this
+bound. Staff occupy a circle of circumference \(n\ge1\). Each
+exception goes to a clockwise arc of length \(n^\alpha\), with
+starting points distributed uniformly around the circle. This
+equalizes review time, leaving the other work to be shared evenly.
+
+Since \(n+z\le m\), \(q\le n^{1-\alpha}/H(z)\le m^{1-\alpha}/H(m)\) and \(\tau q\le m\).
+Under $H(z)\sim cz^{-a}$, taking \(n=z=m/2\) at $m>2$ gives
+\[
+ q=\frac{m/2-1}{\tau+(1+(m/2)^\alpha)H(m/2)}
+   \asymp \frac{m}{\tau+m^{\alpha-a}}.
+\]
+Here \(\asymp\) means that the ratio stays between positive constants.
+Thus \(\gamma=1+a-\alpha\) at \(\tau=0\) and
+\(\gamma=\min\{1,1+a-\alpha\}\) at fixed \(\tau>0\).
+
+At zero delivery cost without imitation, the pure and mixed
+exponents are \(3/2-\alpha\) and \(3-\alpha\). Only mixed teams
+exceed one for \(\alpha\ge1/2\). Both exceed one with a single
+rotating reviewer \mbox{(\(\alpha=0\))}. Elsewhere we use \(\alpha=1\).
+
+\subsection{Fixed Payroll Shares}\label{app:payroll}
+
+Fix each type's share of total paid hours in the invoice example
+without imitation. Equal shares attain the mixed optimum by
+splitting operations evenly.
+If the less common type has payroll share \(w>0\), the firm can hire \(z/(2w)\) developers and \(n\) operators,
+in the required proportions in each role. Each type can supply at least \(z/2\)
+development hours. Surplus developers idle outside review, raising
+overhead by at most a factor \(1/(2w)\). At \(\tau>0\), \(z=o(n)\),
+so eventually each share of \(z+n\) covers \(z/2\) and the rest can
+staff operations without waste.
+
+Since the unrestricted minimum is a lower bound, these bounds give the mixed exponent at every fixed interior
+share. It drops to $1/2$ at either pure endpoint. This jump rules
+out the continuous exponent and the bound on its change under
+mixing in \cite[Assumption~1(v), p.~17]{ikl}. Setup also leaves
+zero capacity through one paid hour, violating the positive
+productivity limit in \cite[Assumption~1(i), p.~17]{ikl}.
+
+\subsection{Imitating a Specialist}\label{app:imitation}
+
+A pure team may use the specialist's method on its weak task at
+\(K\ge1\) times the specialist's hours. One method must cover
+the whole task. At large cutoffs the cost ratio of the native
+method to the specialist's method grows without bound, so any
+fixed finite \(K\) eventually makes imitation cheaper.
+
+For imitation on task two, write
+\(x_1=1+2z_1\), \(x_2=1+2z_2/K\). The problem is to minimize
+\((x_1^{-2}+x_2^{-2})/2\) subject to \(x_1+Kx_2=2z+1+K\) and
+\(x_d\geq1\). Equal marginal reductions require
+\(x_1^{-3}=x_2^{-3}/K\), hence
+\(x_2=(2z+1+K)/(K^{1/3}+K)\) when both tasks receive funding.
+At $z\le(K^{1/3}-1)/2$ the optimum has $x_2=1$. At large
+\(z\) the interior miss rate decays faster than \(H_P\). Thus the
+minimum \(H_K\) over both methods eventually satisfies
+\begin{equation}\label{mod:imit}
+ H_K(z)=\frac{(1+K^{2/3})^3}{8\bigl(z+(1+K)/2\bigr)^2}.
+\end{equation}
+Let \(c_K=(1+K^{2/3})^3/8\). Both team types now have \(a=2\), so pure hours
+relative to mixed tend to \(\sqrt{c_K}\) at \(\tau=0\) and one at
+\(\tau>0\), where the overhead ratio tends to \(c_K^{1/3}\).
+
+For panel~B of Figure~\ref{mod:fig}, define the signed difference as the bill using
+only the native method minus the bill requiring imitation on the
+weak task. The saving from allowing a choice is its positive part.
+For $K=100$ and $\tau=0.05$ the two methods initially tie.
+The two shadow prices of the mean miss rate coincide throughout that tie
+and again at $p=K^2/8$, near $13.55646$ jobs. There marginal
+costs agree and the signed difference is lowest. Total costs tie again only near
+$30.7082$ jobs (\supref{app:numeric}). The resulting kink in
+capacity and strict local minimum in output per hour on a pure
+team violate \cite[Assumption~1(ii) and~(iv), p.~17]{ikl}.

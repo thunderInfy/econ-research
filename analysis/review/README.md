@@ -124,8 +124,8 @@ under one owner and $1/(2\cdot9022)$ after the split.
 
 The [crossover brackets](crossovers.csv) narrow the reversal at
 $\beta=.75$ to about 52,560 jobs and give six more examples down to
-$\beta=.50001$. We use Section 4 and Appendices A and C of
-*When Do AI Teams Belong in One Firm?*.
+$\beta=.50001$. We use Sections 6–7 and Appendices F–G and H.4 of
+*Specialization, Coordination, and the Size of AI Firms*.
 Each firm shares software internally, without imitation. Review reaches
 $N^\beta$ sites on average, including home, with uniform rotation,
 $\epsilon=.01$ and $\tau=.05$. Output is divisible and site counts are
@@ -189,7 +189,7 @@ steps preserve the bounds by monotonicity.
 
 ### A comparison near one half
 
-For the pure example in Appendix C, solve the limiting first-order condition
+For the pure example in Appendix H.6, solve the limiting first-order condition
 $(2-3S)\epsilon c\sqrt{1-S}=\tau S^2$ on $(0,2/3)$ by bisection,
 with $c=1/\sqrt8$ and $j=\sqrt[3]4$. Set $D_0=1-S$,
 $x=\epsilon c/(S\sqrt{D_0})$, $y=xD_0$ and $A=2x$.
@@ -204,7 +204,7 @@ The 60-digit calculation gives $C_*\approx406342.50342383058$.
 At both endpoints, $C_*/(\beta-.5)^2$ overstates output by 53.74%
 at $\beta=.51$ and 0.08% at $\beta=.50001$ after rounding.
 The certificates in `crossovers.csv` establish signs for equal splits.
-Appendix C proves the joint limit separately.
+Appendix G proves the joint limit separately.
 
 ## When does one more equal firm save hours?
 
@@ -232,7 +232,7 @@ neither global optimality nor a first or unique crossing.
 ### Limiting cutoffs
 
 Let $\delta=\beta-1/2\downarrow0$ with $\delta^2 Q\to s>0$ finite.
-Using $A,R$ from the critical first-order condition above, Appendix C
+Using $A,R$ from the critical first-order condition above, Appendix G.2
 gives the slope of relaxed unit cost in $\log B$ as
 $(A+o(1))\delta-(R/2+o(1))B^{-1/2}$. For fixed $k$, integrate from
 $Q/k$ down to $Q/(k+1)$. Rounding the site count costs $O(B^{-2})$

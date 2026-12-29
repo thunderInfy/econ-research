@@ -1,0 +1,275 @@
+\section{Replication and Local Review}\label{app:sharing}
+
+Table~\ref{shr:scale} compares three ways to expand production.
+An integrated firm keeps one site. Sites that rebuild must each
+pay the full cost of coverage. With full inheritance, every site
+uses one common library, either through internal sharing with one
+owner or through open access.
+
+\begin{table*}[t]
+\centering
+\caption{Efficient scale with local review and no imitation. The entries in the first three column groups give orders of magnitude as $Q$ grows.}\label{shr:scale}
+\Description{Five rows compare pure and mixed teams under integration,
+rebuilding and inheritance. Each pair of columns compares zero and
+positive delivery time.}
+\normalsize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sites $N$} & \multicolumn{2}{c}{Jobs per site}
+ & \multicolumn{2}{c}{Overhead $\OH$} & \multicolumn{2}{c}{Aggregate $\gamma$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Delivery time $\tau$ & $0$ & $>0$ & $0$ & $>0$ & $0$ & $>0$ & $0$ & $>0$\\
+\midrule
+Pure, integrated & $1$ & $1$ & $Q$ & $Q$ & $Q^2$ & $Q^2$ & $1/2$ & $1/2$\\
+Pure, rebuild & $Q$ & $Q$ & $1$ & $1$ & $Q$ & $Q$ & $1$ & $1$\\
+Mixed, rebuild or integrated & $1$ & $1$ & $Q$ & $Q$ & $Q^{1/2}$ & $Q^{2/3}$ & $2$ & $1$\\
+Pure, inherit & $Q^{2/3}$ & $Q^{4/5}$ & $Q^{1/3}$ & $Q^{1/5}$ & $Q^{2/3}$ & $Q^{4/5}$ & $3/2$ & $1$\\
+Mixed, inherit & $Q^{1/3}$ & $Q^{1/2}$ & $Q^{2/3}$ & $Q^{1/2}$ & $Q^{1/3}$ & $Q^{1/2}$ & $3$ & $1$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\small
+The orders apply to every optimal plan and every site. Overhead excludes delivery. A total budget of $m$ hours buys aggregate capacity of order
+$m^\gamma$ jobs. Under open access several owners can supply it. Integration requires one site.
+Inheritance covers internal sharing and open access.
+\end{minipage}
+\end{table*}
+
+\subsection{Existence and Ownership in Proposition~\ref{shr:owners}}
+
+A sufficiently deep library at one site gives a cost ceiling.
+For any finite vector of prescribed positive shares, one site
+per owner suffices.
+The ceiling bounds development and, through setup, the number
+of sites. Only finitely many groupings remain up to labels.
+Allowing zero loads gives compact cost sublevels since staffing
+diverges as $qh\uparrow1$. Removing idle sites saves setup and preserves every
+required positive share. A minimum exists with positive loads.
+
+Each sharing group can extend coverage on each task to its
+highest cutoff for free. Any site with less coverage strictly
+saves hours since $n_h=q(2+\tau q)/(1-qh)^2>0$.
+If the common miss rate exceeded $H(z)$ at group spending $z$,
+reallocating the same hours by \eqref{eq:miss} would further
+reduce staffing. At finite depth $h=H(z)>0$, so
+$n_{qq}=2h(\tau+2h)/(1-qh)^3>0$ forces equal loads within
+each sharing group. With prescribed shares the same argument
+applies within each owner's portion of a group.
+
+One owner can implement every open optimum internally. Conversely,
+combine all internal libraries by taking each task's largest
+cutoff. This weakly reduces hours and is feasible under either
+rule. If two firms develop the same task, only the larger outlay
+is needed. If investments are disjoint and any is positive, some
+other firm's sites gain coverage and save operating hours.
+Thus a plan with several producers and any development loses
+strictly. At zero development any grouping preserves costs, as
+it does at every depth under open access or rebuilding. This
+proves equality of optimal physical plans for open and internal
+sharing. The count argument below gives vanishing site shares.
+
+\paragraph{When Development Is Zero.}
+For a common library at fixed $N$, put $q=Q/N$. Minimize
+$z+Nn(q,H(z))$ on $qH(z)<1$. The objective is strictly convex
+because $H$ is strictly convex and $n$ is increasing and convex
+in $h$. Using $H(0)=1$ and $H'(0+)=-2$, zero is feasible and
+the right derivative is nonnegative exactly when
+\[
+ q<1,\qquad 2Q(2+\tau q)\le(1-q)^2 .
+\]
+This includes equality, with zero the unique minimizing depth.
+
+Suppose $N\ge2$ satisfies this test. Then $Q<1/4$ and
+$\tau Q^2\le N(1/2-2Q)$. One site with no development is
+feasible and its overhead satisfies
+\[
+ 1+\frac{2Q+\tau Q^2}{1-Q}
+ \le 1+\frac{N/2-2Q(N-1)}{1-Q}<N,
+\]
+since $N/2\le N-1$ and $Q>0$. This beats setup alone at $N$
+sites. For $N=1$ the test reduces to
+$Q\le 1/(3+\sqrt{8+2\tau})$. Then the same one-site overhead
+is at most $1+(1-Q)/2<2$, beating every larger count even
+after reoptimization. Above the cutoff all optima develop.
+Together with pooling this proves the single-owner result for
+all $Q>0$ under internal sharing with unit setup.
+
+\subsection{One Site and Independent Development}
+
+Appendix~\ref{app:model} gives the integrated rows. For mixed sites
+let $t=qH_M(z)<1$. Scaling $q$ by $b>1$ and $1+z$ by $\sqrt b$ fixes
+$t$. In the overhead $1+z+(2+\tau q)t/(1-t)$, the first term grows
+by $\sqrt b$ and the rest by less than $b$. Unit costs strictly fall.
+The best single site at $Q$ thus beats any weighted average of smaller
+sites' unit costs when each rebuilds.
+
+For pure rebuilding let $w(q,z)=(z+n)/q$. Its minimum $w_*>\tau$ is
+attained at some $(q_*,z_*)$ since unit costs diverge at small and
+large loads, as $qh$ approaches one, and as development diverges at bounded loads.
+In a relaxation that weights the entire independent site bill,
+including setup and development, fractional copies attain exactly $Qw_*$ for $Q\ge q_*$
+by using weight $Q/q_*$. Take the nearest integer instead.
+Equal loads at depth $z_*$ differ from $q_*$ by $O(1/Q)$. Since $w_q(q_*,z_*)=0$, Taylor
+expansion at fixed depth gives total hours $Qw_*+O(1/Q)$. Each optimal
+site's nonnegative excess $z_i+n_i-q_iw_*$ is therefore $O(1/Q)$.
+The setup hour excludes arbitrarily small loads and diverging
+unit costs exclude arbitrarily large ones, uniformly across sites.
+This gives $N$ of order $Q$ without assuming equal loads, and
+$\OH(Q)/Q\to w_*-\tau>0$.
+
+\subsection{Choosing the Number of Sites with a Shared Library}
+
+For equal loads and $h=H(z)$, let $v=N-Qh>0$ and $L=Q\sqrt{h(\tau+2h)}$.
+Subtracting $\tau Q$ from $z+Nn(Q/N,h)$ gives
+\[
+ \begin{gathered}
+ z+3Qh+v+\frac{L^2}{v}
+ =z+QG(h)+\frac{(v-L)^2}{v},\\
+ G(h)=3h+2\sqrt{h(\tau+2h)}.
+ \end{gathered}
+\]
+For fixed $z$ the expression decreases up to $N_0=Qh+L$ and rises
+thereafter. Only $\lfloor N_0\rfloor$ and $\lceil N_0\rceil$ can minimize the bill.
+Any count at or below $Qh$ is infeasible. Rounding up loses at most one hour since $0\le v-L<1$ and
+$v\ge v-L$.
+
+From $H(z)\sim cz^{-a}$ we have $G(H(z))\sim G_0z^{-r}$ with
+\[
+ \begin{gathered}
+ (r,G_0)=
+ \begin{cases}
+ (a,(3+2\sqrt{2})c) & \tau=0,\\
+ (a/2,2\sqrt{\tau c}) & \tau>0 .
+ \end{cases}
+ \\
+ p=\frac{1}{1+r},\qquad T=(rG_0Q)^p .
+ \end{gathered}
+\]
+The feasible choice $z=T$ with the count rounded up gives $\OH(Q)\le(1+1/r+o(1))T=o(Q)$.
+Hence every optimal $z$ diverges, since bounded depth leaves $G$ bounded
+away from zero. At $u=z/T$ the lower bound $(z+QG)/T$ equals
+$u+(1+o(1))u^{-r}/r$. The upper bound keeps $u$ away from zero and
+infinity, and the limiting expression has its unique minimum at one.
+Thus $z\sim T$ and $\OH(Q)\sim(1+1/r)T$. The target $N_0$ is of order
+$Qz^{-r}$, hence of order $T$, so $N\sim N_0$. Substituting $a=1/2,2$
+gives the last two rows and site shares $1/N$. In every row, if
+$C(Q)$ is of order $Q^\nu$, inverting the two bounding powers gives
+capacity of order $m^{1/\nu}$.
+
+\subsection{How Staffing Changes as Sites Multiply}
+
+At the optimum $L$ is of order $T$ and $|v-L|\le1$, so $v\sim L$. By \eqref{mod:staff},
+\[
+ n=1+\frac{Q(\tau+2h)}{v},\qquad
+ n-\frac{\tau Q}{N}=1+\frac{2Qh}{v}+\frac{\tau Q^2h}{Nv}.
+\]
+At $\tau=0$, $v\sim\sqrt{2}Qh$ gives $n\to1+\sqrt{2}$.
+At fixed $\tau>0$, $h\to0$, so $Qh=o(L)$ and $N\sim v\sim L$.
+The last two terms on the right tend to zero and one, respectively.
+Processing takes $Qh/N=o(1)$ hours per site.
+
+At positive delivery time the operating staff thus grows without
+bound, yet staffing above delivery approaches two hours per site.
+One hour pays for setup.
+Review uses $nQh/N\to1$ hours since even the delivery
+component $(\tau Q/N)(Qh/N)$ tends to one.
+
+\subsection{The Cost of a Prescribed Ownership Split}
+
+Under open access, grouping $N$ equal sites gives shares $k/N$
+for integers $0\le k\le N$, with zero denoting no stake.
+Every prescribed vector must use a single optimal $N$ to attain
+the unrestricted minimum. For two equal owners at any common
+depth, duplicating the cheaper half's site plan weakly lowers
+operating hours. Hence searching even totals with equal loads
+suffices, including at ties (\supref{app:numeric}).
+
+Under internal sharing, impose one share \(0<\theta<1\). Combining all other producers minimizes the cost of
+the remaining jobs. The resulting excess hours are
+\[
+\begin{aligned}
+ &C(\theta Q)+C((1-\theta)Q)-C(Q)\\
+ &\quad\sim[\theta^p+(1-\theta)^p-1]\OH(Q),
+\end{aligned}
+\]
+where $p$ is the overhead exponent for the shared library.
+Linear delivery cancels. The equivalent for $\OH$ applies
+uniformly on compact subintervals of $(0,1)$ since both outputs
+diverge uniformly. The coefficient is positive as $0<p<1$.
+At low volumes the penalty actually falls. Below the
+zero-development cutoff, $C(Q)=\tau Q+1+Q(2+\tau Q)/(1-Q)$
+is strictly convex. Both smaller outputs have lower marginal
+costs, so the derivative of the difference is negative.
+
+If all shares are at most $1-\delta$ for some $\delta>0$,
+there is a group whose share first reaches $\delta/2$ when owners
+are added one at a time. Both this block and
+its complement have share at least $\delta/2$. Consolidating within
+blocks can only save hours, so even the original plan pays at least a
+positive fraction of $\OH$ extra for large $Q$. Thus excess hours of $o(\OH)$ force the largest share
+to approach one. At $\tau=0$ the same implication holds for
+excess hours of $o(C)$ since $\OH=C$.
+At $\tau>0$, $\lfloor\sqrt Q\rfloor$ equal owners optimizing separately
+each have diverging output and unit cost tending to $\tau$, just as
+one owner does.
+
+For mixed teams with zero delivery time, two equal owners eventually
+require about \(2^{2/3}-1\), or \(59\%\), more hours than one. With
+positive delivery time, the increase is about \(41\%\) of overhead
+and a vanishing fraction of total hours.
+
+\subsection{Small Setup Costs and Minimum Staffing}
+
+For fixed $Q>0$ and $\tau\ge0$, suppose a site costs
+$\sigma>0$ hours to set up and there is no minimum staffing requirement.
+The sites share a common library without imitation. With
+zero development, regrouping still preserves costs. The
+unit-setup cutoff and ownership conclusion above use $\sigma=1$. Positive setup
+costs bound the site count at any feasible bill. Staffing
+$n=\sigma+q[\tau+(1+\sigma)h]/(1-qh)$ is strictly convex in $q$,
+so loads are equal. With $h=H(z)$, define
+\[
+ \begin{gathered}
+ J(z)=z+Qh,\qquad v=N-Qh>0,\\
+ A_\sigma(z)=Q\sqrt{h[\tau+(1+\sigma)h]} .
+ \end{gathered}
+\]
+Completing the square, total hours are
+\[
+ \tau Q+J(z)+2\sigma Qh+2\sqrt{\sigma}\,A_\sigma(z)
+ +\sigma\frac{(v-A_\sigma(z)/\sqrt{\sigma})^2}{v}.
+\]
+For both technologies, the sum of development hours and processing
+time is strictly convex in the two task investments and grows without
+bound as their sum increases. Hence $J$ has a unique minimizing
+depth $z_0$, possibly zero. There, rounding $Qh+A_\sigma(z_0)/\sqrt{\sigma}$ up costs at
+most $\sigma$, since the rounding error is below one and at most $v$.
+As $\sigma\downarrow0$ this trial approaches $\tau Q+J(z_0)$.
+Since $J(z)\ge z$ and all correction terms are nonnegative,
+optimal depths stay bounded and by continuity converge to $z_0$.
+
+At each optimal depth, cost falls then rises around the continuous
+count, so $|v-A_\sigma(z)/\sqrt{\sigma}|\le1$. Hence
+\[
+ \sqrt{\sigma}\,N\longrightarrow A_0(z_0)>0,\qquad
+ n=\sigma+\frac{Q[\tau+(1+\sigma)h]}{v}\longrightarrow0 .
+\]
+This holds at fixed volume. The staffing limits above instead
+hold setup fixed at one hour as $Q$ grows.
+
+Without setup, $n/q=(\tau+h)/(1-qh)$ strictly increases in $q$
+at finite depth. With perfect copying, splitting always saves hours.
+Equal loads tending to zero approach $\tau Q+\min_{z\ge0}\{z+QH(z)\}$
+with one library. The minimum over $z$ exists by continuity and
+growth in $z$, but no finite number of sites attains this bound.
+
+Suppose each site must pay for a block of $\ell>0$ specialist hours
+even when idle. The specialist can do ordinary work and must review
+local exceptions. This floor replaces $n$ by $\max\{\ell,n\}$ since
+each extra unit offers $1-qh>0$ hours after review and can idle.
+Like positive setup, this bounds site counts and restores compactness.
+We still require $qh<1$. The floor can make staffing constant over
+an interval of loads. The equal-load and strict merger arguments
+above use the model without this floor.

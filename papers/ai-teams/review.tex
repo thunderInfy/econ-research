@@ -1,0 +1,606 @@
+\section{Ownership and Review Across Sites}\label{app:review}
+
+\subsection{Optimal Loads and Existence of a Minimum}
+
+Under internal sharing the firm can build the most extensive coverage
+of each task once, using the cheaper complete method if imitation
+is available. Extending that coverage to the other sites reduces
+processing work and never adds reviews. At budget $z$, an optimal
+allocation of development hours gives $h=H(z)$ everywhere. As in
+Proposition~\ref{rev:ownership}, $H$ is positive, continuous, and
+nonincreasing, with limit zero.
+
+For $N>1$, each source uses the floor and ceiling of $N^\beta-1$
+as outside counts, in proportions giving that mean. Uniform
+rotation divides the flow for each count equally among subsets
+of recipients of that size. The fraction of a source's exceptions
+reaching a given other site is thus
+$w_N=\epsilon(N^\beta-1)/(N-1)$. For one site, $w_1=0$.
+
+Let $t=Bh$ be total processing time. An operator at a site with
+load $q$ spends $qh$ hours on local review and $w_N(B-q)h$ hours
+on reports from other sites. Time available for other work and
+the site's staffing requirement are therefore
+\[
+ D(q)=1-w_Nt-(1-w_N)qh,\qquad n(q)=\frac{1+q(\tau+h)}{D(q)}.
+\]
+Setup requires $D(q)>0$. The average of $D(q)$ across sites is
+$D=1-\omega$, where $\omega=r_Nt$ and
+$r_N=(1-\epsilon)/N+\epsilon N^{\beta-1}$.
+Thus $D>0$ is necessary and suffices with equal loads.
+For $w_N<1$, $n'>0$ and $n''=2(1-w_N)hn'/D(q)>0$,
+so only equal loads minimize staffing. At $w_N=1$ all load allocations tie.
+
+
+Substituting the common load $B/N$ gives \eqref{eq:firm}. Market
+hours are
+\begin{equation}\label{rev:firm}
+ C(Q)=\min_{\substack{\sum_j B_j=Q\\ B_j>0}}\sum_j F(B_j),
+\end{equation}
+where the minimum ranges over all finite partitions. A sufficiently
+large library provides a cost bound in a neighborhood of each $B$.
+This bounds $z,N$ and keeps $D$ away from zero. Compactness gives
+attainment and lower semicontinuity of $F$. Reusing each optimal plan
+at nearby outputs gives upper semicontinuity, including at the
+extension $F(0)=1$. Setup costs bound the number of firms, leaving
+finitely many closed simplices if we allow zero outputs. An empty
+firm would waste its entire bill, so all optimal outputs are positive.
+
+\subsection{A Test for Arbitrary Partitions}\label{app:replication}
+
+The first step in Proposition~\ref{rev:ownership} compares the cost
+of a firm with the cost of repeating many smaller operations. For fixed
+$z,N$, let $\lambda=r_Nh$, $J=z+N$, and $A_0=\tau+h+N\lambda$.
+The cost $P(B)$ of using these inputs and the lowest unit cost
+attainable with them satisfy
+\[
+ \begin{gathered}
+ \frac{P(B)}B=\frac JB+\frac {A_0}{1-\lambda B},\\
+ U(z,N)=\min_{0<B<1/\lambda}\frac{P(B)}B
+       =\bigl(\sqrt{\lambda J}+\sqrt{A_0}\bigr)^2 .
+ \end{gathered}
+\]
+
+Differentiating the first line gives the second. The lowest achievable
+unit cost, allowing for an unattained infimum, is
+\[
+  f_*=\inf_{z,N}U(z,N)=\inf_{B>0}f(B).
+\]
+For a fixed plan supplying $b$ jobs and large $Q$, the nearest integer
+to $Q/b$ gives the number of copies. Equal loads tend to $b$, so
+slack stays positive and unit cost converges to that of the plan.
+Every market unit cost is an output-weighted average of firm unit
+costs, hence at least $f_*$. Taking the infimum over fixed trials
+after the limit gives $C(Q)/Q\to f_*$.
+If $f(B)$ stays above $f_*$ by a fixed amount at large $B$, copies
+of a plan inside this gap can replace any sufficiently large firm
+at a saving. Optimal loads are then bounded. So are site counts,
+since $N\le F(B)$ and $F$ is continuous down to zero.
+
+If no finite plan attains $f_*$, continuity and $f(B)\ge1/B$ imply
+a strict unit cost gap on every bounded output range. Thus the
+largest optimal firm's output $B$ diverges. At that firm's current
+inputs write $v=A_0/D^2$, $u=\lambda/D$. Optimality implies that
+moving any fixed $T>0$ jobs to a new firm cannot save hours, so
+\[
+ \frac{v}{1+uT}=\frac{P(B)-P(B-T)}T\le f(T).
+\]
+Since $v\ge\lambda/D^2=u(1+uB)$, this forces $u\to0$.
+Taking the infimum over fixed $T$ gives $\limsup v\le f_*$.
+Absorbing a firm of bounded output $b$ is now feasible and costs
+$v/(1-ub)\le f_*+o(1)$ per job uniformly over that range. This beats
+its cost per job. Hence even the smallest optimal output diverges.
+
+If $z^\beta H(z)\to0$, a firm can choose $z=\eta B$ and
+$N=\lceil\eta B\rceil$ for fixed $\eta>0$. Then $\omega\to0$, giving
+$\limsup f(B)\le\tau+2\eta$. As $\eta$ can be arbitrarily small,
+$f(B)\to\tau$, strictly below every finite plan's unit cost.
+If $z^\beta H(z)\to\infty$, then $\beta>0$ and
+\[
+ \lambda J\ge\epsilon H(z)N^{\beta-1}(z+N)
+          \ge\epsilon H(z)\max\{z^\beta,N^\beta\}.
+\]
+Feasibility at diverging $B$ forces $z+N\to\infty$, so $U\to\infty$.
+The replication test bounds both output and site count per firm.
+In particular, for $H(z)\sim cz^{-a}$ with $a<\beta$, the largest
+owner and the largest site each supply an $O(1/Q)$ share.
+
+\subsection{Overhead When the Miss Rate Follows a Power Law}\label{app:overhead}
+
+Suppose $H(z)\sim cz^{-a}$, $a,c>0$. Let $d=1-\beta$,
+$k=\epsilon$ for $\beta>0$ and $k=1$ otherwise. Firm overhead
+$E(B)=F(B)-\tau B$ satisfies
+\[
+ \begin{aligned}
+ E(B)&=\min\left\{z+\frac{N+t+\tau B\omega}{1-\omega}\right\}
+       \sim L B^p,\\
+ p&=\begin{cases}
+ 1/(a+d)&\tau=0\text{ or }a\le\beta,\\
+ 2/(1+a+d)&\tau>0,\ a>\beta .
+ \end{cases}
+ \end{aligned}
+\]
+
+The feasible inputs are those of \eqref{eq:firm}. For $a>\beta$,
+development balances the review constraint at $\tau=0$. Delivery
+staff add $\tau B\omega$ to the numerator when $\tau>0$.
+
+Write $T=B^p$, $x=z/T$, $y=N/T$ and $S=kc x^{-a}y^{-d}$.
+For $d>0$, $L$ is the minimum over $x,y>0$ of the corresponding
+objective below, in the same order as the two cases for $p$,
+\[
+ \begin{gathered}
+ x+\frac{y+\mathbf1_{\{\beta=0\}}cx^{-a}
+                 +\mathbf1_{\{a=\beta\}}\tau S}{1-S}\quad(S<1),\\
+ x+y+\tau S .
+ \end{gathered}
+\]
+Here $\mathbf{1}$ denotes an indicator. At fixed interior inputs with $N$ rounded up, $\omega\to S$
+in the first row and $B\omega/T\to S$ in the second. Also $t/T$ is
+asymptotic to $cx^{-a}T^{-\beta}$ in the first and vanishes in
+the second. These trials give the displayed limits for overhead
+divided by $T$. Thus optimal $z,N$ are $O(T)$.
+Since $H(z)\ge c_0(1+z)^{-a}$ for some $c_0>0$ and $r_N\ge kN^{-d}$,
+$\omega<1$ in the first row and $B\omega=O(T)$ in the second give
+$(1+z)^aN^d\ge c_1T^{a+d}$ for some $c_1>0$.
+Both scaled inputs stay away from zero. So does $D$, by $N/D=O(T)$.
+Convergence is uniform on these compact ranges, so every limiting
+optimal pair attains the indicated minimum.
+
+For $d=0$, let $\ell=\epsilon c$. In the same two rows the constants are
+\[
+ L=\inf_{x^a>\ell}\left(x+\mathbf1_{\{a=1\}}\frac{\tau\ell}{x^a-\ell}\right),
+ \qquad L=\min_{x>0}(x+\tau\ell x^{-a}).
+\]
+For an upper bound, a trial $z=xT$ at any interior $x$ is feasible
+for sufficiently large fixed $N$. Then $(N+t)/T\to0$ and substitution gives
+the displayed objectives with $r_Nc$ in place of $\ell$. The stated constants follow as upper bounds when $N\to\infty$. The resulting $O(T)$ ceiling again bounds optimal
+$z/T$ above and away from zero. The matching lower bounds follow from $\omega\ge\epsilon BH(z)$
+by dropping $N+t$ and replacing $D$ by one in the second row.
+In the first row any limit satisfies $x^a\ge\ell$. Equality forces
+infinite normalized cost if $a=1$ and $\tau>0$. Otherwise $x$ alone
+gives the boundary infimum. For fixed $N$ the lower bounds hold with
+$r_Nc>\ell$. Both constants strictly increase in $\ell$, as rescaling $x$ by
+$\ell^{1/a}$ shows for the first row. Optimal counts must diverge.
+
+\subsection{Concentration and Single Ownership}\label{app:single}
+
+Fix all primitives as $Q$ grows. For $a>\beta$, the overhead exponent satisfies $0<p<1$.
+Given $0<\eta<L$ and $0<\theta\le1$, for large $Q$
+\[
+ E(B)/B\ge (L-\eta)(\theta Q)^{p-1}\qquad(0<B\le\theta Q).
+\]
+This follows from the power law for large loads and $E(B)\ge1$
+for bounded loads.
+Summing at $\theta=1$ and using one firm for the upper bound gives $\OH(Q)\sim LQ^p$.
+For any fixed $\theta<1$, plans with all shares at most $\theta$ cost
+at least $(\theta^{p-1}-o(1))\OH(Q)$ above delivery. Thus whenever the ratio of actual to minimum overhead tends to one, the largest owner's share must tend to
+one. In a minimum that owner's sites split its output equally and
+their count diverges. All other firms together have vanishing share,
+so the largest site share vanishes too.
+
+For $a>\beta$ and either $\beta<1$ or $\tau>0$, optimal $D$
+stays uniformly away from zero at large $B$ (in the second row $\omega=O(T/B)\to0$). At fixed inputs,
+adding $b=uB$ jobs multiplies staffing above delivery by at most
+$(1+u)^2D/(D-u\omega)\le1+O(u)$ uniformly for small $u$.
+Using $E(B)=O(B^p)$ and $E(b)\ge c_2 b^p$ globally for some $c_2>0$
+gives, for some constant $c_3$,
+\[
+ \frac{E(B+b)-E(B)}{E(b)}\le c_3 u^{1-p}<1
+\]
+for sufficiently small $u$. Every other firm is this small relative
+to the largest eventually. Absorbing any one strictly saves hours.
+
+At $(\beta,\tau)=(1,0)$ with $a>\beta$, it suffices that
+$-zH'(z)/H(z)>1$ eventually.
+Then $zH(z)$ decreases there. Optimal $z$ diverges by feasibility,
+so scaling $B,z$ by $b>1$ at fixed $N$ reduces $t$. Setup per job
+falls strictly, hence $f$ strictly decreases beyond some $B_0$.
+On $0<B\le B_0$, $f(B)\ge\tau+1/B_0$. Since $f(Q)\to\tau$,
+eventually every smaller load costs more per job than $Q$.
+
+\paragraph{A Counterexample at Full Reach and Zero Delivery Time.}
+A power law by itself need not give exact single ownership in
+this case. A firm may have to pay for a long interval of almost
+no improvement in coverage. A small second firm can handle the
+remaining orders more cheaply.
+For example, let $a>1$ and
+$\max\{4/5,1-2/(5a)\}<\rho<1$. Let $H=(1+\phi)^{-a}$, with $\phi$
+the identity except on disjoint intervals $[Z,Z+2Z^\rho]$ for
+$Z\to\infty$. On each interval $\phi$ interpolates linearly from the
+unchanged endpoints to midpoint value $Z+1/2$. Then $\phi$ strictly increases and
+$\phi(z)\sim z$. At $Q=(Z+2)^a/\epsilon$ feasibility forces
+$z>Z+Z^\rho$. A split can use $z=Z$ for
+$B=(1+Z)^a(1-Z^{-2/5})/\epsilon$ with $N=\lceil MZ^{2/5}\rceil$.
+For large fixed $M$, $D\ge Z^{-2/5}/2$, so staffing costs
+$O(Z^{4/5})$. The remaining $O(Z^{a-2/5})$ jobs cost
+$O(Z^{1-2/(5a)})$ by the overhead estimate in \supref{app:overhead}. The split uses $Z+o(Z^\rho)$ hours.
+
+Hence two firms can beat one along this sequence even though
+the smaller firm's share vanishes.
+
+\subsection{The Boundary Case of Equal Exponents}\label{app:boundary}
+
+When $a=\beta>0$, the overhead exponent is one.
+Now $T=B$ and $f(B)\to M_*=\tau+L>\tau$.
+For $\beta<1$ the rounded trials above give
+\[
+ M_*=\min_{x,y>0,\ S<1}\left(x+\frac{y+\tau}{1-S}\right).
+\]
+For $\beta<1$, $N$ is of order $B$ at every large optimum, so jobs
+per site stay bounded. For $\beta=1$, the infimum of $x+\tau x/(x-\ell)$ over $x>\ell$ is
+$M_*=(\sqrt{\epsilon c}+\sqrt\tau)^2$, at $x=\ell+\sqrt{\tau\ell}$
+if $\tau>0$ and as $x\downarrow\ell$ otherwise.
+A finite plan cheaper per job than $M_*$ exists exactly when some
+$U<M_*$. The replication test then bounds every firm. If every
+$U>M_*$, the infimum $f_*=M_*$ is unattained and the transfer argument
+applies. If the least finite cost ties $M_*$, multiples of its load
+admit optimal replicas. This argument leaves other outputs open.
+
+This completes the proof of Proposition~\ref{rev:ownership}.
+
+\subsection{Pure Invoice Teams at the Boundary}\label{app:pure}
+
+We first prove the strict gap $f_{1/2}(B)>M_*$ at every finite
+output. The argument compares a finite plan with a feasible choice
+of development and setup hours in the limiting problem.
+Let $h=H_P(z)$ and $c=1/\sqrt8$. For every finite $z,N$ we can
+choose $u\ge z$, $v>0$ with $u+v=z+N$ and $h>c\sqrt{N/(uv)}$.
+Write $x_i=1+2z_i$, strong task first. For $z\ge1$ take $u=z,v=N$.
+At $x_1=2,x_2=2z$ the derivative of $x_1^{-2}+x_2^{-1/2}$
+along the budget line is $-1/4+(2z)^{-3/2}/2<0$.
+Strict convexity gives $x_2<2z$ at the optimum, hence the bound. For $z\le1$ take
+$u=v=(z+N)/2$. Expanding $(x_1+x_2)(x_1^{-2}+x_2^{-1/2})$ and using
+$x_1/\sqrt{x_2}+\sqrt{x_2}\ge2\sqrt{x_1}$ gives
+$4(1+z)h\ge x_1^{-1}+2\sqrt{x_1}\ge3$.
+Since $(z+N)/\sqrt N\ge1+z$ and $3/4>2c$, the bound follows.
+Consequently $\omega_0=\epsilon cB/\sqrt{uv}<\omega$. Trying $x=u/B,y=v/B$
+in the limiting problem gives
+\[
+ BM_*\le u+\frac{v+\tau B}{1-\omega_0}
+ \le z+\frac{N+\tau B}{1-\omega_0}<z+\frac{N+\tau B+t}{D}.
+\]
+
+\paragraph{Strict Decrease Despite Integer Site Counts.}
+Let $(z,N)$ minimize \eqref{eq:firm} at output $B$ and set $V=N+\tau B+t$.
+This count must weakly beat $N+1$ at the same depth $z$.
+Thus
+$V/D\le(V+1)/(D+\omega\Delta)$, where
+$\Delta=1-r_{N+1}/r_N\ge1/[2(N+1)]$ since the ratio is
+a weighted average of $N/(N+1)$ and its square root.
+Hence $V\omega\Delta\le D$. Scaling both $x_i$ by $b>1$ costs $b(z+1)-1$
+in development and gives miss rate at most $b^{-1/2}h$. Keeping
+$N$ for $b$ near one gives a bound tight at one,
+\[
+ \begin{gathered}
+ B f(bB)\le g(b)=z+1-1/b+
+ \frac{N/b+\tau B+t/\sqrt b}{1-\omega\sqrt b},\\
+ Dg'(1)=D-N-t/2+\frac{V\omega}{2D}\le2-t/2 .
+ \end{gathered}
+\]
+For large $B$, $t$ is of order $B^{1/2}$ since $z$ is of order $B$.
+Thus $f$ falls immediately to the right even at count ties.
+On any closed interval beyond this point, continuity gives a minimum
+and only the right endpoint can attain it. This proves strict decrease.
+
+The finite comparison, setup bound and continuity give a strict
+gap above $M_*$ on bounded loads, so eventually one owner strictly beats every split. Since
+$H_P(z)\sim cz^{-1/2}$, one owner eventually minimizes hours strictly
+for $\beta<1/2$ and firm output stays bounded for $\beta>1/2$. At equality
+bounded jobs per site give a largest site share of $O(1/Q)$.
+
+\paragraph{An Alternative First Hour of Development.}
+For $\beta=1/2$ and $T>1$, the alternative method in Section~\ref{sec:review} gives
+$H(z)=\min\{H_P(z),1-(1-H_P(T))\min\{z,1\}\}$.
+Both curves are continuous and nonincreasing, hence so is their
+minimum. Since $H_P$ decreases, $H(1)=H_P(T)$ and $H(z)=H_P(z)$
+for $z\ge T$. Thus $M_*$ is unchanged. At $z=N=1$ and
+$B=1/\sqrt{H_P(T)}$, $t=\sqrt{H_P(T)}\to0$ as $T\to\infty$.
+Unit cost tends to $\tau$, so every sufficiently large fixed $T$
+gives bounded firms.
+
+\subsection{Other Coverage Technologies and Cost Comparisons}
+
+For $H=(1+z)^{-a}$, $a\ge1$, scaling $1+z$ by $b^{1/a}$, $b>1$, at output
+$bB$ fixes $t,D$ at the same count. In
+$f(B)=(1+z)/B+[(N+t)/D-1]/B+\tau/D$ the first term weakly falls
+and the second strictly falls. One owner minimizes hours at every output,
+including mixed teams and the inverse linear case $a=\beta=1$.
+At that boundary with $\tau=0$, replacing $H$ by
+$1/(1+z+M\min\{z,1\})$ preserves the limit $\epsilon$, yet one
+site at $z=1$, $B=(M+2)/2$ costs four hours. Large $M$ thus bounds
+efficient firm size.
+
+For fixed finite imitation cost $1\le K<\infty$, \eqref{mod:imit} gives
+$a=2$ and elasticity tending to two. By \supref{app:single}, one owner eventually wins strictly at
+every fixed $\beta$, including full reach at zero delivery time.
+
+For $a>\beta$, $2F(Q/2)-F(Q)\sim(2^{1-p}-1)\OH(Q)$.
+The limiting proportional increase in total hours equals $2^{1-p}-1$
+at zero delivery cost and zero otherwise. Whenever $f(B)\to f_*>0$,
+any number of equal firms with diverging output apiece approaches
+$C(Q)$ in ratio. This includes $\lfloor\sqrt Q\rfloor$ firms at the
+pure threshold even without delivery.
+
+\paragraph{Exponential Coverage.}
+Suppose both tasks have the same difficulty distribution and
+\(X/2\) hours on either task leave \(e^{-X}\) of its cases uncovered.
+Convexity gives equal spending, so \(H(z)=e^{-z}\). Under internal
+sharing and uniform rotation, a single site minimizes hours at every
+output for every \(\tau\ge0\), even with local review.
+
+For \(N\ge2\), adding \(\log N\) development hours divides misses
+by \(N\). At one site the operator's review time is now no larger
+than before because \(r_N\ge1/N\). The saving on setup alone is at
+least \(N-1>\log N\) operating hours. At one site, multiplying output
+by \(b>1\) and adding \(\log b\) development hours keeps the number
+of exceptions fixed. Compared with scaling staff in proportion to
+output, the firm saves at least \(b-1>\log b\) staffing hours.
+Unit cost falls strictly, so one firm beats every split.
+
+\subsection{Routing, Access Rights, and Endpoint Cases}\label{app:routes}
+
+\paragraph{What Reach Alone Implies.}
+Keep the same mean reach across flags. Sum the review time of
+one operator per site, without weighting by staff. Every site
+has a miss rate at least $H(z)$, so
+\[
+ [1-\eps+\eps N^\beta]BH(z)<N.
+\]
+This gives the necessary condition $\omega<1$. An individual
+site can still run out of time. A firm that costs no more than
+repeated small producers has $z,N=O(B)$ as $B$ grows. For a
+power tail, $H(z)\ge c_0(1+z)^{-a}$ for some $c_0>0$.
+At fixed $\eps>0$, $\omega\ge\eps N^{\beta-1}BH(z)$ is then
+at least a positive constant times $B^{\beta-a}$. Thus $a<\beta$
+rules out large efficient firms under any such routing.
+
+The converse can fail. Fix $\beta=1/3$ and keep the adjacent
+counts. For $N<8$ use uniform rotation, allowing flags with no
+outside recipient. For $N\ge8$ there is always at least one.
+Every source other than site~0 includes site~0 and rotates any
+extra places uniformly among subsets of the remaining eligible
+sites. Site~0 rotates all its outside places uniformly among
+the other $N-1$ sites. A site never sends to itself.
+
+For $N\ge8$ each operator at site~0 needs at least
+$[q_0+\eps(B-q_0)]H(z)\ge\eps BH(z)$ hours for review.
+For smaller $N$ local reviews alone require $BH(z)<8$.
+Write $M=\max\{8,1/\eps\}$. Without imitation the pure team's
+weak task gives $H_P(z)\ge1/(2\sqrt{1+2z})$, so
+\[
+ BH_P(z)<M,\qquad z>B^2/(8M^2)-1/2.
+\]
+A sufficiently deep library still makes every finite output
+feasible. Independent small firms can do the work in $O(B)$
+hours. Thus even with a free site count, efficient firm output
+is bounded if a minimum exists. With $N$ fixed even rotation would require $BH_P(z)<N$.
+With $N$ free, rotation eventually favors one owner since $1/2>1/3$
+and $\beta<1$. The existence argument for equal loads need
+not carry over to a prescribed destination.
+
+\paragraph{Assignment at Eight Sites.}
+Fix $N=8$, $B=80$, $\tau=.05$, internal sharing and one pure
+owner without imitation. Under both rules every flag goes to
+one outside site. With $h=H_P(z)$ and $t=80h$, the firm processes
+$2t$ exceptions and sends $2\eps t$ outside reports. The source
+reads each flag just once. Let $f$ be a site's output share
+and $w$ its incoming reports from other sites divided by all
+flags generated in the firm. Each operator has slack
+$1-t(f+\eps w)$. The site's staff equals
+$[1+(4+t)f]$ divided by this slack. Thus matching $h$ at a
+given $\eps$ fixes the number of flags. The number of operators
+reading them can change.
+
+Under uniform rotation, equal loads minimize staffing by the
+convexity argument above. With site~0 designated, fix its share
+$s$. The seven peers receive identical flows from site~0, so the
+same strict convexity in own load equalizes their shares at
+$(1-s)/7$. For this calculation put $k=(1-\eps)t$,
+$L=4+t$, $A=1-\eps t$, $R=8-(1+\eps)t$. Slacks at site~0
+and at a peer, and total operating hours, are
+\[
+ \begin{gathered}
+ d_0=A-ks,\qquad d_1=1-t/7+ks/7,\qquad d_0+7d_1=R,\\
+ G(s)=\frac{1+Ls}{d_0}+\frac{7+L(1-s)}{d_1}.
+ \end{gathered}
+\]
+Only positive slacks are feasible. At $s=1/8$ all staffing
+numerators per site agree but slacks differ for $\eps>0$.
+Strict convexity of the reciprocal makes this more costly than
+rotation, which gives every site slack $R/8$. This ranking
+persists after optimizing development by trying the designated
+rule's best equal-load library under rotation. A deep library
+works for either rule. A bill ceiling bounds development and
+keeps each slack away from zero by setup, so the closed load
+simplex gives attainment, including for the equal-load trials.
+
+For $0<\eps<1$ write $a_0=k+LA$, $a_1=k+L(1-\eps t/7)$.
+On the feasible interval both are positive and
+\[
+ G'(s)=a_0/d_0^2-a_1/d_1^2
+\]
+increases strictly. For $0<\eps\le1/7$ at any depth feasible
+under rotation, choose
+\[
+ s_*=\frac{1-7\eps}{8(1-\eps)}.
+\]
+Both slacks now equal $R/8$, so total staffing matches rotation.
+Since $a_0<a_1$, $G'(s_*)<0$. A small increase in $s$ strictly
+beats rotation, even at $\eps=1/7$ where $s_*=0$. At $s=1/8$,
+if feasible, $d_0<d_1$ and the derivative is positive.
+Indeed, differentiating the two fractions there gives
+\[
+ L(1/d_0-1/d_1)+k(1+L/8)(1/d_0^2-1/d_1^2)>0.
+\]
+If slack vanishes first, staffing diverges. Thus the best share
+is interior, with $d_0=R\sqrt{a_0}/(\sqrt{a_0}+7\sqrt{a_1})$.
+Every feasible designated plan has $R>0$. Hence the joint
+minimum has positive loads, and the improvement at rotation's
+best depth proves the strict reversal.
+
+At $\eps=1/4$, feasibility requires $t<4$. Put $C=1-t/7>A>0$.
+Multiplying $G'(0)$ by $A^2 C^2$ gives
+\[
+ k(C^2-A^2)+LA[C^2-(1-\eps t/7)A]>0,
+\]
+since the bracket is $9t^2/784$. Thus reducing any positive
+$s$ saves hours after equalizing peers. At $s=0$ the first
+term of $G$ is still $1/A$. Site~0 pays for setup and every
+incoming review. At the minimizing depth, continuity lets
+positive shares approach the bill at $s=0$. With eight active
+sites this bill is an unattained infimum. Deleting the receiver
+would change the routing problem.
+
+\paragraph{Bills and Global Bounds.}
+The following calculations let each rule choose its library.
+Rotation uses equal loads under either restriction. The next
+two rows at each rate designate site~0 with equal and free loads,
+respectively. The last row gives the limit. Hours include
+development $z$ and four delivery hours, so subtract four for
+overhead. Reports count outside deliveries.
+\[
+\begin{array}{clrrr}
+ \eps & \text{Plan} & z & \text{Reports} & \text{Hours}\\
+ \hline
+ .10 & \text{Rotation} & 48.0594 & .91291 & 92.5429\\
+     & \text{Equal} & 61.4274 & .79792 & 102.8707\\
+     & \text{Free} & 47.9785 & .91376 & 92.3878\\
+ .25 & \text{Rotation} & 55.9411 & 2.09957 & 103.0474\\
+     & \text{Equal} & 130.2955 & 1.32948 & 171.1662\\
+     & \text{Limit} & 73.7218 & 1.80616 & 114.2335
+\end{array}
+\]
+At $\eps=.10$, hold coverage at rotation's optimum. All three
+plans send .91291 outside reports. With equal loads, designation
+adds 33.58356 local and 25.27634 outside review hours relative
+to rotation. Site~0 has just .03003 hours per operator left for
+ordinary work. Reassignment leaves it 4.2998 jobs. Relative to
+rotation, local review now costs 0.28945 extra hours while
+outside review saves 0.44427 hours.
+With depth also free, site~0 takes 4.2983 jobs and each peer takes
+10.8145. The largest site share rises from .125 to .13518.
+
+At $.25$ and rotation's depth even $s=0$ gives $d_0=-.04978$.
+Hiring more operators cannot help since all must read.
+At the limiting designated plan, site~0 retains 10.3180 operators
+and each peer supplies $1/7$ of output. At that depth, giving
+site~0 share $10^{-6}$ costs 114.23387 hours in all.
+Differences use unrounded bills.
+
+To reproduce the bounds, write $X=1+2z_1$ on the strong task
+and $u=\sqrt{1+2z_2}$ on the weak task. Then
+\[
+ z=(X+u^2-2)/2,\qquad t=40(X^{-2}+1/u).
+\]
+For the trials set $X=\sqrt[3]{4}\,u$. At each $u$ use either
+equal shares, the interior share above or the limiting zero share.
+Write $G$ for staffing under the rule being tested. For rotation
+$G=(8+L)/(R/8)$. Bisect $[1,100]$ in $u$ for 155 steps at
+56-digit precision, raising the lower endpoint on infeasibility
+or when $G_t>u^3/40$ at fixed shares. This search only proposes
+a trial. Treat the final midpoint $u_0$, the corresponding share
+$s$ and $\eps$ as exact rationals using their finite decimals.
+
+Set $p=u_0^3/40$. Minimizing $z+pt$ separately
+over $X,u\ge1$ gives $X^3=160p$, $u^3=40p$, both interior here.
+Bracket $\sqrt[3]{4}$ by exact cubing on a $10^{-30}$ grid.
+Using the lower endpoint in $z$ and the upper in $t$ at these
+minimizers gives a rational lower bound $Z$ on $z+pt$ for all
+allocations. Use the lower endpoint in both for a feasible trial
+bill, taking $s=10^{-16}$ in place of zero. To certify a lower
+bill $m$ equal to this trial less $10^{-10}$ hours, it suffices
+to prove $G\ge J=m-Z+pt$.
+
+For rotation multiply $G-J$ by $(R/8)^2$. For fixed designated
+shares multiply by $d_0d_1$, using $s=0$ for the lower bound
+with free loads at $.25$. In both cases use degree three and
+test from $t=0$ to the first zero slack.
+For free loads at $.10$ the Cauchy inequality gives
+\[
+ kG+8L=\frac{a_0}{d_0}+\frac{7a_1}{d_1}
+ \ge\frac{(\sqrt{a_0}+7\sqrt{a_1})^2}{R}.
+\]
+Thus for $V=R(kJ+8L)-a_0-49a_1$ it suffices to verify either
+$-V\ge0$ or $196a_0a_1-V^2\ge0$ throughout each piece of
+$[0,80/11]$, which covers every feasible $t$. Use degrees three
+and six, respectively.
+
+Map each interval to $[0,1]$. For coefficients $c_j$ in
+ascending powers through degree $n$, the Bernstein coefficients are
+$\sum_{j=0}^i c_j\binom{i}{j}/\binom{n}{j}$ for $0\le i\le n$.
+The basis is nonnegative. Bisect until one entire test on each
+piece has nonnegative coefficients in exact rational arithmetic.
+In row order the tests use 15, 21, 27, 21, 22 and 22 pieces.
+Rounding the bounds outward to $10^{-12}$ hours gives six
+intervals of width $101\times10^{-12}$ hours. These certify
+values. The displayed allocations are numerical estimates.
+
+Both replication directories use standard Python with assertions
+enabled. In \texttt{routing/}, run \texttt{routing.py} and compare
+the output with the supplied \texttt{results.json}. Each entry
+under \texttt{matched} gives integer bounds in \texttt{certificates}.
+In \texttt{check-routing/}, \texttt{verify.py} rebuilds the flows
+by source. The independent check in \texttt{audit.py} uses rational
+interpolation and can also compare against the first directory's
+output. Both directories are in \analysisdir{robustness}.
+
+\paragraph{Access and Endpoints.}
+With rebuilding or open access, giving each site a separate owner
+preserves coverage and development. Since all active sites generate
+exceptions, separation strictly saves staffing in multisite firms
+exactly when $\beta\eps>0$. Otherwise all groupings tie. The
+production problems reduce to local rebuilding or local open
+access. Free isolation with unchanged access likewise removes
+outside reviews.
+
+Under local review and internal sharing, consider firms already
+minimizing cost at their respective outputs. If any merging
+firm builds, pooling saves duplicate development or improves
+coverage. Two nonbuilders can tie. At large $Q$ every optimum requires
+development. With $r_N=1/N$, the trial $z=\eta Q$,
+$N=\lceil\eta Q\rceil$ gives unit cost approaching $\tau+2\eta$,
+below the undeveloped lower bound $\tau+H(0)$ for small $\eta$.
+Thus a single owner is necessary at large $Q$.
+
+Under internal sharing and uniform rotation, even for pure teams
+no common firm output bound holds as $\eps\downarrow0$. Fix any
+sufficiently large $Q$. As in \eqref{rev:firm}, independent sites
+give a common bill ceiling. Along a subsequence, counts are
+constant and loads and depths converge with positive slack.
+Any local optimum remains feasible nearby at a cost converging
+to its local bill. Hence a limiting plan minimizes hours at
+zero flag rate. Empty firms would waste setup, so none remain,
+and the limit must have one owner. Consequently all optima at
+this $Q$ have one owner for sufficiently small $\eps$.
+
+At $\eps=\beta=1$, $r_N=1$ and extra sites only add setup,
+giving one site per firm under internal sharing. For $\beta<1$
+even $\eps=1$ leaves $r_N$ strictly decreasing.
+
+\subsection{Imitation over a Bounded Range of Output}\label{app:finite}
+
+Consider unrestricted cost minimization for pure teams with
+the whole-task choice in \supref{app:imitation}. For fixed $\tau$
+and $0<Q\le\bar Q$, the market can divide output evenly among
+$\lceil2Q\rceil$ independent sites without development. Each
+site processes at most half a job, so \eqref{mod:staff} bounds
+its operating hours by $3+\tau$. Thus $W=(3+\tau)\lceil2\bar Q\rceil$
+bounds the minimum under any access rule and any
+$\beta,\eps\in[0,1]$ with uniform rotation.
+
+Imitating through $X>0$ requires $K(y-1)/2\le W$ to compete,
+where $y=\exp(X/2)\le Y=1+2W$ for $K\ge1$.
+Suppose $K>1+Y+Y^2+Y^3$. Since $(y^4-1)/(y-1)=1+y+y^2+y^3$,
+the native method covers the same cases in $(y^4-1)/2$ hours,
+strictly less than imitation. Replace the routine once for all
+its users. The method label is immaterial at zero coverage.
+Thus unrestricted minimum bills and optimal plans coincide
+with and without this option over the entire bounded range.
+Requiring imitation at a positive cutoff could reveal its cost
+directly.
+
+For each such fixed finite $K$, internal sharing and uniform
+rotation at fixed $0<\eps<1$ and $\beta>1/2$ eventually favor
+one owner with imitation. Without it, efficient firm output
+stays bounded.

@@ -1,0 +1,53 @@
+% One marked flag, with four sites held fixed. No distortion of area encodes cost.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,
+  every node/.style={font=\sffamily\small,text=ink},
+  group/.style={draw=border,line width=.6pt,rounded corners=3pt,fill=cloud},
+  site/.style={draw=ink!65,fill=white,rounded corners=2pt,minimum width=42pt,
+               minimum height=17pt,inner sep=0pt},
+  lib/.style={fill=access,rounded corners=2pt,minimum height=16pt,
+             minimum width=81pt,text=white,inner sep=0pt},
+  use/.style={access,line width=.8pt},
+  read/.style={report,line width=.95pt,-{Stealth[length=3.6pt,width=3.6pt]}}]
+\foreach \dx/\tit in {0/{(a) One firm},250/{(b) Two firms}} {
+ \begin{scope}[xshift=\dx pt]
+ \node[font=\sffamily\bfseries\normalsize] at (119,103) {\tit};
+ \ifnum\dx=0
+   \draw[group] (0,0) rectangle (238,91);
+   \node[lib] at (119,76) {Shared library};
+   \draw[use] (119,68)--(119,59) (32,59)--(206,59);
+ \else
+   \draw[group] (0,0) rectangle (116,91);
+   \draw[group] (122,0) rectangle (238,91);
+   \node[lib] at (60,76) {First library};
+   \node[lib] at (178,76) {Second library};
+   \draw[use] (60,68)--(60,59) (32,59)--(88,59)
+        (178,68)--(178,59) (150,59)--(206,59);
+ \fi
+ \foreach \pos/\name in {32/A,88/B,150/C,206/D} {
+   \draw[use] (\pos,59)--(\pos,50);
+   \node[site] at (\pos,41) {Team \name};
+ }
+ \node[site,draw=report,text=report,fill=white,line width=.9pt,
+     font=\sffamily\small\bfseries] at (32,41) {Team A};
+ \draw[read] (32,32)--(32,16)--(88,16)--(88,32);
+ \ifnum\dx=0
+   \draw[read] (88,16)--(150,16)--(150,32);
+   \draw[read] (150,16)--(206,16)--(206,32);
+   \node at (119,-11) {One library, four teams review A's flag};
+ \else
+   \node at (119,-11) {Two libraries, two teams review A's flag};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Who reviews an exception flagged by team A? In this example
+all teams in the same firm review it, including A. The lines above
+the teams show access to software. Arrows below them show additional
+reviews. Splitting the firm exempts C and D from this review.
+In the split shown here, their owner develops a separate library. The four teams
+are held fixed here. In the model each firm chooses its own team count.}
+\Description{Two diagrams compare four teams sharing one library with two pairs of teams each using a separate library. A sends its flag to B, C, and D in the first case and only to B in the second.}
+\label{fig:scope}
+\end{figure*}

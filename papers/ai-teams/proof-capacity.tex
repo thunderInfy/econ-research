@@ -1,0 +1,301 @@
+\section{Capacity With Several Rentable Models}\label{cap:proof}
+
+\subsection{Feasible Recipes and Resource Cost}\label{cap:cost}
+
+Over finite lists of human and rental types, write
+$\xi=(h,a)\in X$ for hour shares on the simplex and
+$Z=\{\xi\in X\mid h=0\}$ for machine mixes. Keep distinct
+labels even for identical profiles. Fix human supplies
+$0<\mu_i<\infty$, common reservation cost $w_0>0$ and rents
+$r_j>0$ per hour with at least one rental. Mean cost is
+$d(\xi)=w_0\sum_i h_i+r\cdot a$, with $d_0=\min_X d>0$.
+In $F=mB(m,\xi)$ let $B$ be positive, finite and jointly
+continuous on $[0,\infty)\times X$.
+
+A complete recipe of mass $m>0$ has human use, bill and output
+\[
+ (H_f,D_f,q_f)=(mh,md(\xi),mB(m,\xi)).
+\]
+Require $mh\le\mu$ and $q_f\le Q$ for each such recipe before
+weighting. The separate atomistic menu has coefficients
+$(h,d(\xi),B(0,\xi))$ per unit intensity for all $\xi\in X$.
+These coefficients need not fit the individual caps.
+Over finite nonnegative Borel measures on the two menus take
+\[
+ \mathcal C(Q)=\inf_\sigma\int D_f\,d\sigma,\qquad
+ \int q_f\,d\sigma=Q,\quad \int H_f\,d\sigma\le\mu .
+\]
+The output weights $d\pi=q_f\,d\sigma/Q$ sum to one. Set
+$s_f=q_f/Q$ for complete recipes and $s_f=0$ for atomistic
+production. Thus \eqref{sc:index} gives $I_Q=\int s_f\,d\pi\in[0,1]$.
+
+\begin{lemma}[Divisible Activities]\label{cap:attain}
+The minimum is positive and attained with finite support.
+In any minimum, almost every active unit cost is at most that
+of any feasible machine-only activity.
+\end{lemma}
+
+\begin{proof}
+Replacing any positive output at higher unit cost with a
+suitable weight of a feasible machine activity saves strictly
+and releases any humans used. Taking a sequence of such machine
+costs down to their infimum gives a common almost-everywhere
+bound. In particular use $u_0=\min_{\xi\in Z}d(\xi)/B(0,\xi)$.
+Normalize per hour as in \cite[Lemma~1(i), p.~60]{ikl}.
+Retain only
+\[
+ 0\le m\le u_0Q/d_0,\quad mh\le\mu,\quad
+ mB\le Q,\quad d\le u_0B.
+\]
+The mass bound follows from $md\le u_0Q$. Zero represents
+atomistic intensity. The triples $(B,h,d)$ on this compact
+set have compact convex hull. Retained totals costing at most $u_0Q$
+lie in that hull multiplied by total input in $[0,u_0Q/d_0]$.
+Conversely each such multiple uses a finite combination,
+with input $t$ at $m>0$ giving weight $t/m$. The remaining
+constraints are closed, the trial is feasible and cost is at
+least $d_0 Q/\max B$ on this set.
+
+This also solves the at-least-$Q$ problem in \cite{ikl}
+(\S4.2, pp.~23--24). At any larger output $Q'$ start from
+its finite minimum. Shrink each oversized complete recipe
+at constant shares to produce $Q$ by continuity. Each recipe
+retains at least $Q/Q'$ of its output by the old market cap.
+Scale all weights down as needed to reach $Q$. These steps
+preserve feasibility and together strictly reduce cost.
+\end{proof}
+
+\subsection{A Condition on the Bill of One Firm}\label{cap:single}
+
+Let $K(q)$ be the infimum bill for one complete recipe producing
+$q>0$ within human supplies, infinite if infeasible. Let $K_A$
+restrict this choice to machines. A finite trial bounds the
+mass of any cheaper recipe by its bill divided by $d_0$.
+Compactness gives attainment since $q>0$ excludes zero mass.
+Reducing mass along the same mix can reach any smaller output
+by continuity, so $K$ is nondecreasing. For fixed $0<T<\infty$, atomistic activities and
+all recipes producing at most $T$ have unit costs bounded
+away from zero. Use $d_0/\max_{[0,1]\times X}B$ through mass one
+and $d_0/T$ above it.
+
+\begin{lemma}[One-Firm Bill]\label{cap:bill}
+Suppose $K$ is finite for all large $q$ and for some
+$0\le\alpha<1$,
+\begin{equation}\label{cap:ratio}
+ \limsup_{q\to\infty}\frac{K(tq)}{K(q)}\le t^\alpha
+ \qquad\text{for each fixed }t>1.
+\end{equation}
+Then $\mathcal C(Q)\sim K(Q)$. For plans costing
+$(1+o(1))\mathcal C(Q)$, the shares of output and cost from
+$s_f\le\theta$ vanish for each fixed $0<\theta<1$,
+and $I_Q\to1$. If $K_A(Q)\sim K(Q)$, exact minima eventually
+use only complete recipes with $s_f\to1$ uniformly up to
+null sets. Their total copy weight tends to one.
+\end{lemma}
+
+\begin{proof}
+Put $u(q)=K(q)/q$. For $2^{\alpha-1}<\lambda<1$ eventually
+$u(2q)\le \lambda u(q)$. Between doublings $u$ is at most twice the
+left endpoint value by monotonicity of $K$, so $u(Q)\to0$.
+
+Along $q/Q\to s>0$ with $q\le Q$, any fixed $t>1/s$ gives
+$K(Q)\le K(tq)$ eventually. Hence
+$\liminf u(q)/u(Q)\ge 1/(s t^\alpha)$. Taking $t$ down to
+$1/s$ gives $s^{\alpha-1}$. If $q\to\infty$ and $q/Q\to0$,
+the first $j$ with $2^jq\ge Q$ tends to infinity. Then
+$u(q)/u(Q)\ge \lambda^{-j}/2$ since $2^jq<2Q$. Bounded outputs and atomistic
+production have the positive unit cost bound above. Taking
+subsequences of capacities therefore gives uniform bounds on
+$R_f=(D_f/q_f)/u(Q)$,
+\[
+ R_f\ge1-o(1),\qquad
+ R_f\ge\theta^{\alpha-1}-o(1)\quad(s_f\le\theta).
+\]
+The mean of $R_f$ under $\pi$ is the bill divided by $K(Q)$.
+The first bound and the one-firm trial give the cost equivalent.
+For near minima the mean tends to one, hence
+$\int |R_f-1|\,d\pi\to0$ since the negative part of $R_f-1$
+vanishes uniformly. The strict gap on $s_f\le\theta$ forces
+its output weight to vanish, hence also its cost share.
+This gives $I_Q\to1$.
+
+In exact minima Lemma~\ref{cap:attain} gives
+$R_f\le K_A(Q)/K(Q)$ almost everywhere. When this ratio tends
+to one, the gap excludes $s_f\le\theta$ altogether up to null
+sets. Total weight then lies between one and $1/\theta$.
+\end{proof}
+
+\subsection{Which Mix Determines Cost?}\label{cap:powers}
+
+Suppose $F(m,\xi)=(1+o(1))A(\xi)m^{\gamma(\xi)}$ uniformly over
+$mh\le\mu$ as $m\to\infty$, with $A>0$ and $\gamma\ge0$
+continuous on $X$. Put $g=\max_Z\gamma$.
+
+\begin{theorem}[Strict Exponents]\label{cap:strict}
+If $g<1$, bounded unit cost bounds firm size and capacity
+uniformly in $Q$. In exact minima the essential supremum of $s_f$
+and $I_Q$ are $O(1/Q)$.
+
+If $g>1$, assume
+\begin{equation}\label{cap:mix}
+ \sup_{\xi\in X,\,mh\le\mu}(\gamma(\xi)-g)_+\log m\longrightarrow0 .
+\end{equation}
+Then
+\[
+ \begin{gathered}
+ \mathcal C(Q)\sim K(Q)\sim K_A(Q)\sim c_*Q^{1/g},\\
+ c_*=\min_{\substack{\xi\in Z\\\gamma(\xi)=g}}d(\xi)A(\xi)^{-1/g}.
+ \end{gathered}
+\]
+All conclusions of Lemma~\ref{cap:bill} hold. In exact minima
+the distance of each active normalized machine mix to the set
+minimizing this coefficient tends uniformly to zero up to null sets.
+\end{theorem}
+
+\begin{proof}
+The human fraction is at most $\sum_i\mu_i/m$ by individual
+staffing. Thus any sequence with $m\to\infty$ has a subsequence
+along which $\xi$ and its renormalized machine part tend to the
+same $z\in Z$. If $g<1$, $\gamma(\xi)\le(1+g)/2$ eventually
+uniformly, so $B\to0$. Unit cost $d/B$ diverges. Continuity
+bounds output at bounded mass, and Lemma~\ref{cap:attain}
+applies with $u_0$.
+
+For $g>1$, at bill $D=md(\xi)$ we have
+\[
+ \frac{F(m,\xi)}{D^g}
+ =(1+o(1))A(\xi)d(\xi)^{-g}m^{\gamma(\xi)-g}.
+\]
+The ratio tends to zero if $\gamma(z)<g$. Otherwise its upper
+limit is at most $A(z)d(z)^{-g}\le c_*^{-g}$ by
+\eqref{cap:mix}. There is a uniform strict gap at any fixed
+positive distance from the minimizing set by compactness.
+Output tending to infinity requires diverging mass, giving
+$K(q)\ge(c_*-o(1))q^{1/g}$. A fixed minimizing machine mix at
+bill $(c_*+\eta)q^{1/g}$ produces more than $q$ eventually for
+each $\eta>0$. Trim to $q$ and let $\eta\downarrow0$.
+This gives both one-firm equivalents and \eqref{cap:ratio}
+with $\alpha=1/g$. Lemma~\ref{cap:bill} now gives the industry
+result. In exact minima $D_f/K(Q)=s_fR_f\to1$ uniformly
+almost everywhere by its proof. Hence $q_f/D_f^g\to c_*^{-g}$,
+which excludes mixes at positive distance as claimed.
+\end{proof}
+
+Assumption~1(v) of \cite{ikl} (p.~17, n.~13) bounds the
+exponent change from adding humans to the normalized machine
+mix by a constant times their fraction. This implies
+\eqref{cap:mix}. Continuity alone makes the gain vanish
+without controlling its product with $\log m$.
+
+Given the power tails on machine mixes and Assumption~2 of
+\cite[p.~19]{ikl}, only $S(m,v)$ contributes to the exponent,
+where $v$ is mean coordination. Apply the ordering argument of
+\cite[Appendix~A.2.1, p.~64]{ikl}. For $m_2>m_1>0$,
+part~(ii) gives $\log S(m_2,v)-\log S(m_1,v)$ a positive
+derivative in $v$. Hence for $v'>v$ the gap
+$\log S(m,v')-\log S(m,v)$ increases in $m$. A lower exponent
+at $v'$ would send it to minus infinity. A pure machine
+maximizing $v$ therefore attains $g$, possibly in a tie.
+
+\subsection{Matched Production Curves}\label{cap:calculation}
+
+Both rules in Section~\ref{cap:menu} satisfy Assumption~1
+of \cite{ikl} (p.~17) on $[.9,3]^3$.
+The level $L=2uw/(u+w)$ gives the continuous limit of $B$
+at zero. At positive mass, writing $y=(u,w,v)$ for the means,
+the marginal output of type $y'$ is
+$F_m+(y'-y)\cdot\nabla_y F/m$ by differentiating the means.
+It is continuous, and at fixed mass output increases weakly
+in every mean. The derivative of $\log B$ is
+\[
+ \frac{0.2+(\gamma-1)(1+m)}{(1+m)^2},
+\]
+so average product is quasiconcave. With $A=Le^{0.2}$ the
+tail ratio $(1+1/m)^{\gamma-1}e^{-0.2/(1+m)}$ tends uniformly
+to one. Bounded gradients of the two exponents give the mixing
+bound. The first rule satisfies Assumption~2 as well.
+The ratio $L_u/L_w=(w/u)^2$ decreases in $u$, with the
+symmetric property for $w$, and $\partial_v\log S=\log(1+m)$.
+Under the second rule, changing $uw$ at fixed $v$ changes
+$F/L$. This violates separation in Assumption~2 even though
+only means enter production.
+
+Replacing human hours with any rental cuts cost and weakly
+raises both skills. Trim hours to restore output if necessary.
+In machine-only AB, with B share $s$,
+$u+w=4$ and $uw=3+4s(1-s)$. Both rules thus maximize output
+uniquely at $s=1/2$, giving G's means. Pure A and B each
+have $L=1.5$ and $\gamma=0.9$ under either rule. Balance and
+G give $L=2$ with $\gamma=0.9$ or $1.2$ as reported.
+
+On the best machine curve stop at mass $m_*$ at the first of
+the productivity peak ($m=1$ at $\gamma=0.9$, none at $1.2$)
+and the crossing of $Q$. Productivity rises strictly from its
+atomistic limit until then. Beyond the peak even the best curve
+declines in productivity. Beyond a binding crossing market fit
+forces $B\le Q/m<Q/m_*$. At $q_*=F(m_*)$ on this curve,
+weight $Q/q_*$ attains the input lower bound $Qm_*/q_*$ at
+unit price, giving $I_Q=q_*/Q$.
+
+Table~\ref{cap:comparison} reports these optima. At both volumes
+the finite peaks fit, with capacities $1.54674$ and $2.06232$
+rounded. For the rising balanced curve $q_*=Q$ exactly.
+Bisect $[0,Q]$ at 60 digits to width at most $10^{-38}$
+times the midpoint divided by eight. Report the midpoint
+and widen each side by half the final width. The lower endpoint
+gives a feasible plan with $q<Q$, $Q/q>1$ and $I_Q=q/Q<1$.
+At 110 digits the endpoint residuals have opposite signs and
+$|F-Q|/Q<10^{-38}$. A separate 100-digit Newton solve in
+$x=\log(1+m)$ from $.1$ reaches $|\log F-\log Q|<10^{-78}$
+and agrees at displayed precision.
+
+\subsection{Whole Producers and Software Owners}\label{cap:owners}
+
+Now restrict production to finite partitions of $Q$ among
+whole firms with positive loads. Exclude atomistic production.
+In Table~\ref{cap:comparison} a binding one-copy optimum remains
+feasible. At a strict peak below $Q$, attaining the fractional
+bound requires every producer to supply $q_{\rm peak}$. This
+requires integer $Q/q_{\rm peak}$.
+
+For the general menu with $g<1$, attained integer minima
+still have bounded capacities.
+Fix a pure machine of rent $r_j$ producing $q_0>0$ at $m_0$.
+Replace output $q$ by $\lceil q/q_0\rceil$ equal producers.
+Continuity permits each load at some $m\le m_0$. Their unit
+cost is bounded by $r_j/\min_{[0,m_0]}B$ on this curve since
+$B$ stays positive through zero. Any recipe with higher unit cost can thus be
+replaced, so Theorem~\ref{cap:strict} bounds capacity.
+
+Under \eqref{cap:ratio}, the unit cost lower bounds in
+Lemma~\ref{cap:bill} apply to each whole firm. The one-firm
+trial bounds the infimum from above. The count can grow without bound, so
+attainment remains open.
+At vanishing relative excess cost,
+$\sum_f s_f^2\to1$ implies $\max_f s_f\to1$ since the sum
+of squares cannot exceed the largest share. The step excluding
+all smaller producers required fractional replacement.
+
+\paragraph{Software Overhead.}
+Setup rules out atomistic production. Apply the whole-firm
+unit cost bounds to overhead. Now $B$ counts jobs across one
+owner's sites. Under internal sharing with uniform rotation
+the hours $F_\beta(B)$ add across owners. Subtracting common
+delivery hours $\tau Q$ leaves $E(B)=F_\beta(B)-\tau B$ per firm.
+Reducing load at fixed site count and development hours preserves
+feasibility and lowers overhead by \supref{app:overhead}.
+Thus $E$ is nondecreasing. Setup gives $E\ge1$.
+
+Fix flag fraction $0<\eps<1$, reporting exponent $0\le\beta\le1$,
+delivery time $\tau\ge0$ and a positive continuous nonincreasing
+miss rate $H(z)\sim cz^{-a}$ at development hours $z$, with
+$c>0$ and $a>\beta$. By \supref{app:overhead}, $E(B)\sim LB^p$
+with $L>0$ and $p=1/(a+1-\beta)$ at $\tau=0$ or
+$p=2/(a+2-\beta)$ at $\tau>0$. Hence \eqref{cap:ratio} holds
+with $\alpha=p<1$, and $E(B)/B\ge1/B$ controls bounded loads.
+Minimum overhead is asymptotic to $LQ^p$. For any sequence
+of partitions with overhead $(1+o(1))LQ^p$, the largest
+owner's share tends to one.
+For two equal owners, $2E(Q/2)/E(Q)\to2^{1-p}>1$.
+At $\tau>0$ delivery dominates, making both total bills
+asymptotic to $\tau Q$.
