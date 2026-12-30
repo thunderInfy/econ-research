@@ -49,8 +49,9 @@ Within the team, the alternative to a transfer is to leave the file
 with the wrong specialist, so moving it pays whenever the faster
 desk's advantage exceeds the labor of the handoff. Between teams, the
 alternative is a generalist who can finish any file where it arrives.
-The specialists' speed on files that reach the right desk must then
-make up for the time spent on those that do not.
+For the specialists to win, the time they save by fast execution,
+including on the files they transfer, must outweigh the cost of handoffs
+and of any work left with the slower specialist.
 
 Per unit transferred, the original desk spends $d$ hours
 instructing and $r$ reviewing, while the other desk executes the
@@ -114,9 +115,9 @@ review can erase the advantage without reversing the ranking.
 
 \subsection{Whose Time Does Guidance Save?}\label{ta:guidance}
 
-Help from a stronger colleague can reduce the total time spent on
-a unit and still lower output, because the helper's minutes may be
-worth more elsewhere. At rates $(25/4,9)$ and $(15/4,1)$ the mean
+Using a stronger colleague's help can save minutes on every unit and
+still lower output, because the helper's time may be worth more
+elsewhere. A team free to decline the help then does so. At rates $(25/4,9)$ and $(15/4,1)$ the mean
 is still $(5,5)$, but the first worker leads on both tasks and
 cannot spend the same hour on each. With one hour per worker and
 unrestricted task allocation, the first codes for $3/11$ of an
@@ -130,29 +131,31 @@ after coding. Offering help raises output exactly when review takes
 less than 2.4 minutes per unit. At three minutes the two workers
 together need only 14.6 minutes, against the 16 that the second
 needs alone, yet no optimum uses help, since each minute taken from
-the first worker displaces more valuable work. In general, offering
-help raises output if and only if the time spent producing one
-assisted unit, valued in units of code at the solo optimum, costs
-less than one unit of code. Even then, requiring help on all code can
-lower output (\supref{ta:help}).
+the first worker displaces more valuable work. To
+test an offer of help in general, value the time that goes into one
+assisted unit by the code it could have yielded at the solo optimum. The
+offer raises output if and only if that value is below one unit. Even
+then, requiring help on all code can lower output (\supref{ta:help}).
 
 \subsection{Which Tasks Still Pay a Human?}\label{ta:rentals}
 
 The same distinction between average skill and task-specific speed
-decides whether specialized models leave any work for people. In a competitive task market with constant
-returns and no review, people keep some work whenever there is
-trade and, at the outside wage, they undercut the cheapest rental
-on at least one task.
+decides whether specialized models leave any work for people. In a
+competitive task market with constant returns and no review, one task is
+enough. If there is trade and a person paid the outside wage undercuts
+the cheapest rental on any single task, some human work remains, even if
+machines have better average skills.
 
-Here tasks can be allocated freely, without starting desks or
-guidance. The authors consider specialized models in their
-capability envelope~\cite[\S2.2, p.~7]{ikl}. We replace the single
-machine type in their competitive task economy with a finite
-nonempty rental menu~\cite[\S3.1, p.~16 and Appendix~C.1,
+Here tasks can be allocated freely, without starting desks or guidance.
+Imas, Koh and Legg~\cite[\S2.2, p.~7]{ikl} already let a team combine
+specialized models and call the average skills such combinations can
+reach the capability envelope. Their competitive task economy, however,
+has one machine type. We let buyers rent from any finite nonempty list
+of models~\cite[\S3.1, p.~16 and Appendix~C.1,
 Definition~3, pp.~90--91]{ikl}.
 
-Let $z_d$ be accepted units of task $d$. For $n\ge1$ tasks we keep
-the CES aggregator
+Final output combines tasks. With $z_d$ accepted units of task $d$ and
+$n\ge1$ tasks, we keep the CES aggregator
 $Q=L(z)=(n^{-1}\sum_d z_d^\rho)^{1/\rho}$, $\rho<1$, with the
 geometric mean at zero exponent and continuous boundary values.
 One human type supplies up to $\mu$ hours at reservation wage $w_0$
@@ -164,16 +167,19 @@ divisible, and units of a task are perfect substitutes. Define
  c_d=\min_j r_j/y_{jd},\quad v_d^0=\min\{c_d,w_0/h_d\},
  \quad R=\max_d h_dc_d .
 \]
-Thus $c_d$ is the cheapest rental cost of task $d$, and $R$ is the
-value of the best human hour at those costs. Let $C(v)$ be unit
-assembly cost at task prices $v$. We keep $P_N(Q)=P(Q/N)$, $N>0$,
+Thus $c_d$ is the cheapest rental cost of task $d$, and $v_d^0$ is its
+cost when a person at the outside wage may do it instead. An hour of
+human work on task $d$ saves $h_dc_d$ in rentals, and $R$ is the largest
+such saving. Let $C(v)$ be the cost of assembling a unit of output at
+task prices $v$. On the demand side we keep $P_N(Q)=P(Q/N)$, $N>0$,
 with $P$ nonnegative and Lipschitz, strictly decreasing to zero at
 a finite positive quantity and zero thereafter, but relax the
 original viability assumption \cite[\S3.2, p.~20]{ikl} so that
 rentals alone may fail to sustain trade.
 
-At positive trade every task is supplied (\supref{ta:prices}).
-Output sells at $p=P_N(Q)$ and tasks at $\pi=p\nabla L(z)$.
+In equilibrium no model earns more than its rent, and people take the
+best offer open to them. At positive trade every task is supplied
+(\supref{ta:prices}). Output sells at $p=P_N(Q)$ and tasks at $\pi=p\nabla L(z)$.
 At zero trade inputs vanish, $p=P(0)$ and $\pi\cdot z'\ge pL(z')$
 for every $z'\ge0$. In either case, without review,
 $\pi_d y_{jd}\le r_j$, with equality wherever model $j$ works.
@@ -182,10 +188,10 @@ $\pi_d h_d=u$ and supply all hours if $u>w_0$.
 Write $z^M$ for task totals with rentals alone, zero if that
 economy does not trade.
 
-Acemoglu and Restrepo~\cite[pp.~1978--79]{taskcosts} assign tasks
-by unit cost at competitive prices. With positive trade, we also
-find the range of equilibrium human hours when the largest hourly
-saving on rentals equals the outside wage.
+Acemoglu and Restrepo~\cite[pp.~1978--79]{taskcosts} also assign tasks
+by unit cost at competitive prices. We add the range of hours that people
+can work in equilibrium when trade is positive and their largest hourly
+saving on rentals just equals the outside wage.
 
 \begin{theorem}[Human participation]\label{ta:entry}
 Equilibrium exists with unique task totals. Trade occurs exactly
@@ -201,8 +207,8 @@ fill exactly
 \end{theorem}
 
 The theorem compares the outside wage with the most an hour of
-human work can save in rentals on any single task. When the two are
-equal, the market can clear with or without human work. After entry
+human work can save in rentals on any single task. If there is trade and the two are equal, the market can clear with or
+without human work. After entry
 the wage can differ from $R$.
 
 With one model, $R/r_1=\max_d h_d/y_{1d}$ recovers the task term
@@ -283,32 +289,34 @@ threshold compares AI specialists with people at the outside wage,
 whereas the earlier 544 seconds compares specialists with generalists.
 
 \paragraph{Compulsory Human Review.}
-A requirement that people check whatever machines produce guarantees
-them work, though perhaps only as reviewers. Positive trade requires human work whenever every way to
-supply one task needs human time, but its division between
-production and review depends on how long a review takes. We again
+If people must check whatever machines produce, they have work as long as
+anything is produced, though perhaps only as reviewers. More generally,
+positive trade requires human work whenever every way to supply some task
+takes human time. How that work divides between production and review
+depends on how long a review takes. We again
 abstract from the initial allocation of tasks and use $AB$ at rents
 $1$ and $1.2$ with one human type $(6,6)$ and $.8$ hours of labor. We
 vary only the human review time $t$ per machine unit. Direct work
 needs no check.
 
-Review and direct work draw on the same budget at wage $u\ge w_0$,
-and a premium requires full use of the budget. The accepted task
+Review and direct work draw on the same hours of labor at wage $u\ge w_0$,
+and a wage above $w_0$ requires that all of them be used. The accepted task
 price satisfies $\pi_d\le c_d+ut$ for reviewed production and
 $\pi_d\le u/h_d$ for direct work, with equality for each method
 used. The machine receives $\pi_d-ut$ per unit it supplies.
 Demirer et al.~\cite[Definitions~1--2 and eq.~(10)]{aichain}
 compare direct work with verifying AI output. In our example the
-split between production and compulsory review changes even when the
-time budget binds.
+split between production and compulsory review changes even when all available hours are used.
 
-At $.04$ hours, the wage rises until direct writing and reviewed
+People work all $.8$ hours whether a review takes $.04$, $.10$ or $.20$
+hours, yet what they do changes completely, and output falls as review
+slows (Table~\ref{ta:reviewtable}, \supref{ta:checks}). At $.04$ they do
+both kinds of work. The wage rises until direct writing and reviewed
 machine writing cost the same, and the hours available then fix the
-split (Table~\ref{ta:reviewtable}). At $.10$, review absorbs the
-whole budget, because machines still save scarce time when direct
-work takes $1/6$ hour per unit. At $.20$, direct work saves both
-time and rent. Employment is the same in these three rows despite
-the fall in output (\supref{ta:checks}).
+split. At $.10$ direct production disappears, because checking a
+machine's unit still takes less scarce time than the $1/6$ hour needed to
+make one, and the reviews absorb all the labor. At $.20$ direct work
+saves both time and rent and takes over completely.
 
 These examples have constant returns, so they say who works but leave
 the size of the team open. In the original model, coordination affects the bid of an
