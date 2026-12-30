@@ -2,22 +2,23 @@
 
 An economy could contain ever larger AI firms whose operating teams
 remain small relative to the market. At given coverage, more work for
-a team lengthens the list of exceptions that each of its operators must
-review, whereas another team can use software that the firm has already
+a team increases the number of exceptions that each of its operators
+must review, whereas another team can use software that the firm has already
 paid for. If the reviews that teams impose on each other are evenly
-shared and spread slowly enough, nearly all orders end up with one owner. The number of people or
-models working closely together may therefore say little about the size
-of the organization that owns them.
+shared and rise slowly enough with the number of teams, one firm handles
+nearly all orders in a large market. The number of workers on a team may
+therefore tell us little about its parent firm's market share.
 
-The model varies orders at fixed technology, so what might change as AI
-improves is a matter of interpretation. If each doubling of development
+We vary market size while holding technology fixed. The results
+therefore leave open how improvements in AI affect firm and team size.
+As a matter of interpretation, if each doubling of development
 hours came to cut the miss rate more sharply, sharing a private library
 across many teams would become more attractive under the same reporting
-rule, which could favor larger firms. The effect on team size remains
-ambiguous. If a single worker could also finish jobs that once required
-a colleague to take over or check the work, there would be less reason
-to assemble a large team, but lighter review would also let one team
-absorb more work. Staff per team can grow even as each team's share of
+rule, which could favor larger firms. The effect on team size would be
+ambiguous. If a single worker could also finish tasks that once required
+a colleague to execute or check part of the work, there would be less reason
+to assemble a large team, while lighter review would also let one team
+absorb more work. Staff per team can grow as each team's share of
 orders falls.
 
 Common ownership saves hours in our model because private software would
@@ -32,40 +33,40 @@ an efficient number of firms predicts neither market structure nor
 employment.
 
 In practice, we expect four assumptions to matter most, namely whether
-software stays inside the firm, which teams must review a flag as the
-firm grows, how fast development reduces exceptions, and how often work
-arrives at the right desk. This ranking is our judgment, since the
-examples are hypothetical and we take sharing rights and review duties
+software stays inside the firm, which teams must review a flagged
+exception as the firm grows, how fast development reduces exceptions,
+and how often tasks are initially assigned to the faster worker. This
+ranking is our judgment, since the
+examples are hypothetical and we take access rights and review duties
 as given. Review by every operator in the firm seems plausible to us
 when an error in one team exposes a flaw in software they all use, and
 hard to justify when the exception concerns a single customer. The
 second and third assumptions could be examined by counting how many
-teams read each flag as a firm adds teams and by tracking the miss rate
+teams review each flagged exception as a firm adds teams and by tracking the miss rate
 as development proceeds. Review hours alone would not suffice, because
 they also vary with workload and staffing, and no such comparison would
-show whether actual firms minimize cost. For handoffs, the comparison is
-between what teams produce in the same paid hours.
+show whether actual firms minimize cost. For the reassignment of tasks,
+the comparison is between what teams produce in the same paid hours.
 
-The strict tests for concentration in \emph{Organizing Intelligence}
-\cite[Proposition~3, p.~33]{ikl} carry over, at fixed output, to several
-AI models (Section~\ref{cap:menu}), while the advantage of human
+At fixed output with several AI models, capacity disperses or
+concentrates according to whether their largest scale exponent is below
+or above one (Section~\ref{cap:menu}), as in the original test for a
+single model \cite[Proposition~3, p.~33]{ikl}. The advantage of human
 specialists over an average model may disappear when specialized models
-are available. We do not address whether employment changes
-continuously or abruptly as AI improves
-\cite[Proposition~5, p.~42]{ikl} or how much reorganization
-contributes to wage changes \cite[Proposition~6, p.~44]{ikl}.
+are available.
 
 Mergers and licensing agreements would provide informative comparisons.
 When each firm would otherwise build its own library, either one can
 avoid duplicate development. They differ where review follows the
-boundaries of the firm, since with the teams unchanged a merger raises
-the average number of readers per flag and a license does not. If independent firms
-with full access and local review still had higher costs, even though the
-work divided evenly into whole teams, ownership would seem to provide
-something our model omits. Because we hold quality fixed, wider review
-only adds hours here. Whether it prevents enough errors to justify them,
-and how a firm induces its teams to check one another's work, remain
-open.
+boundaries of the firm. With the teams unchanged, a merger raises
+the average number of sites reviewing each flagged exception, and a
+license does not. If independent firms
+with full access to software and local review still had higher costs when the
+work divided evenly into an integer number of teams, ownership would seem to provide
+something our model omits. Because we hold quality fixed, additional review
+only adds hours here. The model does not address whether it prevents
+enough errors to justify them or how a firm induces its teams to check
+one another's work.
 
 \paragraph{Reproducibility.}
 See \href{\repo/tree/\revision/analysis}{\texttt{analysis/}}

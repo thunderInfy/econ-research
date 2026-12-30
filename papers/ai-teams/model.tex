@@ -64,7 +64,7 @@ task is asymptotic to $e^{3X/2}$ as $X$ grows.
 
 \subsection{Review and Capacity}
 
-Each site needs one hour of setup even with an empty library, and
+Each site needs one hour of setup even if it uses no software, and
 delivery takes $\tau\ge0$ hours per job. Each exception costs half an
 hour to process and a further half an hour per operator to review.
 Operators can perform any operating duty and review their own work too,
@@ -91,7 +91,7 @@ $m$ paid hours. The capacity exponent
 \]
 measures how capacity at one site responds to paid hours, and output
 per hour grows without bound if $\gamma>1$. The original test for
-\emph{supercooperation} applies this threshold to copies of one machine
+\emph{supercooperation} applies this threshold to replicas of one machine
 type \cite[\S3.1, p.~16, and \S4.3, p.~27]{ikl}. Without imitation, fixed positive
 payroll shares of both invoice types give the mixed exponent, but at
 either pure endpoint the exponent drops to $1/2$ (\supref{app:payroll}).
@@ -114,9 +114,9 @@ most one. The drop in the exponent at either pure endpoint violates the
 continuity in type composition required by
 \cite[Assumption~1(v), p.~17]{ikl}.
 
-Delivery caps output per hour at $1/\tau$ when $\tau>0$. It also puts at
-least $\tau q$ units of labor in the reviewing pool, so avoiding one
-exception saves at least $\tau q/2$ review hours at fixed staffing. For
+Delivery caps output per hour at $1/\tau$ when $\tau>0$. It also requires at
+least $\tau q$ operators, each of whom reviews every exception at the
+site, so avoiding one exception saves at least $\tau q/2$ review hours at fixed staffing. For
 a mixed site, hours above delivery grow as $q^{2/3}$ at positive
 delivery time and as $q^{1/2}$ at zero delivery time.
 
@@ -132,22 +132,23 @@ reviewers.
 \section{Software Access Under Local Review}\label{sec:sharing}
 
 If copying is confined to the firm, common ownership avoids paying for
-the same routine twice. If copying is free across firms and review
-stays local, the same teams can do the same work at the same cost under
-different owners. We hold the production process fixed and vary only
-these rights.
+the same routine twice. If software can also be copied freely across
+firms and teams review only their own work, the same teams can do the
+same work at the same cost under different owners. We hold the
+production process fixed and vary only these access rights.
 
 Firms in the constant-returns task economy can pool their assignments or
 split them proportionally \cite[\S7.1, p.~47, and Appendix~C.3,
 p.~91]{ikl}. Here spreading jobs across more sites at fixed coverage
-shortens review lists and costs an hour of setup per additional site.
+reduces the number of exceptions that each operator reviews and costs an
+hour of setup per additional site.
 
-A plan assigns $Q$ jobs to $N$ whole sites with loads $q_i>0$ summing to
+A plan assigns $Q$ jobs to an integer number $N$ of sites with loads $q_i>0$ summing to
 $Q$. Each site belongs to one parent firm. If firm $f$ supplies $B_f$ jobs across its
 sites, its share is $B_f/Q$, while a site's share is $q_i/Q$. The
 original capacity index $I_Q$ in \eqref{sc:index} weights complete
 feasible firms by their activity, which can be fractional \cite[\S3.3,
-pp.~20--22, and Appendix~B.1, p.~88]{ikl}, whereas we count whole sites.
+pp.~20--22, and Appendix~B.1, p.~88]{ikl}, whereas each site here counts once.
 Every site has access to the same AI type in the pure case and to both
 types in the mixed case.
 
@@ -156,8 +157,8 @@ Under \emph{rebuilding}, each site develops its own library. Under
 routines freely. Under \emph{open access}, copying is free across firms
 too. Within a sharing group, the highest cutoff on each task need be
 developed only once, even if different sites require the two maxima. We
-impose these rights and leave incentives to disclose or adopt software
-outside the model.
+take access rights as given and do not model firms' decisions to share
+or adopt software.
 
 Minimum hours $C(Q)$ include development once per library and staffing
 from \eqref{mod:staff} at each site. Hours above delivery are
@@ -225,9 +226,8 @@ from $1/2$ to $3/2$, and for mixed teams it reaches $3$
 (\supref{app:sharing}, Table~\ref{shr:scale}).
 
 At fixed $\tau>0$, sharing brings both technologies to $\tau$ hours per
-job in the limit, so aggregate capacity is asymptotically linear, the
-case that the original concentration result for complete firm capacities
-leaves open \cite[Proposition~3, p.~33]{ikl}. Internal sharing still
+job in the limit, so aggregate capacity is asymptotically linear.
+Internal sharing still
 requires a single parent firm for exact efficiency. The extra hours for
 a fixed internal split diverge, though not always monotonically, while
 their fraction of total hours tends to zero.

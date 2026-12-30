@@ -1,10 +1,13 @@
-\subsection{The Exponent of a Machine Mix}\label{cap:menu}
+\subsection{The Exponent of a Combination of Models}\label{cap:menu}
 
-With several rentals, mixes can differ in both cost and growth. Under Assumption~2 of
-\cite[p.~19]{ikl} and the power tails below, a mix cannot have an
-exponent above one when each model alone falls short, since a model
-with the highest coordination attains the largest machine exponent. It
-can once skills affect scale.
+With several rentals, combinations of models can differ in both cost
+and growth. Under Assumption~2 of
+\cite[p.~19]{ikl} and the power tails below, a combination has an
+exponent above one only if some model alone does, because a model
+with the highest coordination attains the largest machine exponent.
+When skills enter the scale exponent, a combination of models can have
+an exponent above one even if each individual model's exponent is below
+one.
 
 We keep the output requirement $Q$, individual caps, fractional
 weights and aggregate human limits, and minimize the resource cost
@@ -20,32 +23,33 @@ through zero. Assume
  F(m,\xi)\sim A(\xi)m^{\gamma(\xi)}
 \]
 uniformly as $m\to\infty$ over production plans that the available
-workers could staff with one full copy, with continuous $A>0$ and $\gamma\ge0$ on the share simplex.
+workers could staff at full weight, with continuous $A>0$ and $\gamma\ge0$ on the share simplex.
 Assumption~1(v) of \cite[p.~17]{ikl} imposes uniformity over
-all mixes and bounds the change in exponent under mixing.
+all compositions and bounds the change in exponent under mixing.
 
-Let $g$ be the largest exponent among machine mixes. If $g<1$, productivity vanishes uniformly on large teams that can be staffed, so
-in exact minima complete capacities stay bounded up to null sets
+Let $g$ be the largest exponent among combinations of models. If $g<1$, productivity vanishes uniformly on large teams that can be staffed, so
+in exact minima the capacities of complete plans stay bounded up to null sets
 and $I_Q=O(1/Q)$ as $Q$ grows.
 
 If $g>1$, suppose the positive part of $\gamma(\xi)-g$ is
 uniformly $o(1/\log m)$ on such teams, for which the original
 mixing bound suffices. Minimum cost is then asymptotic to
 $c_* Q^{1/g}$, where $c_*$ is the minimum of mean rent divided by
-$A(\xi)^{1/g}$ among machine mixes attaining $g$. If a plan's cost
+$A(\xi)^{1/g}$ among combinations of models attaining $g$. If a plan's cost
 divided by minimum cost tends to one, then $I_Q\to1$
-(\supref{cap:proof}). Unlike concentration on Ceiling, this result therefore holds under
-approximate cost minimization.
+(\supref{cap:proof}). This result therefore holds under
+approximate cost minimization, whereas concentration on Ceiling
+requires exact minimization.
 
 \paragraph{Skills in the Scale Exponent.}
 We compare two rules for the exponent. With new profiles, denote mean skills and coordination $(a_1,a_2,z)$ by $(u,w,v)$. At
 rent one per hour, specialists A and B have skills $(1,3)$ and
 $(3,1)$ and generalist G has $(2,2)$. A human with skills $(1,1)$
-supplies up to $1/4$ hour at cost two per hour. All have $v=.9$.
+supplies up to $1/4$ hour at cost two per hour. All have $v=0.9$.
 We start from Example~1 of \cite[p.~19]{ikl} with $\rho=-1$ and
-$\phi=.2$, which keeps skills separate from scale:
+$\phi=0.2$, which keeps skills separate from scale:
 \[
- F=\frac{2uw}{u+w}\,m(1+m)^{\gamma-1}e^{.2m/(1+m)},
+ F=\frac{2uw}{u+w}\,m(1+m)^{\gamma-1}e^{0.2m/(1+m)},
  \qquad \gamma=v.
 \]
 The second rule changes only the exponent, to $\gamma=vuw/3$, in
@@ -57,7 +61,7 @@ AB offers both models. G offers one generalist.}
 \label{cap:comparison}
 \Description{A and B alone have the same cost under both rules.
 AB and G match. With skills in the exponent, each supplies the
-whole market with one complete recipe.}
+whole market with one complete production plan.}
 \centering
 \setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -73,24 +77,24 @@ AB or G, $vuw/3$ & 3.21860 & 1 & 150.23035 & 1\\
 \end{tabular*}
 \end{table}
 
-Alone, A and B keep the exponent $.9$ under either rule. In AB,
+Alone, A and B keep the exponent $0.9$ under either rule. In AB,
 equal shares maximize output at every positive size under both
 rules. Under the first, balance raises only the level of output, and small
-recipes are repeated. The second raises the exponent at this mix from
-$.9$ to $1.2$, and one complete recipe supplies the whole market at
+production plans are replicated. The second raises the exponent at equal shares from
+$0.9$ to $1.2$, and one complete plan supplies the whole market at
 both outputs in Table~\ref{cap:comparison}. Both rules use mean
-skills, so G matches the balanced mix in AB.
+skills, so G matches equal shares of A and B.
 
 \paragraph{From Capacity to Ownership.}
 The capacity index averages, over all output, the fraction of the
 market that each unit's production plan could supply if used in full,
 counting atomistic production as zero. In the model of the next sections, a single owner
-can supply almost the entire market while even its busiest site
+can supply almost the entire market while its busiest site
 supplies a vanishing share (Proposition~\ref{rev:ownership}).
 
-Counting firms requires whole producers. Under the first rule an
-output of ten takes about $4.85$ copies of the best AB recipe, which
-that requirement rules out \cite[Appendix~B.1, p.~88]{ikl}. The
+We now require each firm to operate an integer number of sites. Under the first rule an
+output of ten takes about $4.85$ units of the best AB production plan, which
+this requirement rules out \cite[Appendix~B.1, p.~88]{ikl}, so the
 fractional calculation does not give the least cost of an integer
 split. Ownership also depends on who can copy software, because a parent
 firm that shares one library among its sites can save hours without

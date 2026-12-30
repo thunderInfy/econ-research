@@ -1,4 +1,4 @@
-% One marked flag, with four sites held fixed. No distortion of area encodes cost.
+% One flagged exception, with four sites held fixed. No distortion of area encodes cost.
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[x=1pt,y=1pt,
@@ -35,20 +35,20 @@
  \ifnum\dx=0
    \draw[read] (88,16)--(150,16)--(150,32);
    \draw[read] (150,16)--(206,16)--(206,32);
-   \node at (119,-11) {One library, four teams review A's flag};
+   \node at (119,-11) {One library, four teams review the exception};
  \else
-   \node at (119,-11) {Two libraries, two teams review A's flag};
+   \node at (119,-11) {Two libraries, two teams review the exception};
  \fi
  \end{scope}
 }
 \end{tikzpicture}
-\caption{Who reviews an exception flagged by team A? In this example
-every team in the parent firm reviews it, including A. Lines above
+\caption{Teams that review an exception flagged by team A. In this
+example every team in the parent firm reviews it, including A. Lines above
 the teams show access to software, and arrows below them show the additional
-reviews. Splitting the firm spares C and D this review, but in the
-case shown their new owner develops a separate library. The four
+reviews. Following the split, C and D no longer review the exception,
+and in the case shown their new parent firm develops a separate library. The four
 operating teams are held fixed here, whereas in the model each firm
 chooses its own number of teams.}
-\Description{Two diagrams compare four teams sharing one library with two pairs of teams each using a separate library. A sends its flag to B, C, and D in the first case and only to B in the second.}
+\Description{Two diagrams compare four teams sharing one library with two pairs of teams each using a separate library. An exception flagged by A is also reviewed by B, C, and D in the first case and only by B in the second.}
 \label{fig:scope}
 \end{figure*}

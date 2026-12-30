@@ -1,22 +1,23 @@
 \section{Coordination as Teams Grow}\label{sc:main}
 
 The efficient size of an operating team depends on how output per hour
-changes with size. Gains at observed sizes do not settle the question,
-because technologies that agree at small sizes can diverge later. When
+changes with size. Technologies that yield identical output for small
+teams may imply different optimal team sizes in large markets. When
 output eventually grows in proportion to hours, the shape of the
 productivity curve at finite sizes can determine whether small teams are
-repeated.
+replicated.
 
 The threshold in \cite[\S4.3, p.~27, Proposition~3 and n.~24,
 p.~33]{ikl} concerns the limiting exponent $\gamma^M$ of output
 as input of the sole machine type grows without human labor. As
 demand expands, $\gamma^M<1$ makes the essential supremum of active
 firms' capacity shares vanish in every equilibrium, while under
-$\gamma^M>1$ almost all equilibrium output comes from recipes whose
+$\gamma^M>1$ almost all equilibrium output comes from production plans whose
 full capacity approaches market output.\footnote{The essential
 supremum ignores sets of firms with zero equilibrium activity
 measure and equals zero when no positive-scale firm is active.}
-The proposition leaves equality open.
+Proposition~3 of \cite{ikl} does not cover the case in which the
+long-run exponent of machine output equals one.
 
 \begin{figure*}[t]
 \centering
@@ -27,7 +28,7 @@ Overshoot share the entire coordination curve. In the last panel the dot
 marks the peak at 24 and the gray line marks the common limit.}
 \Description{Coordination crosses one before size one on all four
 paths. Elasticity is already above one. It tends to 1.15 on Rise,
-.90 on Reverse and one on both critical paths. The two critical
+0.90 on Reverse and one on both critical paths. The two critical
 productivities approach the same limit from opposite sides.}
 \label{sc:plot}
 \end{figure*}
@@ -82,34 +83,34 @@ For $m>0$ the elasticity of output with respect to hours is
 In the limit,
 $k\to z+d-h$ and $\varepsilon_F\to\gamma=1+z+d-h-c$. If $k$ rises
 above $c$ and stays nondecreasing thereafter, then $\gamma>1$, but
-a temporary crossing leaves the limit open.
+a temporary crossing does not determine the limit.
 
-At a given mix, preferred size $m^*$ maximizes $B$ over all
+For a given composition, preferred size $m^*$ maximizes $B$ over all
 sizes. In \eqref{sc:base}, $1-\phi<z<1$ gives $m^*=\phi/(1-z)-1$
 \cite[Appendix~D.1, (CES-SCALE), p.~93]{ikl}.
 With the equal shares of Figure~14(a) in \cite[pp.~29 and 94]{ikl},
 both profiles have skills $(1,1)$, and human and machine
-coordination are $.95$ and $.93$, respectively. At $\phi=0.3$,
+coordination are $0.95$ and $0.93$, respectively. At $\phi=0.3$,
 $z=0.94$, and $L=1$, output per paid hour is maximized at four
-agent-hours. Reducing only $c$ to $.95$ raises preferred size to 29
+agent-hours. Reducing only $c$ to $0.95$ raises preferred size to 29
 hours, although two available human hours still limit one team to four
 (Table~\ref{sc:controls}).
 
 \subsection{Four Paths Through the Same Observations}
 
 A team composition is admissible if it mixes profiles in the box
-$[.5,.95]^3$. We construct four technologies that yield identical output
+$[0.5,0.95]^3$. We construct four technologies that yield identical output
 for every admissible composition and team size up to four agent-hours.
 In our examples the composition varies between a new
-machine profile $(.9,.9,.95)$ and a human profile
-$(.9,.9,.9)$, both of which give $L=.9$. We set $\rho=-1$,
-$\phi=.3$, $p=c=1$, $d=.2$ and $M=4$, so only $h$ and $b$ differ
+machine profile $(0.9,0.9,0.95)$ and a human profile
+$(0.9,0.9,0.9)$, both of which give $L=0.9$. We set $\rho=-1$,
+$\phi=0.3$, $p=c=1$, $d=0.2$ and $M=4$, so only $h$ and $b$ differ
 across the paths in Table~\ref{sc:paths}. Through four hours the
-paths also agree in first derivatives at every admissible mix (with
+paths also agree in first derivatives at every admissible composition (with
 right derivatives in size at zero). For machines
-alone, $k$ crosses one at about $.83$ hours, yet
+alone, $k$ crosses one at about $0.83$ hours, and
 elasticity exceeds one on both sides of the crossing
-(Figure~\ref{sc:plot}), because $D=.15+.1u$ is positive at every size
+(Figure~\ref{sc:plot}), because $D=0.15+0.1u$ is positive at every size
 through four hours. Assumption~1(iv) of \cite[p.~17]{ikl} separately
 rules out a move from elasticity below one to elasticity above one.
 
@@ -124,7 +125,7 @@ Ceiling and Overshoot have identical coordination at every
 size, $\gamma^M=1$ and the same limiting output per hour
 $A_M\simeq1.365$, and differ only in the temporary relief. Ceiling approaches this value from below.
 On Overshoot, relief from divided attention raises productivity
-at 24 hours to $A_M e^{.013}$, and repeating that team preserves
+at 24 hours to $A_M e^{0.013}$, and replicating that team preserves
 the gain in an arbitrarily large market.
 
 \subsection{Cost-Minimizing Capacities}
@@ -133,20 +134,20 @@ We minimize rental payments plus human opportunity cost at fixed
 final output $Q>0$. Machines rent for one monetary unit per hour in
 unlimited supply, and humans supply up to two hours at an
 outside wage of two monetary units per hour. As in
-\cite[\S\S3.2--3.3, pp.~20--22, esp.\ n.~18]{ikl}, a complete production plan, or recipe, $f$ of positive size must fit the
+\cite[\S\S3.2--3.3, pp.~20--22, esp.\ n.~18]{ikl}, a complete production plan $f$ of positive size must fit the
 labor supply and have capacity
 $q_f\le Q$ \emph{before} weighting. A finite nonnegative measure
-$\sigma$ can assign fractional copies to these recipes and any
+$\sigma$ can assign fractional weights to these plans and any
 intensity to atomistic production, which has zero size and productivity $L$. Total output
 must equal $Q$ and total human use cannot exceed two hours. Following
 \cite[Proposition~3(ii), p.~33]{ikl}, define the capacity index
 \begin{equation}\label{sc:index}
  I_Q=\int_{\mathcal F^+}(q_f/Q)^2\,d\sigma(f).
 \end{equation}
-Only complete recipes enter $\mathcal F^+$, so atomistic output
-contributes zero, and each copy weight enters once, outside the
-square. The index does not identify the recipes' owners. For example,
-two distinct recipes of capacity $Q$ at half weight each give $I_Q=1$.
+Only complete plans enter $\mathcal F^+$, so atomistic output
+contributes zero, and each weight enters once, outside the
+square. The index does not identify the plans' owners. For example,
+two distinct plans of capacity $Q$ at half weight each give $I_Q=1$.
 
 Machines match both skills, coordinate better and cost less, and a
 machine team can shrink to match any mixed team's output, so only the
@@ -154,7 +155,7 @@ size of the machine team remains to be chosen.
 
 \begin{table}[t]
 \caption{Machine paths and exact cost minimization. The last
-three columns give hours per complete recipe, total cost and
+three columns give hours per complete production plan, total cost and
 the capacity index at $Q=100$. Values are rounded.}
 \label{sc:paths}
 \centering
@@ -186,23 +187,24 @@ The cheapest plan uses the most productive machine team that fits
 the market, and at capacity $q$ its weight $Q/q$ yields $I_Q=q/Q$.
 On Ceiling a larger team is always more productive, so one team
 supplies the whole market. On Overshoot productivity has a unique peak
-at 24 hours, so once the market can hold that team, further growth
-only adds copies. \supref{sc:proof} proves uniqueness up to null sets.
+at 24 hours, so once the market can absorb the output of that team, further growth
+only adds units of the same production plan. \supref{sc:proof} proves uniqueness up to null sets.
 
 All four choices coincide
 through $Q\simeq4.96$, the output of a four-hour machine team, and
-both critical paths use one full copy at $Q=10$. At $Q=100$, Overshoot
-uses weight $3.01$ on complete recipes of 24 hours each, at a lower
+both critical paths use one complete plan at $Q=10$. At $Q=100$, Overshoot
+uses weight $3.01$ on a complete plan of 24 hours, at a lower
 total cost than Ceiling (Table~\ref{sc:paths}).
 
 Concentration on Ceiling depends on exact minimization. For $Q\ge1$,
 giving weight $\sqrt Q$ to a machine
-recipe producing $\sqrt Q$ has a cost relative to the minimum that
-tends to one, as both productivities approach $A_M$. The index of
-this plan nevertheless tends to zero as $1/\sqrt Q$.
+plan producing $\sqrt Q$ has a cost relative to the minimum that
+tends to one, as both productivities approach $A_M$, while the index of
+this allocation tends to zero as $1/\sqrt Q$.
 
-Away from exponent one, with a single rental, Lemmas~2--3 of
-\cite[Appendix~A.2.3, pp.~70--72]{ikl} already establish the strict
-comparisons without the functional form in \eqref{sc:base}. Below one,
+With a single rental and an exponent other than one, the strict
+comparisons follow from Lemmas~2--3 of
+\cite[Appendix~A.2.3, pp.~70--72]{ikl}, which do not require the
+functional form in \eqref{sc:base}. Below one,
 bounded unit cost bounds feasible capacity. Above one, $I_Q$ tends to one for every sequence
 of exact cost minima as $Q$ grows.
