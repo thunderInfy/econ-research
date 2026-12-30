@@ -12,7 +12,7 @@ $d(\xi)=w_0\sum_i h_i+r\cdot a$, with $d_0=\min_X d>0$.
 In $F=mB(m,\xi)$ let $B$ be positive, finite and jointly
 continuous on $[0,\infty)\times X$.
 
-A complete recipe of mass $m>0$ has human use, bill and output
+A complete recipe of mass $m>0$ has human use, cost and output
 \[
  (H_f,D_f,q_f)=(mh,md(\xi),mB(m,\xi)).
 \]
@@ -65,12 +65,12 @@ Scale all weights down as needed to reach $Q$. These steps
 preserve feasibility and together strictly reduce cost.
 \end{proof}
 
-\subsection{A Condition on the Bill of One Firm}\label{cap:single}
+\subsection{A Condition on the Cost of One Firm}\label{cap:single}
 
-Let $K(q)$ be the infimum bill for one complete recipe producing
+Let $K(q)$ be the infimum cost for one complete recipe producing
 $q>0$ within labor supplies, infinite if infeasible. Let $K_A$
 restrict this choice to machines. A finite trial bounds the
-mass of any cheaper recipe by its bill divided by $d_0$.
+mass of any cheaper recipe by its cost divided by $d_0$.
 Compactness gives attainment since $q>0$ excludes zero mass.
 Reducing mass along the same mix can reach any smaller output
 by continuity, so $K$ is nondecreasing. For fixed $0<T<\infty$, atomistic activities and
@@ -78,7 +78,7 @@ all recipes producing at most $T$ have unit costs bounded
 away from zero. Use $d_0/\max_{[0,1]\times X}B$ through mass one
 and $d_0/T$ above it.
 
-\begin{lemma}[One-Firm Bill]\label{cap:bill}
+\begin{lemma}[One-Firm Cost]\label{cap:bill}
 Suppose $K$ is finite for all large $q$ and for some
 $0\le\alpha<1$,
 \begin{equation}\label{cap:ratio}
@@ -111,7 +111,7 @@ $R_f=(D_f/q_f)/u(Q)$,
  R_f\ge1-o(1),\qquad
  R_f\ge\theta^{\alpha-1}-o(1)\quad(s_f\le\theta).
 \]
-The mean of $R_f$ under $\pi$ is the bill divided by $K(Q)$.
+The mean of $R_f$ under $\pi$ is the total cost divided by $K(Q)$.
 The first bound and the one-firm trial give the cost equivalent.
 For near minima the mean tends to one, hence
 $\int |R_f-1|\,d\pi\to0$ since the negative part of $R_f-1$
@@ -125,7 +125,7 @@ to one, the gap excludes $s_f\le\theta$ altogether up to null
 sets. Total weight then lies between one and $1/\theta$.
 \end{proof}
 
-\subsection{Which Mix Determines Cost?}\label{cap:powers}
+\subsection{The Cost-Minimizing Mix}\label{cap:powers}
 
 Suppose $F(m,\xi)=(1+o(1))A(\xi)m^{\gamma(\xi)}$ uniformly over
 $mh\le\mu$ as $m\to\infty$, with $A>0$ and $\gamma\ge0$
@@ -161,7 +161,7 @@ uniformly, so $B\to0$. Unit cost $d/B$ diverges. Continuity
 bounds output at bounded mass, and Lemma~\ref{cap:attain}
 applies with $u_0$.
 
-For $g>1$, at bill $D=md(\xi)$ we have
+For $g>1$, at cost $D=md(\xi)$ we have
 \[
  \frac{F(m,\xi)}{D^g}
  =(1+o(1))A(\xi)d(\xi)^{-g}m^{\gamma(\xi)-g}.
@@ -172,7 +172,7 @@ limit is at most $A(z)d(z)^{-g}\le c_*^{-g}$ by
 positive distance from the minimizing set by compactness.
 Output tending to infinity requires diverging mass, giving
 $K(q)\ge(c_*-o(1))q^{1/g}$. A fixed minimizing machine mix at
-bill $(c_*+\eta)q^{1/g}$ produces more than $q$ eventually for
+cost $(c_*+\eta)q^{1/g}$ produces more than $q$ eventually for
 each $\eta>0$. Trim to $q$ and let $\eta\downarrow0$.
 This gives both one-firm equivalents and \eqref{cap:ratio}
 with $\alpha=1/g$. Lemma~\ref{cap:bill} now gives the industry
@@ -195,7 +195,7 @@ part~(ii) gives $\log S(m_2,v)-\log S(m_1,v)$ a positive
 derivative in $v$. Hence for $v'>v$ the gap
 $\log S(m,v')-\log S(m,v)$ increases in $m$. A lower exponent
 at $v'$ would send it to minus infinity. A pure machine
-maximizing $v$ therefore attains $g$, possibly in a tie.
+maximizing $v$ therefore attains $g$, possibly together with other mixes.
 
 \subsection{Matched Production Curves}\label{cap:calculation}
 
@@ -297,5 +297,5 @@ Minimum overhead is asymptotic to $LQ^p$. For any sequence
 of partitions with overhead $(1+o(1))LQ^p$, the largest
 parent firm's share tends to one.
 For two equal parent firms, $2E(Q/2)/E(Q)\to2^{1-p}>1$.
-At $\tau>0$ delivery dominates, making both total bills
+At $\tau>0$ delivery dominates, making both total costs
 asymptotic to $\tau Q$.

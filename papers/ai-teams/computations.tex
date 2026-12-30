@@ -64,13 +64,13 @@ At fixed \(q\), realized \(h\) increases with the root by the preceding
 equation, as does marginal cost \(m'(q)=(\tau+2h)/(1-qh)^2\) on each
 branch. Write $m_P$ for hours with the team's own method and $m_I$ for
 imitation hours.
-After the initial tie, $m_P-m_I$ falls to its minimum at
+After the initial range of equal hours, $m_P-m_I$ falls to its minimum at
 $p=K^2/8$, then rises and eventually turns positive by the
 large-output bounds. Allowing imitation saves
 $\max\{0,m_P-m_I\}$ hours.
 
 At $\tau=0.05$ the team's own method costs less at 30 jobs.
-Bisection gives the later tie at $q\simeq30.7082$ and 199.42
+Bisection gives the later point of equal hours at $q\simeq30.7082$ and 199.42
 paid hours, with one-sided output elasticities $m/(qm')$ of
 $0.61$ and $1.61$. Capacity has a kink and output per hour
 has a strict local minimum, violating differentiability and
@@ -103,7 +103,7 @@ suffices.
 
 Doubling the order in Table~\ref{tab:local} raises delivery hours
 from 50 to 100 and overhead from 47.12 to 64.86. One firm runs
-14 sites with 9.28 operating hours each and pays for 34.90 hours of
+14 sites with 9.28 operating hours each and spends 34.90 hours on
 development. Under open access two firms each use 64.98 operating
 hours at seven sites. Total hours remain 164.86. The calculation
 leaves open who employs the developers.
@@ -136,11 +136,11 @@ The left side increases for $D>0$, so bisection locates the
 minimum. For real $N\ge1$, $r_Nt$ is a sum of exponentials of affine
 functions of $\log N,\log x_1,\log x_2$, with positive weights.
 The feasible domain is convex in these variables. Expanding $1/D$
-as a geometric series yields the same form for the bill up to a
+as a geometric series yields the same form for total hours up to a
 constant. The terms $N,x_1/2,x_2/2$ make the objective strictly
 convex. Interpolating optimal triples shows that the minimized
 cost remains strictly convex in $\log N$. Only adjacent integer
-counts can tie at the minimum.
+counts can both attain the minimum.
 
 For Figure~\ref{rev:fig}, \texttt{review.py} in \analysisdir{review} doubles the site count
 and then uses binary search for the first rise, reoptimizing at
@@ -205,19 +205,19 @@ Each of the two smaller firms chooses 16,604,389. Divisibility of
 output permits a narrow interval even though the number of sites
 must be an integer.
 
-\paragraph{Checking a Change of Sign.}
+\paragraph{Verification of the Sign Change.}
 At each endpoint we bound $N^\beta$ and optimized costs by rational
 intervals. Repeated square roots give bounds for dyadic exponents.
 For other exponents, neighboring dyadic values give lower and
-upper bounds. At each load the chosen integer count strictly beats
-both neighbors, which suffices by strict convexity in log count.
+upper bounds. At each load the chosen integer count requires strictly fewer
+hours than both neighbors, which suffices by strict convexity in log count.
 
-The upper bound on one bill lies below the lower bound on the other
+The upper bound on one total lies below the lower bound on the other
 at one endpoint. The ordering reverses at the other endpoint.
 Continuity guarantees a crossing inside the interval. This check
 establishes neither uniqueness nor optimality among unequal firms.
 
-\subsection{When Unequal Firms Beat Both Plans}\label{app:unequal}
+\subsection{An Unequal Division with Fewer Hours}\label{app:unequal}
 
 Keep the pure invoice assumptions of \supref{app:crossings},
 with $(a,b)=(1/2,2)$, $\epsilon=1/100$, $\tau=1/20$ and
@@ -237,24 +237,26 @@ between $3.217306$ and $3.217307$. Throughout $[Q_-,Q_+]$,
 \[
  \min\{T_1(Q),T_2(Q)\}-U_{44}(Q)>1.3799\times10^{-11}.
 \]
-Equal halves lose to one firm at $Q_-$ and tie it somewhere
-inside by continuity. The unequal pair beats both throughout.
-The saving is tiny and gives no ranking against other partitions.
+At $Q_-$ two equal firms require more hours than one, and by continuity
+the two totals are equal somewhere inside the interval. Throughout the
+interval, the unequal split requires slightly fewer hours than either
+one firm or two equal firms. Another partition could require fewer
+hours still.
 
-\paragraph{Checking the Bills.}
+\paragraph{Verification of Total Hours.}
 In order of loads $Q,Q/2,Q/2-44,Q/2+44$, the minimizing site
 counts over the whole interval are
 \[
  50102179581,\quad25054298045,\quad25054298044,\quad25054298045.
 \]
-The smaller firm drops one site. Each count beats both neighbors
+The smaller firm drops one site. Each count requires fewer hours than both neighbors
 by more than $3\times10^{-12}$ hours. To see why this suffices,
 use logs of $N$ and the two coverage factors $1+2z_i$.
 The review fraction is a sum of exponentials of affine functions,
 so the feasible region is convex. Expanding $1/D$ gives the same
-form for the bill plus one, with strict convexity from setup and
+form for total hours plus one, with strict convexity from setup and
 the two coverage factors. Interpolating minimizing triples
-preserves strict convexity of the minimized bill in $\log N$.
+preserves strict convexity of minimized hours in $\log N$.
 Thus the neighbor checks certify global minima for individual firms.
 
 Let $x=\sqrt{1+2z_{\rm weak}}$ and $j=\sqrt[3]4$. At each
@@ -282,7 +284,7 @@ with $B,r_N$ and decreases with $j$. At the corresponding
 extremes we use 205 bisections from $[1,10^6]$, treating nonpositive
 slack as below the root. We bound $z$ and $BH$ separately and divide
 the lower operating numerator by the upper slack, reversing
-endpoints for the upper bill. We then subtract opposing bounds, using
+endpoints for the upper bound. We then subtract opposing bounds, using
 each endpoint separately for the signs and the entire interval
 for the savings and neighbor comparisons.
 
@@ -336,13 +338,13 @@ Firm counts & $\delta=10^{-4}$ & $\delta=10^{-7}$ & Limit $s_k$\\
 \par\addvspace{\medskipamount}
 
 Table~\ref{tab:adjacent} shows how the comparison extends to more
-firms. For example, at $\delta=10^{-4}$, three equal firms overtake
-two at a scaled output about 4,648 below $s_2$. At
+firms. For example, at $\delta=10^{-4}$, three equal firms begin to require
+fewer hours than two at a scaled output about 4,648 below $s_2$. At
 $\delta=10^{-7}$, the difference is about seven. The finite
 calculations compare two specified partitions. The limiting
 statement in Proposition~\ref{rev:counts} covers all partitions.
 
-\paragraph{Checking the Size of the Savings.}
+\paragraph{Verification of the Savings.}
 In Table~\ref{tab:magnitudes} the market size is fixed for each
 exponent. The same rational bounds at $B=Q/k$ verify the reported
 changes in hours per million invoices,

@@ -46,7 +46,7 @@ $1+2z_{\rm strong}=j(2Bx)^{1-\rho}$. Hence
  \end{gathered}
 \]
 For identical tasks $x=(1+z)/B$. When both tasks receive funding,
-write $G$ for the relaxed bill per job plus $1/B$,
+write $G$ for the relaxed cost per job plus $1/B$,
 \[
  x+jx(2x)^{-\rho}r+
  \frac{y+\tau+v \eta}
@@ -62,7 +62,7 @@ as shown below, feasibility requires
  ((1+z)/B)^a y^{1-a}>\epsilon c .
 \]
 Thus both scaled inputs stay away from zero, and $y/D$ in the
-bill keeps $D$ away from zero even at $\tau=0$. In particular
+cost keeps $D$ away from zero even at $\tau=0$. In particular
 $z$ diverges, both tasks receive funding eventually by
 Appendix~\ref{app:model}, and $x\sim z/B$. On this input box
 $D-D_0\to0$ uniformly. All optima therefore lie in a common
@@ -242,7 +242,7 @@ The expansion also holds for any fixed finite partition. Comparing
 the optimum with each such partition shows that the limiting shares
 minimize the right side without the error term.
 
-\paragraph{Why Unequal Shares Can Be Improved.}
+\paragraph{Unequal Shares Within a Pair.}
 For a pair of total share $d$, the excess over merging is
 $R d^{1-\mu} L_\mu(p)-A s^\mu d\,\mathcal H(p)$. For $0<p<1/2$ let
 $w=\tfrac12\log((1-p)/p)$. Then
@@ -299,7 +299,7 @@ At $h=\log k$, Jensen's inequality gives
 \]
 with equality only for equal positive shares.
 
-\subsection{When a Finite Firm Ties or Beats the Limit}
+\subsection{Finite Firms at or Below the Limiting Unit Cost}
 \label{app:countbound}
 
 For the first claim of Corollary~\ref{rev:countswitch}, suppose
@@ -312,7 +312,8 @@ at most $M_*+C(\delta+1/B)$ per job, enlarging $C$ if necessary.
 For the whole range $a\le\beta\le1$, copies of a small one-site
 plan give a common unit cost ceiling at large $B$.
 
-Any firm in a market optimum must match or beat its replacements.
+In an optimal partition, replacing any firm with a collection of firms
+that supplies the same output cannot reduce total cost.
 Under the common ceiling $z=O(B)$ and $N\asymp B$ by the
 feasibility bound in \supref{rev:crossoverproof}. Thus
 $\epsilon BH(z)N^{a-1}$ is bounded below by a positive constant.
@@ -324,7 +325,7 @@ reduces slack by
 Since $D_a,D_\beta\le1$ and $N/B$ is bounded below, the extra
 hours per job are at least a positive constant times
 $N^\delta-1\ge\delta\log N$. Reoptimizing at $a$ can only lower
-the comparison bill. By \eqref{eq:premium}, for such large firms and
+the comparison cost. By \eqref{eq:premium}, for such large firms and
 some $c_1>0$ independent of $\delta$,
 \[
  f_\beta(B)\ge f_a(B)+c_1\delta\log B
@@ -334,7 +335,7 @@ For $\delta\le d$ this exceeds the replication bound uniformly,
 even at equality and zero gap, since $\mu<1$. For $\delta\ge d$
 it exceeds the common ceiling eventually. This proves the uniform
 load bound. The positive correction in \eqref{eq:premium} is
-essential to this argument at a tie. The general power asymptote
+essential to this argument when a finite plan attains $M_*$. The general power asymptote
 in \supref{app:boundary} alone does not supply it.
 
 \subsection{A Single Switch Near Each Fixed Cutoff}
@@ -356,9 +357,10 @@ globally optimal partition throughout $I$. Otherwise a sequence
 of violations with $\delta\downarrow0$ has a subsequence with
 $t$ converging in $I$, contradicting Proposition~\ref{rev:counts}.
 This holds however small the fixed neighborhoods. Both restricted
-values are continuous by compactness and continuity of the bills.
-Their minimum is the global unit cost, even if the count that loses the comparison
-would, unrestricted, prefer a very small firm.
+values are continuous by compactness and continuity of the costs.
+The smaller of the two restricted minima is the global minimum unit cost.
+For the other firm count, relaxing the share restrictions may yield an
+allocation with a very small firm.
 
 \paragraph{Slopes with Integer Sites.}
 For $B=p_iQ$ in these sets, $B^{-\mu}\asymp\delta$ and
@@ -367,11 +369,11 @@ lie near the same interior optimum by \supref{rev:crossoverproof}.
 There the Hessian of $G$ in $x,y$ has a uniform positive lower
 bound. Taylor's formula at the relaxed minimum and the
 $O(B^{-2})$ rounding loss place \emph{every} minimizing integer
-plan within $O(B^{-1})$ of the relaxed inputs, including at ties.
+plan within $O(B^{-1})$ of the relaxed inputs, including when several are optimal.
 
 Vary $\log B$ keeping a minimizing plan's development and sites
 fixed. The coverage parameters before division by $B$ stay fixed,
-so the derivative of this trial's unit bill is
+so the derivative of this trial's unit cost is
 \[
  \delta G_u-avG_v-\rho rG_r+1/B-xG_x-yG_y .
 \]
@@ -451,7 +453,7 @@ using $(1-\mu)2^\mu<1$. Shrink $I$ and the two neighborhoods
 once more. By continuity $J$ is strictly convex there for small
 $u$, and symmetry makes equal shares stationary on the simplex.
 Thus its minimum uses equal shares. The uniform remainder
-bounds the error in the minimized bill even if actual shares
+bounds the error in the minimized cost even if actual shares
 differ.
 
 \newpage
@@ -471,7 +473,7 @@ Using \eqref{eq:steps} and taking logs yields
 Indeed $u=\delta\log(t/\delta^2)=\delta\log(s_k/\delta^2)+O(\delta)$
 uniformly on $I$, and $u^2=o(\delta)$.
 
-\paragraph{Why the Switch Comes Earlier.}
+\paragraph{The Direction of the Correction.}
 Set $E=\epsilon e^u$ in the flagged term only. The coefficient
 on unflagged home review remains $1-\epsilon$. Reoptimize the
 limiting objective at each $u$. Writing $S=Ec/\sqrt{xy}$ and
@@ -495,7 +497,7 @@ Substitution gives
 \]
 Every term has negative derivative, so $\gamma>0$.
 The switch therefore lies strictly below $s_k$ for sufficiently
-small gaps. At the exact $Q=s_k/\delta^2$ the larger count wins.
+small gaps. At the exact $Q=s_k/\delta^2$ the larger count requires fewer hours.
 For example, at $(\epsilon,\tau)=(0.01,0.05)$ the unrounded
 $s_1$ is about $406{,}342.503424$. Holding $\delta^2 Q$ at
 $406{,}342.5$ instead eventually gives one firm by
