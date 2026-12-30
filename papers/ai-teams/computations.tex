@@ -118,8 +118,7 @@ sites at the constrained minimum and adds about 0.003 hours.
 \subsection{Integer Search with Review Across Sites}
 
 In the invoice example let $x_i=1+2z_i$, with the stronger task
-first for a pure team. Without imitation the allocation rule in
-\supref{app:model} gives
+first for a pure team. Without imitation, \supref{app:model} gives
 \[
 \begin{aligned}
  x_2&=x_1 &&\text{for mixed teams},\\
@@ -140,7 +139,7 @@ as a geometric series yields the same form for total hours up to a
 constant. The terms $N,x_1/2,x_2/2$ make the objective strictly
 convex. Interpolating optimal triples shows that the minimized
 cost remains strictly convex in $\log N$. Only adjacent integer
-counts can both attain the minimum.
+counts can both be optimal.
 
 For Figure~\ref{rev:fig}, \texttt{review.py} in \analysisdir{review} doubles the site count
 and then uses binary search for the first rise, reoptimizing at
