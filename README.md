@@ -16,20 +16,20 @@ Aditya Rastogi (Quetic)
 ### Abstract
 
 We revisit specialization and coordination in *Organizing
-Intelligence*. A coder and a writer can produce more than two
-generalists with the same average skills in the same paid hours.
-Longer reviews can reverse that ranking even when each handoff
-still saves the specialists time. In a competitive task market,
-replacing generalist AI models with an AI coder and an AI writer
-at the same hourly rent can displace human specialists and raise
-output. Time spent passing work between models and checking
-results can make human labor competitive again.
-Early gains in coordination and output per hour need not last.
-Even with identical coordination at every size, one technology
-can favor repeating small teams and another can favor a team
-large enough to serve the whole market. If software can circulate only within a
-firm, many small teams can minimize costs by sharing one library
-under a common owner.
+Intelligence* and ask what determines the size of an AI team and of
+the firm that owns it. Handoffs between a coder and a writer can
+save time on every task transferred yet leave them less productive
+than two generalists with the same average skills. In a competitive
+task market, replacing generalist AI models with complementary
+specialists at equal rent can displace human specialists and raise
+output, although passing and checking work can make human labor
+competitive again. Teams and firms can grow very differently. When
+software circulates only within a firm and development reduces
+exceptions faster than required reviews spread across teams, the
+largest firm's share of orders approaches one as the market grows,
+while every team's share vanishes. If reviews spread faster,
+efficient firms stay bounded. Under local review, sharing software
+across firms removes the cost advantage of common ownership.
 
 ### Replication
 
