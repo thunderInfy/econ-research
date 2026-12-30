@@ -53,7 +53,7 @@ Use CPython 3.12 with UTF-8, assertions enabled and a writable temporary directo
 
 Compare the equal-rent generalist check with `pair_AB_equal` and `pair_AG_equal`. The ordinary `pair_AB` and `pair_GG` runs use rents 1 and 1.2.
 
-In §2.5, buyers can choose human production before dispatch. At equal rents, half of each complete machine order for either task starts at each model. Only the slower half needs a transfer. At parity with human production, instruction (36 seconds) and sending (60 seconds) leave 304 seconds for AI review per transfer. The 544-second threshold compares specialists with generalists. Table 2 changes the rents and human supply and requires human review of every machine unit.
+In §2.5, buyers can choose human production before dispatch. At equal rents, half of each complete machine order for either task starts at each model. Only the slower half needs a transfer. At parity with human production, instruction (36 seconds) and sending (60 seconds) leave 304 seconds for AI review per transfer. The 544-second threshold compares specialists with generalists. Table 1 changes the rents and human supply and requires human review of every machine unit.
 
 For feasible numerical plans use decimal arithmetic and the lower endpoints. In capacity/ use tails/results.json. Rounded display masses in optimum24.json can exceed the cap. The binding identities in the text refer to exact roots. The unequal split certificate concerns the specified partitions only.
 
@@ -61,7 +61,7 @@ For feasible numerical plans use decimal arithmetic and the lower endpoints. In 
 
 In `routing/results.json`, `manuscript.figure2` spot-checks splitting costs in PDF Figure 3. Figure 2 shows the scale paths in `scale/scale-paths.tex`. In `scale/curves/results.json`, `tau` is the attention coefficient c (`mild` = 0.95, `steep` = 1.05). In the invoice model, τ measures delivery hours per invoice.
 
-In `assignment/package/check-methods/results.json`, `table1` and `table2` follow the guidance and skill spread grids in `assignment/package/tables.md`, respectively. PDF Table 1 summarizes the conclusions. Table 2 uses selected AB rows from the second grid in `participation/exit/tables.md`. There, t measures human review hours per machine task unit.
+In `assignment/package/check-methods/results.json`, `table1` and `table2` follow the guidance and skill spread grids in `assignment/package/tables.md`, respectively. PDF Table 7 summarizes the conclusions. Table 1 uses selected AB rows from the second grid in `participation/exit/tables.md`. There, t measures human review hours per machine task unit.
 
 The first participation grid uses hourly rents of 1 for A alone, 1.2 for B or G alone, and (1, 1.2) for pairs in listed order. The equal-rent comparison uses (1, 1).
 
