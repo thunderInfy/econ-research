@@ -37,10 +37,12 @@ productivities approach the same limit from opposite sides.}
 \subsection{What Changes With Size}
 
 We return to production based on average skills, so workers no
-longer allocate hours across tasks. With two tasks at constant
-returns, equal time gave half as much output
-\cite[Appendix~C, p.~93]{ikl}. Here we use the units of
-Example~1 in \cite[p.~19]{ikl}. Over one hour a team supplies
+longer allocate hours across tasks. With two
+tasks and a scale multiplier of one, a worker who divides time equally
+gives each task half an hour, so output is half what the average-skills
+formula reports \cite[Appendix~C, p.~93]{ikl}. We now adopt the units of
+Example~1 in \cite[p.~19]{ikl}, which omit this factor of one half. The
+change is one of units and implies no loss of efficiency. Over one hour a team supplies
 $m$ agent-hours. Its composition $\nu$ is a probability
 distribution over profiles with mean skills $a_1,a_2$ and
 mean coordination $z$. Total output is $F(m\nu)=mB(m,\nu)$, where
@@ -60,12 +62,13 @@ work change with size. Its parameters govern three forces.
 Specialization gains arrive at speed $p>0$. Effective coordination
 $k$ starts at $z$ and, before any delayed loss, rises with size for
 $d>0$ and falls for $d<0$, while $h\ge0$ measures coordination
-losses that set in after size $M\ge0$. Divided attention has log
-cost $cx-bR$, with $c>0$ and $0\le b\le c$, so that $b$ gives
-temporary relief after $M$ although the cost still rises. The
+losses that set in after size $M\ge0$. The cost of
+divided attention rises at rate $c>0$ in $x$, and $0\le b\le c$ measures
+a temporary relief after $M$ that never makes the cost fall. The
 benchmark \eqref{sc:base} has $p=c=1$ and $d=h=b=0$. With
 $u=e^{-x}$, $T=\log(1+M)$, $t=\max\{x-T,0\}$, $v=e^{-t}$,
-$J=t-(1-v^2)/2$ and $R=v(1-v)^2$, the family is
+$J=t-(1-v^2)/2$ and $R=v(1-v)^2$, the log cost of attention is $cx-bR$
+and the family is
 \begin{equation}\label{sc:family}
  \begin{aligned}
  k(x,z)&=z+\{d(x-1+u)-hJ\}/x,\\
@@ -112,23 +115,24 @@ $\phi=.3$, $p=c=1$, $d=.2$ and $M=4$, so only $h$ and $b$ differ
 across the paths in Table~\ref{sc:paths}. Through four hours the
 paths agree in levels and first derivatives at every mix on
 $[.5,.95]^3$ (with right derivatives in size at zero). For machines
-alone, $k$ crosses one at $m\simeq .83283$. Local elasticity exceeds
-one on both sides (Figure~\ref{sc:plot}), as it must, because a move
-from elasticity below one to elasticity above one would create a
-valley in productivity, violating Assumption~1(iv) of
-\cite[p.~17]{ikl}.
+alone, $k$ crosses one at about $.83$ hours, yet
+elasticity exceeds one on both sides of the crossing
+(Figure~\ref{sc:plot}), because $D=.15+.1u$ is positive at every size
+through four hours. Assumption~1(iv) of \cite[p.~17]{ikl} separately
+rules out a move from elasticity below one to elasticity above one,
+which would create a valley in productivity.
 
-At four hours effective coordination is about $1.05059$ and
+At four hours effective coordination is about $1.051$ and
 elasticity is $1.136$, and from there the paths separate. On Rise,
 productivity continues to grow without bound. Increasing only the
 delayed loss gives Reverse, where productivity peaks at about
-$7.42149$ hours. Coordination gives little warning of this decline.
-At the peak $k$ is still about $1.04410$, and it takes roughly
-$26.24592$ hours to fall back through one.
+$7.42$ hours. Coordination gives little warning of this decline.
+At the peak $k$ is still about $1.044$, and it falls back through one
+only at about $26.2$ hours.
 
 Ceiling and Overshoot have identical coordination at every
 size, $\gamma^M=1$ and the same limiting output per hour
-$A_M\simeq1.36486$. Ceiling approaches this value from below.
+$A_M\simeq1.365$. Ceiling approaches this value from below.
 On Overshoot, relief from divided attention raises productivity
 at 24 hours to $A_M e^{.013}$, and repeating that team preserves
 the gain even in an arbitrarily large market.
@@ -139,8 +143,8 @@ We minimize rental payments plus human opportunity cost at fixed
 final output $Q>0$. Machines rent for one monetary unit per hour in
 unlimited supply, and humans supply up to two hours at a
 reservation wage of two monetary units per hour. As in
-\cite[\S\S3.2--3.3, pp.~20--22, esp.\ n.~18]{ikl}, a complete
-positive-size recipe $f$ must fit the labor supply and have capacity
+\cite[\S\S3.2--3.3, pp.~20--22, esp.\ n.~18]{ikl}, a complete production plan, or recipe, $f$ of positive size must fit the
+labor supply and have capacity
 $q_f\le Q$ \emph{before} weighting. A finite nonnegative measure
 $\sigma$ can assign fractional copies to these recipes and any
 intensity to atomistic production at productivity $L$. Total output
@@ -198,9 +202,9 @@ leading output term at every mix, and temporary relief alone
 separates them. \supref{sc:proof} proves uniqueness up to null sets.
 
 The difference appears only in larger markets. All four choices coincide
-through $Q\simeq4.96468$, the output of a four-hour machine team, and
+through $Q\simeq4.96$, the output of a four-hour machine team, and
 both critical paths still fill the market with one copy at $Q=10$. At
-$Q=100$, Overshoot uses weight $3.01338$ on complete recipes of 24 hours
+$Q=100$, Overshoot uses weight $3.01$ on complete recipes of 24 hours
 each, at a lower total cost than Ceiling (Table~\ref{sc:paths}).
 
 Concentration on Ceiling is fragile, because it depends on exact
