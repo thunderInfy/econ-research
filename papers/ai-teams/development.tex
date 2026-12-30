@@ -2,17 +2,17 @@
 
 \subsection{Allocating Development Hours}
 
-Equation~\eqref{eq:miss} has a strictly convex objective for the
-native task functions in Section~\ref{sec:model}. Each budget
-has a unique minimizing split. Mixing the solutions at distinct
+For the task functions in Section~\ref{sec:model}, the objective
+in Equation~\eqref{eq:miss} is strictly convex, so each budget has
+a unique minimizing split, and mixing the solutions at distinct
 budgets proves strict convexity of $H$. At a minimum, the
 marginal reductions in the mean miss rate,
-\(a_d(1+2z_d)^{-1-a_d}\), agree across funded tasks. An unfunded
-task has no larger marginal return. Thus $H(0)=1$ and
+\(a_d(1+2z_d)^{-1-a_d}\), agree across funded tasks, and an
+unfunded task has no larger marginal return. Thus $H(0)=1$ and
 $H'(0+)=-\max_d a_d=-2$ in both invoice examples. Both
-allocations must diverge
-as \(z\to\infty\). Otherwise one task would retain a positive
-marginal return while the return on the other vanished.
+allocations must diverge as \(z\to\infty\), since otherwise one
+task would retain a positive marginal return while the return on
+the other vanished.
 
 Equal capabilities \(a\) give equal spending and
 \(H(z)=(1+z)^{-a}\). For a strong task with capability \(b\)
@@ -182,7 +182,7 @@ productivity limit in \cite[Assumption~1(i), p.~17]{ikl}.
 
 A pure team may use the specialist's method on its weak task at
 \(K\ge1\) times the specialist's hours. One method must cover
-the whole task. At large cutoffs the cost ratio of the native
+the whole task. At large cutoffs the cost ratio of the team's own
 method to the specialist's method grows without bound, so any
 fixed finite \(K\) eventually makes imitation cheaper.
 
@@ -203,7 +203,7 @@ relative to mixed tend to \(\sqrt{c_K}\) at \(\tau=0\) and one at
 \(\tau>0\), where the overhead ratio tends to \(c_K^{1/3}\).
 
 For panel~B of Figure~\ref{mod:fig}, define the signed difference as the bill using
-only the native method minus the bill requiring imitation on the
+only the team's own method minus the bill requiring imitation on the
 weak task. The saving from allowing a choice is its positive part.
 For $K=100$ and $\tau=0.05$ the two methods initially tie.
 The two shadow prices of the mean miss rate coincide throughout that tie

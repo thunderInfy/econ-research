@@ -174,8 +174,8 @@ This follows from the power law for large loads and $E(B)\ge1$
 for bounded loads.
 Summing at $\theta=1$ and using one firm for the upper bound gives $\OH(Q)\sim LQ^p$.
 For any fixed $\theta<1$, plans with all shares at most $\theta$ cost
-at least $(\theta^{p-1}-o(1))\OH(Q)$ above delivery. Thus whenever the ratio of actual to minimum overhead tends to one, the largest owner's share must tend to
-one. In a minimum that owner's sites split its output equally and
+at least $(\theta^{p-1}-o(1))\OH(Q)$ above delivery. Thus whenever the ratio of actual to minimum overhead tends to one, the largest firm's share must tend to
+one. In a minimum that firm's sites split its output equally and
 their count diverges. All other firms together have vanishing share,
 so the largest site share vanishes too.
 
@@ -341,24 +341,24 @@ Unit cost falls strictly, so one firm beats every split.
 \subsection{Routing, Access Rights, and Endpoint Cases}\label{app:routes}
 
 \paragraph{What Reach Alone Implies.}
-Keep the same mean reach across flags. Sum the review time of
-one operator per site, without weighting by staff. Every site
-has a miss rate at least $H(z)$, so
+Suppose every flag has the same mean reach. Every site has a miss rate of
+at least $H(z)$, so summing the review time of one operator per site,
+without weighting by staff, gives
 \[
  [1-\eps+\eps N^\beta]BH(z)<N.
 \]
-This gives the necessary condition $\omega<1$. An individual
-site can still run out of time. A firm that costs no more than
+The condition $\omega<1$ is therefore necessary, although an individual
+site can still run out of time when it holds. A firm that costs no more than
 repeated small producers has $z,N=O(B)$ as $B$ grows. For a
 power tail, $H(z)\ge c_0(1+z)^{-a}$ for some $c_0>0$.
 At fixed $\eps>0$, $\omega\ge\eps N^{\beta-1}BH(z)$ is then
 at least a positive constant times $B^{\beta-a}$. Thus $a<\beta$
 rules out large efficient firms under any such routing.
 
-The converse can fail. Fix $\beta=1/3$ and keep the adjacent
-counts. For $N<8$ use uniform rotation, allowing flags with no
-outside recipient. For $N\ge8$ there is always at least one.
-Every source other than site~0 includes site~0 and rotates any
+The converse can fail. Consider $\beta=1/3$ with the same adjacent
+counts. For $N<8$ readers rotate uniformly, and some flags may have no
+outside recipient. For $N\ge8$ there is always at least one, and every
+source other than site~0 includes site~0 and rotates any
 extra places uniformly among subsets of the remaining eligible
 sites. Site~0 rotates all its outside places uniformly among
 the other $N-1$ sites. A site never sends to itself.
@@ -592,7 +592,7 @@ $\beta,\eps\in[0,1]$ with uniform rotation.
 Imitating through $X>0$ requires $K(y-1)/2\le W$ to compete,
 where $y=\exp(X/2)\le Y=1+2W$ for $K\ge1$.
 Suppose $K>1+Y+Y^2+Y^3$. Since $(y^4-1)/(y-1)=1+y+y^2+y^3$,
-the native method covers the same cases in $(y^4-1)/2$ hours,
+the team's own method covers the same cases in $(y^4-1)/2$ hours,
 strictly less than imitation. Replace the routine once for all
 its users. The method label is immaterial at zero coverage.
 Thus unrestricted minimum bills and optimal plans coincide
