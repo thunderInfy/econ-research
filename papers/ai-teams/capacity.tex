@@ -1,11 +1,10 @@
-\subsection{Which Machine or Mix Sets the Threshold?}\label{cap:menu}
+\subsection{The Exponent of a Machine Mix}\label{cap:menu}
 
-A firm that rents several models chooses a mix, which may govern how
-output grows as well as its level. Under Assumption~2 of
-\cite[p.~19]{ikl} and the power tails below, a mix cannot cross the
-threshold when each model falls short alone, since a model with the
-highest coordination attains the largest machine exponent. It can
-once skills affect scale.
+With several rentals, mixes can differ in both cost and growth. Under Assumption~2 of
+\cite[p.~19]{ikl} and the power tails below, a mix cannot have an
+exponent above one when each model alone falls short, since a model
+with the highest coordination attains the largest machine exponent. It
+can once skills affect scale.
 
 We keep the output requirement $Q$, individual caps, fractional
 weights and aggregate human limits, and minimize the resource cost
@@ -25,8 +24,7 @@ workers could staff with one full copy, with continuous $A>0$ and $\gamma\ge0$ o
 Assumption~1(v) of \cite[p.~17]{ikl} imposes uniformity over
 all mixes and bounds the change in exponent under mixing.
 
-What matters is the largest exponent $g$ among machine mixes. If
-$g<1$, productivity vanishes uniformly on large teams that can be staffed, so
+Let $g$ be the largest exponent among machine mixes. If $g<1$, productivity vanishes uniformly on large teams that can be staffed, so
 in exact minima complete capacities stay bounded up to null sets
 and $I_Q=O(1/Q)$ as $Q$ grows.
 
@@ -36,12 +34,11 @@ mixing bound suffices. Minimum cost is then asymptotic to
 $c_* Q^{1/g}$, where $c_*$ is the minimum of mean rent divided by
 $A(\xi)^{1/g}$ among machine mixes attaining $g$. If a plan's cost
 divided by minimum cost tends to one, then $I_Q\to1$
-(\supref{cap:proof}). Unlike the concentration on Ceiling, this
-result survives approximate cost minimization.
+(\supref{cap:proof}). Unlike concentration on Ceiling, this result therefore holds under
+approximate cost minimization.
 
-\paragraph{Letting Skills Affect Scale.}
-Two rules for the exponent show the difference. With new profiles,
-denote mean skills and coordination $(a_1,a_2,z)$ by $(u,w,v)$. At
+\paragraph{Skills in the Scale Exponent.}
+We compare two rules for the exponent. With new profiles, denote mean skills and coordination $(a_1,a_2,z)$ by $(u,w,v)$. At
 rent one per hour, specialists A and B have skills $(1,3)$ and
 $(3,1)$ and generalist G has $(2,2)$. A human with skills $(1,1)$
 supplies up to $1/4$ hour at cost two per hour. All have $v=.9$.
@@ -78,29 +75,25 @@ AB or G, $vuw/3$ & 3.21860 & 1 & 150.23035 & 1\\
 
 Alone, A and B keep the exponent $.9$ under either rule. In AB,
 equal shares maximize output at every positive size under both
-rules. The first lets balance raise only the level of output, and
-small recipes are repeated. The second raises the exponent at this
-mix from $.9$ to $1.2$, and one complete recipe supplies the whole
-market at both outputs in Table~\ref{cap:comparison}. Both rules use
-mean skills, so G matches the balanced mix in AB. In
-Section~\ref{ta:means} the specialists pulled ahead because each
-could spend the whole hour on a different task.
+rules. Under the first, balance raises only the level of output, and small
+recipes are repeated. The second raises the exponent at this mix from
+$.9$ to $1.2$, and one complete recipe supplies the whole market at
+both outputs in Table~\ref{cap:comparison}. Both rules use mean
+skills, so G matches the balanced mix in AB.
 
 \paragraph{From Capacity to Ownership.}
-For each unit of output, ask what fraction of the market its production
-plan could supply if used in full. The capacity index averages that
-fraction over all output, counting atomistic production as zero. It
-tells us nothing about who owns the copies of a plan. In the model we
-develop next, a single owner can supply almost the entire market while
-even its busiest site supplies a vanishing share
-(Proposition~\ref{rev:ownership}).
+The capacity index averages, over all output, the fraction of the
+market that each unit's production plan could supply if used in full,
+counting atomistic production as zero. It does not say who owns the
+copies of a plan. In the model of the next sections, a single owner
+can supply almost the entire market while even its busiest site
+supplies a vanishing share (Proposition~\ref{rev:ownership}).
 
-Counting firms requires whole producers. Under the first rule an order
-of ten takes about $4.85$ copies of the best AB recipe. Requiring whole
-producers rules out that plan \cite[Appendix~B.1, p.~88]{ikl}, and the
-fractional calculation leaves the least cost of the integer split open.
-
-Ownership also depends on who can copy software. Under internal sharing,
-which means free copying within a firm only, each parent firm pays once
-for its library and uses it at all its sites. Common ownership can then
-save hours without larger operating teams.
+Counting firms requires whole producers. Under the first rule an
+output of ten takes about $4.85$ copies of the best AB recipe, which
+that requirement rules out \cite[Appendix~B.1, p.~88]{ikl}. The
+fractional calculation does not give the least cost of an integer
+split. Ownership also depends on who can copy software. Under
+internal sharing, which means free copying within a firm only, each
+parent firm pays once for its library and uses it at all its sites, so
+common ownership can save hours without larger operating teams.
