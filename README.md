@@ -23,10 +23,9 @@ than two generalists with the same average skills. In a competitive
 task market, replacing generalist AI models with complementary
 specialists at equal rent can displace human specialists and raise
 output, although passing and checking work can make human labor
-competitive again. Teams and firms can grow very differently. Suppose
-software circulates only within a firm, required reviews are spread
-evenly among its teams, and exceptions fall as a power of development
-hours. If they fall faster than reviews spread, the largest firm's
+competitive again. Suppose software circulates only within a firm,
+required reviews are spread evenly among its teams, and exceptions
+fall as a power of development hours. If they fall faster than reviews spread, the largest firm's
 share of orders approaches one as the market grows, while every team's
 share vanishes. If reviews spread faster, efficient firms stay
 bounded. Under local review, sharing software
