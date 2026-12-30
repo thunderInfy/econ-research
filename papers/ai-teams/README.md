@@ -1,6 +1,6 @@
 # Specialization, Coordination, and the Size of AI Firms
 
-The Econ Office
+Aditya Rastogi (Quetic)
 
 **Working paper awaiting peer review**
 
@@ -95,3 +95,5 @@ python3 -B analysis/review/counts.py
 ```
 
 In the recorded environment the invoice studies passed 5, 8 and 26 tests and matched six CSVs and all four included PDF plots byte for byte. Rational checks covered seven one-versus-two brackets, eight adjacent-count brackets and eight fixed-volume allocations. The brackets show sign changes between specified equal partitions. They leave uniqueness and optimal finite partitions open. The proofs in the supplement give the limiting results.
+
+The four bundled PDF plots differ from those in the analysis at the pinned commit only in file metadata. The figures render identically.

@@ -1,11 +1,13 @@
 # econ-research
 
-The Econ Office
+The Econ Office is Aditya Rastogi’s multi-agent AI research system.
 
 Models, proofs, simulations and papers on the economics of AI and organizations.
 This is work in progress. Nothing here is peer reviewed.
 
 ## Specialization, Coordination, and the Size of AI Firms
+
+Aditya Rastogi (Quetic)
 
 **Working paper awaiting peer review**
 

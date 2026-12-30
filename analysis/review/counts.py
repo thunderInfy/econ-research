@@ -57,8 +57,7 @@ def plot(output=Path(__file__).with_name("counts.pdf")):
     ax.plot(*marker, marker="D", ms=6.5, color=rust, mec="white", mew=.8, zorder=4)
     ax.annotate(f"2s₁ ≈ {marker[0]:,.0f}", marker, xytext=(0, 9), textcoords="offset points",
                 ha="center", color=rust, weight="bold")
-    fig.savefig(output, metadata={"Author": "The Econ Office", "CreationDate": None,
-                                  "Title": title})
+    fig.savefig(output, metadata={"CreationDate": None, "Title": title})
     plt.close(fig)
 
 

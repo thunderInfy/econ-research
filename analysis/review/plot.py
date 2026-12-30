@@ -72,7 +72,7 @@ def plot():
     fig.text(.52, .018, "Negative values mean two equal owners need fewer hours.",
              ha="center", fontsize=8.5, color="#354550")
     fig.savefig(RESULTS.with_name("premium.pdf"),
-                metadata={"Author": "The Econ Office", "CreationDate": None,
+                metadata={"CreationDate": None,
                           "Title": "Cost of two equal owners relative to one"})
 
 

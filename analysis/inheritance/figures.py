@@ -37,7 +37,7 @@ def box(ax, x, y, width, height, color):
 
 def save(ax, name):
     ax.figure.savefig(OUTPUT.with_name(name), metadata={
-        "Author": "The Econ Office", "CreationDate": None, "ModDate": None})
+        "CreationDate": None, "ModDate": None})
     plt.close(ax.figure)
 
 

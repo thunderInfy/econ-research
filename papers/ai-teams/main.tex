@@ -12,6 +12,12 @@
 % Keep the supplied case in acmart section headings.
 \patchcmd{\@secfont}{\MakeTextUppercase}{}{}{}
 \patchcmd{\@secfont}{\MakeUppercase}{}{}{}
+
+% Keep the byline on one line and retain its original depth (a lowercase o).
+\patchcmd{\@typeset@author@bx}{\@currentauthors\par\@affiliationfont}%
+  {\@currentauthors\space\@affiliationfont}{}{}
+\patchcmd{\@typeset@author@bx}{\box\author@bx}%
+  {\setbox\z@=\hbox{\@authorfont o}\dp\author@bx=\dp\z@\box\author@bx}{}{}
 \makeatother
 
 \setlength{\emergencystretch}{1.5em}
@@ -53,7 +59,8 @@
 \setlength{\footskip}{20pt}
 \title{Specialization, Coordination, and the Size of AI Firms}
 \subtitle{Working paper awaiting peer review}
-\author{The Econ Office}
+\author{Aditya Rastogi}
+\affiliation[obeypunctuation=true]{(\institution{Quetic})\city{}\country{}}
 
 \begin{abstract}
 We revisit specialization and coordination in \emph{Organizing

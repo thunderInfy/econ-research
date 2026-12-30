@@ -45,7 +45,7 @@ def grid(start, end, count=240):
 def save(fig, name):
     import matplotlib.pyplot as plt
 
-    fig.savefig(HERE / name, metadata={"CreationDate": None, "Creator": "The Econ Office"})
+    fig.savefig(HERE / name, metadata={"CreationDate": None})
     plt.close(fig)
 
 
