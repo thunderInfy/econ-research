@@ -1,17 +1,15 @@
 \section{When Review Extends Across Sites}\label{sec:review}
 
-Shared software favors a large parent firm, and reviews that cross
-site boundaries count against it. Under local review, a merger lets
-sites share software without changing who reads an exception
-(Table~\ref{tab:local}). Common ownership can become costly once review
-extends across the firm. Suppose each site must flag a fixed fraction $0<\eps<1$
-of its exceptions. Reports stay within the firm and no division can opt
-out, so a merger can add readers even if every invoice stays where it
-was. In the constant-returns task economy, by contrast, neither merging
-nor splitting need change costs: old assignments can be kept, and an
-optimal one can be split into proportional copies~\cite[\S7.1, Lemma~5
-on p.~81 and Appendix~C.2--3]{ikl}. We retain internal sharing and,
-unless stated otherwise, use uniform rotation.
+When software circulates within a firm, a larger parent firm can spread
+it over more teams. Under local review a merger brings this advantage
+without changing who reads an exception (Table~\ref{tab:local}), but
+once review extends across the firm it can add readers even if every
+invoice stays where it was. Suppose each site must flag a fixed fraction
+$0<\eps<1$ of its exceptions, reports stay within the firm, and no
+division can opt out. In the constant-returns task economy, by contrast,
+neither merging nor splitting need change costs~\cite[\S7.1, Lemma~5 on p.~81 and Appendix~C.2--3]{ikl}. We
+retain internal sharing and, unless stated otherwise, use uniform
+rotation.
 
 \begin{figure*}[t]
 \centering
@@ -28,7 +26,7 @@ positive 12.74 percent at beta one half, positive 0.25 percent at
 three quarters and negative 31.16 percent at one.}
 \end{figure*}
 
-\subsection{The Cost of a Flag}
+\subsection{The Labor Cost of Cross-Site Review}
 
 In a firm that supplies $B$ jobs at $N$ sites, each flagged exception
 reaches $N^\beta$ distinct sites on average, including the source, with
@@ -38,11 +36,10 @@ flag, as in Figure~\ref{fig:scope}.
 
 To average $N^\beta-1$ outsiders over its divisible flow of flags, each
 source mixes the adjacent integer counts, and for each count it rotates
-uniformly over all subsets of that size. (With one site there are no
-outsiders.) With nine sites and $\beta=1/2$, two of the other eight
-sites receive each flag, and each of the eight receives one quarter of
-this source's flags. Every operator at a receiving site spends half an
-hour per flag. The source counts its local review only once.
+uniformly over all subsets of that size. With nine sites and
+$\beta=1/2$, for example, two of the other eight sites receive each
+flag. Every operator at a receiving site spends half an hour per flag,
+and the source counts its local review only once.
 
 All sites use the best library the firm can build in $z$ hours. At
 feasible $B,z,N$, equal loads minimize staffing because the staff
@@ -55,8 +52,8 @@ fraction that each operator reviews. The hours left per operator are
   r_N=\frac{1-\eps}{N}+\eps N^{\beta-1}.
 \end{equation}
 The operating staff must fit $N$ hours of setup, $\tau B$ of delivery
-and $BH(z)$ of processing into these remaining hours. The minimum bill,
-including development, is
+and $BH(z)$ of processing into these remaining hours. The minimum total
+hours, including development, are
 \begin{equation}\label{eq:firm}
  F_\beta(B)=\min_{\substack{z\ge0,\ N\in\mathbb N\\N\ge1,\ D>0}}
  \left\{z+\frac{N+\tau B+BH(z)}{D}\right\}.
@@ -69,22 +66,19 @@ positive firm outputs $B_f$ of any relative size.
 \subsection{Parent Firms That Grow with the Market}
 
 A larger firm spreads software over more teams but also makes those
-teams read more of one another's exceptions. Whether common ownership
-keeps paying depends on which effect grows faster. If $H(z)\sim
-cz^{-a}$, the exponent $a$ measures how quickly development removes
-exceptions, and $\beta$ how quickly the audience for each remaining flag
-expands.
+teams read more of one another's exceptions. If $H(z)\sim cz^{-a}$, the
+exponent $a$ measures how quickly development removes exceptions, and
+$\beta$ how quickly the audience for each remaining flag expands.
 
-When a firm doubles $B,N,z$ together at equal loads, each operator
-must devote $\eps N^{\beta-1}BH(z)$ hours to flags, including local
-ones, and as $z$ grows doubling multiplies this requirement by a factor
-approaching $2^{\beta-a}$, even if the reports no longer fit. Repeating a small
-producer keeps hours per job bounded, so a growing firm that costs no
-more than such repetition can add sites and development at most in
-proportion to its output.
+When a firm doubles $B,N,z$ together at equal loads, the
+$\eps N^{\beta-1}BH(z)$ hours that each operator must devote to flags,
+including local ones, are multiplied by a factor approaching
+$2^{\beta-a}$ as $z$ grows, even if the reports no longer fit. A growing
+firm that costs no more than repeating a small producer can add sites
+and development at most in proportion to its output.
 
-A parent firm's share of fixed output covers jobs at all its sites. Each
-whole firm counts once, so for shares $s_f=B_f/Q$, $(\max_f
+A parent firm's share of fixed output covers jobs at all its sites. For
+shares $s_f=B_f/Q$, $(\max_f
 s_f)^2\le\sum_f s_f^2\le\max_f s_f$. Integer counts can change costs and
 supporting prices~\cite[Appendix~B.1, p.~88]{ikl}.
 
@@ -108,39 +102,34 @@ firm's output diverges. A finite minimum equal to $M_*$ leaves
 this test inconclusive.
 \end{proposition}
 
-When $a>\beta$, the largest firm's share of the market approaches one
-while the share of each of its teams approaches zero. Every site a firm
-owns can use its library, and exceptions fall fast enough with
-development that the wider audience for each report does not undo the
-saving. Within a team, however, every operator reviews all the local
-exceptions. Opening another site takes an hour of setup and shortens
-these local lists, so a growing firm spreads its work over more teams.
-When $a<\beta$, reading costs outgrow the saving, and repeating small
-firms eventually costs less even though each pays for its own software.
-Firms' shares then vanish along with those of their teams.
+When $a>\beta$, exceptions fall fast enough with development that the
+wider audience for each report does not offset the saving from sharing
+the library, and one firm's share approaches one. It nevertheless
+spreads its work over more and more teams, because every operator in a
+team reviews all the local exceptions, whereas another site costs an
+hour of setup and shortens these local lists. When $a<\beta$, review
+hours grow faster than the saving, and repeating small firms eventually
+costs less even though each pays for its own software.
 
-These are statements about limits. For $a<\beta$ enough development can
-still serve any finite volume in one firm, and divergence of the smallest
-firm's output does not by itself establish concentration. Logarithmic
-factors can separate the two cases even at a common exponent
-(\supref{app:model}). When $a>\beta$ and $\tau>0$, concentration also
-rests on small proportional savings. Every partition pays $\tau Q$ for
-delivery and $C(Q)\sim\tau Q$. Minimizing the remaining hours forces the
-largest share toward one, though many firms can come close in percentage
-terms on the total bill. Approximate minimization is enough for this
-concentration, provided it applies to the hours beyond delivery. Each
-firm's hours beyond delivery grow as a power of its load below one, so at
-fixed parameters the largest share tends to one whenever their sum over
-firms, divided by its minimum, tends to one (\supref{cap:owners}). The
-exact number of firms can still differ.
+For $a<\beta$ enough development can still serve any finite volume in
+one firm, and divergence of the smallest firm's output does not by
+itself establish concentration. Logarithmic factors can separate the two
+cases even at a common exponent (\supref{app:model}). When $a>\beta$ and
+$\tau>0$, every partition spends $\tau Q$ hours on delivery and
+$C(Q)\sim\tau Q$, so many firms can come close to the minimum in
+percentage terms. Concentration then rests on the hours beyond delivery,
+which for each firm grow as a power of its load below one. At fixed
+parameters the largest share tends to one whenever the sum of these
+hours over firms, divided by its minimum, tends to one
+(\supref{cap:owners}), although the number of firms can still differ.
 
-For $a>\beta$, a single firm eventually beats every split if $\beta<1$ or
-$\tau>0$. At $(\beta,\tau)=(1,0)$ it suffices that $-zH'(z)/H(z)>1$ for
-all large $z$. The power law alone permits cheaper splits at arbitrarily
-large outputs at this endpoint, even as the largest share tends to one
-(\supref{app:single}).
+For $a>\beta$, a single firm eventually requires fewer hours than any
+split if $\beta<1$ or $\tau>0$. At $(\beta,\tau)=(1,0)$ it suffices that
+$-zH'(z)/H(z)>1$ for all large $z$. The power law alone permits cheaper
+splits at arbitrarily large outputs at this endpoint, even as the
+largest share tends to one (\supref{app:single}).
 
-\subsection{When Splitting Saves Hours}
+\subsection{Dividing a Firm in the Invoice Examples}
 
 For invoices the pure technology has $a=1/2$. Without imitation its
 efficient firm size stays bounded exactly when $\beta>1/2$, while for
@@ -153,7 +142,7 @@ half the invoices, flag $1\%$ of exceptions and spend three minutes per
 invoice on delivery. At $\beta=1$ every flag reaches every site, so a
 firm with $B$ jobs needs a miss rate below $1/(\eps B)$ for the flagged
 reviews alone to fit in an hour. Halving its load doubles this upper
-bound, and each new firm can afford to leave more work uncovered.
+bound.
 
 \begin{table}[t]
 \caption{Splitting a firm that handles 5,000 invoices into two equal
@@ -183,19 +172,19 @@ Percentage change & $-7.85\%$ & $+12.46\%$\\
 \end{tabular*}
 \end{table}
 
-At 5,000 invoices, two equal pure firms spend less time developing two
-libraries between them than a single firm spends developing one
-(Table~\ref{tab:split}). Each can afford to leave more cases uncovered
-because fewer sites have to read each flag. Together they save $7.85\%$
-of total hours, even with 70 extra sites. Splitting a mixed firm costs
-$12.46\%$ more. Its specialists already cover both tasks cheaply, so few
-flags circulate in the first place.
+At 5,000 invoices, each of two equal pure firms can therefore leave more
+cases uncovered, and together they spend less time developing two
+libraries than a single firm spends developing one
+(Table~\ref{tab:split}). They save $7.85\%$ of total hours, even with 70
+extra sites. Splitting a mixed firm costs $12.46\%$ more, because its
+specialists already cover both tasks cheaply and few flags circulate.
 
-In these examples the gain arrives at larger volumes when flags reach
-fewer sites. Splitting a pure firm at $\beta=3/4$ adds $11.80\%$ at 5,000 jobs and $0.25\%$ at 50,000,
-but saves $9.67\%$ at 500,000. We find a break-even volume near 52,560
-jobs, which rises to about 2.643 billion at $\beta=0.51$. Neither
-comparison establishes a unique crossing or the best partition
+The computed break-even volume for splitting a firm into two equal firms
+increases as fewer sites review each flag, from about 52,560 jobs at
+$\beta=3/4$ to about 2.643 billion at $\beta=0.51$. At $\beta=3/4$,
+splitting a pure firm adds $11.80\%$ at 5,000 jobs and $0.25\%$ at
+50,000, but saves $9.67\%$ at 500,000. These calculations do not
+establish a unique crossing or the best partition
 (\supref{app:crossings}).
 
 \subsection{When the Two Exponents Coincide}
@@ -207,37 +196,37 @@ jobs, with a bounded load per site. Even at $\tau=0$, a growing number
 of equal firms can approach this minimum in percentage terms if each
 firm's output diverges.
 
-This conclusion is fragile, since an improvement confined to the first
-hours of development can reverse it. Suppose a new method reaches in one
-hour the coverage the original method achieves in $T>1$ hours, with a
-miss rate that falls linearly until then and stays constant thereafter,
-and that a firm must use one method for its entire library. The best
-miss rate for $z\ge T$ is unchanged, and so is the limiting cost. Yet
-one site with one development hour can now process $1/\sqrt{H_P(T)}$
-jobs at a cost per job approaching $\tau$ as $T$ increases. For
-sufficiently large fixed $T$, this finite firm beats the limit and
-bounds efficient firm size.
+Improving software coverage only over an initial range of development
+hours can reverse this result and bound the size of efficient firms.
+Suppose a new method reaches in one hour the coverage the original
+method achieves in $T>1$ hours, with a miss rate that falls linearly
+until then and stays constant thereafter, and that a firm must use one
+method for its entire library. The best miss rate for $z\ge T$ is
+unchanged, and so is the limiting cost. Yet one site with one
+development hour can now process $1/\sqrt{H_P(T)}$ jobs at a cost per
+job approaching $\tau$ as $T$ increases. For sufficiently large fixed
+$T$, this finite firm has a lower unit cost than the limit.
 
-\subsection{Who Reads the Flags?}
+\subsection{The Allocation of Review Across Sites}
 
 Who receives a report matters even at fixed reach, because time spent
 reading is part of the recipient's workload, as in Bolton and
-Dewatripont~\cite[pp.~817 and~821]{readers}.
-
-In a pure firm with 80 invoices, eight active sites, three minutes of
-delivery per invoice, no imitation and $\beta=1/3$, each flag reaches
-exactly one other site. Seven sites could send all their flags
-to a designated site~0, which still rotates its own among the seven. At
-$\eps=.10$, with ten invoices per site and the library that minimizes
-hours under rotation, this change raises the bill from 92.54 to
-151.40 hours after staffing adjusts. Reassigning invoices at the same
-coverage lowers it to 92.39 hours, slightly below the original bill, because moving work away from
-site~0 leaves fewer operators there to read each report. With ownership and site count fixed and
-invoices and coverage chosen optimally under each rule, designation wins
-for $0<\eps\le1/7$. At $\eps=.25$ it loses. Its bill falls toward 114.23
-hours as site~0 gives up its last invoices, and even that bound, which
-no plan with eight active sites attains, exceeds the 103.05 hours under
-rotation (\supref{app:routes}).
+Dewatripont~\cite[pp.~817 and~821]{readers}. In a pure firm with 80
+invoices, eight active sites, three minutes of delivery per invoice, no
+imitation and $\beta=1/3$, each flag reaches exactly one other site.
+Seven sites could send all their flags to a designated site~0, which
+still rotates its own among the seven. At $\eps=.10$, with ten invoices
+per site and the library that minimizes hours under rotation, this
+change raises total hours from 92.54 to 151.40 after staffing adjusts.
+Reassigning invoices at the same coverage lowers them to 92.39, because
+moving work away from site~0 leaves fewer operators there to read each
+report. With ownership and site count
+fixed and invoices and coverage chosen optimally under each rule,
+designation requires fewer hours than rotation for $0<\eps\le1/7$ and
+more at $\eps=.25$. There its total falls toward 114.23 hours as site~0
+gives up its last invoices, and even that bound, which no plan with
+eight active sites attains, exceeds the 103.05 hours under rotation
+(\supref{app:routes}).
 
 Designation can also limit the size of the firm. Let the numbers of
 firms and sites vary at $\beta=1/3$ and a fixed positive flag rate below
