@@ -1,9 +1,9 @@
 \section{Development and Review at One Site}\label{sec:model}
 
 A developer who teaches software to read an invoice format saves work
-every time that format recurs. What limits the size of an operating
-team is that every operator at its site must review the exceptions the
-software leaves behind. In the constant-returns benchmark, doubling all
+every time that format recurs. At a given level of
+coverage, an operating team is limited in size because every operator at
+its site must review the exceptions the software leaves behind. In the constant-returns benchmark, doubling all
 inputs doubles task output under optimal assignment \cite[\S7.1,
 pp.~46--47, and Appendix~C, pp.~90--91]{ikl}. The illustrative scale
 factor in \cite[\S2.1, pp.~3--5]{ikl} leaves the review process
@@ -101,8 +101,7 @@ type \cite[\S3.1, p.~16, and \S4.3, p.~27]{ikl}, whereas the available
 types here can also form a menu. Without imitation, fixed positive
 payroll shares of both invoice types give the mixed exponent, but at
 either pure endpoint the exponent drops to $1/2$ (\supref{app:payroll}).
-This jump violates the continuity in type composition required by
-\cite[Assumption~1(v), p.~17]{ikl}.
+
 
 \begin{proposition}[Capacity of one site]\label{mod:scale}
 If $H$ is positive, continuous, and decreasing with
@@ -118,7 +117,9 @@ $q^{1/a}$. When $a>1$, that budget grows more slowly than output. At
 $\tau=0$ without imitation, a menu yields $\gamma>1$ exactly when every
 task has a type with capability above one, while all pure teams have
 $\gamma\le1$ exactly when each type has some task with capability at
-most one.
+most one. The drop in the exponent at either pure endpoint violates the
+continuity in type composition required by
+\cite[Assumption~1(v), p.~17]{ikl}.
 
 Delivery caps output per hour at $1/\tau$ when $\tau>0$. It also puts at
 least $\tau q$ units of labor in the reviewing pool, so avoiding one
@@ -129,9 +130,10 @@ delivery time and as $q^{1/2}$ at zero delivery time.
 Figure~\ref{mod:fig} sets mean coordination in the illustrative curve of
 \cite[\S2.1, pp.~4--5]{ikl} equal to $\gamma$, which matches only the
 tail exponent. Each series uses its own two-hour base. In panel~B a pure
-team can imitate the other specialist at 100 times that specialist's
-cost. Just before the switch, output per hour falls at the invoice site
-and rises on the reference curve. \supref{app:model} gives the proof and
+team can also imitate the other specialist's method at 100 times that
+specialist's cost, and it switches once its own method becomes the
+dearer way to cover harder cases. Just before the switch, output per
+hour falls at the invoice site and rises on the reference curve. \supref{app:model} gives the proof and
 treats imitation and rotating reviewers.
 
 \section{Software Access Under Local Review}\label{sec:sharing}
@@ -224,10 +226,10 @@ firms each build a less complete library and run seven sites to limit
 review, together spending 21.83 more hours than one firm.
 Figure~\ref{shr:fig} repeats the comparison at twice the volume.
 
-Sharing also changes how much the whole market can produce. A pure team
-at one site needs development that grows with the square of its orders,
-so large orders are divided among many small sites. With one library
-among them and no delivery time, the aggregate capacity exponent rises
+Sharing also changes how much the whole market can produce. Without
+imitation, development at one pure site eventually grows with the square
+of its orders, so a large market is divided among many sites, each small
+relative to the total. With one library among them and no delivery time, the aggregate capacity exponent rises
 from $1/2$ to $3/2$, and for mixed teams it reaches $3$
 (\supref{app:sharing}, Table~\ref{shr:scale}).
 
@@ -238,3 +240,18 @@ leaves open \cite[Proposition~3, p.~33]{ikl}. Internal sharing still
 requires a single parent firm for exact efficiency. The extra hours for
 a fixed internal split diverge, though not always monotonically, while
 their fraction of total hours tends to zero.
+
+\hypertarget{markets}{}%
+\paragraph{Previously Unserved Markets.}
+Cheaper production might also reach buyers who previously went unserved,
+but the model takes orders as given and cannot say who they are. In the
+original example AI serves a niche that human specialists leave unserved
+because they earn more in a larger
+market~\cite[Figure~4, column~1 and Appendix~E.2--E.4,
+pp.~103--105]{ikl}. Aggregate sales could not identify such buyers
+either, since new customers may have used AI directly or hired
+specialists whose earlier clients switched to it. Telling these routes
+apart would take purchase histories, prices and records of specialist
+availability. Showing that lower prices were the reason would also
+require a credible comparison without the offer and evidence that buyers
+could not previously afford work of the required quality.

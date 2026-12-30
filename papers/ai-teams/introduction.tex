@@ -1,33 +1,80 @@
 \section{Introduction}\label{sec:intro}
 
-A firm employs a coder and a writer, and jobs of both kinds arrive
-at each desk. When a coding job reaches the writer, passing it to
-the coder can save the pair paid time even after the writer has
-explained the job and checked the result. The same can hold for
-every writing job that reaches the coder. A handoff can therefore
-save time on every individual task while leaving the pair less
-productive than two generalists with the same average skills.
-
-The two comparisons use different alternatives. Whether to transfer
-a given file depends on two ways for the same pair to complete it,
-and a costly handoff may still be better than slow work by the wrong
-specialist. The choice of team depends on total paid time across all
-files, including those that arrive at the wrong desk. Generalists
-complete each file where it arrives, an advantage that disappears
-when enough files reach the right specialist directly.
-
-This tension is part of a larger question about organizations built
-from AI workers, which can be specialized and copied. What determines
-the size of the \emph{operating team}, the group of workers at one site
-who produce and review together, and what determines the size of the
-\emph{parent firm}, which owns one or more such teams and pays for the
-software they use? A firm that finds a productive team can enlarge it
-or run many like it, and we find that different forces govern the two
-choices. Team size depends on the paid time spent handing work over,
+A firm that finds a productive team of people cannot simply copy it.
+A firm that finds a productive team of AI workers can, along with the
+software the team uses. It could then enlarge the team or run many
+like it, and all the copies might end up under one owner or under
+many. We ask what determines the size of the \emph{operating team},
+the group of workers at one site who produce and review together, and
+the size of the \emph{parent firm}, which controls one or more such
+teams. Team size depends on the paid time spent handing work over,
 coordinating and reviewing. Firm size depends on what teams gain from
 sharing software, set against the reviews they impose on each other.
-The same technology can call for teams that are small
-relative to the market inside a very large firm.
+The same technology can call for teams that are small relative to the
+market inside a very large firm.
+
+\input{figures/scope}
+
+Figure~\ref{fig:scope} shows four teams that stay the same while their
+ownership changes. Developers teach software to handle routine cases,
+and operators resolve the exceptions it misses. Every operator reviews
+the exceptions at their own site, which limits how much work one team
+can absorb, and some exceptions must also be reviewed by other teams
+in the firm. Under one owner a routine is developed once and used by
+all four teams. Dividing the firm spares half of them from reviewing
+team A's exception, but the new owner must pay for any software it
+uses.
+
+To see which cost prevails in a large market, suppose that each firm
+keeps its software private and spreads required reviews evenly among
+its teams, and that at large scale each doubling of development hours
+cuts the miss rate by the same factor. A firm that doubles its orders,
+teams and development hours together leaves the volume at each team
+unchanged. Better software then leaves every team with fewer
+exceptions, although each one flagged for review may reach more teams.
+If the first effect is stronger, operators spend less time on flags as
+the firm grows. Every least-cost arrangement eventually puts nearly
+all orders under one owner, even though the busiest team handles a
+vanishing share of them. If instead the audience for each report grows
+faster than the miss rate falls, there is a ceiling on orders per
+efficient firm, and a growing market needs ever more firms
+(Section~\ref{sec:review}).
+
+We consider this the most consequential of our findings, because the
+size of a team turns out to say so little about the size of its owner.
+A team can even add staff while its share of the market shrinks. The
+finding is sensitive to who reads the reports. When all of them go to
+a single team, efficient firms can stay bounded in cases where an even
+spread would favor one owner. It also depends on private software. If
+teams review only their own work and software can be shared across
+firms, the same teams can be regrouped under one owner or many without
+adding an hour (Section~\ref{sec:sharing}).
+
+A related question is which workers belong in a team, and here average
+skills are an incomplete guide. When tasks can be allocated freely, a
+coder and a writer produce nine units in our leading example, and two
+generalists with the same average skills produce five. But jobs
+of both kinds may arrive at each desk. Passing a coding job from
+the writer to the coder can save the pair paid time even after the
+writer has explained the job and checked the result, and the same can
+hold for every writing job that reaches the coder. The pair may
+nevertheless produce less than the generalists, who complete each job
+where it arrives (Section~\ref{ta:transfer}). A transfer has only to
+improve on slow work by the wrong specialist, whereas the specialists
+as a team have to make up for every handoff and for any slow work they
+keep.
+
+The alternatives also decide whether people keep working once AI
+models specialize. In a competitive task market, replacing generalist
+models with an AI coder and an AI writer at the same hourly rent can
+leave both human specialists without work, although average skill
+across the offers is unchanged. What matters to each of them is the
+cheapest model for a particular task. If someone earning the outside
+wage can do at least one task more cheaply than every model, a market
+that trades must employ people (Section~\ref{ta:rentals}). Even when
+models are cheaper at every task, costly handoffs between them or a
+requirement that people check their output can bring human labor back
+(Section~\ref{ta:examples}).
 
 We build on \emph{Organizing Intelligence} by
 Imas, Koh and Legg~\cite{ikl}. Their opening illustration scores a team by its
@@ -41,69 +88,9 @@ plans can be used at fractional weight
 \cite[\S3.3 and Appendix~B.1]{ikl}, it does not determine who owns
 repeated teams. It also leaves open the case in which machine output
 grows in proportion to hours in the long
-run~\cite[\S4.3, p.~27, and Proposition~3, p.~33]{ikl}.
-
-\input{figures/scope}
-
-Our first finding is that average skills are an incomplete summary
-of a team. When tasks can be allocated freely, complementary
-specialists produce nine units in our leading example and
-generalists with the same averages produce five. Once each file has
-a starting desk, the ranking also depends on how often work must
-move and on the time spent instructing, returning and reviewing it.
-Time saved on transferred files cannot by itself identify the more
-productive team (Section~\ref{ta:transfer}).
-
-The second finding concerns human work when AI models can also
-specialize. We study a competitive task market in which the demand
-curve, labor supply and outside wage are fixed. In our example,
-replacing generalist models with an AI coder and an AI writer at the
-same hourly rent leaves average skill across the offers unchanged.
-Both human specialists nevertheless lose their work, and output
-rises. Human employment depends on the cheapest rental for each
-task. With constant returns, unrestricted task allocation and no
-review, a market that trades must employ people if someone earning
-the outside wage can do at least one task more cheaply than every
-model. It employs nobody if models are cheaper at every task
-(Section~\ref{ta:rentals}). Passing work between models or checking
-their output raises the cost of using them and can bring human labor
-back (Section~\ref{ta:examples}).
-
-The third finding, and the one we consider most consequential,
-separates the operating team from its parent firm. With whole teams
-and whole firms, we minimize paid AI hours for a given number of
-orders. Developers teach software to handle routine cases, and
-operators resolve the exceptions it misses. Every operator at a site
-reviews that site's exceptions, which limits how much work one team
-can absorb. Dividing work among teams avoids part of this burden, and
-under a common owner they can all use software that was developed
-once, but other teams in the firm may have to review some exceptions.
-In Figure~\ref{fig:scope}, dividing a firm in two spares half of its
-teams from reviewing team A's exception, but the new owner must pay
-for any software it uses.
-
-Suppose that, at large scale, doubling development hours reduces
-exceptions by a larger factor than doubling the number of teams
-expands the reach of a required review. As orders grow, the largest
-firm's share then approaches one in every cost-minimizing
-allocation, even as the largest team's share goes to zero. When
-reviews spread faster than development reduces exceptions, efficient
-firms stay bounded and the market supports ever more of them
-(Section~\ref{sec:review}). The advantage of common ownership also
-depends on who may use the software. If all review stays within the
-team and software can be shared across firms, the same teams can do
-the same work at the same cost under one owner or many
-(Section~\ref{sec:sharing}).
-
-Early gains from adding workers say little about either size. Teams
-with identical coordination and productivity over an initial range can
-later diverge, and even identical coordination at every size can favor
-a team of fixed size under one technology and a team that serves the
-whole market under another (Section~\ref{sc:main}).
-Table~\ref{tab:assumptions} compares each conclusion with the original
-benchmark.
-
-\input{assumptions}
+run~\cite[\S4.3, p.~27, and Proposition~3, p.~33]{ikl}, which we take
+up in Section~\ref{sc:main}. Table~\ref{tab:assumptions} in the
+supplement sets our conclusions beside the original benchmarks.
 
 \subsection{Related Work}\label{sec:related}
 
@@ -114,18 +101,21 @@ Imas, Koh and Legg~\cite[\S4.2 and Appendix~A.2.3, Lemma~3]{ikl}
 minimize the cost of a given output with scarce humans and one AI
 type available without limit at positive rent. Their task benchmark
 has constant returns~\cite[\S7.1 and Appendix~A.4, Lemma~4]{ikl}.
-Their general concentration theorem, which needs neither the
-averaging restriction of Assumption~2 nor the scale curve of
-Example~1, assumes that an infinitesimal machine firm can produce
-below maximum willingness to pay per unit. As demand grows, the
-essential supremum of active capacity shares vanishes in every
-equilibrium below exponent one, while above one almost all output
-comes from plans able to supply nearly the entire
-market~\cite[Proposition~3 and Appendix~A.2.3, Lemmas~2--3]{ikl}. We
-extend these strict comparisons, at fixed output, to a finite menu
-of rentals. The largest exponent among machine mixes governs under
-uniform power laws and a bound on how much scarce human inputs can
-raise the exponent (Section~\ref{cap:menu}).
+Their
+concentration theorem asks how fast machine output grows with machine
+hours. If the long-run exponent is below one, even the largest active
+plan can supply only a vanishing fraction of the market as demand
+grows, in every equilibrium and up to plans of zero total weight. Above
+one, almost all output comes from plans that could each supply nearly
+the entire
+market~\cite[Proposition~3 and Appendix~A.2.3, Lemmas~2--3]{ikl}. The
+theorem assumes that an infinitesimal machine firm can produce for
+less than buyers are willing to pay. It needs neither the skill
+averaging of their Assumption~2 nor the particular scale curve of
+their Example~1. We extend these strict comparisons, at fixed output,
+to a finite menu of rentals. The largest exponent among machine mixes
+governs under uniform power laws and a bound on how much scarce human
+inputs can raise the exponent (Section~\ref{cap:menu}).
 
 Our account of the parent firm adds a cost among the beneficiaries of
 shared software, since teams that reuse it may have to review one
@@ -142,12 +132,9 @@ volumes.
 We compare how fast development reduces exceptions with how fast
 reviews spread, a comparison of powers with precedents in the theory
 of the firm. Lindbeck and Snower~\cite[\S2.1, eqs.~(1)--(3)]{ls} model
-output and transaction costs as different powers of plant count. When
-the two powers in our model coincide, a finite firm that beats the
-limiting cost per job bounds efficient firm size, and for the task
-functions in Section~\ref{sec:counts} even a tie suffices. Van Zandt
-and Radner~\cite[pp.~559 and~561, Theorem~2]{vr} use a related test
-for forecasting with aggregation delays.
+output and transaction costs as different powers of plant count, and
+Van Zandt and Radner~\cite[pp.~559 and~561, Theorem~2]{vr} use a
+related test for forecasting with aggregation delays.
 
 Our count of firms requires each firm to choose a whole number of
 sites, and we show why a simpler allocation problem governs the

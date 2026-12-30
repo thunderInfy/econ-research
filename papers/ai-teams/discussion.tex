@@ -1,92 +1,85 @@
 \section{Discussion and Conclusion}\label{sec:implications}
 
 An economy could contain ever larger AI firms whose operating teams
-remain small relative to the market. In our software model, adding
-work to a team lengthens the list of exceptions that each of its
-operators must review, whereas adding a team to a firm lets one more
-group use software that has already been paid for. The number of
-people or models working closely together may therefore say little
-about the size of the organization that owns them.
+remain small relative to the market. At given coverage, more work for
+a team lengthens the list of exceptions that each of its operators must
+review, whereas one more team can use software that the firm has
+already paid for. If the reviews that teams impose on each other
+spread slowly enough, nearly all orders end up with one owner. The
+number of people or models working closely together may therefore say
+little about the size of the organization that owns them.
 
-This is a result about growing orders at a fixed technology. For
-increasingly capable AI it requires interpretation. Improvements
-that make development reduce exceptions faster would, in our
-reading, favor one large parent firm, while improvements that let a worker
-avoid handoffs or checking would remove one reason to assemble a
-large team. Together they would suggest smaller teams inside larger
-firms, but neither step is automatic. A team can shrink as a share
-of the market while its staff grows. Some technologies in
-Section~\ref{sc:main} favor a single team that serves the whole
-market, and early gains in productivity do not reveal which case
-applies. Efficient firms also stay bounded if required reviews
-spread across the firm faster than development improves coverage.
+We have held technology fixed and increased orders, so what might
+change as AI improves is a matter of interpretation. If each doubling
+of development hours came to cut the miss rate more sharply, sharing a
+private library across many teams would become more attractive under
+the same reporting rule. If a single worker could also finish jobs
+that once required a colleague to take over or check the work, there
+would be less reason to assemble a large team. We can imagine smaller
+teams inside larger firms as a result. The model does not guarantee
+it. Lighter review would also let one team absorb more work, and staff
+per team can grow even as each team's share of orders falls.
 
-Sharing rights are central to whether technological progress
-concentrates ownership. When review is local and software can be
-used across firms, independent firms can run the same teams with
-the same library and the same hours as a single firm
-(Proposition~\ref{shr:owners}). In our reading, licensing
-terms and rivals' ability to copy software may therefore matter
-as much for concentration as the capability of the software itself.
-Our planner minimizes hours for given orders, so the analysis offers
-no theory of prices, entry, market power or welfare, and an
-efficient number of firms is not a prediction of market structure.
-Near the threshold between one
-firm and several, the computed cost differences are small enough for
-modest organizational costs outside the model to be decisive.
+Who receives the reports matters as well as how fast the two effects
+grow. An even spread keeps the burden on any one team light, while
+sending every flag to the same team can keep efficient firms bounded
+where an even spread would favor one owner. Review by every operator in
+the firm seems plausible to us when an error in one team exposes a flaw
+in software they all use, and hard to justify when the exception
+concerns a single customer.
+
+Common ownership saves hours in our model because private software
+would otherwise be developed more than once. When review is local and
+software can be used across firms, whole teams can be regrouped under
+independent owners without adding an hour
+(Proposition~\ref{shr:owners}). In our reading, licensing terms and
+rivals' ability to copy software may therefore matter as much for
+concentration as the capability of the software itself. Our planner
+minimizes hours for given orders, so the analysis offers no theory of
+prices, entry, market power or welfare, and an efficient number of
+firms predicts neither market structure nor employment. Near the
+threshold between one firm and several, a small omitted cost per
+invoice could decide the outcome, even though the difference in total
+hours is large.
 
 In practice, we expect four assumptions to matter most, namely whether
-software stays inside the firm, how far required review reaches as a
-firm adds teams, how fast development reduces exceptions, and how
-often work arrives at the right desk. This ranking is our judgment,
-since the examples are hypothetical and we take sharing rights and
-review duties as given. How firms induce teams to share knowledge
-and check work remains open.
-
-Mergers and licensing agreements would provide informative
-comparisons. If software was already shared and review is local, a
-change of owner alone should leave teams, workloads and development
-spending as they were. If each firm had built its own, either a
-merger or a license should consolidate development, and teams may be
-reorganized as coverage improves. Where review crosses teams, a merger
-would also add readers, and a license would not. Costs that remain higher for
-independent firms with full access would point to a role for
-ownership outside our local review model.
-
-Within firms, one would want to know how review hours per team
-change with the number of teams, at given coverage and workload, and
-how quickly exceptions fall with development hours. Reviews that
-spread more slowly than exceptions fall would favor one parent firm
-at large scale, and the reverse would favor many. Neither pattern would
-show whether actual firms minimize cost. For handoffs, the relevant
-measure is a team's total paid time, including instruction and
-checking, since savings on transferred files alone are consistent with
+software stays inside the firm, which teams must review a flag as the
+firm grows, how fast development reduces exceptions, and how often work
+arrives at the right desk. This ranking is our judgment, since the
+examples are hypothetical and we take sharing rights and review duties
+as given. The second and third could be measured by counting how many
+teams read each flag as a firm adds teams and by tracking the miss rate
+as development proceeds. Review hours alone would not do, because they
+also vary with workload and staffing. If required reviews are spread
+evenly and the readers of each flag multiply more slowly than the miss
+rate falls, our model favors one parent firm at large scale, and in the
+reverse case it favors many. Neither pattern would show whether actual
+firms minimize cost. For handoffs, the comparison is between what teams
+produce in the same paid hours, since transfers can save time under
 either ranking.
 
-These results preserve much of \emph{Organizing Intelligence}.
-Complementary specialists can still outperform workers with the same
-average skills, and its strict tests for concentration
-\cite[Proposition~3, p.~33]{ikl} extend to several AI models under the
-conditions of Section~\ref{cap:menu}. Two conclusions become more
-conditional. The advantage of human specialists over an average AI
-model may not survive competition from specialized models, and the
-advantage of any specialists depends on where work arrives and what it
-costs to move. We do not address whether employment changes continuously or abruptly as AI improves
+The strict tests for concentration in \emph{Organizing Intelligence}
+\cite[Proposition~3, p.~33]{ikl} carry over, at fixed output, to several
+AI models (Section~\ref{cap:menu}), while the advantage of human
+specialists over an average model may not survive competition from
+specialized ones. We do not address whether employment changes
+continuously or abruptly as AI improves
 \cite[Proposition~5, p.~42]{ikl} or how much reorganization
 contributes to wage changes \cite[Proposition~6, p.~44]{ikl}.
 
-\hypertarget{markets}{}%
-\paragraph{Previously Unserved Markets.}
-In the original example AI serves a niche that human specialists leave
-unserved because they earn more in a larger market
-\cite[Figure~4, column~1 and Appendix~E.2--E.4, pp.~103--105]{ikl}.
-Our software model takes orders as given and cannot say who the new
-buyers are. Nor can sales, since new customers may have used AI directly
-or hired specialists whose earlier clients switched to it. Attributing
-purchases to affordability would require purchase histories, prices,
-records of specialist availability, a credible comparison without the
-offer, and evidence that buyers could not afford work of the required
-quality at the old price.
+Mergers and licensing agreements would provide informative
+comparisons. When each firm would otherwise build its own library,
+either one can avoid duplicate development. They differ where review
+follows the boundaries of the firm, since with the teams unchanged a
+merger brings more readers to each flag and a license does not. Once a
+license has removed the duplication and review is local, a change of
+owner alone offers no saving in hours. If independent firms with full
+access still had higher costs, even though the work divided evenly into
+whole teams, ownership would seem to provide something our model omits.
+What a merger can still change is who has to review whose exceptions.
+Because we hold quality fixed, wider review only adds hours here.
+Whether it prevents enough errors to be worth them, and how a firm
+induces its teams to check one another's work, remain open.
 
 \paragraph{Reproducibility.}
 See \href{\repo/tree/\revision/analysis}{\texttt{analysis/}}
