@@ -20,7 +20,7 @@ def plot():
                          "axes.spines.bottom": False})
     fig, axes = plt.subplots(1, 2, sharey=True, figsize=(6.5, 3.45))
     fig.subplots_adjust(left=.085, right=.96, bottom=.22, top=.78, wspace=.15)
-    fig.text(.5, .935, "Change in total hours from one owner to two equal owners",
+    fig.text(.5, .935, "Change in total hours from one firm to two equal firms",
              ha="center", fontsize=11, weight="bold")
     fig.text(.5, .875, "Firms flag 1% of exceptions. Delivery takes three minutes per job.",
              ha="center", fontsize=8.5, color="#354550")
@@ -69,11 +69,11 @@ def plot():
     series(right, "pure", "1", BREADTH_GRID, "right", (-6, -6))
 
     fig.text(.52, .092, "Total jobs per period (log scale)", ha="center", fontsize=9.5)
-    fig.text(.52, .018, "Negative values mean two equal owners need fewer hours.",
+    fig.text(.52, .018, "Negative values mean two equal firms need fewer hours.",
              ha="center", fontsize=8.5, color="#354550")
     fig.savefig(RESULTS.with_name("premium.pdf"),
                 metadata={"CreationDate": None,
-                          "Title": "Cost of two equal owners relative to one"})
+                          "Title": "Cost of two equal firms relative to one"})
 
 
 if __name__ == "__main__":

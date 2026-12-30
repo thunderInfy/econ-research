@@ -6,7 +6,7 @@ Run all commands from the repository root. We used uv 0.13.4 and
 Python 3.12.15, with Matplotlib 3.11.2 for plotting. The calculations
 and tests use only the standard library.
 
-## Figure 3. When do two owners save hours?
+## Figure 3. When do two firms save hours?
 
 Firms share software internally. Each flag reaches the home site, and
 the other recipients rotate uniformly among the firm's remaining sites.
@@ -22,9 +22,9 @@ volume tested.
 
 Let $F(Q)$ be one firm's minimum paid hours for $Q$ jobs. [Figure 3](premium.pdf)
 reports the split premium $2F(Q/2)-F(Q)$ as a percentage of the full
-one-owner bill $F(Q)$. A negative value rules out single ownership. A positive
+one-firm bill $F(Q)$. A negative value rules out single ownership. A positive
 value leaves other partitions open. The strongest assumption is that the
-firm boundary dictates who reviews. An owner able to isolate teams while
+firm boundary dictates who reviews. A firm able to isolate teams while
 sharing software could avoid this tradeoff. These are illustrative fixed
 outputs. For the equilibrium question see Imas, Koh and Legg (2026).
 
@@ -85,7 +85,7 @@ $T_k/Q$ hours per invoice. For $D_k=T_k-T_3$, the last three columns
 give $10^6D_k/Q$ hours per million invoices, $100D_k/T_3$ percent of
 the full three-firm bill and $D_k$ total hours. Positive changes cost
 hours and negative changes save them. All changes use unrounded bills.
-Figure 3 uses the one-owner bill as its denominator.
+Figure 3 uses the one-firm bill as its denominator.
 
 [`magnitudes.py`](magnitudes.py) uses an approximate 60-digit `Decimal` search
 to propose integer site counts. It then uses exact fractions for $Q/k$,
@@ -116,9 +116,9 @@ percentage change in total hours for pure teams.
 
 At $\beta=3/4$ the split adds 37.01 hours at 50,000 jobs and saves
 234.68 hours at the next plotted point, 66,676 jobs. At 500,000 jobs
-the saving reaches 17,658.64 hours. One owner runs 18,341 sites and
+the saving reaches 17,658.64 hours. One firm runs 18,341 sites and
 each half runs 9,022. A site's share of total output is $1/18341$
-under one owner and $1/(2\cdot9022)$ after the split.
+under one firm and $1/(2\cdot9022)$ after the split.
 
 ## Seven local reversals for pure teams
 
@@ -276,7 +276,7 @@ counts.
 The left panel of Figure 3 holds $\beta=1$ and $\epsilon=1/100$ fixed and compares
 technologies. The other flag rates below use the same $\beta$.
 
-| Technology | Flagged fraction | Jobs | One owner | Two owners | Change in hours | Change in % |
+| Technology | Flagged fraction | Jobs | One firm | Two firms | Change in hours | Change in % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Pure | 0 | 1,000 | 402.75 | 492.08 | +89.33 | +22.18 |
 | Mixed | 0 | 1,000 | 97.12 | 118.95 | +21.83 | +22.48 |
@@ -292,8 +292,8 @@ change is +0.056428837 hours at $Q=2422$ and −0.001117884 at $Q=2423$
 jobs. These bracket local reversals. We do not establish a unique crossing.
 At zero delivery time the pure split at 5,000 jobs and 1% still saves 5.15%.
 
-Each owner optimizes its own library and integer site count. At 5,000 pure
-jobs and 1% review, one owner runs 270 sites. Two owners run 170 each.
+Each firm optimizes its own library and integer site count. At 5,000 pure
+jobs and 1% review, one firm runs 270 sites. Two firms run 170 each.
 Even with duplication, their shallower libraries together save 256.61
 development hours. They save another 151.95 reviewing other sites' exceptions
 and spend 168.10 more on installation, processing and local reviews.

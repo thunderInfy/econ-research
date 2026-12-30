@@ -70,8 +70,8 @@ def teams(data):
 
 
 def ownership(data):
-    ax = canvas(320, "Two equal owners at 2,000 jobs under full inheritance",
-                "After a split, each owner supplies 1,000 jobs. Internal sharing requires two builds.")
+    ax = canvas(320, "Two equal firms at 2,000 jobs under full inheritance",
+                "After a split, each firm supplies 1,000 jobs. Internal sharing requires two builds.")
     colors = ("#c5d7e3", "#167976", "#d77734")
     for x, color, key in zip((4, 107, 296), colors,
                              ("Delivery floor", "Local hours above the floor", "Library development")):
@@ -87,7 +87,7 @@ def ownership(data):
         label(ax, 4, y + 1, LABELS[i], size=10, bold=True)
         for j, (name, rho, access, half) in enumerate([
                 ("Single team", "1", "team", False),
-                ("One owner", "0", "internal", False),
+                ("One firm", "0", "internal", False),
                 ("Two, open", "0", "open", True),
                 ("Two, internal", "0", "internal", True)]):
             p, = data[2000, tau, rho, access, half]
@@ -105,7 +105,7 @@ def ownership(data):
                 delta = float(p["added_hours"])
                 text = f"+{delta:.2f} ({pct:.1f}%)" if delta else "0 (0%)"
                 label(ax, 463, level, text, align="right", bold=True, size=8.5)
-    label(ax, 4, 305, "Split cost is the change in hours relative to one owner free to choose its team count.",
+    label(ax, 4, 305, "Split cost is the change in hours relative to one firm free to choose its team count.",
           size=8.5, color=MUTED)
     save(ax, "ownership.pdf")
 

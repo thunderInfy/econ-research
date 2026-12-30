@@ -3,10 +3,10 @@
 The Econ Office
 
 Start with [full inheritance at 2,000 jobs](ownership.pdf). With three minutes of
-delivery per job, **one owner runs 14 teams** at 164.86 hours per period.
-One team would take 223.44. Open copying lets two independent owners take
+delivery per job, **one firm runs 14 teams** at 164.86 hours per period.
+One team would take 223.44. Open copying lets two independent firms take
 seven teams each at no extra cost. If sharing stops at the firm boundary,
-each owner builds a shallower library and runs ten teams. Together they
+each firm builds a shallower library and runs ten teams. Together they
 spend 29.39 more hours (17.82%). Without a delivery floor the penalty is
 smaller in hours (24.20) but larger as a share of the bill (57.83%).
 
@@ -33,13 +33,13 @@ In [results.csv](results.csv), staff and depth are per team. Development,
 delivery floor $\tau Q$, excess above it and total hours cover the market.
 Each team supplies $1/K$ of output. Share codes apply to whole teams.
 
-* `one` means a single owner. Internal sharing with positive common work
+* `one` means a single firm. Internal sharing with positive common work
   requires this, since merging saves duplicate work or upgrades a team for free.
-* `partitions` permits every grouping into owner shares $k_i/K$ for positive
+* `partitions` permits every grouping into firm shares $k_i/K$ for positive
   integers summing to $K$. This applies to open copying and in principle
   to scratch builds, where only one team wins. Adaptation rows allow open
   transfer of the common part.
-* `halves` imposes two owners with equal output. Added hours and percentages
+* `halves` imposes two firms with equal output. Added hours and percentages
   use the unconstrained optimum under the same rule, dividing by **total**
   hours. Internal cost is twice the optimum at $Q/2$. With open copying,
   at any common depth each half independently minimizes identical local
@@ -76,7 +76,7 @@ There is no count cutoff or asymptotic substitution. An odd open split
 could tie only if both neighboring even totals won at the same depth.
 At positive depth this is impossible since the left side of the depth
 equation below increases with count and the right side never increases.
-At zero depth any owner with multiple teams can merge two as above.
+At zero depth any firm with multiple teams can merge two as above.
 
 At each count bisect $d(t^2-q)^2=2bt$ above the pole, respecting $t\ge1$.
 Rounding depth up by at most $2^{-72}$ raises hours by at most $d2^{-72}$.
