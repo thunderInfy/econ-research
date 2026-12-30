@@ -17,11 +17,17 @@ cutoffs are about 699,193 and 987,129. Twice the first cutoff is
 
 When $\beta$ exceeds $a$ by a fixed amount,
 Proposition~\ref{rev:ownership} bounds each firm's output, so the
-number of parent firms grows without bound. This section asks when a
-second or third firm begins to pay if $\beta$ barely exceeds $a$, so
-that $\delta=\beta-a$ falls to zero as $Q$ grows. The cost differences
-turn out to be so small that forces outside the model could decide the
-outcome.
+number of parent firms grows without bound. When $a$ exceeds $\beta$, one
+firm's share approaches one. This section studies the boundary between
+these cases. We let the gap $\delta=\beta-a$ fall to zero from above as
+$Q$ grows and ask when a second or third firm begins to pay.
+
+The boundary case shows how the efficient number of firms rises from one
+as reports begin to spread faster than exceptions fall. Its volumes are
+enormous, and the economic stakes per invoice are small. Differences in
+cost between firm counts add up to many hours in total but shrink toward
+zero per invoice, so even a small cost per invoice that the model omits
+could decide the outcome.
 
 Output $Q$ is fixed and divisible, but we require whole firms with
 integer sites. (\supref{app:counts} discusses fractional copies.)
@@ -68,8 +74,11 @@ sixteen for $(1/2,1)$, where $\mu=1/4$.
 
 \subsection{Cutoffs for All Partitions}
 
-The cutoffs require \emph{strict separation}, meaning that at $\beta=a$
-every finite firm costs more per job than the limit. For these tasks
+If a firm of finite size could reach the limiting unit cost at
+$\beta=a$, a large market could be served by copies of it. The cutoffs
+below therefore require \emph{strict separation}, meaning that at
+$\beta=a$ every finite firm costs more per job than the limit. For these
+tasks
 $\eps\le1/2$ suffices, and for pure invoices it holds for every
 $0<\eps<1$.
 
@@ -95,19 +104,25 @@ In each case the shares approach equality for the realized count,
 $\max_f |B_f/Q-1/k_Q|\to0$.
 \end{proposition}
 
-As scaled volume rises, the count climbs one firm at a time, with firms
-of nearly equal size. With strict separation the largest firm can absorb
-any bounded load at a saving, and even a growing firm with a vanishing
-share loses more from small scale than it saves on review. For any
-unequal pair of positive limiting shares, at least one of merging the
-pair and equalizing its shares strictly reduces the scaled limiting cost
-difference in \eqref{eq:part}. Equal splits then rank by $R(k^\mu-1)-A
-s^\mu\log k$, giving \eqref{eq:steps}.
+As scaled volume rises, the limiting count climbs one firm at a time, and
+the shares of the firms approach equality. Very small firms do not
+survive, because under strict separation the largest firm can absorb any
+bounded load at a saving. Nor does a growing firm whose share vanishes,
+since it loses more from small scale than it saves on review. Two firms
+with unequal positive limiting shares can always be improved upon,
+because at least one of merging them and equalizing their shares strictly
+reduces the scaled limiting cost difference in \eqref{eq:part}. Only
+equal splits remain. They rank by $R(k^\mu-1)-As^\mu\log k$, the premium
+for small scale less the saving on reporting, and comparing adjacent
+counts gives \eqref{eq:steps}.
 
-Without strict separation, even a finite tie at the boundary lets small
-firms avoid the premium in \eqref{eq:premium} by replication
-(\supref{app:coeff} compares one firm with two equal ones). Write
-$s_Q=\delta^{1/\mu}Q$ for current scaled output.
+Without strict separation, even a firm that only ties with the limit at
+the boundary can be repeated to avoid the premium in \eqref{eq:premium}.
+Firm size then stays bounded, as the first part of the next result states
+(\supref{app:countbound}). \supref{app:coeff} treats the separate
+comparison of one firm with two equal ones. The second part describes how
+the count switches as current scaled output, $s_Q=\delta^{1/\mu}Q$,
+rises.
 
 \begin{corollary}[Firm Size and Changes in Ownership]\label{rev:countswitch}
 For the task functions in this section, if $f_a(B)\le M_*$ at
@@ -122,15 +137,16 @@ The switch tends to $s_k$. For pure invoices it approaches from
 below, so at $s_Q=s_k$ exactly, $k+1$ eventually wins.
 \end{corollary}
 
-Knowing only that $s_Q\to s_k$ leaves either count or a tie possible
+Because the switch only approaches $s_k$, knowing that $s_Q\to s_k$ leaves
+either count or a tie possible
 (Appendices~\ref{app:countbound}, \ref{app:countswitch} and~\ref{app:countshift}).
 
 \subsection{Three Firms at Twice the First Cutoff}
 
 At twice the first cutoff, each half of the market is itself at the
-first cutoff, which might suggest that two firms give way to four. Those
-counts do tie to first order in $\delta$ per job, but three firms beat
-both, because the gain from narrower reporting exceeds the small-scale
+first cutoff, which might suggest that two firms give way to four. Two equal firms and
+four equal firms do tie to first order in $\delta$ per job, but three
+equal firms beat both, because the gain from narrower reporting exceeds the small-scale
 premium for the third firm and falls short of it for the fourth.
 
 For pure invoice teams, $\mu=1/2$ and $s$ is the limit of $\delta^2 Q$.
@@ -145,8 +161,9 @@ tending to one third when $\delta^{1/\mu}Q\to 2s_1$.
 
 The limiting formula can be inaccurate even at large volumes. For equal
 halves, $C_*/\delta^2$ exceeds a computed break-even volume by
-$53.74\%$ at $\beta=0.51$ and $0.08\%$ at $\beta=0.50001$
-(\supref{app:cutoffs}).
+$53.74\%$ at $\beta=0.51$ and $0.08\%$ at $\beta=0.50001$ (Table~\ref{tab:crossings} in
+\supref{app:crossings}). \supref{app:cutoffs} computes the limiting
+coefficient.
 
 \begin{table}[ht]
 \caption{Extra hours per million invoices relative to three equal
@@ -180,7 +197,7 @@ the best finite partition open, since a slightly unequal split can beat
 both one firm and equal halves (\supref{app:unequal}).
 
 At 80 trillion invoices, a single firm in place of three equal ones
-costs 56.36 million extra hours, only $0.00071\%$ of the total. At fixed
+costs 56.36 million extra hours, only $0.00071\%$ of the three firms' total hours. At fixed
 positive scaled output and fixed firm counts, the premium and the
 reporting benefit per job both vanish with $\delta$, while unit costs
 tend to the same positive limit.
