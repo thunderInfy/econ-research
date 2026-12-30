@@ -5,7 +5,7 @@ one firm near $\beta=a$. We then compare all partitions of the
 market. The second step is needed because an expansion for a fixed
 number of large, equal firms cannot exclude many small producers.
 
-Whole firms matter for the count. With fractional copies, as in
+The integer number of firms affects this comparison. If fractional replicas were allowed, as in
 \cite[\S3.3, pp.~21--22]{ikl}, hours per job would average $f_\beta(B)$
 across firms by output share, and weight $Q/B$ on a cheapest plan would
 attain $\min_{0<B\le Q} f_\beta(B)$.
@@ -34,7 +34,7 @@ bounded, including $\delta=0$. The variables
  u=\delta\log B
 \]
 separate the site count per job from the three changes in cost
-due to local work, the stronger task, and the reach of a flag.
+due to local work, the stronger task, and the number of sites reviewing each flagged exception.
 The other choice variable is the weak task's coverage parameter
 $x=(1+2z_{\rm weak})/(2B)$.
 By Appendix~\ref{app:model}, at large $z$ the strong task has
@@ -107,7 +107,7 @@ limiting optimum, subscripts denote partial derivatives and we have
 \]
 The first-order conditions give $x=aA$ and $y=(1-a)AD_0$.
 $V_v(0)$ covers processing all exceptions and reviewing unflagged
-ones locally. Flagged home reviews count toward reach. Development and
+ones locally. The review of a flagged exception at its own site is included in the mean number of reviewing sites. Development and
 remaining misses on the strong task contribute $V_r(0)$. Hence
 $R=\mathbf1_{\{\mu=a\}}V_v(0)+\mathbf1_{\{\mu=\rho\}}V_r(0)$. Both terms
 contribute at equality. Both $A$ and $R$ are positive.
@@ -123,7 +123,7 @@ under a proportional increase in $B$. At fixed $\beta$,
  &=(A+o(1))\delta-(\mu R+o(1))B^{-\mu}.
  \end{aligned}
 \end{equation}
-Here $V_\delta(0)=A\log y$ need not vanish, but $\delta$ stays
+Here $V_\delta(0)=A\log y$ need not vanish, while $\delta$ stays
 fixed in this derivative. The errors vanish uniformly for bounded $\delta B^\mu$ as $B\to\infty$.
 Integration over a fixed ratio of outputs avoids any need to treat
 the common term of order $\delta\log B$ as negligible.
@@ -195,7 +195,7 @@ bounded loads even if $\ell\to0$.
 For a pair of firms with combined output $B$, let $0<p\le1/2$
 be the smaller firm's share of that output. In a comparison with
 a merger, the two leading terms reflect
-the loss of economies of scale and the benefit of narrower reporting.
+the loss of economies of scale and the benefit of fewer reviews of each flagged exception.
 The functions
 \[
  \begin{aligned}
@@ -309,8 +309,8 @@ At fixed inputs its unit cost is at most $M_*+C\delta$ by
 smoothness. Replicate the plan $\lfloor B/q\rfloor$ times
 and use the same inputs for any positive remainder. This costs
 at most $M_*+C(\delta+1/B)$ per job, enlarging $C$ if necessary.
-For the whole range $a\le\beta\le1$, copies of a small one-site
-plan give a common unit cost ceiling at large $B$.
+For the whole range $a\le\beta\le1$, replicas of a small one-site
+firm give a common unit cost ceiling at large $B$.
 
 In an optimal partition, replacing any firm with a collection of firms
 that supplies the same output cannot reduce total cost.
@@ -334,9 +334,9 @@ some $c_1>0$ independent of $\delta$,
 For $\delta\le d$ this exceeds the replication bound uniformly,
 even at equality and zero gap, since $\mu<1$. For $\delta\ge d$
 it exceeds the common ceiling eventually. This proves the uniform
-load bound. The positive correction in \eqref{eq:premium} is
-essential to this argument when a finite plan attains $M_*$. The general power asymptote
-in \supref{app:boundary} alone does not supply it.
+load bound. When a finite plan attains $M_*$, this argument requires the positive
+correction in \eqref{eq:premium}, which is stronger than the general power asymptote
+in \supref{app:boundary}.
 
 \subsection{A Single Switch Near Each Fixed Cutoff}
 \label{app:countswitch}
@@ -414,7 +414,7 @@ is the switch in global counts. Applying the same endpoint
 argument on arbitrarily small intervals gives $t_k(\delta)\to s_k$.
 Approaching the switch from either side at vanishing distance,
 or following it exactly, gives all three possibilities.
-This comparison is local and gives no first crossing over all $Q$.
+This comparison is local to $I$ and does not locate the first crossing over all $Q$.
 
 \newpage
 \subsection{The Switch for Pure Invoices}
@@ -475,7 +475,7 @@ uniformly on $I$, and $u^2=o(\delta)$.
 
 \paragraph{The Direction of the Correction.}
 Set $E=\epsilon e^u$ in the flagged term only. The coefficient
-on unflagged home review remains $1-\epsilon$. Reoptimize the
+on unflagged exceptions reviewed at their own site remains $1-\epsilon$. Reoptimize the
 limiting objective at each $u$. Writing $S=Ec/\sqrt{xy}$ and
 $D_0=1-S$, the conditions in \supref{app:coeff} give
 \[

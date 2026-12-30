@@ -124,8 +124,8 @@ cost it has \(z\sim(2\tau q^2)^{1/3}\) and \(n\sim\tau q\).
 
 If delivery workers were exempt from review and hired separately,
 the planner could solve the zero-delivery problem and add
-exactly \(\tau q\) hours. The staffing effect above comes from
-including delivery in the pool that reviews.
+exactly \(\tau q\) hours. The staffing effect above arises because
+workers who deliver orders also review exceptions.
 
 \subsection{Rotating Reviewers Within a Site}
 
@@ -133,9 +133,9 @@ Suppose a rule requires \(n^\alpha\) units of staff to review each
 exception, where \(0\le\alpha\le1\). With quality held fixed and
 positive time per review, the firm uses the minimum allowed.
 Self-review is permitted. The exponent \(\alpha\) governs the
-staff required to read each exception at one site. The exponent \(\beta\) in
-Section~\ref{sec:review} governs the number of sites that receive
-a flag.
+staff required to review each exception at one site. The exponent \(\beta\) in
+Section~\ref{sec:review} governs the number of sites that review
+each flagged exception.
 
 With \(n^\alpha\) reviewers, feasibility requires
 \(1+\tau q+(1+n^\alpha)qH(z)\le n\). A rotation attains this
@@ -166,13 +166,13 @@ without imitation. Equal shares attain the mixed optimum by
 splitting operations evenly.
 If the less common type has payroll share \(w>0\), the firm can hire \(z/(2w)\) developers and \(n\) operators,
 in the required proportions in each role. Each type can supply at least \(z/2\)
-development hours. Surplus developers idle outside review, raising
+development hours. Surplus developers are idle outside review, which raises
 overhead by at most a factor \(1/(2w)\). At \(\tau>0\), \(z=o(n)\),
-so eventually each share of \(z+n\) covers \(z/2\) and the rest can
-staff operations without waste.
+so eventually each type's share of \(z+n\) covers \(z/2\) and its remaining
+hours can staff operations without idle time.
 
 Since the unrestricted minimum is a lower bound, these bounds give the mixed exponent at every fixed interior
-share. It drops to $1/2$ at either pure endpoint. This jump rules
+share. The exponent drops to $1/2$ when either type's share is zero. This jump rules
 out the continuous exponent and the bound on its change under
 mixing in \cite[Assumption~1(v), p.~17]{ikl}. Setup also leaves
 zero capacity through one paid hour, violating the positive

@@ -13,8 +13,8 @@
 access, two firms divide the sites evenly and share one library.
 With internal sharing, each develops a separate library. The
 differences use unrounded market totals. Each library serves all
-sites allowed to use it. Only the open split shares a library
-across firms.}
+sites with access to it. A library is shared across firms only under
+the open split.}
 \label{shr:fig}
 \Description{At three minutes of delivery per invoice, the two internal
 libraries raise total hours by 29.39. With zero delivery time, the
@@ -51,7 +51,7 @@ The left side falls strictly from infinity to zero as \(p\) increases.
 Staffing is increasing and convex in \(h\), and each miss rate is
 convex in hours, so the conditions suffice for a minimum.
 
-The firm selects the cheaper method at each \(q\). Dividing
+The firm selects the lower-cost method at each \(q\). Dividing
 \(q/m(q)\) by its value at two hours gives the plotted index.
 
 For \(K=100\), both methods leave the weak task unfunded at \(p\leq2\).
@@ -97,7 +97,7 @@ The derivative $1-2bx/(x^2-q)^2$ increases strictly. The minimum
 is at the feasible left endpoint if the derivative is nonnegative
 there. Otherwise bisection locates its zero. For an equal split
 under open access, the two firms face identical local problems
-at any common depth. One optimal solution therefore uses the same
+at any common level of development. One optimal solution therefore uses the same
 count in both firms. Searching even total counts with equal loads
 suffices.
 
@@ -105,14 +105,14 @@ Doubling the order in Table~\ref{tab:local} raises delivery hours
 from 50 to 100 and overhead from 47.12 to 64.86. One firm runs
 14 sites with 9.28 operating hours each and spends 34.90 hours on
 development. Under open access two firms each use 64.98 operating
-hours at seven sites. Total hours remain 164.86. The calculation
-leaves open who employs the developers.
+hours at seven sites. Total hours remain 164.86 whichever firm employs
+the developers.
 
 With internal sharing each firm chooses ten sites. The split adds
 29.39 hours ($17.8\%$). At zero delivery time it adds fewer hours
 (24.20) but a larger percentage ($57.8\%$). At $\tau=0.01$ and
-$Q=2{,}000$, even open access carries a small cost. The optimal nine
-equal sites cannot be divided evenly. An equal split requires ten
+$Q=2{,}000$, an equal split raises costs slightly under open access as well. The nine
+equal sites that minimize hours cannot be divided evenly. An equal split requires ten
 sites at the constrained minimum and adds about 0.003 hours.
 
 \subsection{Integer Search with Review Across Sites}
@@ -157,16 +157,16 @@ operating hours cover setup, delivery, processing, and local review.
 
 For each integer $k\ge1$, let $T_k(Q)=kF_\beta(Q/k)$ be the hours
 used by $k$ equal firms. At a crossing, $k$ and $k+1$ equal firms
-require the same total hours after each firm optimizes its library
-and site count. We look for an interval of outputs on which
+require the same total hours after each firm optimizes its development
+hours and site count. We look for an interval of outputs on which
 $T_{k+1}-T_k$ changes sign.
 
 The calculations use pure invoice teams without imitation,
-internal sharing, uniform rotation, a flag rate of $1\%$, and three
+internal sharing, uniform rotation, a flagged fraction of $1\%$, and three
 minutes of delivery per invoice. The exponent gap is
 $\delta=\beta-1/2$. For the split from one firm to two,
 Table~\ref{tab:crossings} compares a computed break-even volume with the
-estimate $C_*/\delta^2$ from Section~\ref{sec:counts}.
+asymptotic formula $C_*/\delta^2$ from Section~\ref{sec:counts}.
 
 \addvspace{\medskipamount}\noindent\begin{minipage}{\linewidth}
 \captionsetup{hypcap=false,type=table}
@@ -174,7 +174,7 @@ estimate $C_*/\delta^2$ from Section~\ref{sec:counts}.
 column gives the percentage by which $C_*/\delta^2$ exceeds the
 computed volume. All values use unrounded inputs.}
 \label{tab:crossings}
-\Description{The limiting estimate exceeds the computed volume by
+\Description{The asymptotic formula exceeds the computed volume by
 53.74 percent at beta 0.51. The excess falls to 0.08 percent
 at beta 0.50001.}
 \centering
@@ -213,8 +213,8 @@ hours than both neighbors, which suffices by strict convexity in log count.
 
 The upper bound on one total lies below the lower bound on the other
 at one endpoint. The ordering reverses at the other endpoint.
-Continuity guarantees a crossing inside the interval. This check
-establishes neither uniqueness nor optimality among unequal firms.
+Continuity guarantees a crossing inside the interval. The check does
+not show that the crossing is unique or that equal firms are optimal.
 
 \subsection{An Unequal Division with Fewer Hours}\label{app:unequal}
 
@@ -239,8 +239,7 @@ between $3.217306$ and $3.217307$. Throughout $[Q_-,Q_+]$,
 At $Q_-$ two equal firms require more hours than one, and by continuity
 the two totals are equal somewhere inside the interval. Throughout the
 interval, the unequal split requires slightly fewer hours than either
-one firm or two equal firms. Another partition could require fewer
-hours still.
+one firm or two equal firms. We have not computed the minimum over all partitions.
 
 \paragraph{Verification of Total Hours.}
 In order of loads $Q,Q/2,Q/2-44,Q/2+44$, the minimizing site
@@ -248,7 +247,7 @@ counts over the whole interval are
 \[
  50102179581,\quad25054298045,\quad25054298044,\quad25054298045.
 \]
-The smaller firm drops one site. Each count requires fewer hours than both neighbors
+The smaller firm operates one site fewer. Each count requires fewer hours than both neighbors
 by more than $3\times10^{-12}$ hours. To see why this suffices,
 use logs of $N$ and the two coverage factors $1+2z_i$.
 The review fraction is a sum of exponentials of affine functions,
@@ -290,7 +289,7 @@ for the savings and neighbor comparisons.
 \newpage
 \subsection{Computing the Limiting Cutoffs}\label{app:cutoffs}
 
-The limiting calculation removes the need to optimize over site
+The asymptotic cutoffs do not require optimizing over site
 counts at a sequence of large outputs. At $a=1/2$ the first-order
 conditions in \supref{app:coeff} reduce to one equation for $S$,
 the limiting fraction of each operator's hour spent on review,
@@ -339,9 +338,9 @@ Firm counts & $\delta=10^{-4}$ & $\delta=10^{-7}$ & Limit $s_k$\\
 Table~\ref{tab:adjacent} shows how the comparison extends to more
 firms. For example, at $\delta=10^{-4}$, the hours of two and three equal
 firms cross at a scaled output about 4,648 below $s_2$. At
-$\delta=10^{-7}$, the difference is about seven. The finite
-calculations compare two specified partitions. The limiting
-statement in Proposition~\ref{rev:counts} covers all partitions.
+$\delta=10^{-7}$, the difference is about seven. These finite
+calculations compare two specified partitions, while
+Proposition~\ref{rev:counts} covers all partitions in the limit.
 
 \paragraph{Verification of the Savings.}
 In Table~\ref{tab:magnitudes} the market size is fixed for each
@@ -352,6 +351,6 @@ changes in hours per million invoices,
 \]
 The percentage changes in hours for Table~\ref{tab:magnitudes} use
 $T_3(Q)$ as the denominator. Table~\ref{tab:crossings} divides the error
-in predicted output by the computed break-even output.
+of the asymptotic formula by the computed break-even output.
 Figure~\ref{rev:fig} uses $T_1(Q)$ to measure savings from splitting
 one firm in two.

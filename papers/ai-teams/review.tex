@@ -2,8 +2,8 @@
 
 \subsection{Optimal Loads and Existence of a Minimum}
 
-Under internal sharing the firm can build the most extensive coverage
-of each task once, using the cheaper complete method if imitation
+Under internal sharing the firm can develop the highest coverage
+of each task once, using the complete method with lower cost if imitation
 is available. Extending that coverage to the other sites reduces
 processing work and never adds reviews. At budget $z$, an optimal
 allocation of development hours gives $h=H(z)$ everywhere. As in
@@ -11,15 +11,15 @@ Proposition~\ref{rev:ownership}, $H$ is positive, continuous, and
 nonincreasing, with limit zero.
 
 For $N>1$, each source uses the floor and ceiling of $N^\beta-1$
-as outside counts, in proportions giving that mean. Uniform
-rotation divides the flow for each count equally among subsets
-of recipients of that size. The fraction of a source's exceptions
-reaching a given other site is thus
+as the numbers of outside sites, in proportions giving that mean. Uniform
+rotation divides the source's flagged exceptions for each number equally among all
+groups of that many outside sites. The fraction of a source's exceptions
+that a given other site reviews is thus
 $w_N=\epsilon(N^\beta-1)/(N-1)$. For one site, $w_1=0$.
 
 Let $t=Bh$ be total processing time. An operator at a site with
 load $q$ spends $qh$ hours on local review and $w_N(B-q)h$ hours
-on reports from other sites. Time available for other work and
+on flagged exceptions from other sites. Time available for other work and
 the site's staffing requirement are therefore
 \[
  D(q)=1-w_Nt-(1-w_N)qh,\qquad n(q)=\frac{1+q(\tau+h)}{D(q)}.
@@ -37,19 +37,19 @@ hours are
 \begin{equation}\label{rev:firm}
  C(Q)=\min_{\substack{\sum_j B_j=Q\\ B_j>0}}\sum_j F(B_j),
 \end{equation}
-where the minimum ranges over all finite partitions. A sufficiently
-large library provides a cost bound in a neighborhood of each $B$.
+where the minimum ranges over all finite partitions. Sufficient
+development provides a cost bound in a neighborhood of each $B$.
 This bounds $z,N$ and keeps $D$ away from zero. Compactness gives
 attainment and lower semicontinuity of $F$. Reusing each optimal plan
 at nearby outputs gives upper semicontinuity, including at the
 extension $F(0)=1$. Setup costs bound the number of firms, leaving
-finitely many closed simplices if we allow zero outputs. An empty
-firm would incur hours without producing, so all optimal outputs are positive.
+finitely many closed simplices if we allow zero outputs. A firm with no output
+would incur setup hours, so all optimal outputs are positive.
 
 \subsection{A Test for Arbitrary Partitions}\label{app:replication}
 
 The first step in Proposition~\ref{rev:ownership} compares the cost
-of a firm with the cost of repeating many smaller operations. For fixed
+of a firm with the cost of dividing its output among many smaller firms. For fixed
 $z,N$, let $\lambda=r_Nh$, $J=z+N$, and $A_0=\tau+h+N\lambda$.
 The cost $P(B)$ of using these inputs and the lowest unit cost
 attainable with them satisfy
@@ -67,12 +67,12 @@ unit cost, allowing for an unattained infimum, is
   f_*=\inf_{z,N}U(z,N)=\inf_{B>0}f(B).
 \]
 For a fixed plan supplying $b$ jobs and large $Q$, the nearest integer
-to $Q/b$ gives the number of copies. Equal loads tend to $b$, so
+to $Q/b$ gives the number of replicas. Equal loads tend to $b$, so
 slack stays positive and unit cost converges to that of the plan.
 Every market unit cost is an output-weighted average of firm unit
 costs, hence at least $f_*$. Taking the infimum over fixed trials
 after the limit gives $C(Q)/Q\to f_*$.
-If $f(B)$ stays above $f_*$ by a fixed amount at large $B$, copies
+If $f(B)$ stays above $f_*$ by a fixed amount at large $B$, replicas
 of a plan inside this gap can replace any sufficiently large firm
 at a saving. Optimal loads are then bounded. So are site counts,
 since $N\le F(B)$ and $F$ is continuous down to zero.
@@ -203,9 +203,9 @@ For $a>\beta$ a firm can make both review time per operator and
 overhead per job vanish as its load grows, although a minimizing plan
 need not drive review time to zero at $\tau=0$.
 
-\paragraph{A Counterexample at Full Reach and Zero Delivery Time.}
-A power law by itself need not give exact single ownership in
-this case. Coverage may barely improve over a long interval of
+\paragraph{A Counterexample When Every Site Reviews Each Flagged Exception.}
+At $(\beta,\tau)=(1,0)$ a power law alone does not guarantee exact single
+ownership. Coverage may barely improve over a long interval of
 development hours, so that a small second firm can handle the
 remaining orders at lower cost.
 For example, let $a>1$ and
@@ -220,7 +220,7 @@ For large fixed $M$, $D\ge Z^{-2/5}/2$, so staffing costs
 $O(Z^{4/5})$. The remaining $O(Z^{a-2/5})$ jobs cost
 $O(Z^{1-2/(5a)})$ by the overhead estimate in \supref{app:overhead}. The split uses $Z+o(Z^\rho)$ hours.
 
-Hence two firms can require fewer hours than one along this sequence even though
+Hence two firms can require fewer hours than one along this sequence, while
 the smaller firm's share vanishes.
 
 \subsection{The Boundary Case of Equal Exponents}\label{app:boundary}
@@ -237,9 +237,9 @@ $M_*=(\sqrt{\epsilon c}+\sqrt\tau)^2$, at $x=\ell+\sqrt{\tau\ell}$
 if $\tau>0$ and as $x\downarrow\ell$ otherwise.
 A finite plan cheaper per job than $M_*$ exists exactly when some
 $U<M_*$. The replication test then bounds every firm. If every
-$U>M_*$, the infimum $f_*=M_*$ is unattained and the transfer argument
-applies. If the least finite cost per job equals $M_*$, multiples of its load
-admit optimal replicas. This argument leaves other outputs open.
+$U>M_*$, the infimum $f_*=M_*$ is unattained and the argument that
+reallocates jobs between firms applies. If the least finite cost per job equals $M_*$, multiples of its load
+admit optimal replicas. The argument covers only these multiples.
 
 This completes the proof of Proposition~\ref{rev:ownership}.
 
@@ -267,7 +267,7 @@ in the limiting problem gives
 
 \paragraph{Strict Decrease with Integer Site Counts.}
 Let $(z,N)$ minimize \eqref{eq:firm} at output $B$ and set $V=N+\tau B+t$.
-At fixed development effort $z$, using $N$ sites costs no more than using $N+1$.
+At fixed development hours $z$, using $N$ sites costs no more than using $N+1$.
 Thus
 $V/D\le(V+1)/(D+\omega\Delta)$, where
 $\Delta=1-r_{N+1}/r_N\ge1/[2(N+1)]$ since the ratio is
@@ -301,7 +301,7 @@ minimum. Since $H_P$ decreases, $H(1)=H_P(T)$ and $H(z)=H_P(z)$
 for $z\ge T$. Thus $M_*$ is unchanged. At $z=N=1$ and
 $B=1/\sqrt{H_P(T)}$, $t=\sqrt{H_P(T)}\to0$ as $T\to\infty$.
 Unit cost tends to $\tau$, so every sufficiently large fixed $T$
-gives bounded firms.
+gives bounded firm output.
 
 \subsection{Other Coverage Technologies and Cost Comparisons}
 
@@ -311,13 +311,13 @@ $f(B)=(1+z)/B+[(N+t)/D-1]/B+\tau/D$ the first term weakly falls
 and the second strictly falls. One firm minimizes hours at every output,
 including mixed teams and the inverse linear case $a=\beta=1$.
 At that boundary with $\tau=0$, replacing $H$ by
-$1/(1+z+M\min\{z,1\})$ preserves the limit $\epsilon$, yet one
+$1/(1+z+M\min\{z,1\})$ preserves the limit $\epsilon$, while one
 site at $z=1$, $B=(M+2)/2$ costs four hours. Large $M$ thus bounds
-efficient firm size.
+the output of every firm in a cost-minimizing allocation.
 
 For fixed finite imitation cost $1\le K<\infty$, \eqref{mod:imit} gives
 $a=2$ and elasticity tending to two. By \supref{app:single}, every optimum eventually has a single firm at
-every fixed $\beta$, including full reach at zero delivery time.
+every fixed $\beta$, including $\beta=1$ at zero delivery time.
 
 For $a>\beta$, $2F(Q/2)-F(Q)\sim(2^{1-p}-1)\OH(Q)$.
 The limiting proportional increase in total hours equals $2^{1-p}-1$
@@ -344,9 +344,9 @@ Unit cost falls strictly, so one firm requires fewer hours than any division of 
 
 \subsection{Routing, Access Rights, and Endpoint Cases}\label{app:routes}
 
-\paragraph{Implications of Reach Alone.}
-Keep the mean number of sites per flag at $N^\beta$ over the flow of
-flags, including the source. Every site has a miss rate of
+\paragraph{Implications of the Mean Number of Reviewing Sites Alone.}
+Suppose each flagged exception is reviewed at $N^\beta$ sites on average,
+including the source. Every site has a miss rate of
 at least $H(z)$, so summing the review time of one operator per site,
 without weighting by staff, gives
 \[
@@ -354,19 +354,20 @@ without weighting by staff, gives
 \]
 The condition $\omega<1$ is therefore necessary, although an individual
 site can still run out of time when it holds. A firm that costs no more than
-repeated small producers has $z,N=O(B)$ as $B$ grows. For a
+many small independent producers has $z,N=O(B)$ as $B$ grows. For a
 power tail, $H(z)\ge c_0(1+z)^{-a}$ for some $c_0>0$.
 At fixed $\eps>0$, $\omega\ge\eps N^{\beta-1}BH(z)$ is then
-at least a positive constant times $B^{\beta-a}$. Thus $a<\beta$
-rules out large efficient firms under any such routing.
+at least a positive constant times $B^{\beta-a}$. Thus when $a<\beta$,
+no cost-minimizing firm can be arbitrarily large under any such routing.
 
-The converse can fail. Consider $\beta=1/3$ with the same adjacent
-counts. For $N<8$ readers rotate uniformly, and some flags may have no
-outside recipient. For $N\ge8$ there is always at least one, and every
+The condition $a>\beta$ does not guarantee large firms when destinations are not rotated.
+Consider $\beta=1/3$ with the same adjacent
+numbers of outside sites. For $N<8$ destinations rotate uniformly, and some flagged
+exceptions may have no outside review. For $N\ge8$ there is always at least one, and every
 source other than site~0 includes site~0 and rotates any
-extra places uniformly among subsets of the remaining eligible
-sites. Site~0 rotates all its outside places uniformly among
-the other $N-1$ sites. A site never sends to itself.
+additional reviews uniformly among groups of the remaining eligible
+sites. Site~0 rotates all its outside reviews uniformly among
+the other $N-1$ sites. A site never sends an exception to itself.
 
 For $N\ge8$ each operator at site~0 needs at least
 $[q_0+\eps(B-q_0)]H(z)\ge\eps BH(z)$ hours for review.
@@ -376,26 +377,26 @@ weak task gives $H_P(z)\ge1/(2\sqrt{1+2z})$, so
 \[
  BH_P(z)<M,\qquad z>B^2/(8M^2)-1/2.
 \]
-A sufficiently deep library still makes every finite output
+Sufficient development still makes every finite output
 feasible. Independent small firms can do the work in $O(B)$
-hours. Thus even with a free site count, efficient firm output
+hours. Thus even when the number of sites is unrestricted, the output of a cost-minimizing firm
 is bounded if a minimum exists. With $N$ fixed even rotation would require $BH_P(z)<N$.
-With $N$ free, rotation eventually favors one firm since $1/2>1/3$
-and $\beta<1$. The existence argument for equal loads need
-not carry over to a prescribed destination.
+With $N$ unrestricted, rotation eventually favors one firm since $1/2>1/3$
+and $\beta<1$. The existence argument above uses equal loads and
+therefore does not cover a prescribed destination.
 
 \paragraph{Assignment at Eight Sites.}
-Fix $N=8$, $B=80$, $\tau=.05$, internal sharing and one pure
-firm without imitation. Under both rules every flag goes to
-one outside site. With $h=H_P(z)$ and $t=80h$, the firm processes
-$2t$ exceptions and sends $2\eps t$ outside reports. The source
-reads each flag just once. Let $f$ be a site's output share
-and $w$ its incoming reports from other sites divided by all
-flags generated in the firm. Each operator has slack
+Fix $N=8$, $B=80$, $\tau=0.05$, internal sharing and one pure
+firm without imitation. Under both rules every flagged exception is also
+reviewed at one outside site. With $h=H_P(z)$ and $t=80h$, the firm processes
+$2t$ exceptions and sends $2\eps t$ of them to other sites. The source
+reviews each flagged exception once. Let $f$ be a site's output share
+and $w$ the flagged exceptions it receives from other sites divided by all
+those generated in the firm. Each operator has slack
 $1-t(f+\eps w)$. The site's staff equals
 $[1+(4+t)f]$ divided by this slack. Thus matching $h$ at a
-given $\eps$ fixes the number of flags. The number of operators
-reading them can change.
+given $\eps$ fixes the number of flagged exceptions, while the number of operators
+reviewing them can change.
 
 Under uniform rotation, equal loads minimize staffing by the
 convexity argument above. With site~0 designated, fix its share
@@ -413,10 +414,11 @@ and at a peer, and total operating hours, are
 Only positive slacks are feasible. At $s=1/8$ all staffing
 numerators per site agree but slacks differ for $\eps>0$.
 Strict convexity of the reciprocal makes this more costly than
-rotation, which gives every site slack $R/8$. This ranking
-persists after optimizing development by trying the designated
-rule's best equal-load library under rotation. A deep library
-works for either rule. A ceiling on total hours bounds development and
+rotation, which gives every site slack $R/8$. The ranking
+persists when development is optimized, since rotation can use the
+development hours that are optimal for the designated rule with equal loads.
+With sufficient investment in software, both review rules are feasible.
+A ceiling on total hours bounds development and
 keeps each slack away from zero by setup, so the closed load
 simplex gives attainment, including for the equal-load trials.
 
@@ -425,7 +427,7 @@ On the feasible interval both are positive and
 \[
  G'(s)=a_0/d_0^2-a_1/d_1^2
 \]
-increases strictly. For $0<\eps\le1/7$ at any depth feasible
+increases strictly. For $0<\eps\le1/7$ at any development hours feasible
 under rotation, choose
 \[
  s_*=\frac{1-7\eps}{8(1-\eps)}.
@@ -441,8 +443,8 @@ Indeed, differentiating the two fractions there gives
 If slack vanishes first, staffing diverges. Thus the best share
 is interior, with $d_0=R\sqrt{a_0}/(\sqrt{a_0}+7\sqrt{a_1})$.
 Every feasible designated plan has $R>0$. Hence the joint
-minimum has positive loads, and the improvement at rotation's
-best depth proves the strict reversal.
+minimum has positive loads, and the improvement at the development hours
+optimal for rotation proves the strict reversal.
 
 At $\eps=1/4$, feasibility requires $t<4$. Put $C=1-t/7>A>0$.
 Multiplying $G'(0)$ by $A^2 C^2$ gives
@@ -451,22 +453,23 @@ Multiplying $G'(0)$ by $A^2 C^2$ gives
 \]
 since the bracket is $9t^2/784$. Thus reducing any positive
 $s$ saves hours after equalizing peers. At $s=0$ the first
-term of $G$ is still $1/A$. Site~0 still incurs setup and every
-incoming review. At the minimizing depth, continuity lets
+term of $G$ is still $1/A$. Site~0 still incurs setup and reviews every
+exception it receives. At the minimizing $z$, continuity lets
 positive shares approach the total at $s=0$. With eight active
-sites this total is an unattained infimum. Deleting the receiver
+sites this total is an unattained infimum. Removing site~0
 would change the routing problem.
 
 \paragraph{Total Hours and Global Bounds.}
-The following calculations let each rule choose its library.
+The following calculations choose development hours separately for each rule.
 Rotation uses equal loads under either restriction. The next
-two rows at each rate designate site~0 with equal and free loads,
+two rows at each rate designate site~0 with equal and unrestricted loads,
 respectively. The last row gives the limit. Hours include
 development $z$ and four delivery hours, so subtract four for
-overhead. Reports count outside deliveries.
+overhead. The column headed Sent gives the number of flagged exceptions
+sent to other sites.
 \[
 \begin{array}{clrrr}
- \eps & \text{Plan} & z & \text{Reports} & \text{Hours}\\
+ \eps & \text{Plan} & z & \text{Sent} & \text{Hours}\\
  \hline
  .10 & \text{Rotation} & 48.0594 & .91291 & 92.5429\\
      & \text{Equal} & 61.4274 & .79792 & 102.8707\\
@@ -476,21 +479,22 @@ overhead. Reports count outside deliveries.
      & \text{Limit} & 73.7218 & 1.80616 & 114.2335
 \end{array}
 \]
-At $\eps=.10$, hold coverage at rotation's optimum. All three
-plans send .91291 outside reports. With equal loads, designation
-adds 33.58356 local and 25.27634 outside review hours relative
-to rotation. Site~0 has just .03003 hours per operator left for
-ordinary work. Reassignment leaves it 4.2998 jobs. Relative to
+At $\eps=0.10$, hold coverage at rotation's optimum. All three
+plans send 0.91291 flagged exceptions to other sites. With equal loads, designation
+adds 33.58356 hours of local review and 25.27634 hours of outside review relative
+to rotation. Site~0 has just 0.03003 hours per operator left for
+ordinary work. Reassigning jobs leaves it 4.2998 jobs. Relative to
 rotation, local review now costs 0.28945 extra hours while
 outside review saves 0.44427 hours. The total is 151.4028 hours with
 equal loads and 92.3881 after reassignment.
-With depth also free, site~0 takes 4.2983 jobs and each peer takes
-10.8145. The largest site share rises from .125 to .13518.
+When development hours are also chosen optimally, site~0 takes 4.2983 jobs and each peer takes
+10.8145. The largest site share rises from 0.125 to 0.13518.
 
-At $.25$ and rotation's depth even $s=0$ gives $d_0=-.04978$.
-Hiring more operators cannot help since all must read.
+At $\eps=0.25$ and rotation's optimal development hours even $s=0$ gives $d_0=-0.04978$.
+Hiring additional operators cannot restore feasibility because each new
+operator must review the same flagged exceptions.
 At the limiting designated plan, site~0 retains 10.3180 operators
-and each peer supplies $1/7$ of output. At that depth, giving
+and each peer supplies $1/7$ of output. At the same development hours, giving
 site~0 share $10^{-6}$ costs 114.23387 hours in all.
 Differences use unrounded totals.
 
@@ -520,9 +524,9 @@ to prove $G\ge J=m-Z+pt$.
 
 For rotation multiply $G-J$ by $(R/8)^2$. For fixed designated
 shares multiply by $d_0d_1$, using $s=0$ for the lower bound
-with free loads at $.25$. In both cases use degree three and
+with unrestricted loads at $\eps=0.25$. In both cases use degree three and
 test from $t=0$ to the first zero slack.
-For free loads at $.10$ the Cauchy inequality gives
+For unrestricted loads at $\eps=0.10$ the Cauchy inequality gives
 \[
  kG+8L=\frac{a_0}{d_0}+\frac{7a_1}{d_1}
  \ge\frac{(\sqrt{a_0}+7\sqrt{a_1})^2}{R}.
@@ -539,14 +543,14 @@ The basis is nonnegative. Bisect until one entire test on each
 piece has nonnegative coefficients in exact rational arithmetic.
 In row order the tests use 15, 21, 27, 21, 22 and 22 pieces.
 Rounding the bounds outward to $10^{-12}$ hours gives six
-intervals of width $101\times10^{-12}$ hours. These certify
-values. The displayed allocations are numerical estimates.
+intervals of width $101\times10^{-12}$ hours, which bound the minimum total hours.
+The displayed allocations are numerical estimates.
 
 Both replication directories use standard Python with assertions
 enabled. In \texttt{routing/}, run \texttt{routing.py} and compare
 the output with the supplied \texttt{results.json}. Each entry
 under \texttt{matched} gives integer bounds in \texttt{certificates}.
-In \texttt{check-routing/}, \texttt{verify.py} rebuilds the flows
+In \texttt{check-routing/}, \texttt{verify.py} recomputes the flows of exceptions
 by source. The independent check in \texttt{audit.py} uses rational
 interpolation and can also compare against the first directory's
 output. Both directories are in \analysisdir{robustness}.
@@ -557,12 +561,12 @@ preserves coverage and development. Since all active sites generate
 exceptions, separation strictly saves staffing in multisite firms
 exactly when $\beta\eps>0$. Otherwise all groupings require the same hours. The
 production problems reduce to local rebuilding or local open
-access. Free isolation with unchanged access likewise removes
+access. Isolating sites at no cost with unchanged access likewise removes
 outside reviews.
 
 Under local review and internal sharing, consider firms already
 minimizing cost at their respective outputs. If any merging
-firm builds, pooling saves duplicate development or improves
+firm develops software, pooling saves duplicate development or improves
 coverage. Two firms without development can require the same hours merged as separate. At large $Q$ every optimum requires
 development. With $r_N=1/N$, the trial $z=\eta Q$,
 $N=\lceil\eta Q\rceil$ gives unit cost approaching $\tau+2\eta$,
@@ -572,11 +576,11 @@ Thus a single firm is necessary at large $Q$.
 Under internal sharing and uniform rotation, even for pure teams
 no common firm output bound holds as $\eps\downarrow0$. Fix any
 sufficiently large $Q$. As in \eqref{rev:firm}, independent sites
-give a common ceiling on hours. Along a subsequence, counts are
-constant and loads and depths converge with positive slack.
+give a common ceiling on hours. Along a subsequence, site counts are
+constant and loads and development hours converge with positive slack.
 Any local optimum remains feasible nearby at a cost converging
-to its local total. Hence a limiting plan minimizes hours at
-zero flag rate. Empty firms would waste setup, so none remain,
+to its local total. Hence a limiting plan minimizes hours when no
+exceptions are flagged. Firms with no output would waste setup, so none remain,
 and the limit must have one firm. Consequently all optima at
 this $Q$ have one firm for sufficiently small $\eps$.
 
@@ -603,10 +607,10 @@ strictly less than imitation. Replace the routine once for all
 its users. The method label is immaterial at zero coverage.
 Thus unrestricted minimum hours and optimal plans coincide
 with and without this option over the entire bounded range.
-Requiring imitation at a positive cutoff could reveal its cost
-directly.
+The cost of imitation could be measured directly by requiring it at a
+positive cutoff.
 
 For each such fixed finite $K$, internal sharing and uniform
 rotation at fixed $0<\eps<1$ and $\beta>1/2$ eventually favor
-one firm with imitation. Without it, efficient firm output
-stays bounded.
+one firm with imitation. Without it, the output of every firm in a
+cost-minimizing allocation stays bounded.
