@@ -17,16 +17,17 @@ complete each file where it arrives, an advantage that disappears
 when enough files reach the right specialist directly.
 
 This tension is part of a larger question about organizations built
-from AI workers, which can be specialized and copied. A firm that
-finds a productive team can enlarge it or run many like it. What
-determines the size of the team that does the work, and what
-determines the size of the firm that owns those teams? We find that
-different forces govern the two. Team size depends on the paid time
-spent handing work over, coordinating and reviewing. Firm size
-depends on what teams gain from sharing software, set against the
-reviews they impose on each other. The same technology can call for
-teams that are small relative to the market inside a very large
-firm.
+from AI workers, which can be specialized and copied. What determines
+the size of the \emph{operating team}, the group of workers at one site
+who produce and review together, and what determines the size of the
+\emph{parent firm}, which owns one or more such teams and pays for the
+software they use? A firm that finds a productive team can enlarge it
+or run many like it, and we find that different forces govern the two
+choices. Team size depends on the paid time spent handing work over,
+coordinating and reviewing. Firm size depends on what teams gain from
+sharing software, set against the reviews they impose on each other.
+The same technology can call for teams that are small
+relative to the market inside a very large firm.
 
 We build on \emph{Organizing Intelligence} by
 Imas, Koh and Legg~\cite{ikl}. Their opening illustration scores a team by its
@@ -35,15 +36,14 @@ task model already divides work optimally among the team's members
 \cite[\S7.1 and Appendix~C, pp.~46--48, 90--93]{ikl}. We add the
 cost of moving work that starts at the wrong desk. Their theory of
 concentration concerns the capacity of a \emph{complete production
-plan}, one firm's inputs and output before replication. Because plans can be used at fractional weight
+plan}, one firm's inputs and output before replication. Because
+plans can be used at fractional weight
 \cite[\S3.3 and Appendix~B.1]{ikl}, it does not determine who owns
 repeated teams. It also leaves open the case in which machine output
 grows in proportion to hours in the long
 run~\cite[\S4.3, p.~27, and Proposition~3, p.~33]{ikl}.
 
 \input{figures/scope}
-
-\input{assumptions}
 
 Our first finding is that average skills are an incomplete summary
 of a team. When tasks can be allocated freely, complementary
@@ -70,16 +70,15 @@ their output raises the cost of using them and can bring human labor
 back (Section~\ref{ta:examples}).
 
 The third finding, and the one we consider most consequential,
-separates the \emph{operating team}, or site, from the \emph{parent
-firm} that owns one or more teams and pays for their software. With
-whole teams and whole firms, we minimize paid AI hours for a given
-number of orders. Developers teach software to handle routine cases,
-and operators resolve the exceptions it misses. Every operator at a
-site reviews that site's exceptions, which limits how much work one
-team can absorb. Dividing work among teams avoids part of this
-burden, and under a common owner they can all use software that was
-developed once, but other teams in the firm may have to review some
-exceptions. In Figure~\ref{fig:scope}, dividing a firm in two spares half of its
+separates the operating team from its parent firm. With whole teams
+and whole firms, we minimize paid AI hours for a given number of
+orders. Developers teach software to handle routine cases, and
+operators resolve the exceptions it misses. Every operator at a site
+reviews that site's exceptions, which limits how much work one team
+can absorb. Dividing work among teams avoids part of this burden, and
+under a common owner they can all use software that was developed
+once, but other teams in the firm may have to review some exceptions.
+In Figure~\ref{fig:scope}, dividing a firm in two spares half of its
 teams from reviewing team A's exception, but the new owner must pay
 for any software it uses.
 
@@ -96,20 +95,21 @@ team and software can be shared across firms, the same teams can do
 the same work at the same cost under one owner or many
 (Section~\ref{sec:sharing}).
 
-Two further results qualify what can be inferred from scale. Teams
-with identical coordination and productivity over an initial range
-can later diverge, so early gains are poor evidence about long-run
-size. Even technologies with identical coordination at every size
-and the same limiting productivity can favor different teams, one of
-fixed size and the other large enough to serve the whole market
-(Section~\ref{sc:main}). When reviews spread only slightly faster
-than development reduces exceptions, we characterize the efficient
-number of firms as orders grow for the tasks and conditions in
-Section~\ref{sec:counts}. Table~\ref{tab:assumptions} compares each
-conclusion with the original benchmark.
+Early gains from adding workers say little about either size. Teams
+with identical coordination and productivity over an initial range can
+later diverge, and even identical coordination at every size can favor
+a team of fixed size under one technology and a team that serves the
+whole market under another (Section~\ref{sc:main}).
+Table~\ref{tab:assumptions} compares each conclusion with the original
+benchmark.
+
+\input{assumptions}
 
 \subsection{Related Work}\label{sec:related}
 
+Where we ask how large the operating team and its parent firm should
+be, the theory we build on asks how much of the market one production
+plan can supply.
 Imas, Koh and Legg~\cite[\S4.2 and Appendix~A.2.3, Lemma~3]{ikl}
 minimize the cost of a given output with scarce humans and one AI
 type available without limit at positive rent. Their task benchmark
@@ -125,38 +125,39 @@ market~\cite[Proposition~3 and Appendix~A.2.3, Lemmas~2--3]{ikl}. We
 extend these strict comparisons, at fixed output, to a finite menu
 of rentals. The largest exponent among machine mixes governs under
 uniform power laws and a bound on how much scarce human inputs can
-raise the exponent (Section~\ref{cap:menu}). Under Assumption~2 a
-model with the highest coordination attains that exponent alone,
-whereas a mix can exceed either specialist once skills affect
-scaling.
+raise the exponent (Section~\ref{cap:menu}).
 
-The benefit of a common library follows from the reuse of codified
-knowledge~\cite[\S4.1]{gw}, and a merger can save the fixed cost of
-creating the same intangible asset twice, as Crouzet et
+Our account of the parent firm adds a cost among the beneficiaries of
+shared software, since teams that reuse it may have to review one
+another's exceptions. The benefit itself is familiar. A common library
+reuses codified knowledge~\cite[\S4.1]{gw}, and a merger can save the
+fixed cost of creating the same intangible asset twice, as Crouzet et
 al.~\cite[p.~49]{ceep} explain. Jiang and Rubinton~\cite[eqs.~(11)
 and~(17)]{jr} balance software reuse across establishments against
 management costs and the sales that establishments take from each
 other. In Li et al.~\cite[\S3.5, eq.~(14)]{li}, labor savings across
 users influence the accuracy chosen for a shared AI system at given
-volumes. We add a cost among the beneficiaries, since teams that
-reuse software may have to review one another's exceptions.
+volumes.
 
-Lindbeck and Snower~\cite[\S2.1, eqs.~(1)--(3)]{ls} model output and
-transaction costs as different powers of plant count. When the two
-powers in our model coincide, a finite firm that beats the limiting
-cost per job bounds efficient firm size, and for the task functions
-in Section~\ref{sec:counts} even a tie suffices. Van Zandt and
-Radner~\cite[pp.~559 and~561, Theorem~2]{vr} use a related test for
-forecasting with aggregation delays.
+We compare how fast development reduces exceptions with how fast
+reviews spread, a comparison of powers with precedents in the theory
+of the firm. Lindbeck and Snower~\cite[\S2.1, eqs.~(1)--(3)]{ls} model
+output and transaction costs as different powers of plant count. When
+the two powers in our model coincide, a finite firm that beats the
+limiting cost per job bounds efficient firm size, and for the task
+functions in Section~\ref{sec:counts} even a tie suffices. Van Zandt
+and Radner~\cite[pp.~559 and~561, Theorem~2]{vr} use a related test
+for forecasting with aggregation delays.
 
-For strictly U-shaped average cost, Panzar~\cite[p.~36,
-Proposition~15 and note~25]{p} locates the efficient number of firms
-at one of the integers bracketing industry output divided by minimum
-efficient scale. In a budget allocation problem, Bobtcheff, Gollier,
-and Zeckhauser~\cite[author manuscript, p.~14, Proposition~4]{bgz}
-give conditions on marginal benefits under which funded projects
-receive equal amounts and their number rises at successive
-thresholds. Equal shares in our limiting allocation problem follow
-from an entropy bound of Sakai and Iwata~\cite{si} or from a direct
-argument that we supply. We show why that problem governs optimal
-partitions when firms choose whole numbers of sites.
+Our count of firms requires each firm to choose a whole number of
+sites, and we show why a simpler allocation problem governs the
+optimal partitions in the limit. For strictly U-shaped average cost,
+Panzar~\cite[p.~36, Proposition~15 and note~25]{p} locates the
+efficient number of firms at one of the integers bracketing industry
+output divided by minimum efficient scale. In a budget allocation
+problem, Bobtcheff, Gollier, and Zeckhauser~\cite[author manuscript,
+p.~14, Proposition~4]{bgz} give conditions on marginal benefits under
+which funded projects receive equal amounts and their number rises at
+successive thresholds. Equal shares in our limiting allocation problem
+follow from an entropy bound of Sakai and Iwata~\cite{si} or from a
+direct argument that we supply.

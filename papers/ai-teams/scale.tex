@@ -1,12 +1,13 @@
 \section{Coordination as Teams Grow}\label{sc:main}
 
-A team may coordinate better and produce more per hour at every size
-we observe, yet these early gains say little about the long run,
-because technologies that agree at small sizes can diverge later.
-Even the long-run growth rate of output can leave the efficient
-size open. When output eventually grows in proportion to hours, the
-shape of the productivity curve at finite sizes can decide whether
-small teams are repeated.
+Whether an operating team should keep growing depends on how its
+output per hour changes with size. A team may coordinate better and
+produce more per hour at every size we observe, yet these early gains
+say little about the long run, because technologies that agree at
+small sizes can diverge later. Even the long-run growth rate of output
+can leave the efficient size open. When output eventually grows in
+proportion to hours, the shape of the productivity curve at finite
+sizes can decide whether small teams are repeated.
 
 The threshold in \cite[\S4.3, p.~27, Proposition~3 and n.~24,
 p.~33]{ikl} concerns the limiting exponent $\gamma^M$ of output
@@ -22,8 +23,8 @@ The proposition leaves equality open.
 \begin{figure*}[t]
 \centering
 \input{scale-paths}
-\caption{Machine teams of size $m$ in hours. At zero we plot right limits. Spacing follows
-$\log(1+m)$. The common black segment ends at four. Ceiling and
+\caption{Machine teams of size $m$ in hours. At zero we plot right
+limits. Spacing follows $\log(1+m)$. The common black segment ends at four. Ceiling and
 Overshoot share the entire coordination curve. In the last panel the dot
 marks the peak at 24 and the gray line marks the common limit.}
 \Description{Coordination crosses one before size one on all four
@@ -68,7 +69,7 @@ $J=t-(1-v^2)/2$ and $R=v(1-v)^2$, the family is
 \begin{equation}\label{sc:family}
  \begin{aligned}
  k(x,z)&=z+\{d(x-1+u)-hJ\}/x,\\
- \log(B/L)&=\phi(1-u^p)+xk(x,z)-c x+bR .
+ \log(B/L)&=\phi(1-u^p)+xk(x,z)-c x+bR ,
  \end{aligned}
 \end{equation}
 with $k(0,z)=z$ and $B(0,\nu)=L$. We impose these paths. Output
@@ -98,14 +99,8 @@ $z=.94$ and $L=1$, the team prefers four hours.
 A small change in attention costs can move preferred size a long
 way while staffing and demand keep the feasible team small.
 Reducing only $c$ to $.95$ raises preferred size to 29 hours, yet
-two available human hours still cap one team at four. At output
-$Q=3$ the market binds first, and the change cuts the hours needed
-from about $2.61$ to $2.45$. At $Q=10$ even fractional copies of the
-best feasible team would exhaust the labor supply before filling
-the order. Table~\ref{sc:controls} varies one parameter at a time.
-Raising $p$ alone from one to two, for instance, moves the peak from
-four hours to about $2.16$ while preserving initial productivity
-and the leading term of output at large sizes.
+two available human hours still cap one team at four
+(Table~\ref{sc:controls}).
 
 \subsection{Four Paths Through the Same Observations}
 
@@ -149,8 +144,7 @@ positive-size recipe $f$ must fit the labor supply and have capacity
 $q_f\le Q$ \emph{before} weighting. A finite nonnegative measure
 $\sigma$ can assign fractional copies to these recipes and any
 intensity to atomistic production at productivity $L$. Total output
-must equal $Q$ and total human
-use cannot exceed two hours. Following
+must equal $Q$ and total human use cannot exceed two hours. Following
 \cite[Proposition~3(ii), p.~33]{ikl}, define the capacity index
 \begin{equation}\label{sc:index}
  I_Q=\int_{\mathcal F^+}(q_f/Q)^2\,d\sigma(f).
@@ -203,12 +197,11 @@ team, further growth only adds copies. The two paths share the same
 leading output term at every mix, and temporary relief alone
 separates them. \supref{sc:proof} proves uniqueness up to null sets.
 
-The difference appears only in larger markets. With $\nu_M$ the pure
-machine mix, all four choices coincide through
-$Q=F(4\nu_M)\simeq4.96468$, and both critical paths still fill the
-market with one copy at $Q=10$. At $Q=100$, Overshoot uses weight
-$3.01338$ on complete recipes of 24 hours each. Together they cost
-about $72.32$, against $73.39$ for the best plan on Ceiling.
+The difference appears only in larger markets. All four choices coincide
+through $Q\simeq4.96468$, the output of a four-hour machine team, and
+both critical paths still fill the market with one copy at $Q=10$. At
+$Q=100$, Overshoot uses weight $3.01338$ on complete recipes of 24 hours
+each, at a lower total cost than Ceiling (Table~\ref{sc:paths}).
 
 Concentration on Ceiling is fragile, because it depends on exact
 minimization. For $Q\ge1$, giving weight $\sqrt Q$ to a machine
@@ -218,7 +211,7 @@ this plan nevertheless tends to zero as $1/\sqrt Q$.
 
 Away from exponent one, with a single rental, Lemmas~2--3 of
 \cite[Appendix~A.2.3, pp.~70--72]{ikl} already establish the strict
-comparisons without the functional form in \eqref{sc:base}. Below one, bounded unit cost bounds
-feasible capacity. Above one, $I_Q$ tends to one for every sequence
+comparisons without the functional form in \eqref{sc:base}. Below one,
+bounded unit cost bounds feasible capacity. Above one, $I_Q$ tends to one for every sequence
 of exact cost minima as $Q$ grows. With several rentals, competing
 mixes can differ in both cost and growth.

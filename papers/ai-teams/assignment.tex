@@ -1,12 +1,13 @@
 \section{Assignment and the Value of an Hour}\label{ta:main}
 
-Two specialists who code and write at hourly rates $(9,1)$ and
-$(1,9)$ have the same average skills as two $(5,5)$ generalists.
-If every worker splits an hour evenly, either team completes five
-units of each task, but specialists who keep to their stronger
-tasks complete nine of each. This advantage comes entirely from the
-assignment of hours, and it has to pay for any time spent
-exchanging work.
+The size of a productive team depends first on what its members gain
+from dividing work and what the exchange costs them. Two specialists
+who code and write at hourly rates $(9,1)$ and $(1,9)$ have the same
+average skills as two $(5,5)$ generalists. If every worker splits an
+hour evenly, either team completes five units of each task, but
+specialists who keep to their stronger tasks complete nine of each.
+This advantage comes entirely from the assignment of hours, and it has
+to pay for any time spent exchanging work.
 
 \subsection{What Average Skills Measure}\label{ta:means}
 
@@ -18,9 +19,9 @@ a team's competence is the harmonic mean of its average skills. Write
 \]
 A specialist alone scores $9/5$, while the two specialists
 together score five, as do the generalists. Both specialists there
-have coordination skill $3/4$. We give the generalists the same
-skill and set the scale multiplier $S/m$ to one, so that the teams
-can differ only through assignment. At hourly rates $(x_i,y_i)$
+have coordination skill $3/4$. We give the generalists the same skill
+and set the scale multiplier $S/m$ to one, so that only assignment
+separates the teams. At hourly rates $(x_i,y_i)$
 and $m=\sum_i T_i$ paid hours, production based on average skills
 is $F=L(\sum_i T_i x_i,\sum_i T_i y_i)$ by homogeneity. Here $m=2$
 and $F=10$. Equal time halves both inputs, giving $F/2=5$ in task
@@ -44,14 +45,12 @@ therefore depart from the first-moment restriction
 
 \subsection{When to Transfer a File}\label{ta:transfer}
 
-A transfer can save time on every file that moves while the
-specialists still produce less than the generalists. Within the
-team, the alternative to a transfer is to leave the file with the
-wrong specialist, so moving it pays whenever the faster desk's
-advantage exceeds the labor of the handoff. Between teams, the
-alternative is a generalist who can finish any file where it
-arrives. The specialists' speed on files that reach the right desk
-must then make up for the time spent on those that do not.
+Within the team, the alternative to a transfer is to leave the file
+with the wrong specialist, so moving it pays whenever the faster
+desk's advantage exceeds the labor of the handoff. Between teams, the
+alternative is a generalist who can finish any file where it arrives.
+The specialists' speed on files that reach the right desk must then
+make up for the time spent on those that do not.
 
 Per unit transferred, the original desk spends $d$ hours
 instructing and $r$ reviewing, while the other desk executes the
@@ -66,17 +65,15 @@ teams, a fixed share $w\in[0,1]$ of code starts at desk one and
 the same share of writing at desk two. The rest starts at the
 opposite desk. Each desk has one hour, part of which may be idle.
 Free transfers would recover every original split and the same
-maximum, whereas costly transfers can put even equal-time output
-out of reach.
-
-Coordination costs can erase gains from task
-trade~\cite[January 2016 draft, pp.~13--14, note~27]{tasktrade},
-and the published version of that model compares local and
-delivered prices~\cite[pp.~1606--07]{tasktrade}. Optimal
-assignment can reward teams whose members excel at different
-tasks~\cite[Corollary~1]{teamdistance}. Here the initial
-allocation of tasks can reverse the ranking of teams with equal
-mean skills without changing whether a transfer saves time.
+maximum, whereas costly transfers can put even equal-time output out
+of reach. Coordination costs can likewise erase gains from task
+trade~\cite[January 2016 draft, pp.~13--14, note~27]{tasktrade}, whose
+published model compares local and delivered
+prices~\cite[pp.~1606--07]{tasktrade}, and optimal assignment can
+reward teams whose members excel at different
+tasks~\cite[Corollary~1]{teamdistance}. Here the initial allocation of
+tasks can reverse the ranking of teams with equal mean skills without
+changing whether a transfer saves time.
 
 \begin{theorem}[Transfers and team choice]\leavevmode\label{ta:files}
 Let $k=d+s+r$ and $k_S=1/b-1/a$. Generalists can attain their
@@ -100,20 +97,19 @@ file. The team cutoff $k_G$ spreads the faster desk's advantage over
 a generalist, $1/g-1/a$, across the share $1-w$ of files that start
 at the wrong desk, so the more such files there are, the less
 handoff time the specialists can afford. Once enough files reach
-the right desk directly, the specialists do at least as well as
-the generalists without moving any work, and the ranking cannot
-reverse. Symmetry lets both desks use an hour each at minimum
+the right desk directly, the specialists do at least as well as the
+generalists without moving any work. Symmetry lets both desks use an hour each at minimum
 total cost (\supref{ta:origins}).
 
 In the opening example, with $a=9$ and $b=1$, let half the files for
 each task start at each desk ($w=1/2$). Instruction takes 36 seconds
 and sending 60, which we subtract from the total cutoffs of 640 and
 3,200 seconds. The teams are equally productive when review takes
-\emph{544 seconds}, and transferring work ceases to save time at
-\emph{3,104}. Between them, the specialists optimally transfer every
+544 seconds, and transferring work ceases to save time at
+3,104. Between these review times, the specialists optimally transfer every
 file at the slower desk and still lose to the generalists. If
 $90\%$ of each task instead starts with its specialist, local work
-alone delivers five, as much as the generalists produce, and longer
+alone delivers five, as much as the generalists produce, so longer
 review can erase the advantage without reversing the ranking.
 
 \subsection{Whose Time Does Guidance Save?}\label{ta:guidance}
@@ -137,18 +133,18 @@ needs alone, yet no optimum uses help, since each minute taken from
 the first worker displaces more valuable work. In general, offering
 help raises output if and only if the time spent producing one
 assisted unit, valued in units of code at the solo optimum, costs
-less than one unit of code. Even then, requiring help on all code can lower output
-(\supref{ta:help}).
+less than one unit of code. Even then, requiring help on all code can
+lower output (\supref{ta:help}).
 
 \subsection{Which Tasks Still Pay a Human?}\label{ta:rentals}
 
-The average skill of the available AI models is a poor guide to
-whether people work. In a competitive task market with constant
+The same distinction between average skill and task-specific speed
+decides whether specialized models leave any work for people. In a competitive task market with constant
 returns and no review, people keep some work whenever there is
 trade and, at the outside wage, they undercut the cheapest rental
 on at least one task.
 
-We first abstract from the initial allocation of tasks and from
+Here tasks can be allocated freely, without starting desks or
 guidance. The authors consider specialized models in their
 capability envelope~\cite[\S2.2, p.~7]{ikl}. We replace the single
 machine type in their competitive task economy with a finite
@@ -206,24 +202,16 @@ fill exactly
 
 The theorem compares the outside wage with the most an hour of
 human work can save in rentals on any single task. When the two are
-equal, workers can replace rental hours up to the limits of demand
-and supply, so the market can clear with or without human work.
-After entry the wage can differ from $R$.
+equal, the market can clear with or without human work. After entry
+the wage can differ from $R$.
 
 With one model, $R/r_1=\max_d h_d/y_{1d}$ recovers the task term
 in the original exit test. That test includes coordination and
 implies exit even at equality under its strict concavity and
 preferred scale assumptions~\cite[\S7.1, note~36, pp.~48--49 and
 p.~84]{ikl}, whereas constant returns here leave size undetermined.
-The original firm economy also has a sufficient condition for
-employment. Suppose rent $r$ is at least the reservation wage and a
-positive human share strictly improves on machine-only output per
-dollar when all hours cost $r$. A positive measure of firms then
-employ humans if the global maximum of output per dollar at
-equilibrium wages is finite and attained by a firm fitting human
-supply and equilibrium output~\cite[Proposition~4(ii) and note~25,
-pp.~35--36]{ikl}. \supref{ta:prices} proves our test for several
-human types and compares the conditions for exit.
+\supref{ta:prices} proves our test for several human types and compares
+it with the original conditions for exit and employment.
 
 \begin{table}[t]
 \caption{Human hours and output with $AB$ at rents $1$ and $1.2$.
@@ -249,13 +237,14 @@ $t$ & Direct hours & Review hours & Output\\
 
 \subsection{AI Specialization and Human Review}\label{ta:examples}
 
-Three examples show what can remove human work and what can bring
-it back. All use the harmonic case with $N=1$, $P(Q)=(2-Q/4)_+$, $w_0=1$ and rental profiles $A=(9,1)$, $B=(1,9)$
-and $G=(5,5)$.
+Specialization among models can remove human work, and the costs of
+passing work between them or checking it can bring that work back. Our
+three examples use the harmonic case with $N=1$, $P(Q)=(2-Q/4)_+$,
+$w_0=1$ and rental profiles $A=(9,1)$, $B=(1,9)$ and $G=(5,5)$.
 
 \paragraph{Specialized Models at Equal Rents.}
-Can AI specialization displace human specialists when average
-skill per dollar stays the same? Two human specialists with rates
+AI specialization can displace human specialists even when average
+skill per dollar stays the same. Two human specialists with rates
 $(6,1)$ and $(1,6)$ have $.4$ hours each. At one dollar per hour,
 the menus $GG$ and $AB$ have the same unweighted mean skills per
 dollar across their two entries, and firms choose how many hours
@@ -267,15 +256,14 @@ from $6.4$ to $64/9$, or about $7.11$. Replacing $B$ in $AB$ with
 $G$ brings the writer back for all $.4$ hours (\supref{ta:menus}).
 
 \paragraph{Handoffs Between Models.}
-How costly must exchanges between the AI specialists be before the
-human specialists return? We keep $AB$ at equal rents and
-reintroduce the initial allocation of tasks. Before dispatch,
+The human specialists return once exchanges between the AI specialists
+become costly enough. We keep $AB$ at equal rents and reintroduce the
+initial allocation of tasks. Before dispatch,
 buyers choose either direct human production or a complete machine
 order. For either task, half of each order, however small, must
-start at each model (Section~\ref{ta:transfer}). Buyers cannot
-order from the faster model alone or reroute files for free. Task
-prices apply to delivered units, so the break-even condition
-applies to the whole order.
+start at each model (Section~\ref{ta:transfer}), so buyers cannot
+order from the faster model alone or reroute files for free. Prices
+and the break-even condition apply to the whole order.
 
 Instruction (36 seconds), return (60 seconds) and review together
 take $k$ paid AI hours per unit transferred. The faster model keeps
@@ -290,20 +278,19 @@ Each specialist's hourly offer $6c$ matches the outside wage at
 $c=1/6$ dollars per unit. This occurs at $k=2(1/6-1/9)=1/9$ hour, or
 400 seconds per transfer, which leaves $400-36-60=304$ seconds for
 AI review. Below 304 neither human works and above it both work all
-$.4$ hours, while at 304 each may work zero to $.4$ hours. The
-earlier 544 seconds answers a different question, whether
-specialists produce more than generalists. At 304 the AI
-specialists lose their cost advantage over human specialists at the
-outside wage.
+$.4$ hours, while at 304 each may work zero to $.4$ hours. This
+threshold compares AI specialists with people at the outside wage,
+whereas the earlier 544 seconds compares specialists with generalists.
 
 \paragraph{Compulsory Human Review.}
-If people must check whatever machines produce, do they also keep
-producing? Positive trade requires human work whenever every way to
+A requirement that people check whatever machines produce guarantees
+them work, though perhaps only as reviewers. Positive trade requires human work whenever every way to
 supply one task needs human time, but its division between
 production and review depends on how long a review takes. We again
-abstract from the initial allocation of tasks and use $AB$ at rents $1$ and $1.2$ with one human type
-$(6,6)$ and $.8$ hours of labor. We vary only the human review time
-$t$ per machine unit. Direct work needs no check.
+abstract from the initial allocation of tasks and use $AB$ at rents
+$1$ and $1.2$ with one human type $(6,6)$ and $.8$ hours of labor. We
+vary only the human review time $t$ per machine unit. Direct work
+needs no check.
 
 Review and direct work draw on the same budget at wage $u\ge w_0$,
 and a premium requires full use of the budget. The accepted task
@@ -323,10 +310,8 @@ work takes $1/6$ hour per unit. At $.20$, direct work saves both
 time and rent. Employment is the same in these three rows despite
 the fall in output (\supref{ta:checks}).
 
-These examples have constant returns and leave the size of a firm
-open. In the original model, coordination affects the bid of an
+These examples have constant returns, so they say who works but leave
+the size of the team open. In the original model, coordination affects the bid of an
 active firm that values machines and operates at a positive
 preferred size, and for an interior firm that bid equals an employed
 worker's wage~\cite[Proposition~7, \textup{(TASK-BID)}, p.~48]{ikl}.
-We now ask how output per hour changes with size at a given mix of
-skills.
