@@ -34,7 +34,7 @@ across firms removes the cost advantage of common ownership.
 
 ### Replication
 
-The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/2016c98f07a6f832ec8500f426c7acf5e0e2a742/analysis) contains four studies with their own instructions.
+The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/d839c73b262337217593d3d1c7ba40504ebba93f/analysis) contains four studies with their own instructions.
 
 - [Assignment, human participation, coordination, capacity, routing and unequal firms](analysis/robustness/README.md) (Figure 2 and the handoff check in §2.5)
 - [Review across sites and firm counts](analysis/review/README.md) (Figures 3 and 4)

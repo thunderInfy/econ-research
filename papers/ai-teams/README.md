@@ -21,7 +21,7 @@ The paper and supplement compile together with XeTeX and acmart v1.83 (2022-02-1
 
 ## Replication
 
-Use the [analysis tree at commit `2016c98`](https://github.com/thunderInfy/econ-research/tree/2016c98f07a6f832ec8500f426c7acf5e0e2a742/analysis). Run all replication commands from the root of a clean checkout of that commit. Each directory under `analysis/` has a README. The examples use synthetic inputs.
+Use the [analysis tree at commit `d839c73`](https://github.com/thunderInfy/econ-research/tree/d839c73b262337217593d3d1c7ba40504ebba93f/analysis). Run all replication commands from the root of a clean checkout of that commit. Each directory under `analysis/` has a README. The examples use synthetic inputs.
 
 | Figure in this paper | Subject | Source | Earlier invoice figure |
 | --- | --- | --- | --- |
@@ -96,4 +96,4 @@ python3 -B analysis/review/counts.py
 
 In the recorded environment the invoice studies passed 5, 8 and 26 tests and matched six CSVs and all four included PDF plots byte for byte. Rational checks covered seven one-versus-two brackets, eight adjacent-count brackets and eight fixed-volume allocations. The brackets show sign changes between specified equal partitions. They leave uniqueness and optimal finite partitions open. The proofs in the supplement give the limiting results.
 
-The four bundled PDF plots differ from those in the analysis at the pinned commit only in file metadata. The figures render identically.
+The four bundled PDF plots are byte-for-byte copies of those in the analysis at the pinned commit.
