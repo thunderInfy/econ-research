@@ -1,17 +1,18 @@
 \subsection{Which Machine or Mix Sets the Threshold?}\label{cap:menu}
 
-Can a mix cross the threshold if each model falls short alone?
-Under Assumption~2 of \cite[p.~19]{ikl} and the power tails
-below, a model with the highest coordination attains the largest
-machine exponent. Allowing skills to affect scale can change
-the answer.
+A firm that rents several models chooses a mix, which may govern how
+output grows as well as its level. Can a mix cross the threshold
+when each model falls short alone? Under Assumption~2 of \cite[p.~19]{ikl} and the
+power tails below it cannot, since a model with the highest
+coordination attains the largest machine exponent. Allowing skills
+to affect scale can change the answer.
 
-Keep the same output requirement $Q$, individual caps, fractional
-weights and aggregate human limits. Each of finitely many human
-types has a fixed positive finite supply of hours and the same
-positive reservation cost per hour. A nonempty finite menu offers
-unlimited hours of each model at its own fixed positive rent.
-Minimize the resource cost of exactly $Q$.
+We keep the output requirement $Q$, individual caps, fractional
+weights and aggregate human limits, and minimize the resource cost
+of exactly $Q$. Each of finitely many human types has a fixed
+positive finite supply of hours and the same positive reservation
+cost per hour. A nonempty finite menu offers unlimited hours of
+each model at its own fixed positive rent.
 
 For $m$ hours and type shares $\xi$, write $F(m,\xi)=mB(m,\xi)$
 with positive finite average product $B$ jointly continuous
@@ -24,32 +25,34 @@ with continuous $A>0$ and $\gamma\ge0$ on the share simplex.
 Assumption~1(v) of \cite[p.~17]{ikl} imposes uniformity over
 all mixes and bounds the change in exponent under mixing.
 
-Let $g$ be the largest exponent among machine mixes. If $g<1$,
-productivity vanishes uniformly on large staffable teams.
-In exact minima complete capacities stay bounded up to null
-sets and $I_Q=O(1/Q)$ as $Q$ grows.
+What matters is the largest exponent $g$ among machine mixes. If
+$g<1$, productivity vanishes uniformly on large staffable teams, so
+in exact minima complete capacities stay bounded up to null sets
+and $I_Q=O(1/Q)$ as $Q$ grows.
 
 If $g>1$, suppose the positive part of $\gamma(\xi)-g$ is
-uniformly $o(1/\log m)$ on staffable teams. The original mixing
-bound suffices. Minimum cost is then asymptotic to
-$c_* Q^{1/g}$. Among machine mixes attaining $g$, $c_*$ is the
-minimum of mean rent divided by $A(\xi)^{1/g}$.
-If a plan's cost divided by minimum cost tends to one, then
-$I_Q\to1$ (\supref{cap:proof}).
+uniformly $o(1/\log m)$ on staffable teams, for which the original
+mixing bound suffices. Minimum cost is then asymptotic to
+$c_* Q^{1/g}$, where $c_*$ is the minimum of mean rent divided by
+$A(\xi)^{1/g}$ among machine mixes attaining $g$. If a plan's cost
+divided by minimum cost tends to one, then $I_Q\to1$
+(\supref{cap:proof}). Unlike the concentration on Ceiling, this
+result survives approximate cost minimization.
 
 \paragraph{Letting Skills Affect Scale.}
-With new profiles, denote mean skills and coordination
-$(a_1,a_2,z)$ by $(u,w,v)$. At rent one per hour, specialists
-A and B have skills $(1,3)$ and $(3,1)$ and generalist G has
-$(2,2)$. A human with skills $(1,1)$ supplies up to $1/4$ hour
-at cost two per hour. All have $v=.9$.
-Start from Example~1 of \cite[p.~19]{ikl} with $\rho=-1$ and
-$\phi=.2$, giving
+Two rules for the exponent show the difference. With new profiles,
+denote mean skills and coordination $(a_1,a_2,z)$ by $(u,w,v)$. At
+rent one per hour, specialists A and B have skills $(1,3)$ and
+$(3,1)$ and generalist G has $(2,2)$. A human with skills $(1,1)$
+supplies up to $1/4$ hour at cost two per hour. All have $v=.9$.
+We start from Example~1 of \cite[p.~19]{ikl} with $\rho=-1$ and
+$\phi=.2$, which keeps skills separate from scale:
 \[
  F=\frac{2uw}{u+w}\,m(1+m)^{\gamma-1}e^{.2m/(1+m)},
  \qquad \gamma=v.
 \]
-Then change only the exponent to $\gamma=vuw/3$ in each menu.
+The second rule changes only the exponent, to $\gamma=vuw/3$, in
+each menu.
 
 \begin{table}[ht]
 \caption{Minimum resource cost and capacity index at two outputs.
@@ -73,34 +76,44 @@ AB or G, $vuw/3$ & 3.21860 & 1 & 150.23035 & 1\\
 \end{tabular*}
 \end{table}
 
-The pure A and pure B curves stay fixed at exponent $.9$.
-In AB equal shares maximize output at every positive size under
-both rules. At this mix the exponent rises from $.9$ to $1.2$.
-Under separation, balance raises only the level of output.
-Both rules use mean skills, so G matches the balanced mix in AB
-(Table~\ref{cap:comparison}). In Section~\ref{ta:means} the
-specialists pulled ahead because each could spend the whole
-hour on a different task.
+Alone, A and B keep the exponent $.9$ under either rule. In AB,
+equal shares maximize output at every positive size under both
+rules. The first lets balance raise only the level of output, and
+small recipes are repeated. The second raises the exponent at this
+mix from $.9$ to $1.2$, and one complete recipe supplies the whole
+market at both outputs in Table~\ref{cap:comparison}. Both rules use mean
+skills, so G matches the balanced mix in AB. In
+Section~\ref{ta:means} the specialists pulled ahead because each
+could spend the whole hour on a different task.
 
 \paragraph{From Capacity to Ownership.}
-Under separation, the best AB recipe produces about $2.06232$
-units. An order of ten takes about $4.85$ copies. Requiring
-whole producers rules out that plan
-\cite[Appendix~B.1, p.~88]{ikl}. The fractional calculation
+The capacity index describes the size of an operating team. It
+leaves open whether repeated teams belong to one parent firm or to
+many, and the two sizes need not move together. Under the
+conditions of Proposition~\ref{rev:ownership}, for example, one
+parent firm can handle nearly all output while the share of each
+operating team tends to zero.
+
+Counting firms requires whole producers. Under the first rule, the best AB
+recipe produces about $2.06232$ units, so an order of ten takes
+about $4.85$ copies. Requiring whole producers rules out that plan
+\cite[Appendix~B.1, p.~88]{ikl}, and the fractional calculation
 leaves the least cost of the integer split open.
 
 Ownership also depends on who can copy software. Under internal
-sharing each owner pays once for its library across whole sites.
-Subtract the delivery hours common to all partitions. Suppose
-one firm's remaining hours, its overhead, grow as a power of its
-load with exponent below one. At fixed parameters, if total
-overhead divided by minimum overhead tends to one, the largest
-owner's share tends to one (\supref{cap:owners}). This limit
-leaves the exact count open.
+sharing each parent firm pays once for its library and uses it
+across whole sites, so common ownership can save hours without
+larger operating teams. To measure the saving, we subtract the
+delivery hours common to all partitions. Suppose one firm's
+remaining hours, its overhead, grow as a power of its load with
+exponent below one. At fixed parameters, if total overhead divided
+by minimum overhead tends to one, the largest parent firm's share
+tends to one (\supref{cap:owners}). This limit leaves the exact
+count open.
 
-Positive delivery time can hide an inefficient split. Two equal
-owners incur a lasting percentage penalty on overhead. The
-common delivery bill grows faster. Their excess hours as a share
-of total hours vanish. With open copying, owners can share one
-library. Adding separate development bills can then overstate
-the cost of a split.
+Total hours can hide the cost of dividing ownership. Two equal
+parent firms incur a lasting percentage penalty on overhead, but
+with positive delivery time the common delivery bill grows faster,
+and their excess hours vanish as a share of total hours. With open
+copying, parent firms can share one library, and adding separate
+development bills can then overstate the cost of a split.

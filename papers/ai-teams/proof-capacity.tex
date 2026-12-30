@@ -5,7 +5,7 @@
 Over finite lists of human and rental types, write
 $\xi=(h,a)\in X$ for hour shares on the simplex and
 $Z=\{\xi\in X\mid h=0\}$ for machine mixes. Keep distinct
-labels even for identical profiles. Fix human supplies
+labels even for identical profiles. Fix labor supplies
 $0<\mu_i<\infty$, common reservation cost $w_0>0$ and rents
 $r_j>0$ per hour with at least one rental. Mean cost is
 $d(\xi)=w_0\sum_i h_i+r\cdot a$, with $d_0=\min_X d>0$.
@@ -68,7 +68,7 @@ preserve feasibility and together strictly reduce cost.
 \subsection{A Condition on the Bill of One Firm}\label{cap:single}
 
 Let $K(q)$ be the infimum bill for one complete recipe producing
-$q>0$ within human supplies, infinite if infeasible. Let $K_A$
+$q>0$ within labor supplies, infinite if infeasible. Let $K_A$
 restrict this choice to machines. A finite trial bounds the
 mass of any cheaper recipe by its bill divided by $d_0$.
 Compactness gives attainment since $q>0$ excludes zero mass.
@@ -249,9 +249,9 @@ $|F-Q|/Q<10^{-38}$. A separate 100-digit Newton solve in
 $x=\log(1+m)$ from $.1$ reaches $|\log F-\log Q|<10^{-78}$
 and agrees at displayed precision.
 
-\subsection{Whole Producers and Software Owners}\label{cap:owners}
+\subsection{Whole Producers and Parent Firms}\label{cap:owners}
 
-Now restrict production to finite partitions of $Q$ among
+We now restrict production to finite partitions of $Q$ among
 whole firms with positive loads. Exclude atomistic production.
 In Table~\ref{cap:comparison} a binding one-copy optimum remains
 feasible. At a strict peak below $Q$, attaining the fractional
@@ -279,8 +279,8 @@ all smaller producers required fractional replacement.
 \paragraph{Software Overhead.}
 Setup rules out atomistic production. Apply the whole-firm
 unit cost bounds to overhead. Now $B$ counts jobs across one
-owner's sites. Under internal sharing with uniform rotation
-the hours $F_\beta(B)$ add across owners. Subtracting common
+parent firm's sites. Under internal sharing with uniform rotation
+the hours $F_\beta(B)$ add across parent firms. Subtracting common
 delivery hours $\tau Q$ leaves $E(B)=F_\beta(B)-\tau B$ per firm.
 Reducing load at fixed site count and development hours preserves
 feasibility and lowers overhead by \supref{app:overhead}.
@@ -295,7 +295,7 @@ $p=2/(a+2-\beta)$ at $\tau>0$. Hence \eqref{cap:ratio} holds
 with $\alpha=p<1$, and $E(B)/B\ge1/B$ controls bounded loads.
 Minimum overhead is asymptotic to $LQ^p$. For any sequence
 of partitions with overhead $(1+o(1))LQ^p$, the largest
-owner's share tends to one.
-For two equal owners, $2E(Q/2)/E(Q)\to2^{1-p}>1$.
+parent firm's share tends to one.
+For two equal parent firms, $2E(Q/2)/E(Q)\to2^{1-p}>1$.
 At $\tau>0$ delivery dominates, making both total bills
 asymptotic to $\tau Q$.
