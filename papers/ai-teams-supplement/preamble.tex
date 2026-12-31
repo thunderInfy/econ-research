@@ -43,20 +43,21 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 
-% The main text sets a note on page 2 and moves the page number below it.
-\newcommand{\pagetwonote}{}
-\newcommand{\pagetwogap}{}
-
+% \setpagenote{page}{subject}{url} puts "subject available at url" at the foot of
+% that page and moves the page number below it.
+\makeatletter
+\newcommand{\setpagenote}[3]{%
+  \@namedef{pagenote@#1}{\makebox[0pt][l]{#2 available at \href{#3}{#3}}}}
 \fancypagestyle{resourcefooters}{%
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\footrulewidth}{0pt}%
-  \fancyfoot[L]{\ifnum\value{page}=1\relax
-    \footnotesize Replication code and guides at \href{\repo/tree/\revision/analysis}{\texttt{econ-research} (\texttt{\shortrevision})}%
-  \else\ifnum\value{page}=2\relax\pagetwonote\fi\fi}%
-  \fancyfoot[C]{\ifnum\value{page}=1\relax\footnotesize\else\scriptsize\fi
-    \ifnum\value{page}=2\relax\pagetwogap\fi\thepage}%
+  \fancyfoot[L]{\scriptsize\@nameuse{pagenote@\arabic{page}}}%
+  \fancyfoot[C]{\scriptsize
+    \@ifundefined{pagenote@\arabic{page}}{}{\leavevmode\\}\thepage}%
 }
+\makeatother
+\setpagenote{1}{Code}{\repo/tree/\revision/analysis}
 
 % crossrefs.tex lists the numbers of labels defined in the other document.
 % References to them print as plain text because the target is in another file.
