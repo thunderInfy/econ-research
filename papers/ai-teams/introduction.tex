@@ -7,48 +7,49 @@ replicas, which may belong to one owner or to several. We ask what
 determines the size of the \emph{operating team},
 the group of workers at one site who produce and review together, and
 the size of the \emph{parent firm}, which controls one or more such
-teams. Team size depends on the paid time spent reassigning tasks,
-coordinating and reviewing. Firm size depends on what teams gain from
-sharing software and on the reviews they impose on each other. In a
-large market, a single firm may account for nearly all output even
-when its largest team produces a negligible share.
+teams. Coordination and review affect team size, while reassignment
+costs affect output and the choice between teams. Firm size depends on
+what teams gain from sharing software and on the reviews they impose on
+each other. In a large market, a single firm may account for nearly all
+output even when its largest team produces a negligible share.
 
 \input{figures/scope}
 
 Figure~\ref{fig:scope} shows the same four teams under one owner and
 under two. Developers teach software to handle routine cases,
 and operators resolve the exceptions it misses. Every operator reviews
-the exceptions at their own site, which limits the work one team can
-absorb, and some exceptions must also be reviewed by other teams in
-the firm. A single owner develops each routine once for all four.
-Following the split, teams C and D no longer review exceptions flagged
-by A. In this example, their new parent firm must develop a separate
-software library.
+the exceptions at their own site, which limits the orders one team can
+handle at given software coverage, and some are \emph{flagged} for
+review by other teams in the firm. A single owner develops each
+routine once for all four. Following the split, teams C and D no longer
+review exceptions flagged by A. In this example, their new parent firm
+must develop a separate software library to automate routine cases.
 
-Suppose that software is shared only within a firm and that required
-reviews are spread evenly over its teams. At large investments in
+Suppose that software is shared only within a firm and that a fixed
+fraction of exceptions is flagged for review spread evenly over its
+teams. At large investments in
 software, the miss rate falls as a power of development hours, the
-\emph{miss-rate exponent}. The number of teams that review a flagged
-exception rises as a power of the number of teams in the firm, the
-\emph{reporting exponent}. A firm that doubles its orders, teams and
-development hours leaves the volume at each team unchanged. Every team
-then has fewer exceptions, while each one flagged for review may
-require the time of more teams. When the miss-rate exponent is the
-larger, operators spend less time on review as the firm grows. As the
-market expands, every cost-minimizing allocation therefore assigns
-nearly all orders to one firm, and the share handled by its largest
-team tends to zero because reviews limit the volume that a team can
-absorb. When the reporting exponent is the larger, output per firm is
+\emph{miss-rate exponent}. The average number of teams that review a
+flagged exception rises as a power of the number of teams in the firm, the
+\emph{reporting exponent}. If a firm doubles its orders, teams and
+development hours, each team has fewer exceptions, but each flagged one
+takes the time of more teams on average. When the miss-rate exponent is
+larger, such a doubling eventually reduces the time each operator needs
+for flagged exceptions. Every cost-minimizing allocation then assigns
+nearly all orders to one firm and a vanishing share to its largest team
+as the market expands. When the reporting exponent is larger, output
+per firm is
 bounded in every cost-minimizing allocation, and the number of firms
 rises without limit as the market grows (Section~\ref{sec:review}).
 
 Whether parent firms grow with the market also depends on which teams
 review flagged exceptions and which firms may use the software. When a
-single team reviews all of them, output per firm can remain bounded at
-exponents for which an even distribution of reviews would favor one
-owner. If teams review only their own work and software can be shared
+single designated team reviews all of them, output per firm can remain
+bounded at exponents for which evenly distributed reviews would favor
+one owner (Section~\ref{rev:designation}). If teams review only their
+own work and software can be shared
 freely across firms, the same teams can be regrouped under one owner
-or many without adding an hour of labor
+or many without adding labor
 (Section~\ref{sec:sharing}).
 
 The output of a team depends on how tasks are allocated as well as on
@@ -60,9 +61,8 @@ Reassigning a coding task from the writer to the coder can save labor
 after the time spent explaining the task and checking the result is
 included, and the same can hold for every writing task initially
 assigned to the coder. The pair can still produce less than the
-generalists, who complete each task where it is initially assigned and
-bear neither the cost of reassignment nor that of slow work outside a
-worker's specialty (Section~\ref{ta:transfer}).
+generalists, who complete each task where it is initially assigned
+(Section~\ref{ta:transfer}).
 
 Human employment depends on the relative unit costs of human and AI
 labor on each task. In a competitive task market, replacing generalist
@@ -75,7 +75,7 @@ available AI model, every equilibrium with positive trade employs
 human labor (Section~\ref{ta:rentals}). Reassigning work between
 models and any check that people are required to make add to the unit
 cost of delivered work. Either can restore human employment when models
-perform every task at lower unit cost (Section~\ref{ta:examples}).
+execute every task at lower unit cost (Section~\ref{ta:examples}).
 
 We build on \emph{Organizing Intelligence} by
 Imas, Koh and Legg~\cite{ikl}. Their opening illustration scores a team by its
@@ -87,7 +87,8 @@ cost. Their theory of
 concentration concerns the capacity of a \emph{complete production
 plan}, one firm's inputs and output before replication, and plans can
 be used at fractional weight
-\cite[\S3.3 and Appendix~B.1]{ikl}. We add machine output that grows
+\cite[\S3.3 and Appendix~B.1]{ikl}. This capacity comparison does not
+determine who owns repeated teams. We add machine output that grows
 in proportion to hours in the long run, a case they leave
 open~\cite[\S4.3, p.~27, and Proposition~3, p.~33]{ikl}
 (Section~\ref{sc:main}),
@@ -110,7 +111,7 @@ total weight. Above one, almost all output comes from plans that could
 each supply nearly the entire
 market~\cite[Proposition~3 and Appendix~A.2.3, Lemmas~2--3]{ikl}. The
 theorem assumes that an infinitesimal machine firm can produce for
-less than buyers are willing to pay. It uses neither the skill
+less than buyers are willing to pay. It needs neither the skill
 averaging of their Assumption~2 nor the particular scale curve of
 their Example~1. We extend these strict comparisons, at fixed output,
 to a finite menu of rentals. The largest exponent among combinations
@@ -132,9 +133,8 @@ of scale increase. Lindbeck and
 Snower~\cite[\S2.1, eqs.~(1)--(3)]{ls} model output and transaction
 costs as different powers of plant count, and Van Zandt and
 Radner~\cite[pp.~559 and~561, Theorem~2]{vr} use a related test for
-forecasting with aggregation delays. We compare the power at which
-development reduces exceptions with the power at which reviews of
-each exception rise.
+forecasting with aggregation delays. We compare the miss-rate
+exponent with the reporting exponent.
 
 When we count firms, each operates an integer number of sites, and a
 simpler allocation problem determines the optimal partitions in the

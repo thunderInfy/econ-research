@@ -15,23 +15,24 @@ Aditya Rastogi (Quetic)
 
 ### Abstract
 
-Building on *Organizing Intelligence*, we examine the determinants of
-optimal team size and firm size in AI production. As the market grows,
-a single AI firm can account for nearly all orders even as the share
-handled by its largest operating team tends to zero. Adding teams
-spreads software development over more orders, while time spent
-reviewing exceptions limits team size. The result holds when software
-is shared only within a firm, required reviews are spread evenly over
-its teams, and exceptions fall as a power of development hours whose
-exponent (the miss-rate exponent) exceeds the reporting exponent, the
-elasticity of reviews per exception with respect to the number of
-teams. If the reporting exponent exceeds the miss-rate exponent,
-output per firm remains uniformly bounded in every cost-minimizing
-allocation. With local review and software shared freely across firms,
-common ownership has no cost advantage. Gains from specialization
-within a team depend on the initial assignment of tasks and
-reassignment costs. Specialized AI models can displace human
-specialists even at unchanged average skill.
+Building on *Organizing Intelligence*, we examine the
+determinants of optimal team size and firm size in AI production. As
+the market grows, a single AI firm can account for nearly all orders
+even as the share handled by its largest operating team tends to zero.
+Adding teams spreads software development over more orders, while
+reviewing exceptions limits orders per team. The result holds when
+software is shared only within a firm, a fixed fraction of exceptions
+is flagged for review spread evenly over its teams, and the miss-rate
+exponent, the power at which exceptions fall with development hours,
+exceeds the reporting exponent, the elasticity of the average number of
+teams reviewing a flagged exception with respect to the number of
+teams. If the reporting exponent exceeds the miss-rate exponent, output
+per firm remains uniformly bounded in every cost-minimizing allocation.
+With local review and software shared freely across firms, common
+ownership has no cost advantage. Gains from specialization depend on
+initial task assignments and reassignment costs. In a competitive
+market, specialized AI models can displace human specialists even at
+equal rents and average skill.
 
 ### Replication
 

@@ -2,7 +2,7 @@
 
 When software circulates within a firm, a larger parent firm can spread
 it over more teams. Under local review a merger brings this advantage
-at an unchanged number of reviews per exception (Table~\ref{tab:local}).
+at an unchanged number of sites reviewing each exception (Table~\ref{tab:local}).
 Once review extends across the firm, a merger can increase the number of
 sites that review an exception even if every invoice stays at its
 original site. Suppose each site must flag a fixed fraction
@@ -64,18 +64,16 @@ hours, including development, are
  \left\{z+\frac{N+\tau B+BH(z)}{D}\right\}.
 \end{equation}
 We write $f_\beta(B)=F_\beta(B)/B$ for hours per job and omit the
-subscript when $\beta$ is fixed. An efficient market allocation
-minimizes $\sum_f F_\beta(B_f)$ over all finite partitions of $Q$ into
-positive firm outputs $B_f$ of any relative size.
+subscript when $\beta$ is fixed. An efficient market allocation attains
+$C(Q)$, the minimum of $\sum_f F_\beta(B_f)$ over all finite partitions
+of $Q$ into positive firm outputs $B_f$.
 
 \subsection{Parent Firms That Grow with the Market}
 
 Adding sites allows a firm to spread development costs over more teams.
 When $\beta>0$, it also increases the mean number of sites reviewing
 each flagged exception. If $H(z)\sim cz^{-a}$, the \emph{miss-rate
-exponent} $a$ measures how quickly exceptions fall with development, and
-$\beta$ measures how quickly the number of sites reviewing each flagged
-exception rises with the number of sites in the firm.
+exponent} $a$ measures how quickly exceptions fall with development.
 
 When a firm doubles $B,N,z$ together at equal loads, the
 $\eps N^{\beta-1}BH(z)$ hours that each operator must spend reviewing
@@ -113,12 +111,12 @@ this test inconclusive.
 When $a>\beta$, exceptions fall fast enough with development that the
 additional reviews of each flagged exception do not offset the saving
 from sharing the library, and one firm's share approaches one. The firm
-divides its work among more and more teams, because every operator
-reviews all the exceptions at their own site, whereas another site costs
-an hour of setup and reduces the number of local exceptions each operator
-reviews. When $a<\beta$, review hours grow faster than the saving, and
+divides its work among more and more teams, because another site costs
+only an hour of setup and reduces the number of local exceptions each
+operator reviews. When $a<\beta$, a growing firm cannot keep total hours
+proportional to output and still fit reviews into its operators' time, so
 replicas of a small firm eventually have a lower total cost, including
-the software that each develops for itself.
+the software each develops.
 
 For $a<\beta$ one firm can still serve any finite volume with enough
 development. A diverging output of the smallest firm does not by
@@ -191,7 +189,7 @@ libraries than a single firm spends developing one
 extra sites. Splitting a mixed firm costs $12.46\%$ more, because its
 specialists already cover both tasks cheaply and generate few flagged exceptions.
 
-The computed break-even volume for splitting a pure firm into two equal
+A computed break-even volume for splitting a pure firm into two equal
 firms increases as the reporting exponent falls, from about 52,560 jobs at
 $\beta=3/4$ to about 2.643 billion at $\beta=0.51$. At $\beta=3/4$,
 splitting the firm adds $11.80\%$ at 5,000 jobs and $0.25\%$ at
@@ -219,10 +217,10 @@ development hour can now process $1/\sqrt{H_P(T)}$ jobs at a cost per
 job approaching $\tau$ as $T$ increases. For sufficiently large fixed
 $T$, this finite firm has a lower unit cost than the limit.
 
-\subsection{The Allocation of Review Across Sites}
+\subsection{The Allocation of Review Across Sites}\label{rev:designation}
 
-For a given number of reviews per flagged exception, the choice of
-reviewing site affects total hours, because time spent reviewing is part
+For a given number of sites reviewing each flagged exception, the choice of
+site affects total hours, because reviewing is part
 of that site's workload, as in Bolton and
 Dewatripont~\cite[pp.~817 and~821]{readers}. In a pure firm with 80
 invoices, eight active sites, three minutes of delivery per invoice, no
