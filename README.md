@@ -15,35 +15,36 @@ Aditya Rastogi (Quetic)
 
 ### Abstract
 
-We revisit specialization and coordination in *Organizing
-Intelligence* and ask what determines the size of an AI team and of
-the firm that owns it. Handoffs between a coder and a writer can
-save time on every task transferred yet leave them less productive
-than two generalists with the same average skills. In a competitive
-task market, replacing generalist AI models with complementary
-specialists at equal rent can displace human specialists and raise
-output, although passing and checking work can make human labor
-competitive again. Suppose software circulates only within a firm,
-required reviews are spread evenly among its teams, and exceptions
-fall as a power of development hours. If they fall faster than
-reviews spread, the largest firm's share of orders approaches one as
-the market grows, while every team's share vanishes. If reviews
-spread faster, efficient firms stay bounded. Under local review,
-sharing software freely across firms removes the cost advantage of
-common ownership.
+Building on *Organizing Intelligence*, we examine the determinants of
+optimal team size and firm size in AI production. As the market grows,
+a single AI firm can account for nearly all orders even as the share
+handled by its largest operating team tends to zero. Adding teams
+spreads software development over more orders, while time spent
+reviewing exceptions limits team size. The result holds when software
+is shared only within a firm, required reviews are spread evenly over
+its teams, and exceptions fall as a power of development hours whose
+exponent (the miss-rate exponent) exceeds the reporting exponent, the
+elasticity of reviews per exception with respect to the number of
+teams. If the reporting exponent exceeds the miss-rate exponent,
+output per firm remains uniformly bounded in every cost-minimizing
+allocation. With local review and software shared freely across firms,
+common ownership has no cost advantage. Gains from specialization
+within a team depend on the initial assignment of tasks and
+reassignment costs. Specialized AI models can displace human
+specialists even at unchanged average skill.
 
 ### Replication
 
 The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/d839c73b262337217593d3d1c7ba40504ebba93f/analysis) contains four studies with their own instructions.
 
-- [Assignment, human participation, coordination, capacity, routing and unequal firms](analysis/robustness/README.md) (Figure 2 and the handoff check in §2.5)
+- [Assignment, human participation, coordination, capacity, routing and unequal firms](analysis/robustness/README.md) (Figure 2 and the reassignment check in §2.5)
 - [Review across sites and firm counts](analysis/review/README.md) (Figures 3 and 4)
 - [Team composition and productivity](analysis/composition/README.md) (Figure 5)
 - [Software sharing and ownership](analysis/inheritance/README.md) (Figure 6)
 
 [Figure 1](papers/ai-teams/figures/scope.tex) is a diagram drawn in LaTeX.
 
-From the checkout root with CPython 3.12, run the following command to compare 19 outputs byte for byte and check the handoff calculation. The [guide](papers/ai-teams/README.md) gives separate commands for the three invoice studies.
+From the checkout root with CPython 3.12, run the following command to compare 19 outputs byte for byte and check the reassignment calculation. The [guide](papers/ai-teams/README.md) gives separate commands for the three invoice studies.
 
 ```sh
 python3 -IB analysis/robustness/run.py

@@ -25,7 +25,7 @@ Use the [analysis tree at commit `d839c73`](https://github.com/thunderInfy/econ-
 
 | Figure in this paper | Subject | Source | Earlier invoice figure |
 | --- | --- | --- | --- |
-| 1 | Who reviews a flag | [Diagram](figures/scope.tex) | — |
+| 1 | Who reviews a flagged exception | [Diagram](figures/scope.tex) | — |
 | 2 | Coordination and scale | [Plot](scale-paths.tex) from [robustness](../../analysis/robustness/README.md) | — |
 | 3 | Cost of splitting a firm | [premium.pdf](figures/premium.pdf) from [review](../../analysis/review/README.md) | 3 |
 | 4 | Limiting firm counts | [counts.pdf](figures/counts.pdf) from [review](../../analysis/review/README.md) | 4 |
@@ -38,14 +38,14 @@ Use the [analysis tree at commit `d839c73`](https://github.com/thunderInfy/econ-
 python3 -IB analysis/robustness/run.py
 ```
 
-Use CPython 3.12 with UTF-8, assertions enabled and a writable temporary directory. The recorded environment used Linux and CPython 3.12.3. The runner uses only the standard library. It stages its work in a temporary directory, compares 19 regenerated files byte for byte and checks the handoff calculation separately. Other versions, math libraries or line endings may give different bytes. Keep logs outside `analysis/robustness/`. Paths in this section are relative to that directory.
+Use CPython 3.12 with UTF-8, assertions enabled and a writable temporary directory. The recorded environment used Linux and CPython 3.12.3. The runner uses only the standard library. It stages its work in a temporary directory, compares 19 regenerated files byte for byte and checks the reassignment calculation separately. Other versions, math libraries or line endings may give different bytes. Keep logs outside `analysis/robustness/`. Paths in this section are relative to that directory.
 
 | Calculation | Location |
 | --- | --- |
 | Assignment and the review-only comparison | assignment/ |
 | Human participation and compulsory review | participation/ |
 | Two generalists at equal rents | `participation/equal_rents.py` |
-| Equal-rent handoffs and human participation | `participation/handoff.py` |
+| Equal-rent reassignment and human participation | `participation/handoff.py` |
 | Coordination paths and typeset plot | scale/ and scale/scale-paths.tex |
 | Several rental types | capacity/ |
 | Assignment of reviews across sites | routing/ and check-routing/ |
@@ -53,7 +53,7 @@ Use CPython 3.12 with UTF-8, assertions enabled and a writable temporary directo
 
 Compare the equal-rent generalist check with `pair_AB_equal` and `pair_AG_equal`. The ordinary `pair_AB` and `pair_GG` runs use rents 1 and 1.2.
 
-In §2.5, buyers can choose human production before dispatch. At equal rents, half of each complete machine order for either task starts at each model. Only the slower half needs a transfer. At parity with human production, instruction (36 seconds) and sending (60 seconds) leave 304 seconds for AI review per transfer. The 544-second threshold compares specialists with generalists. Table 1 changes the rents and human supply and requires human review of every machine unit.
+In §2.5, buyers can choose human production before tasks are assigned to models. At equal rents, half of each complete machine order for either task is initially assigned to each model. Only the slower half needs reassignment. At parity with human production, instruction (36 seconds) and sending (60 seconds) leave 304 seconds for AI review per reassigned task. The 544-second threshold compares specialists with generalists. Table 1 changes the rents and human supply and requires human review of every machine unit.
 
 For feasible numerical plans use decimal arithmetic and the lower endpoints. In capacity/ use tails/results.json. Rounded display masses in optimum24.json can exceed the cap. The binding identities in the text refer to exact roots. The unequal split certificate concerns the specified partitions only.
 
@@ -65,7 +65,7 @@ In `assignment/package/check-methods/results.json`, `table1` and `table2` follow
 
 The first participation grid uses hourly rents of 1 for A alone, 1.2 for B or G alone, and (1, 1.2) for pairs in listed order. The equal-rent comparison uses (1, 1).
 
-Set `decimal.getcontext().prec = 110` before arithmetic on loaded `Decimal` values. Default precision can round `Q/q` to 1 at a feasible lower endpoint where `q < Q`. Only `exact_binding` gives the one-copy identity.
+Set `decimal.getcontext().prec = 110` before arithmetic on loaded `Decimal` values. Default precision can round `Q/q` to 1 at a feasible lower endpoint where `q < Q`. Only `exact_binding` gives the identity for one unit of the production plan.
 
 ### Invoice studies
 

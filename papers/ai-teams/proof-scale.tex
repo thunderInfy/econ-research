@@ -422,4 +422,5 @@ opposite residual signs. We compute plans at the lower endpoint
 ($q<Q$, $Q/q>1$), checking feasibility at 80 digits and
 independently at 76 digits without relaxing the caps.
 Only the exact root gives $q=Q$ and $I_Q=1$. Printed sizes
-are rounded floating-point values rather than interval bounds.
+are rounded. The checks use high-precision arithmetic and do not
+provide rigorous interval bounds.
