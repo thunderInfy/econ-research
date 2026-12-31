@@ -11,6 +11,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))  # -I leaves out the script's directory.
+import crossrefs  # noqa: E402
+
 PAPERS = ROOT / "papers"
 INHERITANCE = ROOT / "analysis/inheritance"
 COMPOSITION = ROOT / "analysis/composition"
@@ -107,11 +110,12 @@ def check_replication():
 def check_bundled_figures():
     paper = PAPERS / "ai-teams"
     figures = paper / "figures"
+    supplement = PAPERS / "ai-teams-supplement/figures"
 
     # The website builds from an archive of the paper directory alone.
     for destination, folder, name in (
-        (figures, COMPOSITION, "productivity.pdf"),
-        (figures, INHERITANCE, "ownership.pdf"),
+        (supplement, COMPOSITION, "productivity.pdf"),
+        (supplement, INHERITANCE, "ownership.pdf"),
         (figures, REVIEW, "premium.pdf"),
         (figures, REVIEW, "counts.pdf"),
         (paper, ROBUSTNESS / "scale", "scale-paths.tex"),
@@ -122,6 +126,40 @@ def check_bundled_figures():
             raise RuntimeError(f"missing bundled figure {bundled}")
         if bundled.read_bytes() != source.read_bytes():
             raise RuntimeError(f"{bundled} differs from {source}")
+
+
+def check_shared_preamble():
+    copies = [PAPERS / name / "preamble.tex" for name in crossrefs.PAIR]
+    if copies[0].read_bytes() != copies[1].read_bytes():
+        raise RuntimeError(f"{copies[0]} differs from {copies[1]}")
+
+
+def git(root, *args):
+    return subprocess.run(["git", "-C", root, *args], capture_output=True)
+
+
+def check_pinned_supplement(root=ROOT):
+    """The commit linked on page 2 must be in this history and hold the tracked supplement."""
+    top = git(root, "rev-parse", "--show-toplevel")
+    if top.returncode or Path(top.stdout.decode().strip()).resolve() != root.resolve():
+        print("Skipping the supplement link: no Git history", flush=True)
+        return
+    source = (root / "papers/ai-teams/main.tex").read_text(encoding="utf-8")
+    pin = re.search(r"\\newcommand\{\\supplementrevision\}\{([0-9a-f]{40})\}", source)
+    if not pin:
+        raise RuntimeError("papers/ai-teams/main.tex has no 40-character supplement commit")
+    commit = pin[1]
+    if git(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode:
+        if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() == b"true":
+            print("Skipping the supplement link: shallow checkout", flush=True)
+            return
+        raise RuntimeError(f"supplement commit {commit} does not exist")
+    if git(root, "merge-base", "--is-ancestor", commit, "HEAD").returncode:
+        raise RuntimeError(f"supplement commit {commit} is not an ancestor of HEAD")
+    name = "papers/ai-teams-supplement/main.pdf"
+    linked = git(root, "show", f"{commit}:{name}")
+    if linked.returncode or linked.stdout != (root / name).read_bytes():
+        raise RuntimeError(f"{name} differs from the PDF at supplement commit {commit}")
 
 
 def build(paper):
@@ -154,6 +192,7 @@ def build(paper):
         )
         if problems:
             raise RuntimeError("\n".join(problems))
+        return crossrefs.numbers(Path(output, "main.aux").read_text(encoding="utf-8"))
 
 
 def write_smoke_test(paper):
@@ -176,24 +215,38 @@ See Section~\ref{sec:test} and \cite{item}.
     )
 
 
-def check(paper, name):
+def check(paper, name, labels=None):
     print(f"Checking {name}", flush=True)
     try:
-        build(paper)
+        found = build(paper)
     except (OSError, RuntimeError) as error:
         print(f"{name}: {error}", file=sys.stderr)
         return False
+    if labels is not None:
+        labels[paper.name] = found
     return True
 
 
 def main():
     papers = sorted(path for path in PAPERS.glob("*") if path.is_dir())
-    results = [check(paper, f"papers/{paper.name}/main.tex") for paper in papers]
+    labels = {}
+    results = [check(paper, f"papers/{paper.name}/main.tex", labels) for paper in papers]
     if not papers:
         with TemporaryDirectory() as scratch:
             paper = Path(scratch)
             write_smoke_test(paper)
             results.append(check(paper, "LaTeX smoke test"))
+
+    if all(name in labels for name in crossrefs.PAIR):
+        try:
+            crossrefs.check(PAPERS, labels)
+            check_shared_preamble()
+            check_pinned_supplement()
+            subprocess.run([*PYTHON, "-m", "unittest", "discover", "-s", ROOT / "tools"],
+                           cwd=ROOT, check=True)
+        except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+            print(f"paper and supplement: {error}", file=sys.stderr)
+            results.append(False)
 
     try:
         check_analysis()

@@ -1,0 +1,65 @@
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+\input{preamble}
+
+% Number floats, equations and results S1, S2, ... within each type.
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\theoremstyle{acmplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+
+% Set the pointer to the paper and the list of appendices across both columns,
+% in the place acmart reserves for a teaser figure.
+\makeatletter
+\renewcommand{\@mkteasers}{%
+  \global\setbox\mktitle@bx=\vbox{\noindent\box\mktitle@bx\par
+    \addvspace{\medskipamount}\navigation\par\addvspace{12pt}}}
+\makeatother
+\newcommand{\navigation}{{\centering\normalsize
+These appendices accompany the \href{\repo/blob/main/papers/ai-teams/main.pdf}{main paper},
+which contains the items numbered without a letter.\par
+\addvspace{\medskipamount}
+\hyperref[ta:app]{\ref*{ta:app}.\ Assignment and rental prices}\quad
+\hyperref[sc:proof]{\ref*{sc:proof}.\ Coordination and scale}\quad
+\hyperref[cap:proof]{\ref*{cap:proof}.\ Capacity with several models}\par
+\hyperref[app:model]{\ref*{app:model}.\ Development}\quad
+\hyperref[app:sharing]{\ref*{app:sharing}.\ Local review}\quad
+\hyperref[app:review]{\ref*{app:review}.\ Ownership}\quad
+\hyperref[app:counts]{\ref*{app:counts}.\ Firm counts}\quad
+\hyperref[app:numeric]{\ref*{app:numeric}.\ Numerical methods}\par
+\hyperref[app:countbound]{\ref*{app:countbound}.\ Finite firms}\quad
+\hyperref[app:countswitch]{\ref*{app:countswitch}.\ Local switch}\quad
+\hyperref[app:countshift]{\ref*{app:countshift}.\ Pure invoices}\par
+\hyperref[app:crossings]{\ref*{app:crossings}.\ Equal firms}\quad
+\hyperref[app:unequal]{\ref*{app:unequal}.\ Unequal firms}\quad
+\hyperref[app:cutoffs]{\ref*{app:cutoffs}.\ Cutoffs}\par}}
+
+\begin{document}
+\hypersetup{linkcolor=access,citecolor=access,urlcolor=access}
+\raggedbottom
+\setlength{\footskip}{20pt}
+\title{Supplementary Material: Specialization, Coordination, and the Size of AI Firms}
+\subtitle{Working paper awaiting peer review}
+\author{Aditya Rastogi}
+\affiliation[obeypunctuation=true]{(\institution{Quetic})\city{}\country{}}
+
+\maketitle
+\pagestyle{resourcefooters}
+\thispagestyle{resourcefooters}
+
+\appendix
+\input{assumptions}
+\input{proof-assignment}
+\input{proof-scale}
+\input{proof-capacity}
+\input{development}
+\input{sharing}
+\input{review}
+\input{proof-counts}
+\clearpage
+\input{computations}
+\input{references}
+\end{document}

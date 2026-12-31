@@ -11,7 +11,7 @@ Aditya Rastogi (Quetic)
 
 **Working paper awaiting peer review**
 
-[Read the PDF](papers/ai-teams/main.pdf) · [LaTeX source](papers/ai-teams/main.tex) · [Build and replication guide](papers/ai-teams/README.md)
+[Read the paper](papers/ai-teams/main.pdf) · [Supplementary material](papers/ai-teams-supplement/main.pdf) · LaTeX source of the [paper](papers/ai-teams/main.tex) and [supplement](papers/ai-teams-supplement/main.tex) · [Build and replication guide](papers/ai-teams/README.md)
 
 ### Abstract
 
@@ -41,8 +41,8 @@ The [analysis tree used for the paper](https://github.com/thunderInfy/econ-resea
 
 - [Assignment, human participation, coordination, capacity, routing and unequal firms](analysis/robustness/README.md) (Figure 2 and the reassignment check in §2.5)
 - [Review across sites and firm counts](analysis/review/README.md) (Figures 3 and 4)
-- [Team composition and productivity](analysis/composition/README.md) (Figure 5)
-- [Software sharing and ownership](analysis/inheritance/README.md) (Figure 6)
+- [Team composition and productivity](analysis/composition/README.md) (Figure S1)
+- [Software sharing and ownership](analysis/inheritance/README.md) (Figure S2)
 
 [Figure 1](papers/ai-teams/figures/scope.tex) is a diagram drawn in LaTeX.
 

@@ -4,11 +4,11 @@ Aditya Rastogi (Quetic)
 
 **Working paper awaiting peer review**
 
-[Read the paper and supplement](main.pdf) · [LaTeX source](main.tex)
+[Read the paper](main.pdf) · [Supplementary material](../ai-teams-supplement/main.pdf) · LaTeX source of the [paper](main.tex) and [supplement](../ai-teams-supplement/main.tex)
 
 ## Building the paper
 
-This directory contains the complete source, bibliography and figures. With Tectonic 0.17.0 and its TeX bundle cached, run the following commands here. The build writes to a temporary directory and leaves the included PDF in place.
+This directory contains the source, bibliography and figures of the main text. [ai-teams-supplement](../ai-teams-supplement/) contains those of the supplement. Each directory builds alone. With Tectonic 0.17.0 and its TeX bundle cached, run the following commands in either directory. The build writes to a temporary directory and leaves the included PDF in place.
 
 ```sh
 out=$(mktemp -d)
@@ -17,20 +17,28 @@ tectonic -C --untrusted --keep-logs --keep-intermediates --print --outdir "$out"
 
 On the first build, omit `-C` to let Tectonic fetch any missing bundle resources. Subsequent builds can use the cached bundle offline.
 
-The paper and supplement compile together with XeTeX and acmart v1.83 (2022-02-19). The bibliography is in [references.tex](references.tex). Building the paper requires no numerical calculations outside LaTeX.
+The paper and supplement compile separately with XeTeX and acmart v1.83 (2022-02-19). Each has its own bibliography, [references.tex](references.tex) here and [references.tex](../ai-teams-supplement/references.tex) in the supplement. Building them requires no numerical calculations outside LaTeX.
+
+Each directory has a generated `crossrefs.tex` with the numbers it uses from the other document. After changing labels or numbering, run the following command from the checkout root and rebuild both PDFs. `preamble.tex` must be identical in the two directories.
+
+```sh
+python3 tools/crossrefs.py
+```
+
+The note on page 2 links to the supplement at a fixed commit. After changing the supplement, commit its new PDF, set `\supplementrevision` in [main.tex](main.tex) to that commit, rebuild the paper and commit again. The [merge check](../../tools/check.py) compares the cross-reference numbers, the preambles and the linked PDF.
 
 ## Replication
 
 Use the [analysis tree at commit `d839c73`](https://github.com/thunderInfy/econ-research/tree/d839c73b262337217593d3d1c7ba40504ebba93f/analysis). Run all replication commands from the root of a clean checkout of that commit. Each directory under `analysis/` has a README. The examples use synthetic inputs.
 
-| Figure in this paper | Subject | Source | Earlier invoice figure |
+| Figure | Subject | Source | Earlier invoice figure |
 | --- | --- | --- | --- |
 | 1 | Who reviews a flagged exception | [Diagram](figures/scope.tex) | — |
 | 2 | Coordination and scale | [Plot](scale-paths.tex) from [robustness](../../analysis/robustness/README.md) | — |
 | 3 | Cost of splitting a firm | [premium.pdf](figures/premium.pdf) from [review](../../analysis/review/README.md) | 3 |
 | 4 | Limiting firm counts | [counts.pdf](figures/counts.pdf) from [review](../../analysis/review/README.md) | 4 |
-| 5 | Productivity and imitation | [productivity.pdf](figures/productivity.pdf) from [composition](../../analysis/composition/README.md) | 1 |
-| 6 | Local review and access rights | [ownership.pdf](figures/ownership.pdf) from [inheritance](../../analysis/inheritance/README.md) | 2 |
+| S1 | Productivity and imitation | [productivity.pdf](../ai-teams-supplement/figures/productivity.pdf) from [composition](../../analysis/composition/README.md) | 1 |
+| S2 | Local review and access rights | [ownership.pdf](../ai-teams-supplement/figures/ownership.pdf) from [inheritance](../../analysis/inheritance/README.md) | 2 |
 
 ### Assignment, participation, scale, capacity, routing and unequal firms
 
@@ -61,7 +69,7 @@ For feasible numerical plans use decimal arithmetic and the lower endpoints. In 
 
 In `routing/results.json`, `manuscript.figure2` spot-checks splitting costs in PDF Figure 3. Figure 2 shows the scale paths in `scale/scale-paths.tex`. In `scale/curves/results.json`, `tau` is the attention coefficient c (`mild` = 0.95, `steep` = 1.05). In the invoice model, τ measures delivery hours per invoice.
 
-In `assignment/package/check-methods/results.json`, `table1` and `table2` follow the guidance and skill spread grids in `assignment/package/tables.md`, respectively. PDF Table 7 summarizes the conclusions. Table 1 uses selected AB rows from the second grid in `participation/exit/tables.md`. There, t measures human review hours per machine task unit.
+In `assignment/package/check-methods/results.json`, `table1` and `table2` follow the guidance and skill spread grids in `assignment/package/tables.md`, respectively. Table S1 of the supplement summarizes the conclusions. Table 1 uses selected AB rows from the second grid in `participation/exit/tables.md`. There, t measures human review hours per machine task unit.
 
 The first participation grid uses hourly rents of 1 for A alone, 1.2 for B or G alone, and (1, 1.2) for pairs in listed order. The equal-rent comparison uses (1, 1).
 

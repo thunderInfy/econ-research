@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # The check compares the supplement PDF with the one at the commit the paper links.
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
       - name: Install Tectonic 0.17.0
         working-directory: ${{ runner.temp }}
