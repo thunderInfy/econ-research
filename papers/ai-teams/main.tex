@@ -2,11 +2,9 @@
 \input{preamble}
 
 % Commit whose supplement PDF belongs to this version. tools/check.py compares the two.
-\newcommand{\supplementrevision}{6a91828e9fe9b3eabe5693147a4e044f7b64958a}
+\newcommand{\supplementrevision}{bd38a84413672ad831c73bac63752b113c08a391}
 \newcommand{\supplementurl}{\repo/blob/\supplementrevision/papers/ai-teams-supplement/main.pdf}
-\renewcommand{\pagetwonote}{\scriptsize\makebox[0pt][l]{%
-  Supplementary material available at \href{\supplementurl}{\supplementurl}}}
-\renewcommand{\pagetwogap}{\leavevmode\\}
+\setpagenote{2}{Supplementary material}{\supplementurl}
 
 \begin{document}
 \hypersetup{linkcolor=access,citecolor=access,urlcolor=access}
