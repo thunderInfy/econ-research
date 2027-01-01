@@ -5,9 +5,11 @@ and the number of parent firms grows without limit
 (Proposition~\ref{rev:ownership}). When $a$ exceeds $\beta$, one firm's share
 approaches one. To find when a second or third firm lowers total cost
 between these cases, we let the gap $\delta=\beta-a$ fall to zero from
-above as $Q$ grows. The answer depends on the limit $s$ of the scaled
-output $\delta^{1/\mu}Q$, where $\mu$, defined below, is the rate at which
-a firm's unit cost approaches its limit as the firm grows.
+above as $Q$ grows. If at $\beta=a$ every finite firm costs more per job than
+the limit for large firms, the answer depends on the limit $s$, assumed
+finite, of the scaled output $\delta^{1/\mu}Q$. Here $\mu$, defined below, is
+the rate at which a firm's unit cost at $\beta=a$ approaches its limit as the
+firm grows.
 Figure~\ref{rev:countsfig} gives the efficient number of firms for the pure
 invoice teams.
 
@@ -16,8 +18,8 @@ invoice teams.
 \includegraphics[width=.73\linewidth]{figures/counts.pdf}
 \caption{Efficient firm counts as the reporting exponent approaches
 the miss-rate exponent from above. Each horizontal segment gives the
-eventual count for a limiting scaled output $s$. At each cutoff only the
-two adjacent counts remain possible. The diamond marks twice the
+eventual count for a limiting scaled output $s$. At each cutoff either
+adjacent count, or a tie, is possible. The diamond marks twice the
 first cutoff, which lies inside the three-firm interval. The axis
 ends at 1.5 million for display.}
 \label{rev:countsfig}
@@ -59,14 +61,15 @@ same order, as for the pure invoice tasks $(1/2,2)$, where each is of order
 $B^{-1/2}$.
 
 Dividing output among several firms raises this premium but saves review.
-As a firm's output $B$ grows, its optimal numbers of sites and development
-hours eventually grow in proportion. Its miss rate then falls like $B^{-a}$,
-while the mean number of its sites reviewing each flagged exception rises
-like $B^\beta$. Review of flagged exceptions per job therefore grows like
-$B^\delta$ and is lower in each of $k$ equal firms than in a single firm,
-by about $\delta\log k$ in logarithms. Let $A>0$ be the derivative of the
-limiting optimized cost per job with respect to the logarithm of the mean
-number of reviewing sites. It includes the time of the additional operators
+With $\delta B^\mu$ bounded as a firm's output $B$ grows, its optimal numbers
+of sites and development hours are asymptotically proportional to $B$.
+Compared with $\beta=a$, each flagged exception is then reviewed at $N^\delta$
+times as many sites on average, a factor that grows like $B^\delta$. An equal
+split into $k$ firms lowers its logarithm by about $\delta\log k$ and, through
+this factor alone, lowers the optimized cost per job by $A\delta\log k$ to
+leading order. Here $A>0$ is the derivative, at $\beta=a$, of the limiting
+optimized cost per job with respect to the logarithm of this factor. It
+includes the time of the additional operators
 who replace hours lost to review and must themselves review. If
 $\delta^{1/\mu}Q\to s\in(0,\infty)$, then for any fixed number of firms
 with fixed positive shares $p_i$, by \eqref{eq:part} in
@@ -78,13 +81,13 @@ with fixed positive shares $p_i$, by \eqref{eq:part} in
  &\quad {}+A s^\mu\sum_i p_i\log p_i+o(1).
  \end{aligned}
 \]
-The first term is the additional premium from smaller scale and the
-second, negative term is the saving on review. Under an equal split
+For at least two firms, the first term is the positive additional premium from
+smaller scale and the second, negative term is the saving on review. Under an equal split
 among $k$ firms they reduce to $R(k^\mu-1)-As^\mu\log k$.
 \supref{app:coeff} derives both coefficients.
 
-One firm and two equal firms have the same cost in this limit at an output
-of order $\delta^{-1/\mu}$. Halving a small gap roughly quadruples this
+At an output of order $\delta^{-1/\mu}$ the leading scaled difference in cost
+between one firm and two equal firms vanishes. Halving a small gap roughly quadruples this
 scale for pure invoices.
 
 \subsection{Cutoffs for All Partitions}
@@ -118,12 +121,12 @@ In each case the shares approach equality for the realized count,
 $\max_f |B_f/Q-1/k_Q|\to0$.
 \end{proposition}
 
-Under strict separation, the largest firm in a sufficiently large market
+Under strict separation and with $s$ finite, the largest firm in a sufficiently large market
 can absorb any firm of bounded size and fill the same orders at lower
 total cost, so an optimal partition contains no very small firms. Nor does
 it contain a growing firm whose share vanishes, since the premium such
 a firm incurs exceeds its saving on review. If two firms have unequal
-positive limiting shares, either merging them or equalizing their shares
+positive limiting shares, at least one of merging them and equalizing their shares
 strictly reduces the limit of this cost difference. Only equal splits
 remain, and comparing adjacent counts of equal firms gives \eqref{eq:steps}.
 

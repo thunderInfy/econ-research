@@ -1,14 +1,15 @@
 \section{Coordination as Teams Grow}\label{sc:main}
 
-How output per hour changes with size determines the efficient size of an
-operating team. Technologies that yield identical output for small
+For a given composition, how output per hour changes with size determines the
+preferred size of an operating team. Technologies that yield identical output for small
 teams may imply different optimal team sizes in large markets.
 
 The capacity theorem in \cite[\S4.3, p.~27, Proposition~3 and n.~24,
 p.~33]{ikl}, stated in Section~\ref{sec:related}, depends on the limiting
 exponent $\gamma^M$ of output as input of the sole machine type grows
-without human labor. Small production plans prevail in large markets when
-$\gamma^M<1$ and large ones when $\gamma^M>1$. The theorem does not cover
+without human labor. In large markets each active plan can supply only a
+vanishing share of output when $\gamma^M<1$, whereas almost all output comes
+from plans that could each supply nearly all of it when $\gamma^M>1$. The theorem does not cover
 $\gamma^M=1$. We show that technologies with this exponent can lead to
 either outcome, depending on productivity at finite sizes.
 
@@ -34,11 +35,11 @@ across the team \cite[\S2.1, pp.~4--5]{ikl}. Write $x=\log(1+m)$.
 
 Our family also lets the exponent on colleagues' work
 change with size. Gains from dividing work arrive at speed $p>0$. Effective
-coordination $k$ starts at $z$ and initially rises with size if $d>0$ and
-falls if $d<0$. After size $M\ge0$ coordination losses of strength
-$h\ge0$ set in. The cost of divided attention rises at rate $c>0$
-in $x$. A temporary relief after $M$, of strength $0\le b\le c$, slows this
-rise but never makes the cost fall. The
+coordination $k$ starts at $z$ and, before losses set in, rises with size if
+$d>0$ and falls if $d<0$. Coordination losses of strength $h\ge0$ begin after
+size $M\ge0$. The cost of divided attention rises at rate $c>0$
+in $x$. A temporary relief after $M$, of strength $0\le b\le c$, first slows
+this rise and later lets it speed up again, but the cost never falls. The
 benchmark \eqref{sc:base} has $p=c=1$ and $d=h=b=0$. With
 $u=e^{-x}$, $T=\log(1+M)$, $t=\max\{x-T,0\}$, $v=e^{-t}$,
 $J=t-(1-v^2)/2$ and $R=v(1-v)^2$, the log cost of attention is $cx-bR$
@@ -62,9 +63,8 @@ For $m>0$ the elasticity of output with respect to hours is
 \end{equation}
 Elasticity exceeds one exactly when output per hour is rising, $D>0$.
 Colleagues' work adds $xk$ to the logarithm of output per hour and divided
-attention subtracts $cx$. Once the gains from dividing work are exhausted
-and the relief has passed, growth therefore depends on how $k$ compares with
-$c$. In the limit,
+attention subtracts $cx$. At finite sizes growth depends on every term in
+\eqref{sc:elastic}, but in the limit only on how $k$ compares with $c$. There
 $k\to z+d-h$ and $\varepsilon_F\to\gamma=1+z+d-h-c$. If $k$ rises
 above $c$ and stays nondecreasing thereafter, then $\gamma>1$, but
 a temporary crossing does not determine the limit.
@@ -78,7 +78,8 @@ both profiles have skills $(1,1)$, and human and machine
 coordination are $0.95$ and $0.93$, respectively. At $\phi=0.3$,
 $z=0.94$, and $L=1$, output per paid hour is maximized at four
 agent-hours. Reducing only $c$ to $0.95$ raises preferred size to 29
-hours (Table~\ref{sc:controls}).
+hours, although with only two human hours available equal shares still limit
+the team to four (Table~\ref{sc:controls}).
 
 \subsection{Four Paths Through the Same Observations}
 
@@ -176,7 +177,7 @@ Overshoot & .15 & $5/32$ &1 &24      &72.32103&.33185\\
 \end{tabular}
 \end{table}
 
-\begin{theorem}[Concentration at Exponent One]\leavevmode\label{sc:result}
+\begin{theorem}[Matched Paths and Opposite Capacity Outcomes at Exponent One]\leavevmode\label{sc:result}
 On the entire box, all four technologies satisfy Assumptions~1 and~2 of
 \cite[pp.~17--19]{ikl}, under which the composition of a team affects output
 only through average skills and coordination,
@@ -209,8 +210,8 @@ $\sqrt Q$. As $Q$ grows its cost relative to the minimum
 tends to one, because both productivities approach $A_M$, while its index
 tends to zero as $1/\sqrt Q$.
 
-With a single rental and an exponent below or above one, capacity is
-determined by Lemmas~2--3 of \cite[Appendix~A.2.3, pp.~70--72]{ikl}, which
+With a single rental and an exponent below or above one, the limiting
+behavior of capacity follows from Lemmas~2--3 of \cite[Appendix~A.2.3, pp.~70--72]{ikl}, which
 do not require the functional form in \eqref{sc:base}. Below one, bounded
 unit cost bounds feasible capacity. Above one, $I_Q$ tends to one for every
 sequence of exact cost minima as $Q$ grows.

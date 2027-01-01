@@ -1,16 +1,16 @@
 \section{Discussion and Conclusion}\label{sec:implications}
 
 An economy could contain ever larger AI firms whose operating teams
-remain small relative to the market. At given coverage, more work for
+remain small relative to the market, even if their staff grows. At given coverage, more work for
 a team increases the number of exceptions that each of its operators
-must review, whereas another team can use software the firm has already
-paid for. Suppose that software stays within the firm, a fixed fraction of
-exceptions is flagged, and their reviews are evenly shared and rise slowly
-enough with the number of teams. One firm then handles
-nearly all orders in a large market. The number of workers on a team may
+must review, whereas at fixed firm output another team adds no
+development hours. Suppose that software stays within the firm, a fixed
+fraction of exceptions strictly between zero and one is flagged, and reviews
+rotate uniformly over teams and rise slowly enough with their number. One
+firm's share of orders then tends to one as the market grows. The number of workers on a team may
 therefore tell us little about its parent firm's market share.
 
-Common ownership saves hours in our model because private software would
+Common ownership can save hours in our model because private software might
 otherwise be developed more than once. When review is local and software
 can be used freely across firms, whole teams can be regrouped under
 independent owners without adding an hour (Proposition~\ref{shr:owners}). We
@@ -18,7 +18,7 @@ interpret this to mean that licensing terms and rivals' ability to copy
 software may matter as much for concentration as the capability of the
 software itself. The planner in Sections~\ref{sec:model}--\ref{sec:counts}
 minimizes hours for given orders. The analysis of ownership therefore offers
-no theory of prices, entry, market power or welfare, and an efficient number
+no theory of prices, wages, entry, displacement, market power or welfare, and an efficient number
 of firms predicts neither market structure nor employment.
 
 Mergers and licensing agreements would provide informative comparisons.
@@ -43,9 +43,10 @@ reporting rule, which could favor larger firms. The effect on team size
 would be ambiguous. A single worker who could also finish tasks that once
 required a colleague would reduce the need for a large team, while lighter
 review would let one team absorb more work. Specialized models may also
-remove the advantage that human specialists hold over an average model, and
-the best combination of such models then determines whether capacity
-disperses or concentrates as prescribed output grows
+remove the advantage that human specialists hold over an average model.
+Separately, as prescribed output grows, capacity disperses if the largest
+scale exponent among combinations of models is below one and concentrates if
+it is above one, while at exactly one either can occur
 (Section~\ref{cap:menu}).
 
 In practice, we expect four features of production to matter most:
@@ -62,8 +63,9 @@ each flagged exception as a firm adds teams and by tracking the miss rate as
 development proceeds. Review hours alone
 would not suffice, because they also vary with workload and staffing, and no
 such comparison would show whether actual firms minimize cost. For the
-initial assignment, one would compare what teams produce in the same paid
-hours before and after tasks are reassigned.
+initial assignment, one would record who first receives each task and which
+worker is faster at it. One would also compare output with and without
+reassignment at the same hours, team, initial assignment and mix of tasks.
 
 \paragraph{Reproducibility.}
 See \href{\repo/tree/\revision/analysis}{\texttt{analysis/}}

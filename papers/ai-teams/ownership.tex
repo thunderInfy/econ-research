@@ -37,8 +37,9 @@ $0\le\beta\le1$. The \emph{reporting exponent} $\beta$ ranges from local
 review at $\beta=0$ to $\beta=1$, where every site in the firm reviews
 every flagged exception, as in Figure~\ref{fig:scope}.
 
-When $N^\beta-1$ is not an integer, each source mixes the two adjacent
-numbers of other sites over its divisible flow of flagged exceptions, and
+If $N^\beta-1$ is an integer, it is the number of other sites that review
+each flagged exception. Otherwise each source mixes the two adjacent numbers
+of other sites over its divisible flow of flagged exceptions, and
 for each number it rotates uniformly over all groups of that size. With
 nine sites and $\beta=1/2$, for example, two of the other eight sites
 review each flagged exception. Every operator at a reviewing site spends
@@ -75,7 +76,7 @@ $\beta>0$, also increases the mean number of sites reviewing each flagged
 exception. If $H(z)\sim cz^{-a}$, the \emph{miss-rate exponent} $a$
 measures how quickly exceptions fall with development.
 Consider a firm that doubles $B$, $N$ and $z$ together at equal loads. It
-has twice as many invoices and a lower miss rate, and each operator reviews
+has twice as many invoices and eventually a lower miss rate, and each operator reviews
 a smaller share of its flagged exceptions, or the same share if $\beta=1$.
 The time an operator needs to review flagged exceptions, including local ones, is multiplied by
 \[
@@ -109,8 +110,8 @@ this test inconclusive.
 
 When $a>\beta$, exceptions fall fast enough with development that the
 additional reviews of each flagged exception do not offset the saving
-from sharing the library, and one firm's share approaches one. This firm
-keeps adding teams, because another site costs
+from sharing the library, and one firm's share approaches one. The number
+of its teams grows without limit, because another site needs
 only an hour of setup and reduces the local exceptions each
 operator reviews. When $a<\beta$, a growing firm cannot keep total hours
 proportional to output and still fit reviews into its operators' time.
@@ -151,8 +152,8 @@ range). Mixed teams, with $a=2$, require a single firm at every output
 Figure~\ref{rev:fig} compares a single firm with two that each handle
 half the invoices, flag $1\%$ of exceptions and spend three minutes per
 invoice on delivery. At $\beta=1$ every site reviews every flagged
-exception. These reviews alone fit in an hour only if a firm with $B$ jobs
-has a miss rate below $1/(\eps B)$. Halving its load doubles this
+exception. Operators have time left beyond these reviews only if a firm with $B$
+jobs has a miss rate below $1/(\eps B)$. Halving its load doubles this
 upper bound, so each of two equal firms can accept a higher miss rate.
 
 \begin{table}[t]
@@ -189,8 +190,8 @@ developing two libraries than a single firm spends developing one
 extra sites. Splitting a mixed firm costs $12.46\%$ more, because its
 specialists already cover both tasks cheaply and generate few flagged exceptions.
 
-When fewer sites review each flagged exception, splitting a pure firm
-pays only at a larger volume. At $\beta=3/4$, splitting it into two equal
+When fewer sites review each flagged exception, the equal splits of a
+pure firm computed in Table~\ref{tab:crossings} pay only at larger volumes. At $\beta=3/4$, splitting it into two equal
 firms adds $11.80\%$ at 5,000 jobs and $0.25\%$ at 50,000, but saves
 $9.67\%$ at 500,000. A computed break-even volume increases from about
 52,560 jobs at $\beta=3/4$ to about 2.643 billion at $\beta=0.51$. The
@@ -225,14 +226,15 @@ Total hours also depend on which sites review, because reviewing is part
 of a site's workload, as in Bolton and
 Dewatripont~\cite[pp.~817 and~821]{readers}. A firm could send flagged
 exceptions to one \emph{designated} site and give it fewer
-invoices, so that it needs fewer operators and fewer people review each
-exception.
+invoices. That site then needs fewer operators, so fewer people there review
+each incoming exception, but the other sites process more invoices and need
+more staff.
 
 Consider a pure firm with 80 invoices, eight active sites, three minutes
 of delivery per invoice, no imitation and $\beta=1/3$, so that exactly
 one other site reviews each flagged exception. Under designation seven
 sites send all their flagged exceptions to site~0, which still rotates
-its own among the seven. With invoices and coverage chosen optimally
+its own uniformly over the seven. With invoices and coverage chosen optimally
 under each rule, designation requires fewer hours than rotation for
 $0<\eps\le1/7$. At $\eps=0.25$, every designated allocation requires
 more hours than rotation. The total under designation falls toward 114.23
@@ -249,7 +251,8 @@ Designation can also limit the size of the firm. Let the numbers of
 firms and sites vary at $\beta=1/3$ and a fixed $0<\eps<1$, with uniform
 rotation in firms with fewer than eight sites. In larger firms every
 other site includes site~0 among its reviewers and rotates any additional
-reviews over the remaining sites. With eight or more sites, each operator at
+reviews over the remaining sites, while site~0 rotates its own uniformly over
+all the others. With eight or more sites, each operator at
 site~0 must review every flagged exception in the firm. With fewer, local
 review alone requires $BH_P(z)<8$. In either case the development hours of
 pure teams without imitation must grow at least quadratically with firm

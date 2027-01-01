@@ -43,8 +43,7 @@ $z$ development hours to minimize the mean miss rate
 
 The smaller of the two capabilities $a_1$ and $a_2$ determines how fast
 the mean miss rate eventually declines. For large $z$,
-$H(z)\sim cz^{-a}$ with $a=\min\{a_1,a_2\}$ and $c>0$, where $\sim$
-denotes a ratio tending to one. With unequal capabilities the task
+$H(z)\sim cz^{-a}$ with $a=\min\{a_1,a_2\}$ and $c>0$. With unequal capabilities the task
 with the smaller one initially receives no development. Its
 marginal return falls more slowly in its own hours, however, so it
 eventually receives nearly all the hours and still accounts for most misses
@@ -54,7 +53,7 @@ In the invoice example the developer profiles are $(2,1/2)$ and
 $(1/2,2)$. A \emph{pure} team can hire only one type. A \emph{mixed}
 team can hire both and splits development equally between the
 specialists. Unless stated otherwise, we rule out \emph{imitation}, in
-which one type works by another type's method at a higher cost in hours.
+which one type works by another type's method at the same or a higher cost in hours.
 The mean miss rates of the two teams are then
 \[
   H_P(z)\sim 1/\sqrt{8z},\qquad H_M(z)=(1+z)^{-2}.
@@ -208,11 +207,12 @@ complete library and run seven sites to limit review. Together they spend
 21.83 more hours than one firm. Figure~\ref{shr:fig} repeats
 the comparison at twice the volume.
 
-Sharing also changes how much the whole market can produce. A pure site
-with load $q$ must keep $qH_P(z)$ below one, so its development hours
+Sharing also changes \emph{aggregate capacity}, the most jobs that all sites
+together can complete in given total hours. A pure site with load $q$ must
+keep $qH_P(z)$ below one, so the development hours behind the library it uses
 eventually grow with the square of its orders, and a large market is
 divided among many sites. If every site rebuilds its library, total
-hours grow in proportion to output and the aggregate capacity exponent
+hours grow in proportion to output and the exponent of aggregate capacity
 is one. With one shared library and no delivery time, operating the
 sites takes hours of order $Q/\sqrt z$. Balancing these against the $z$
 development hours gives total hours of order $Q^{2/3}$ and an aggregate
@@ -229,9 +229,11 @@ fraction of total hours tends to zero (\supref{app:splitcost}).
 
 \paragraph{Previously Unserved Markets.}
 Cheaper production might also reach buyers who previously went unserved,
-as when AI serves a niche that human specialists leave because they earn
-more in a larger market~\cite[Figure~4, column~1 and
+as when AI firms begin to serve a niche while human specialists stay in a
+larger market~\cite[Figure~4, column~1 and
 Appendix~E.2--E.4, pp.~103--105]{ikl}. Our model takes orders as given
 and cannot identify such buyers. Nor could aggregate sales,
 since new customers may have used AI directly or hired specialists whose
-earlier clients switched to it.
+earlier clients switched to it. Attributing their purchases to lower prices
+would require purchase histories, prices and evidence that specialists of the
+required quality were previously unavailable or unaffordable.
