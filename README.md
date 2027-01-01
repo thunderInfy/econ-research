@@ -55,9 +55,10 @@ python3 -IB analysis/robustness/run.py
 ## Other work
 
 - [Whose Time Does the Next Job Require? Specialization and Scale in AI Teams](papers/organizing-work/main.tex)
+- [Auditing extension: numerics](analysis/auditing/README.md) (not used in the paper)
 - [Open questions and working notes](notes/)
 
-The [merge check](tools/check.py) builds the papers and runs all four studies. With uv and Tectonic 0.17.0 installed, run the CI command from the checkout root to select CPython 3.12.
+The [merge check](tools/check.py) builds the papers and runs all four studies and the auditing tests. With uv and Tectonic 0.17.0 installed, run the CI command from the checkout root to select CPython 3.12.
 
 ```sh
 uv run --no-project --python cpython@3.12 python3 -I tools/check.py

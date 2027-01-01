@@ -20,6 +20,7 @@ INHERITANCE = ROOT / "analysis/inheritance"
 COMPOSITION = ROOT / "analysis/composition"
 REVIEW = ROOT / "analysis/review"
 ROBUSTNESS = ROOT / "analysis/robustness"
+AUDITING = ROOT / "analysis/auditing"
 PYTHON = [sys.executable, "-I", "-B"]
 
 
@@ -94,6 +95,9 @@ def check_analysis():
                               "adjacent.csv", "test_counts.py", "counts.py",
                               "test_magnitudes.py", "magnitudes.py", "magnitudes.csv"),
                      ("premium.pdf", "counts.pdf"))
+    check_experiment(AUDITING, ("test_auditing.py", "auditing.py", "experiments.py",
+                                "adoption.csv", "slopes.csv", "critical.csv", "shares.csv",
+                                "sizes.csv", "falling.csv", "partitions.csv"), ())
     with TemporaryDirectory() as scratch:
         results = Path(scratch, "results.csv")
         comparison = Path(scratch, "comparison.csv")
