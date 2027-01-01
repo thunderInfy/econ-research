@@ -140,6 +140,18 @@ can make $z^\beta H(z)$ diverge or vanish (\supref{app:otherdist}).
 Divergence of the smallest firm's output does not by itself imply
 concentration.
 
+This comparison assumes that every operator at a reviewing site reads each
+exception sent there. Suppose instead that one operator reads it, in
+rotation, while all operators still read their own site's exceptions. The
+threshold for $a$ then falls from $\beta$ to $\beta/(1+\beta)$. If $a$ is larger, a
+single firm eventually requires fewer hours than any split, and if $a$ is
+smaller, output per firm is bounded in every cost-minimizing allocation. For
+pure invoices, where $a=1/2$, one firm then eventually wins at every $\beta<1$.
+Dedicated auditors lower the threshold in the same way once the firm is
+large enough to cover their setup cost. If every operator must still read a
+fixed positive share of the exceptions sent from other sites, however small, the
+threshold returns to $\beta$ (\supref{app:onereader}).
+
 \subsection{Dividing a Firm in the Invoice Examples}
 
 For invoices the pure technology has $a=1/2$. Without imitation, output
@@ -207,18 +219,6 @@ large market a single firm then supplies all jobs, with a bounded load
 per site. Even at $\tau=0$, a growing number
 of equal firms can approach this minimum in percentage terms if each
 firm's output diverges.
-
-Improving software coverage only over an initial range of development
-hours can reverse this result and bound output per firm in every
-cost-minimizing allocation.
-Suppose a new method reaches in one hour the coverage the original
-method achieves in $T>1$ hours. Its miss rate falls linearly
-until then and stays constant thereafter, and a firm must use one
-method for its entire library. The best miss rate for $z\ge T$ is
-unchanged, and so is the limiting cost. One site with one
-development hour can now process $1/\sqrt{H_P(T)}$ jobs at a cost per
-job approaching $\tau$ as $T$ increases. For sufficiently large fixed
-$T$, this finite firm has a lower unit cost than the limit.
 
 \subsection{The Allocation of Review Across Sites}\label{rev:designation}
 
