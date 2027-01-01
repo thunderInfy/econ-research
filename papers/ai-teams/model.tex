@@ -1,8 +1,8 @@
 \section{Development and Review at One Site}\label{sec:model}
 
-At given software coverage, the orders an operating team can handle are
-limited because every operator at its site must review the exceptions the
-software leaves behind. In the constant-returns benchmark, doubling
+Software covers the easier cases, and at given coverage the orders an
+operating team can handle are limited, because every operator at its
+site must review the exceptions that remain. In the constant-returns benchmark, doubling
 all inputs doubles task output under optimal assignment \cite[\S7.1,
 pp.~46--47, and Appendix~C, pp.~90--91]{ikl}. The illustrative scale
 factor in \cite[\S2.1, pp.~3--5]{ikl} leaves the review process
@@ -13,8 +13,8 @@ A planner facing a common AI wage and unlimited AI rentals minimizes the
 paid hours needed to complete $Q>0$ invoices of fixed quality in one
 period.
 
-At a site handling $q$ jobs, developers extend software coverage while
-operators resolve exceptions. Jobs, staff and review loads are
+At a site handling $q$ jobs, each of them one invoice, developers extend
+software coverage while operators resolve exceptions. Jobs, staff and review loads are
 divisible, and each unit of staff supplies one hour. Development and
 operations can overlap, so we apply the final library to the whole order
 and count paid time, including idle time, without imposing a schedule.
@@ -27,10 +27,10 @@ site, and jobs cannot be sorted by difficulty.
 
 Starting with the easiest cases, type $j$ needs $(e^{X/a_{jd}}-1)/2$
 hours to cover task $d$ through difficulty $X$. Higher capability
-$a_{jd}>0$ lowers the marginal cost of each layer,
-$e^{X/a_{jd}}/(2a_{jd})$, so a type attaining $a_d=\max_j a_{jd}$ (we
-assume the maximum exists) is cheapest throughout, even if developers
-divide the layers.
+$a_{jd}>0$ lowers the marginal cost $e^{X/a_{jd}}/(2a_{jd})$ of covering
+slightly harder cases, so a type attaining $a_d=\max_j a_{jd}$ (we
+assume the maximum exists) is cheapest at every difficulty, even if
+developers of several types divide the range.
 
 Spending $z_d$ hours reaches $X=a_d\log(1+2z_d)$ and leaves a fraction
 $h_d(z_d)=(1+2z_d)^{-a_d}$ uncovered. Each missed task creates one
@@ -40,27 +40,25 @@ $z$ development hours to minimize the mean miss rate
  H(z)=\min_{\substack{z_1+z_2=z\\ z_1,z_2\ge0}}
          \frac{h_1(z_1)+h_2(z_2)}{2}.
 \end{equation}
-This average counts unfinished work after assignment, whereas the
-harmonic mean in \cite[\S2.1, p.~3]{ikl} aggregates average skills.
 
-The smaller of the two capabilities $a_1$ and $a_2$ determines the
-asymptotic rate at which the mean miss rate declines. For large $z$,
+The smaller of the two capabilities $a_1$ and $a_2$ determines how fast
+the mean miss rate eventually declines. For large $z$,
 $H(z)\sim cz^{-a}$ with $a=\min\{a_1,a_2\}$ and $c>0$, where $\sim$
 denotes a ratio tending to one. With unequal capabilities the task
 with the smaller one initially receives no development, but its
-marginal return falls more slowly in its own hours, so it eventually receives nearly
-all the hours and still accounts for most misses (\supref{app:model}).
+marginal return falls more slowly in its own hours, so it eventually
+receives nearly all the hours and still accounts for most misses
+(\supref{app:devhours}).
 
 In the invoice example the developer profiles are $(2,1/2)$ and
 $(1/2,2)$. A \emph{pure} team can hire only one type. A \emph{mixed}
 team can hire both and splits development equally between the
-specialists. In the baseline, which rules out imitation of another
-type's method,
+specialists. Unless stated otherwise, we rule out \emph{imitation}, in
+which one type works by another type's method at a higher cost in hours.
+The mean miss rates of the two teams are then
 \[
   H_P(z)\sim 1/\sqrt{8z},\qquad H_M(z)=(1+z)^{-2}.
 \]
-Relative to the specialist's, the pure team's cost of covering its weak
-task is asymptotic to $e^{3X/2}$ as $X$ grows.
 
 \subsection{Review and Capacity}
 
@@ -90,11 +88,7 @@ $m$ paid hours. The capacity exponent
  \gamma=\lim_{m\to\infty}\frac{\log q_{\max}(m)}{\log m}
 \]
 measures how capacity at one site responds to paid hours, and output
-per hour grows without bound if $\gamma>1$. The original test for
-\emph{supercooperation} applies this threshold to replicas of one machine
-type \cite[\S3.1, p.~16, and \S4.3, p.~27]{ikl}. Without imitation, fixed positive
-payroll shares of both invoice types give the mixed exponent, but at
-either pure endpoint the exponent drops to $1/2$ (\supref{app:payroll}).
+per hour grows without bound if $\gamma>1$.
 
 \begin{proposition}[Capacity of one site]\label{mod:scale}
 If $H$ is positive, continuous, and decreasing with
@@ -104,30 +98,24 @@ For invoices without imitation, mixing raises $\gamma$ from $1/2$ to $2$
 at $\tau=0$ and from $1/2$ to $1$ at $\tau>0$.
 \end{proposition}
 
-Keeping each operator's review time unchanged as orders grow takes
-development of order $q^{1/a}$, which grows more slowly than output
-when $a>1$. At
-$\tau=0$ without imitation, a menu yields $\gamma>1$ exactly when every
+Keeping each operator's review time $qH(z)$ unchanged as orders grow
+takes development of order $q^{1/a}$, which grows more slowly than
+output when $a>1$. At $\tau=0$ without imitation, a menu of types yields $\gamma>1$ exactly when every
 task has a type with capability above one, while all pure teams have
 $\gamma\le1$ exactly when each type has some task with capability at
-most one. The drop in the exponent at either pure endpoint violates the
-continuity in type composition required by
-\cite[Assumption~1(v), p.~17]{ikl}.
+most one. In the invoice example any fixed positive shares of the two
+types in total paid hours give the mixed exponent, which drops to $1/2$
+once either share is zero (\supref{app:payroll}). The scale exponent in
+Organizing Intelligence must instead vary continuously with the
+composition of a firm \cite[Assumption~1(v), p.~17]{ikl}.
 
 Delivery caps output per hour at $1/\tau$ when $\tau>0$. It also requires at
 least $\tau q$ operators, each of whom reviews every exception at the
-site, so avoiding one exception saves at least $\tau q/2$ review hours at fixed staffing. For
-a mixed site, hours above delivery grow as $q^{2/3}$ at positive
-delivery time and as $q^{1/2}$ at zero delivery time.
+site, so avoiding one exception saves at least $\tau q/2$ review hours at fixed staffing.
 
-Figure~\ref{mod:fig} sets mean coordination in the illustrative curve of
-\cite[\S2.1, pp.~4--5]{ikl} equal to $\gamma$, which matches only the
-tail exponent. In panel~B a pure team can also imitate the other specialist's method at 100 times that
-specialist's cost, and it switches once its own method becomes the
-more costly way to cover harder cases. Just before the switch, output
-per hour falls at the invoice site and rises on the reference curve.
-\supref{app:model} gives the proof and treats imitation and rotating
-reviewers.
+\supref{app:model} proves the proposition and treats two variations,
+imitation (Figure~\ref{mod:fig}) and review by only some of a site's
+operators.
 
 \section{Software Access Under Local Review}\label{sec:sharing}
 
@@ -155,9 +143,9 @@ types in the mixed case.
 Under \emph{rebuilding}, each site develops its own library. Under
 \emph{internal sharing}, sites of the same firm can copy one another's
 routines freely. Under \emph{open access}, copying is free across firms
-too. Within a sharing group, the highest cutoff on each task need be
-developed only once, even if different sites require the two maxima. We
-take access rights as given and do not model firms' decisions to share
+too. Sites that share software need to develop the widest coverage on
+each task only once, even if different sites require it on the two
+tasks. We take access rights as given and do not model firms' decisions to share
 or adopt software.
 
 Minimum hours $C(Q)$ include development once per library and staffing
@@ -179,10 +167,11 @@ is efficient.
 \end{proposition}
 
 Under internal sharing, pooling all producers saves hours when two or
-more firms produce and at least one develops software, by avoiding
-duplicate work or extending coverage. With either form of sharing,
-optimal development is zero exactly when $Q\le
-1/(3+\sqrt{8+2\tau})$. One site is then optimal even under
+more firms produce and at least one develops software, because it
+avoids duplicate work or extends coverage to more sites. With either
+form of sharing, optimal development is zero exactly when $Q\le
+1/(3+\sqrt{8+2\tau})$, where the first development hours would save no
+more operating time than they take. One site is then optimal even under
 rebuilding, since a second would cost more in setup than it could save
 in review (\supref{app:sharing}).
 
@@ -218,32 +207,30 @@ complete library and run seven sites to limit review, together
 spending 21.83 more hours than one firm. Figure~\ref{shr:fig} repeats
 the comparison at twice the volume.
 
-Sharing also changes how much the whole market can produce. Without
-imitation, development at one pure site eventually grows with the
-square of its orders, so a large market is divided among many
-sites, each with a small share. With one library among them and no delivery time, the aggregate capacity exponent rises
-from $1/2$ to $3/2$, and for mixed teams it reaches $3$
-(\supref{app:sharing}, Table~\ref{shr:scale}).
+Sharing also changes how much the whole market can produce. A pure site
+with load $q$ must keep $qH_P(z)$ below one, so its development hours
+eventually grow with the square of its orders, and a large market is
+divided among many sites. If every site rebuilds its library, total
+hours grow in proportion to output and the aggregate capacity exponent
+is one. With one shared library and no delivery time, operating the
+sites takes hours of order $Q/\sqrt z$. Balancing these against the $z$
+development hours gives total hours of order $Q^{2/3}$ and an aggregate
+exponent of $3/2$. For mixed teams operating hours are of order $Q/z^2$,
+total hours of order $Q^{1/3}$, and the exponent is $3$
+(\supref{app:sharedlib}, Table~\ref{shr:scale}).
 
 At fixed $\tau>0$, sharing brings both technologies to $\tau$ hours per
-job in the limit, so aggregate capacity is asymptotically linear, a case
-that the original concentration result leaves open for complete firm
-capacities
-\cite[Proposition~3, p.~33]{ikl}. Internal sharing still
-requires a single parent firm for exact efficiency. The extra hours for
-a fixed internal split diverge, though not always monotonically, while
-their fraction of total hours tends to zero.
+job in the limit, so aggregate capacity is asymptotically linear.
+Exact efficiency under internal sharing still requires a single parent
+firm. If production is instead divided between firms in fixed shares,
+the extra hours diverge, though not always monotonically, while their
+fraction of total hours tends to zero (\supref{app:splitcost}).
 
 \paragraph{Previously Unserved Markets.}
 Cheaper production might also reach buyers who previously went unserved,
-but the model takes orders as given and cannot identify them. In the
-original example AI serves a niche that human specialists leave unserved
-because they earn more in a larger
-market~\cite[Figure~4, column~1 and Appendix~E.2--E.4,
-pp.~103--105]{ikl}. Aggregate sales could not identify such buyers
-either, since new customers may have used AI directly or hired
-specialists whose earlier clients switched to it. Separating these
-routes would require purchase histories, prices and records of
-specialist availability, and attributing entry to lower prices would also
-require evidence that these buyers could not previously afford work of
-the required quality.
+as when AI serves a niche that human specialists leave because they earn
+more in a larger market~\cite[Figure~4, column~1 and
+Appendix~E.2--E.4, pp.~103--105]{ikl}. Our model takes orders as given
+and cannot identify such buyers, and aggregate sales could not either,
+since new customers may have used AI directly or hired specialists whose
+earlier clients switched to it.

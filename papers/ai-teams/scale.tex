@@ -2,44 +2,23 @@
 
 The efficient size of an operating team depends on how output per hour
 changes with size. Technologies that yield identical output for small
-teams may imply different optimal team sizes in large markets. When
-output eventually grows in proportion to hours, the shape of the
-productivity curve at finite sizes can determine whether small teams are
-replicated.
+teams may imply different optimal team sizes in large markets.
 
-The threshold in \cite[\S4.3, p.~27, Proposition~3 and n.~24,
-p.~33]{ikl} concerns the limiting exponent $\gamma^M$ of output
-as input of the sole machine type grows without human labor. As
-demand expands, $\gamma^M<1$ makes the essential supremum of active
-firms' capacity shares vanish in every equilibrium, while under
-$\gamma^M>1$ almost all equilibrium output comes from production plans whose
-full capacity approaches market output.\footnote{The essential
-supremum ignores sets of firms with zero equilibrium activity
-measure and equals zero when no positive-scale firm is active.}
-Proposition~3 of \cite{ikl} does not cover the case in which the
-long-run exponent of machine output equals one.
-
-\begin{figure*}[t]
-\centering
-\input{scale-paths}
-\caption{Machine teams of size $m$ in hours. At zero we plot right
-limits. Spacing follows $\log(1+m)$. The common black segment ends at four. Ceiling and
-Overshoot share the entire coordination curve. In the last panel the dot
-marks the peak at 24 and the gray line marks the common limit.}
-\Description{Coordination crosses one before size one on all four
-paths. Elasticity is already above one. It tends to 1.15 on Rise,
-0.90 on Reverse and one on both critical paths. The two critical
-productivities approach the same limit from opposite sides.}
-\label{sc:plot}
-\end{figure*}
+The capacity theorem in \cite[\S4.3, p.~27, Proposition~3 and n.~24,
+p.~33]{ikl}, stated in Section~\ref{sec:related}, depends on the limiting
+exponent $\gamma^M$ of output as input of the sole machine type grows
+without human labor. Small production plans prevail in large markets when
+$\gamma^M<1$ and large ones when $\gamma^M>1$. The theorem does not cover
+$\gamma^M=1$, and we show that technologies with this exponent can lead to
+either outcome, depending on productivity at finite sizes.
 
 \subsection{A Family of Technologies}
 
 We return to production based on average skills, so workers no longer
-allocate hours across tasks. If each worker splits time equally between two tasks, output is
-half what the average-skills formula reports
-\cite[Appendix~C, p.~93]{ikl}. We now adopt the units of Example~1 in
-\cite[p.~19]{ikl}, which omit this factor of one half. Over one hour a team supplies
+allocate hours across tasks, and adopt the units of Example~1 in
+\cite[p.~19]{ikl}. These omit the factor of one half that arises when each
+worker splits time equally between two tasks
+\cite[Appendix~C, p.~93]{ikl}. Over one hour a team supplies
 $m$ agent-hours. Its composition $\nu$ is a probability
 distribution over profiles with mean skills $a_1,a_2$ and
 mean coordination $z$. Total output is $F(m\nu)=mB(m,\nu)$, where
@@ -53,13 +32,13 @@ The gain from dividing work saturates. Workers build on colleagues'
 output at a rate governed by $z$ and split their attention across
 the team \cite[\S2.1, pp.~4--5]{ikl}. Write $x=\log(1+m)$.
 
-Our family of technologies also lets the exponent on colleagues'
-work change with size. Specialization gains arrive at speed $p>0$. Effective coordination
-$k$ starts at $z$ and, before any delayed loss, rises with size for
-$d>0$ and falls for $d<0$, while $h\ge0$ measures coordination
-losses that set in after size $M\ge0$. The cost of
-divided attention rises at rate $c>0$ in $x$, and $0\le b\le c$ measures
-a temporary relief after $M$ that never makes the cost fall. The
+Our family of technologies also lets the exponent on colleagues' work change
+with size. Gains from dividing work arrive at speed $p>0$. Effective
+coordination $k$ starts at $z$ and initially rises with size for $d>0$ and
+falls for $d<0$, while $h\ge0$ measures coordination losses that set in
+after size $M\ge0$. The cost of divided attention rises at rate $c>0$ in
+$x$, and $0\le b\le c$ measures a temporary relief after $M$ that never
+makes the cost fall. The
 benchmark \eqref{sc:base} has $p=c=1$ and $d=h=b=0$. With
 $u=e^{-x}$, $T=\log(1+M)$, $t=\max\{x-T,0\}$, $v=e^{-t}$,
 $J=t-(1-v^2)/2$ and $R=v(1-v)^2$, the log cost of attention is $cx-bR$
@@ -80,7 +59,11 @@ For $m>0$ the elasticity of output with respect to hours is
  D&=\phi p u^p+k-c+x k_x+bR_x .
  \end{aligned}
 \end{equation}
-In the limit,
+Elasticity exceeds one exactly when output per hour is rising, $D>0$.
+Colleagues' work adds $xk$ to the logarithm of output per hour and divided
+attention subtracts $cx$, so once the gains from dividing work are exhausted
+and the relief has passed, growth depends on how $k$ compares with $c$. In
+the limit,
 $k\to z+d-h$ and $\varepsilon_F\to\gamma=1+z+d-h-c$. If $k$ rises
 above $c$ and stays nondecreasing thereafter, then $\gamma>1$, but
 a temporary crossing does not determine the limit.
@@ -93,14 +76,15 @@ both profiles have skills $(1,1)$, and human and machine
 coordination are $0.95$ and $0.93$, respectively. At $\phi=0.3$,
 $z=0.94$, and $L=1$, output per paid hour is maximized at four
 agent-hours. Reducing only $c$ to $0.95$ raises preferred size to 29
-hours, although two available human hours still limit one team to four
-(Table~\ref{sc:controls}).
+hours (Table~\ref{sc:controls}).
 
 \subsection{Four Paths Through the Same Observations}
 
 A team composition is admissible if it mixes profiles in the box
 $[0.5,0.95]^3$. We construct four technologies that yield identical output
-for every admissible composition and team size up to four agent-hours.
+for every admissible composition and team size up to four agent-hours and
+then diverge. We call them Rise, Reverse, Ceiling and Overshoot after the
+behavior of output per hour in large machine teams.
 In our examples the composition varies between a new
 machine profile $(0.9,0.9,0.95)$ and a human profile
 $(0.9,0.9,0.9)$, both of which give $L=0.9$. We set $\rho=-1$,
@@ -111,22 +95,38 @@ right derivatives in size at zero). For machines
 alone, $k$ crosses one at about $0.83$ hours, and
 elasticity exceeds one on both sides of the crossing
 (Figure~\ref{sc:plot}), because $D=0.15+0.1u$ is positive at every size
-through four hours. Assumption~1(iv) of \cite[p.~17]{ikl} separately
-rules out a move from elasticity below one to elasticity above one.
+through four hours. The base paper assumes that output per hour is
+single-peaked or monotone in size for each composition
+\cite[Assumption~1(iv), p.~17]{ikl}, which rules out a move from elasticity
+below one to elasticity above one.
+
+\begin{figure*}[t]
+\centering
+\input{scale-paths}
+\caption{Machine teams of size $m$ in hours, spaced by $\log(1+m)$, with
+right limits at zero. The four paths share the black segment through four
+hours, and Ceiling and Overshoot share the entire coordination curve. In
+the last panel the dot marks Overshoot's peak at 24 and the gray line the
+limit it shares with Ceiling.}
+\Description{Coordination crosses one before size one on all four
+paths. Elasticity is already above one. It tends to 1.15 on Rise,
+0.90 on Reverse and one on Ceiling and Overshoot, whose
+productivities approach the same limit from opposite sides.}
+\label{sc:plot}
+\end{figure*}
 
 The paths separate after four hours, where effective coordination is
 about $1.051$ and elasticity is $1.136$. On Rise, productivity
 continues to grow without bound. Increasing only the delayed loss
 gives Reverse, where productivity peaks at about $7.42$ hours. At the
-peak $k$ is still about $1.044$, and it falls back through one only at
+peak $k$ is still about $1.044$, and it falls below one only at
 about $26.2$ hours.
 
 Ceiling and Overshoot have identical coordination at every
 size, $\gamma^M=1$ and the same limiting output per hour
 $A_M\simeq1.365$, and differ only in the temporary relief. Ceiling approaches this value from below.
 On Overshoot, relief from divided attention raises productivity
-at 24 hours to $A_M e^{0.013}$, and replicating that team preserves
-the gain in an arbitrarily large market.
+at 24 hours to $A_M e^{0.013}$.
 
 \subsection{Cost-Minimizing Capacities}
 
@@ -144,10 +144,10 @@ must equal $Q$ and total human use cannot exceed two hours. Following
 \begin{equation}\label{sc:index}
  I_Q=\int_{\mathcal F^+}(q_f/Q)^2\,d\sigma(f).
 \end{equation}
-Only complete plans enter $\mathcal F^+$, so atomistic output
-contributes zero, and each weight enters once, outside the
-square. The index does not identify the plans' owners. For example,
-two distinct plans of capacity $Q$ at half weight each give $I_Q=1$.
+Only complete plans enter $\mathcal F^+$. The index averages, over all
+output, the fraction of the market that each unit's production plan could
+supply if used in full, counting atomistic production as zero.
+For example, two distinct plans of capacity $Q$ at half weight each give $I_Q=1$.
 
 Machines match both skills, coordinate better and cost less, and a
 machine team can shrink to match any mixed team's output, so only the
@@ -173,9 +173,12 @@ Overshoot & .15 & $5/32$ &1 &24      &72.32103&.33185\\
 \end{tabular}
 \end{table}
 
-\begin{theorem}[Matched Paths]\leavevmode\label{sc:result}
-All four technologies satisfy Assumptions~1 and~2 of
-\cite[pp.~17--19]{ikl} on the entire box. Every exact cost
+\begin{theorem}[Concentration at Exponent One]\leavevmode\label{sc:result}
+On the entire box, all four technologies satisfy Assumptions~1 and~2 of
+\cite[pp.~17--19]{ikl}, under which output depends only on average skills,
+output per hour is single-peaked or monotone in size, and large teams
+follow a power law in size, with the regularity conditions listed in
+\supref{sc:proof}. Every exact cost
 minimum uses machines alone. On Rise and Ceiling $I_Q=1$.
 On Reverse and Overshoot $I_Q=\min\{1,q^*/Q\}$, where
 $q^*$ is machine output at peak productivity, respectively
@@ -188,11 +191,10 @@ the market, and at capacity $q$ its weight $Q/q$ yields $I_Q=q/Q$.
 On Ceiling a larger team is always more productive, so one team
 supplies the whole market. On Overshoot productivity has a unique peak
 at 24 hours, so once the market can absorb the output of that team, further growth
-only adds units of the same production plan. \supref{sc:proof} proves uniqueness up to null sets.
+only replicates it. \supref{sc:proof} proves uniqueness up to null sets.
 
 All four choices coincide
-through $Q\simeq4.96$, the output of a four-hour machine team, and
-both critical paths use one complete plan at $Q=10$. At $Q=100$, Overshoot
+through $Q\simeq4.96$, the output of a four-hour machine team. At $Q=100$, Overshoot
 uses weight $3.01$ on a complete plan of 24 hours, at a lower
 total cost than Ceiling (Table~\ref{sc:paths}).
 
@@ -202,9 +204,8 @@ plan producing $\sqrt Q$ has a cost relative to the minimum that
 tends to one, as both productivities approach $A_M$, while the index of
 this allocation tends to zero as $1/\sqrt Q$.
 
-With a single rental and an exponent other than one, the strict
-comparisons follow from Lemmas~2--3 of
-\cite[Appendix~A.2.3, pp.~70--72]{ikl}, which do not require the
-functional form in \eqref{sc:base}. Below one,
-bounded unit cost bounds feasible capacity. Above one, $I_Q$ tends to one for every sequence
+With a single rental and an exponent below or above one, capacity is
+determined by Lemmas~2--3 of \cite[Appendix~A.2.3, pp.~70--72]{ikl}, which
+do not require the functional form in \eqref{sc:base}. Below one, bounded
+unit cost bounds feasible capacity. Above one, $I_Q$ tends to one for every sequence
 of exact cost minima as $Q$ grows.
