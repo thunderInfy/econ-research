@@ -13,7 +13,7 @@ the other recipients rotate uniformly among the firm's remaining sites.
 The pure benchmark excludes imitation.
 
 At 50,000 jobs a firm with one developer type (pure) flags 1% of
-exceptions. If all $N$ sites read each flagged case, splitting output
+exceptions. If all $N$ sites read each flagged exception, splitting output
 equally between two firms saves 31.16% of total hours. If $N^{3/4}$
 sites read it, the split costs an extra 0.25%. With $\sqrt N$ sites
 it costs an extra 12.74%. Each firm chooses its own site count and
@@ -101,11 +101,11 @@ uv run --no-project python -B -O analysis/review/magnitudes.py
 uv run --no-project python -B analysis/review/magnitudes.py --write
 ```
 
-## How many sites review each flagged case?
+## How many sites review each flagged exception?
 
-Delivery takes $\tau=1/20$ hour per job in both panels of Figure 3. The right panel
+Delivery takes $\tau=1/20$ hour per invoice in both panels of Figure 3. The right panel
 holds the flagged fraction at $\epsilon=1/100$ and varies the number of
-sites $N^\beta$ that review a flagged case. The entries below give the
+sites $N^\beta$ that review a flagged exception. The entries below give the
 percentage change in total hours for pure teams.
 
 | Jobs | $\beta=1/2$ | $\beta=3/4$ | $\beta=1$ |
@@ -271,7 +271,7 @@ in hours per job to 14 significant digits. At $\beta=.5001$ the first
 bracket lies inside the earlier one for equal halves, with the same
 counts.
 
-## When all sites review flagged cases
+## When all sites review flagged exceptions
 
 The left panel of Figure 3 holds $\beta=1$ and $\epsilon=1/100$ fixed and compares
 technologies. The other flag rates below use the same $\beta$.

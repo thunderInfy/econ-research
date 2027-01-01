@@ -23,7 +23,7 @@ for i, name in enumerate(names):
 panels = [
     ("k", r"Effective coordination $k$", .9, 1.15, [.9, .95, 1, 1.05, 1.10, 1.15]),
     ("elasticity", r"Output elasticity $\varepsilon_F$", .9, 1.15, [.9, .95, 1, 1.05, 1.10, 1.15]),
-    ("B", r"Critical paths, output per hour $B$", 1.33, 1.39, [1.33, 1.35, 1.37, 1.39])
+    ("B", r"Ceiling and Overshoot, output per hour $B$", 1.33, 1.39, [1.33, 1.35, 1.37, 1.39])
 ]
 for j, (field, title, bottom, top, ticks) in enumerate(panels):
     start = 10 if j == 2 else 0

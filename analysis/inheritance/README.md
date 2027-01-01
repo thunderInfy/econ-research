@@ -2,12 +2,12 @@
 
 The Econ Office
 
-Start with [full inheritance at 2,000 jobs](ownership.pdf). With three minutes of
-delivery per job, **one firm runs 14 teams** at 164.86 hours per period.
-One team would take 223.44. Open copying lets two independent firms take
-seven teams each at no extra cost. If sharing stops at the firm boundary,
-each firm builds a shallower library and runs ten teams. Together they
-spend 29.39 more hours (17.82%). Without a delivery floor the penalty is
+Start with [full inheritance at 2,000 invoices](ownership.pdf). With three minutes of
+delivery per invoice, **one firm runs 14 sites** at 164.86 hours per period.
+One site would take 223.44. Open copying lets two independent firms take
+seven sites each at no extra cost. If sharing stops at the firm boundary,
+each firm builds a shallower library and runs ten sites. Together they
+spend 29.39 more hours (17.82%). With zero delivery time the penalty is
 smaller in hours (24.20) but larger as a share of the bill (57.83%).
 
 [Efficient team counts](teams.pdf) show why a finite sample can mislead.
@@ -31,6 +31,8 @@ $(1-\rho)\max z_i+\rho\sum z_i$ for development.
 
 In [results.csv](results.csv), staff and depth are per team. Development,
 delivery floor $\tau Q$, excess above it and total hours cover the market.
+The ownership plot calls these teams sites and the floor delivery. Its
+operating hours above delivery are the excess minus development.
 Each team supplies $1/K$ of output. Share codes apply to whole teams.
 
 * `one` means a single firm. Internal sharing with positive common work

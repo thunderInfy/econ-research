@@ -109,7 +109,7 @@ def products():
             jobs = sorted(jobs + [tie.q])
             point = (tie.m, (tie.q/tie.m)/(q0/2))
             ax.scatter(*point, s=28, color=BLUE, zorder=4)
-            ax.annotate(f"{tie.m:.0f} hours, {tie.q:.0f} jobs", point,
+            ax.annotate(f"{tie.m:.0f} hours, {tie.q:.0f} invoices", point,
                         xytext=(-25, -16), textcoords="offset points",
                         ha="right", va="center", color=BLUE,
                         bbox=dict(fc="white", ec="none", pad=1),
@@ -119,7 +119,7 @@ def products():
         ax.plot(hours, [(q/m)/(q0/2) for q, m in zip(jobs, hours)], color=BLUE,
                 label="Local review")
         ax.plot(hours, [scale(m, gamma)/scale(2, gamma) for m in hours],
-                color=ORANGE, ls="--", label="§2.1 at matching tail power")
+                color=ORANGE, ls="--", label="§2.1 at the same capacity exponent")
         ax.set_title(f"{label}  ·  τ = {tau}", loc="left", fontsize=9.5)
         ax.set(xscale="log", xlim=(2, 1000))
         ax.set_xticks([2, 10, 100, 1000], ["2", "10", "100", "1,000"])
@@ -131,8 +131,8 @@ def products():
             ax.set(ylim=(0, 2.8), yticks=[0, 1, 2])
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="upper center",
                frameon=False, ncol=2, bbox_to_anchor=(.5, 1))
-    fig.text(.5, .02, "Total input m  (agent-hours)", ha="center")
-    fig.text(.012, .485, "Average product q/m  (index, 2 hours = 1)",
+    fig.text(.5, .02, "Paid hours m", ha="center")
+    fig.text(.012, .485, "Output per paid hour q/m  (index, 2 hours = 1)",
              rotation=90, va="center")
     save(fig, "productivity.pdf")
 

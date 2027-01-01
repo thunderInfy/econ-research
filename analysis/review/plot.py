@@ -22,7 +22,7 @@ def plot():
     fig.subplots_adjust(left=.085, right=.96, bottom=.22, top=.78, wspace=.15)
     fig.text(.5, .935, "Change in total hours from one firm to two equal firms",
              ha="center", fontsize=11, weight="bold")
-    fig.text(.5, .875, "Firms flag 1% of exceptions. Delivery takes three minutes per job.",
+    fig.text(.5, .875, "Firms flag 1% of exceptions. Delivery takes three minutes per invoice.",
              ha="center", fontsize=8.5, color="#354550")
 
     left, right = axes
@@ -46,8 +46,8 @@ def plot():
                     ha=align, va="center", bbox=dict(fc="white", ec="none", pad=.7),
                     color=color, weight="bold", fontsize=8.5)
 
-    left.set_title("All sites review flagged cases (β = 1)", fontsize=9.5, pad=8)
-    right.set_title(r"Pure teams, $N^\beta$ sites per flagged case", fontsize=9.5, pad=8)
+    left.set_title("All sites review flagged exceptions (β = 1)", fontsize=9.5, pad=8)
+    right.set_title(r"Pure teams, $N^\beta$ sites per flagged exception", fontsize=9.5, pad=8)
     for ax, ticks in [(left, [100, 1000, 10000, 100000]), (right, [5000, 50000, 500000])]:
         x = marked[ax]
         ax.set_xscale("log")
@@ -60,7 +60,7 @@ def plot():
         ax.grid(axis="y", color="#d8dfe3", lw=.6)
         ax.axhline(0, lw=1, color="#50606b")
         ax.vlines(x, values["pure", "1", x], 25, color="#95a2af", lw=.7, zorder=1)
-        ax.text(x, 30, f"{x:,} jobs", ha="center", va="center")
+        ax.text(x, 30, f"{x:,} invoices", ha="center", va="center")
 
     series(left, "mixed", "1", GRID, "left", (8, 3.5))
     series(left, "pure", "1", sorted(GRID + BRACKETS["0.01"]), "right", (-8, -6))
@@ -68,7 +68,7 @@ def plot():
     series(right, "pure", "3/4", BREADTH_GRID, "center", (0, -14.5))
     series(right, "pure", "1", BREADTH_GRID, "right", (-6, -6))
 
-    fig.text(.52, .092, "Total jobs per period (log scale)", ha="center", fontsize=9.5)
+    fig.text(.52, .092, "Total invoices per period (log scale)", ha="center", fontsize=9.5)
     fig.text(.52, .018, "Negative values mean two equal firms need fewer hours.",
              ha="center", fontsize=8.5, color="#354550")
     fig.savefig(RESULTS.with_name("premium.pdf"),

@@ -13,7 +13,8 @@ mpl.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype
 INK = "#162e43"
 MUTED = "#40576a"
 FLOORS = ("0", "0.05")
-LABELS = ("No delivery floor", "Three minutes per job")
+LABELS = ("No delivery floor", "Three minutes per job")  # teams.pdf
+DELIVERY = ("Zero delivery time", "Three minutes of delivery per invoice")  # ownership.pdf
 WIDTH = 468  # points
 
 
@@ -70,23 +71,23 @@ def teams(data):
 
 
 def ownership(data):
-    ax = canvas(320, "Two equal firms at 2,000 jobs under full inheritance",
-                "After a split, each firm supplies 1,000 jobs. Internal sharing requires two builds.")
+    ax = canvas(320, "Hours for 2,000 invoices with one firm or two",
+                "After a split, each firm supplies 1,000 invoices. Internal sharing requires two libraries.")
     colors = ("#c5d7e3", "#167976", "#d77734")
     for x, color, key in zip((4, 107, 296), colors,
-                             ("Delivery floor", "Local hours above the floor", "Library development")):
+                             ("Delivery", "Operating hours above delivery", "Development")):
         box(ax, x, 43, 9, 9, color)
         label(ax, x + 14, 47.5, key, size=8.5)
-    for x, name, align in [(4, "Organization", "left"), (100, "Teams", "center"),
+    for x, name, align in [(4, "Organization", "left"), (100, "Sites", "center"),
                            (225, "Hours per period", "center"), (375, "Total", "right"),
                            (463, "Split cost", "right")]:
         label(ax, x, 70, name, align=align, color=MUTED, size=8.5)
     for i, tau in enumerate(FLOORS):
         y = 88 + i*110
         box(ax, 4, y-10, 459, 0.6, "#c5d7e3")
-        label(ax, 4, y + 1, LABELS[i], size=10, bold=True)
+        label(ax, 4, y + 1, DELIVERY[i], size=10, bold=True)
         for j, (name, rho, access, half) in enumerate([
-                ("Single team", "1", "team", False),
+                ("Single site", "1", "team", False),
                 ("One firm", "0", "internal", False),
                 ("Two, open", "0", "open", True),
                 ("Two, internal", "0", "internal", True)]):
@@ -105,7 +106,7 @@ def ownership(data):
                 delta = float(p["added_hours"])
                 text = f"+{delta:.2f} ({pct:.1f}%)" if delta else "0 (0%)"
                 label(ax, 463, level, text, align="right", bold=True, size=8.5)
-    label(ax, 4, 305, "Split cost is the change in hours relative to one firm free to choose its team count.",
+    label(ax, 4, 305, "Split cost is the change in hours relative to one firm free to choose its site count.",
           size=8.5, color=MUTED)
     save(ax, "ownership.pdf")
 
