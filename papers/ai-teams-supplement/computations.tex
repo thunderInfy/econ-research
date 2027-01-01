@@ -11,10 +11,8 @@
 \includegraphics[width=.770\linewidth]{figures/ownership.pdf}
 \caption{Local review of 2,000 invoices with mixed teams. Under open
 access, two firms divide the sites evenly and share one library.
-With internal sharing, each develops a separate library. The
-differences use unrounded market totals. Each library serves all
-sites with access to it. A library is shared across firms only under
-the open split.}
+With internal sharing, each develops a separate library for its own
+sites. The differences use unrounded market totals.}
 \label{shr:fig}
 \Description{At three minutes of delivery per invoice, the two internal
 libraries raise total hours by 29.39. With zero delivery time, the
@@ -25,11 +23,10 @@ increase is 24.20 hours.}
 
 Figure~\ref{mod:fig} illustrates how teams with the same capacity
 exponent can differ over a finite range of hours. The dashed
-reference curves use the average-product function in
+curves use the average-product function in
 \cite[\S2.1, pp.~4--5]{ikl} with mean coordination $\bar y_*=\gamma$, which
-matches only the capacity exponent of the solid curve, $1/2,1,2,1$ in
-panels A through D.
-For a budget of $m$ hours the dashed curve is
+matches only the capacity exponent, $1/2,1,2,1$ in
+panels A through D. For a budget of $m$ hours the dashed curve is
 $G_\gamma(m)/G_\gamma(2)$, where
 \[
  G_\gamma(m)=e^{1.75m/(1+m)}(1+m)^{\gamma-1}.
@@ -51,7 +48,6 @@ Let \(h(p)\) be the mean of the two fractions. Differentiating
 The left side falls strictly from infinity to zero as \(p\) increases.
 Staffing is increasing and convex in \(h\), and each miss rate is
 convex in hours, so the conditions suffice for a minimum.
-
 The firm selects the lower-cost method at each \(q\). Dividing
 \(q/m(q)\) by its value at two hours gives the plotted index.
 
@@ -64,31 +60,28 @@ gives the lower root on either side.
 
 At fixed \(q\), realized \(h\) increases with the root by the preceding
 equation, as does marginal cost \(m'(q)=(\tau+2h)/(1-qh)^2\) on each
-branch. Write $m_P$ for hours with the team's own method and $m_I$ for
-imitation hours.
+branch. Let $m_P$ and $m_I$ be hours with the team's own method and with imitation.
 After the initial range of equal hours, $m_P-m_I$ falls to its minimum at
 $p=K^2/8$, then rises and eventually turns positive by the
 large-output bounds. Allowing imitation saves
 $\max\{0,m_P-m_I\}$ hours.
-
 At $\tau=0.05$ the team's own method costs less at 30 jobs.
 Bisection gives the later point of equal hours at $q\simeq30.7082$ and 199.42
 paid hours, with one-sided output elasticities $m/(qm')$ of
 $0.61$ and $1.61$. Capacity has a kink and output per hour
 has a strict local minimum, violating differentiability and
 quasiconcavity, respectively~\cite[Assumption~1(ii) and~(iv), p.~17]{ikl}.
-Just before the switch, productivity falls on the solid curve
-and rises on the dashed curve in panel B.
+Just before the switch, productivity in panel B falls on the solid
+curve and rises on the dashed one.
 
 The pure team uses $15.77$ times the mixed team's hours at
 the switch and $11.83$ times as many at 1,000 jobs with imitation.
-These ratios hold output fixed, whereas the graph holds hours fixed.
+These ratios hold output fixed, while the graph holds hours fixed.
 
 \subsection{Integer Site Counts Under Local Review}
 
-With $N$ sites, setup alone accounts for $N$ hours above delivery.
-Any feasible
-overhead thus bounds the search for Table~\ref{tab:local} and
+With $N$ sites, setup alone accounts for $N$ hours above delivery,
+so any feasible overhead bounds the search for Table~\ref{tab:local} and
 Figure~\ref{shr:fig}. For a common mixed library with
 $x=1+z$, $q=Q/N$, and $b=(2N+\tau Q)q$, the overhead at count $N$ is
 \[
@@ -107,13 +100,12 @@ from 50 to 100 and overhead from 47.12 to 64.86. One firm runs
 development. Under open access two firms each use 64.98 operating
 hours at seven sites. Total hours remain 164.86 whichever firm employs
 the developers.
-
 With internal sharing each firm chooses ten sites. The split adds
 29.39 hours ($17.8\%$). At zero delivery time it adds fewer hours
 (24.20) but a larger percentage ($57.8\%$). At $\tau=0.01$ and
-$Q=2{,}000$, an equal split raises costs slightly under open access as well. The nine
-equal sites that minimize hours cannot be divided evenly. An equal split requires ten
-sites at the constrained minimum and adds about 0.003 hours.
+$Q=2{,}000$, an equal split adds about 0.003 hours even under open access,
+because the optimal nine sites cannot be divided evenly and
+the constrained minimum has ten.
 
 \subsection{Integer Search with Review Across Sites}
 
@@ -137,8 +129,8 @@ functions of $\log N,\log x_1,\log x_2$, with positive weights.
 The feasible domain is convex in these variables. Expanding $1/D$
 as a geometric series yields the same form for total hours up to a
 constant. The terms $N,x_1/2,x_2/2$ make the objective strictly
-convex. Interpolating optimal triples shows that the minimized
-cost remains strictly convex in $\log N$, so only adjacent integer
+convex. Interpolating optimal triples shows that minimized
+cost is strictly convex in $\log N$, so only adjacent integer
 counts can both be optimal.
 
 For Figure~\ref{rev:fig}, \texttt{review.py} in \analysisdir{review} doubles the site count
@@ -218,9 +210,9 @@ not show that the crossing is unique or that equal firms are optimal.
 
 \subsection{An Unequal Division with Fewer Hours}\label{app:unequal}
 
-Keep the pure invoice assumptions of \supref{app:crossings},
+We keep the pure invoice assumptions of \supref{app:crossings},
 with $(a,b)=(1/2,2)$, $\epsilon=1/100$, $\tau=1/20$ and
-$\beta=5003/10000$. Use the exact endpoints
+$\beta=5003/10000$, and use the exact endpoints
 \[
  \begin{gathered}
  Q_c=4432740874549.75925152162534256827,\\
@@ -249,7 +241,7 @@ counts over the whole interval are
 \]
 The smaller firm operates one site fewer. Each count requires fewer hours than both neighbors
 by more than $3\times10^{-12}$ hours. To see why this suffices,
-use logs of $N$ and the two coverage factors $1+2z_i$.
+we use logs of $N$ and the two coverage factors $1+2z_i$.
 The review fraction is a sum of exponentials of affine functions,
 so the feasible region is convex. Expanding $1/D$ gives the same
 form for total hours plus one, with strict convexity from setup and

@@ -1,13 +1,18 @@
 \section{Assignment, Time Budgets and Rental Prices}\label{ta:app}
 
+This appendix proves the results on assignment and employment. We first treat
+reassignment and assistance, where each worker has a separate time budget,
+and then the competitive market, where wages and task prices take the place of
+these budgets.
+
 \subsection{Initial Assignment and Reassignment of Tasks}\label{ta:origins}
 
-Use $X$ for code and $Y$ for writing. Output in
+We write $X$ for code and $Y$ for writing, so output in
 Section~\ref{ta:transfer} is $L(X,Y)$ in task units. Work is
 divisible and each completed unit meets the same standard. The
 initial assignment is given, and neither worker can choose it. For
-task $j$ with total $z_j$, denote the volumes initially assigned to
-worker $i$ that $i$ performs and reassigns by $l_{ij}$ and $f_{ij}$.
+task $j$ with total $z_j$, let $l_{ij}$ and $f_{ij}$ be the volumes initially
+assigned to worker $i$ that $i$ performs and reassigns, respectively.
 They are nonnegative and satisfy
 \[
  l_{ij}+f_{ij}=w_{ij}z_j,\qquad
@@ -19,56 +24,59 @@ Each worker faces a separate time budget
  \sum_j\left(\frac{l_{ij}+f_{i'j}}{v_{ij}}
              +(d+r)f_{ij}+s f_{i'j}\right)\le1 .
 \]
-At $k=0$ all three charges vanish. Let $e_{ij}$ be the units
-executed by worker $i$ on task $j$ under unrestricted task allocation, allowing
-idle time for now. For $z_j=\sum_i e_{ij}$ set
+If reassignment is free, all three charges vanish and the initial assignment
+does not restrict the allocation of hours. To see this, let $e_{ij}$ be the
+units executed by worker $i$ on task $j$ under unrestricted task allocation,
+allowing idle time for now. With $z_j=\sum_i e_{ij}$, the flows
 \[
- l_{ij}=w_{ij}e_{ij},\qquad f_{ij}=w_{ij}e_{i'j}.
+ l_{ij}=w_{ij}e_{ij},\qquad f_{ij}=w_{ij}e_{i'j}
 \]
-These flows meet the initial shares even at zero volume. Conversely
-any feasible flows give $e_{ij}=l_{ij}+f_{i'j}$, with execution
-time $\sum_j e_{ij}/v_{ij}\le1$. Thus the projected sets coincide
-when both allow idling. Exactly the flows with both budgets
-binding project to the full splits in Section~\ref{ta:means},
-and every such split is attained.
+meet the initial shares, even at zero volume, and lead to the same execution.
+Conversely, any feasible flows give $e_{ij}=l_{ij}+f_{i'j}$, with execution
+time $\sum_j e_{ij}/v_{ij}\le1$. The two problems therefore allow the same
+executed volumes when both permit idling. The flows for which both budgets
+bind correspond exactly to the full splits of hours in
+Section~\ref{ta:means}, and every such split is attained.
 
 The maxima coincide as well. Equal time gives positive output,
-so both tasks are positive at an optimum. Any idle time could
-increase either task by the construction above. Since $L$ is
+so both tasks are positive at an optimum. By the construction above, any idle
+time could be used to increase either task. Since $L$ is
 strictly increasing there, both budgets must bind.
 
 \begin{proof}[Proof of Theorem~\ref{ta:files}]
-Add the budgets to bound the labor available to make $X+Y$.
-Each unit initially assigned to the faster worker takes at least $1/a$ hours
-and reassigning it is strictly worse. Each unit initially assigned to the slower
-worker costs at least $\min\{1/b,1/a+k\}$. Hence every unit of
+We first bound output by adding the two time budgets, and then show that a
+symmetric plan attains the bound within each budget.
+
+A unit initially assigned to the faster worker takes at least $1/a$ hours,
+and reassigning it is strictly worse. A unit initially assigned to the slower
+worker takes at least $\min\{1/b,1/a+k\}$. Hence every unit of
 either task, averaged over its initial assignment, takes at least
 \[
  m_f=\frac{w}{a}+(1-w)\min\{1/b,1/a+k\}
      =\frac1a+(1-w)\min\{k,k_S\}
 \]
-hours. It follows that $L(X,Y)\le (X+Y)/2\le1/m_f$.
-To attain the bound, set $X=Y=1/m_f$ and choose the cheaper
-method for each initial assignment. If they cost the same, use the same fraction on both
-tasks. Interchanging workers and tasks
-preserves the plan. Total labor is two hours and each worker uses
-one, even if $d+r$ differs from $s$. Hence both budgets hold.
+hours. Since the team has two hours, $L(X,Y)\le (X+Y)/2\le1/m_f$.
+
+To attain this bound, we set $X=Y=1/m_f$ and use the cheaper method for each
+initial assignment, or the same mixture of methods on both tasks if they cost
+the same. Total labor is then two hours. Because the plan is unchanged when
+workers and tasks are interchanged, each worker uses one hour, even if $d+r$
+differs from $s$, and both budgets hold.
 
 Every optimum must have equal totals, use both hours and choose
-only cheapest methods. The sign of $1/a+k-1/b$ decides whether
-a unit initially assigned to the slower worker is reassigned. At
-equality let $f_X,f_Y$ be the reassigned volumes of such units.
-Relative to local execution,
-worker one gains $(1/a+s)f_X$ hours of work and releases
-$(1/b-d-r)f_Y$ hours. The coefficients are equal and positive.
-Local execution at these totals already uses both hours, so
-$f_X=f_Y$. If the shares are positive, the reassigned fractions
-must therefore agree. At $w=1$ both volumes are zero.
+only cheapest methods. A unit initially assigned to the slower worker is
+therefore reassigned if $1/a+k<1/b$ and stays if $1/a+k>1/b$. At
+equality, let $f_X$ and $f_Y$ be the reassigned volumes of such units.
+Relative to local execution, worker one takes on $(1/a+s)f_X$ hours of work
+and is relieved of $(1/b-d-r)f_Y$ hours. The two coefficients are equal and
+positive. Since local execution at these totals already uses both hours, we
+must have $f_X=f_Y$. If the slower workers' shares are positive, the
+reassigned fractions therefore agree. At $w=1$ both volumes are zero.
 
-Generalists need at least $1/g$ hours per unit and can reach
-$X=Y=g$ locally by the same symmetry. Positive charges preclude
-reassignment at an optimum. With zero charges precisely the feasible
-plans with $X=Y=g$ are optimal.
+Generalists need at least $1/g$ hours per unit and, by the same symmetry, can
+reach $X=Y=g$ locally. Positive charges preclude
+reassignment at an optimum. With zero charges the optimal plans are precisely
+the feasible plans with $X=Y=g$.
 
 For $w<1$,
 \[
@@ -76,8 +84,9 @@ For $w<1$,
  \qquad
  \frac{k_G}{k_S}=\frac{b}{(a+b)(1-w)} .
 \]
-This gives the three cases. At $w=1$ the faster worker on each
-task can always execute it locally and $M=a>g$.
+The sign of the first expression gives the three cases, according to whether
+$k_G$ is smaller than, equal to or larger than $k_S$. At $w=1$ the faster
+worker on each task can always execute it locally and $M=a>g$.
 \end{proof}
 
 \paragraph{Review Alone.}
@@ -89,7 +98,7 @@ save time. With $w=0.9$, each specialist can do
 $4.5$ fast and $0.5$ slow units locally, spending half an hour on
 each. This is the boundary $w=a/(a+b)$.
 
-For a numerical check we used the eight flows indexed by task,
+As a numerical check we used the eight flows indexed by task,
 initial assignment and executor. At each of these review times and $10^{-8}$ hour on
 either side, the generalist optimum is five. Around the first
 the three specialist outputs in order of rising review time are
@@ -101,57 +110,63 @@ Around the second they are
 \[
  \frac{1800000000}{999999991},\qquad\frac95,\qquad\frac95 .
 \]
-These values also follow by substituting $k$ in $1/m_f$. To
-check an upper bound directly, price an hour at $1/(2m_f)$ and
-each task at $1/2$. For either initial assignment take the cheaper priced
-method. Its average cost over initial assignments is exactly the task price.
-The two hour budgets thus cover at most $1/m_f$ units of final
-output. For generalists use $m_f=1/g$. Symmetry makes the lower
-and upper bounds coincide. If the workers' initial loads differ,
-the sum of the budgets need not suffice.
+These values also follow by substituting $k$ in $1/m_f$. The upper bound can
+be checked directly by pricing an hour at $1/(2m_f)$ and each task at $1/2$.
+If each initial assignment uses its cheaper method at these prices, the
+average cost over initial assignments is exactly the task price, so the
+two hour budgets cover at most $1/m_f$ units of final
+output. For generalists the same argument applies with $m_f=1/g$. Symmetry
+makes the lower and upper bounds coincide. If the workers' initial loads
+differ, the sum of the budgets need not suffice.
 
 \subsection{The Opportunity Cost of Assistance}\label{ta:help}
 
 We return to unrestricted task allocation and consider a finite nonempty team with
 positive budgets $T_i$ and positive execution rates $(x_i,y_i)$. Each
-worker can produce either task alone unless we require help.
+worker can produce either task alone unless we require help. We first find
+the value of each worker's hour at the optimum without help, and then compare
+it with the time that help takes.
+
 For $u>0$ define
 $p(u)=2(1,u^2)/(1+u)^2$. For $X+Y>0$,
 \[
  p(u)\cdot(X,Y)-L(X,Y)
- =\frac{2(X-uY)^2}{(1+u)^2(X+Y)} .
+ =\frac{2(X-uY)^2}{(1+u)^2(X+Y)} ,
 \]
-At the origin both values vanish. This is the two-task version of
-the support argument in \cite[Appendix~A.4, Lemma~4,
+and at the origin both values vanish. Output is therefore at most its value
+at the prices $p(u)$, with equality only if $X=uY$. This is the two-task
+version of the support argument in \cite[Appendix~A.4, Lemma~4,
 \textup{(UPPER)} and \textup{(BEST-TASK)}]{ikl}.
 
-A solo optimum $(X_0,Y_0)$ exists by compactness of the time
-budgets. Equal time gives positive output, so both totals are
-positive. At $u=X_0/Y_0$, $p(u)=\nabla L(X_0,Y_0)$. The derivative
-toward any feasible plan is nonpositive, so the optimum also
+A solo optimum $(X_0,Y_0)$ exists because the time
+budgets define a compact set. Equal time gives positive output, so both totals
+are positive. At $u=X_0/Y_0$, $p(u)=\nabla L(X_0,Y_0)$. The derivative of
+$L$ toward any feasible plan is nonpositive, so the optimum also
 maximizes the linear value at these prices. In units of code the
 value of an hour is
 \[
- b_i=\max\{x_i,u^2y_i\}.
+ b_i=\max\{x_i,u^2y_i\},
 \]
-Each worker uses all hours on maximizing tasks. Conversely this
-rule at the realized ratio attains the upper bound
-$p_X\sum_i b_i T_i$ and proves optimality. Every optimum must
-attain it, have that ratio and give the same output, hence the
-same totals. These values measure forgone production on a fixed
+and each worker spends all hours on tasks that attain this maximum.
+Conversely, a plan that follows this rule at its own ratio $u$ attains the
+upper bound $p_X\sum_i b_i T_i$ and is therefore optimal. Every optimum must
+attain the bound, and so has the same ratio, the same output and the same
+totals. These values measure forgone production on a fixed
 team and are distinct from wages.
 
-Offer one extra method for a unit of code. Its time vector is
-$c\ge0$, $c\ne0$, including execution, instruction, sending and
-review. Add the times of roles performed by the same person.
-Write
+Now let one extra method be available for a unit of code. Its time vector
+$c\ge0$, $c\ne0$, includes execution, instruction, sending and
+review, and adds the times of all roles performed by the same person.
+We write
 \[
- B=\sum_i b_i c_i,\qquad C_*=\min_{i:c_i>0} T_i/c_i.
+ B=\sum_i b_i c_i,\qquad C_*=\min_{i:c_i>0} T_i/c_i
 \]
-Assisted volume $q$ must be in $[0,C_*]$. The remaining hours
-can be divided as before. These closed, bounded choices give an
-optimum. Let $K$ be the strict solo coders ($x_i>u^2y_i$) and
-$J$ the tied workers. Set
+for the value of the time that one assisted unit takes and for the largest
+volume that the budgets permit. Assisted volume $q$ must lie in $[0,C_*]$,
+and the remaining hours can be divided as before. These choices form a compact
+set, so an optimum exists. Let $K$ be the set of workers who strictly prefer
+to code at the solo optimum ($x_i>u^2y_i$), and let $J$ be the set of workers
+indifferent between the tasks. We set
 \[
  D=X_0-\sum_{i\in K} x_i T_i,\qquad k_c=\sum_{i\in K} x_i c_i.
 \]
@@ -175,40 +190,44 @@ when $q=X_0$ satisfies both bounds above.
 \end{lemma}
 
 \begin{proof}
-With help, the tangent at the solo optimum bounds output by
-$p_X(\sum_i b_iT_i+(1-B)q)$. For $B\ge1$ this proves the output
-claim and excludes use for $B>1$. For $B<1$, withdraw a fraction
-$c_iq/T_i$ of each worker's solo activities to make a small
-$q>0$. At zero the output derivative is $p_X(1-B)>0$.
-No plan using only solo methods can achieve the higher value.
 
-At equality the totals $(X_0,Y_0)$ must be attained, and all residual
-hours must go to maximizing tasks. The feasible range of residual
-code must therefore contain $X_0-q$, or
+With help, the tangent at the solo optimum bounds output by
+$p_X(\sum_i b_iT_i+(1-B)q)$. For $B\ge1$ this proves the claim about
+output, and for $B>1$ it also shows that no optimum uses the method. For
+$B<1$, we can withdraw a fraction $c_iq/T_i$ of each worker's solo activities
+to produce a small volume $q>0$ with help. The derivative of output at $q=0$
+is $p_X(1-B)>0$, so output rises above the solo maximum, and no plan using
+only solo methods can achieve the higher value.
+
+At $B=1$ the totals $(X_0,Y_0)$ must be attained, and all residual
+hours must go to tasks that attain $b_i$. The range of residual
+code that these hours can produce must therefore contain $X_0-q$, or
 \[
  \sum_{i\in K} x_i(T_i-c_iq)\le X_0-q
  \le \sum_{i\in K\cup J} x_i(T_i-c_iq).
 \]
-The first inequality gives the stated restriction. The second
-holds at zero and its right side falls at a rate at most $B=1$.
-Splitting the tied hours achieves every intermediate quantity.
-Equality of total linear value then fixes writing at $Y_0$.
-The inequality also covers $k_c=1$.
+The first inequality is the stated restriction $(1-k_c)q\le D$, including
+when $k_c=1$. The second holds at $q=0$ and continues to hold, because its
+right side falls at a rate of at most $B=1$, the rate at which $X_0-q$
+falls. Dividing the hours of the
+indifferent workers achieves every intermediate quantity of code, and
+equality of total linear value then fixes writing at $Y_0$.
 
-Under compulsion all residual hours can write, giving the frontier
-$(q,W-vq)$. Differentiating $L$ along it gives the sign of
-$(W-vq)^2-vq^2$, proving the formula. The compulsory plans are
-a subset of the optional ones. To match solo output at $B=1$ they must attain
-$(X_0,Y_0)$ with $q=X_0$. This suffices because the residual
+If help is compulsory for all code, all residual hours can go to writing,
+which gives the frontier $(q,W-vq)$. The derivative of $L$ along it has the
+sign of $(W-vq)^2-vq^2$, which proves the formula. The compulsory plans are
+a subset of the optional ones, so a strict gain requires $B<1$. To match solo
+output at $B=1$ they must attain $(X_0,Y_0)$ with $q=X_0$, and the two bounds
+on $q$ are then necessary. They also suffice, because the residual
 solo code at that volume is zero.
 \end{proof}
 
 \paragraph{Execution and Review.}
 At rates $(25/4,9)$ and $(15/4,1)$ the split in
 Section~\ref{ta:guidance} gives $(X_0,Y_0)=(60/11,72/11)$ and
-$L=720/121$. The ratio $5/6$ makes worker one indifferent between tasks and worker
-two a strict coder, so the split satisfies the condition for optimality
-above. If worker
+$L=720/121$. At the ratio $5/6$ worker one is indifferent between the tasks
+and worker two strictly prefers to code, so the split satisfies the condition
+for optimality above. If worker
 two executes at rate $\gamma>0$ and sends back the result while
 one instructs and reviews, then $c=(d+r,1/\gamma+s)$. Even
 before the time charges, $\gamma\le15/4$ implies $B\ge1$.
@@ -222,7 +241,8 @@ $C_*=60/11$. Every volume through full replacement is optimal.
 At three minutes of review $B=17/16$, although
 $0.6+3+10+1=14.6$ minutes is less than $60/(15/4)=16$.
 
-The optional and required methods differ when we keep the assisted
+Requiring a method can lower output even when offering it raises output. To
+show this, we keep the assisted
 rate at six and change the instruction, sending and review times
 to $0.1$, five and $0.2$ minutes. Then $c=(1/200,1/4)$,
 $B=31/32$ and $C_*=4$. As an option, assistance raises output by
@@ -235,12 +255,12 @@ give $3528/641<720/121$.
 We prove Theorem~\ref{ta:entry} allowing a finite nonempty set
 of human types with separate hour caps $\mu_i>0$, common outside
 wage $w_0$ and positive finite rates $h_{id}$. There is at least
-one rental. Apply the factor conditions in Section~\ref{ta:rentals}
-to each type. We first prove the price and trade results for
-methods that can also require review.
+one rental, and the factor conditions in Section~\ref{ta:rentals}
+apply to each type. We first derive the cost of a unit of output and then
+prove the price and trade results for methods that can also require review.
 
 \paragraph{The Cost of One Final Unit.}
-Extend $L$ continuously to the boundary. Put
+We extend $L$ continuously to the boundary and put
 $\sigma=1/(1-\rho)$. For positive task prices $v$ the unit cost
 and unique task requirements are
 \[
@@ -249,8 +269,10 @@ and unique task requirements are
  x_d(v)&=\left(\frac{C(v)}{n v_d}\right)^\sigma .
  \end{aligned}
 \]
-At $\sigma=1$ use $n$ times the geometric mean of $v$.
-Indeed $\partial_d L=(L/z_d)^{1-\rho}/n$ at positive $z$.
+At $\sigma=1$, $C(v)$ is $n$ times the geometric mean of $v$.
+
+To prove these formulas, we first note that
+$\partial_d L=(L/z_d)^{1-\rho}/n$ at positive $z$.
 Differentiating once more along a vector $b$, with weights
 $\omega_d=z_d^\rho/\sum_e z_e^\rho$, gives
 \[
@@ -259,109 +281,114 @@ $\omega_d=z_d^\rho/\sum_e z_e^\rho$, gives
  \sum_d\omega_d(b_d/z_d)^2-
  \left(\sum_d\omega_d b_d/z_d\right)^2\right].
 \]
-At $\rho=0$ the weights are uniform. The variance vanishes
+At $\rho=0$ the weights are uniform. The variance in brackets vanishes
 exactly when $b$ is a scalar multiple of $z$. Hence $L$ is
 concave, strictly so between nonproportional positive vectors.
 Substitution gives
-$L(x)=1$, $C\nabla L(x)=v$ and $v\cdot x=C$. The tangent implies
-$v\cdot z\ge C(v)L(z)$, with equality only on the ray through
+$L(x)=1$, $C\nabla L(x)=v$ and $v\cdot x=C$. By concavity, the tangent at $x$
+then implies $v\cdot z\ge C(v)L(z)$, with equality only on the ray through
 $x(v)$, including zero. Equality elsewhere on the boundary would
-force equality on the interior segment to $x$, contrary to the
-curvature formula. This proves the unit formulas.
+imply equality on the interior of the segment to $x$, which contradicts the
+strict concavity just shown.
 
 \paragraph{Feasible Methods and Trade.}
-Allow a finite nonempty list of methods for each task. One unit
+Each task has a finite nonempty list of methods. One unit
 by method $s$ on task $d$ costs $b_{ds}\ge0$ in rent and uses
-$a_{ids}\ge0$ hours of type $i$. Assume
+$a_{ids}\ge0$ hours of type $i$, where we assume
 $b_{ds}+w_0\sum_i a_{ids}>0$. Direct human production takes
 $1/h_{id}$ hours of type $i$ alone and no rent. Rental $j$ costs
 $r_j/y_{jd}$ and takes no human hours until we add review.
-For nonnegative method volumes $f_{ds}$ set
+For nonnegative method volumes $f_{ds}$ we write
 \[
  z_d=\sum_s f_{ds},\qquad H_i=\sum_{d,s}a_{ids} f_{ds}\le\mu_i .
 \]
-Given wages $u_i\ge w_0$, put
-$v_d(u)=\min_s(b_{ds}+\sum_i u_i a_{ids})$.
-Write $v^0=v(w_0\mathbf{1})$. Consider the maximum of
+Given wages $u_i\ge w_0$, the lowest cost of task $d$ is
+$v_d(u)=\min_s(b_{ds}+\sum_i u_i a_{ids})$, and
+$v^0=v(w_0\mathbf{1})$ is its value at the outside wage. An efficient
+allocation maximizes
 \[
  U_N(L(z))-\sum_{d,s} b_{ds} f_{ds}-w_0\sum_i H_i,
  \qquad U_N(Q)=\int_0^Q P_N(q)\,dq .
 \]
 Gross benefit is bounded and every unit has positive resource
 cost. The feasible set with nonnegative surplus is therefore
-compact and contains zero.
+compact. It also contains zero, so a maximum exists.
 
-Resource cost is at least $C(v^0)Q$. For positive $Q$,
-$U_N(Q)<P(0)Q$, so at $P(0)\le C(v^0)$ only zero inputs
-maximize surplus. Prices $\pi=v^0$, $u_i=w_0$ support that plan.
-Below the threshold, scaling $v^0$ by $P(0)/C(v^0)$ also works.
-At equality, lowering any component would violate support at
-$x(v^0)$ since $\pi\le v^0$ and $x(v^0)>0$.
+Resource cost is at least $C(v^0)Q$,
+and $U_N(Q)<P(0)Q$ for positive $Q$, so at $P(0)\le C(v^0)$ only zero inputs
+maximize surplus. The prices $\pi=v^0$, $u_i=w_0$ support that plan.
+When the inequality is strict, $v^0$ scaled by $P(0)/C(v^0)$ also supports it.
+At equality no component can be lower. Since $\pi\le v^0$ and $x(v^0)>0$, we
+would then have $\pi\cdot x(v^0)<P(0)$, and the first final unit could be
+assembled at a profit.
 If $P(0)>C(v^0)$, a sufficiently small multiple of $x(v^0)$
 made by cheapest methods fits every cap and earns positive
 surplus. No zero plan then has supporting prices, since slack
-caps give outside wages and $\pi\le v^0$ would violate assembly
-support at $x(v^0)$.
+caps imply outside wages and hence $\pi\cdot x(v^0)\le C(v^0)<P(0)$.
 
 Every positive optimum has $p=P_N(Q)>0$. Otherwise a small
-proportional reduction in volumes saves cost to first order at
-zero marginal loss of benefit. Every task is produced. For
+proportional reduction in volumes would save cost to first order without
+any first-order loss of benefit. Every task is also produced. For
 $\rho\le0$ this follows from positive output. For $0<\rho<1$,
-mix in a fraction $\epsilon$ of a feasible plan positive on
-every task. Missing tasks add a positive multiple of
-$\epsilon^\rho$ to $L^\rho$ while changes at existing tasks
+consider mixing in a fraction $\epsilon$ of a feasible plan that is positive
+on every task. Missing tasks add a positive multiple of
+$\epsilon^\rho$ to $L^\rho$, while changes at existing tasks
 and in costs are $O(\epsilon)$. At positive output and price
-this raises surplus for small $\epsilon$. Two different optimal
+this raises surplus for small $\epsilon$.
+
+Task totals are unique. Two different optimal
 outputs would admit a strict improvement by mixing, since $L$
 is concave and $U_N$ strictly concave up to saturation. At the
-same positive output, distinct task vectors are nonproportional
-and mixing strictly raises output and benefit. Thus $z$ is unique.
+same positive output, distinct task vectors are nonproportional,
+and mixing them strictly raises output and benefit.
 
 \paragraph{Prices and Optimality.}
-At a positive optimum let $\pi=p\nabla L(z)$. The derivative
-with respect to each volume is
-$\pi_d-b_{ds}-w_0\sum_i a_{ids}$. The optimum therefore maximizes
-this linearized objective over the same polyhedron, by taking
-directions toward each feasible alternative. Linear programming
+At a positive optimum let $\pi=p\nabla L(z)$. The derivative of surplus
+with respect to the volume $f_{ds}$ is
+$\pi_d-b_{ds}-w_0\sum_i a_{ids}$. Since no feasible direction raises surplus,
+the optimum also maximizes this linearized objective over the same
+polyhedron. Linear programming
 duality gives nonnegative cap multipliers $u_i-w_0$ with
 \[
  \pi_d\le b_{ds}+\sum_i u_i a_{ids},\qquad
  (u_i-w_0)(\mu_i-H_i)=0 ,
 \]
 and equality in the first inequality whenever $f_{ds}>0$.
-Every task is supplied, so $\pi=v(u)$. Without review these
-conditions give rental break-even on use and
-$u_i=\max\{w_0,\max_d \pi_d h_{id}\}$, since a premium requires
+Every task is supplied, so $\pi=v(u)$. Without review, these
+conditions imply that rentals in use break even and that
+$u_i=\max\{w_0,\max_d \pi_d h_{id}\}$, since a wage above $w_0$ requires
 full use in direct work. With a single pool of reviewers, model
-$j$ must satisfy $(\pi_d-ut)y_{jd}\le r_j$, with equality on
-use. Review alone can exhaust the labor supply and earn a
-premium. The cap multiplier $u-w_0$ prices the scarcity of time.
+$j$ must satisfy $(\pi_d-ut)y_{jd}\le r_j$, with equality if it is used.
+Review alone can then exhaust the labor supply and raise the wage
+above $w_0$, and the multiplier $u-w_0$ measures the scarcity of time.
 
-Conversely, the tangent to gross benefit at these prices bounds
+Conversely, suppose that an allocation satisfies these conditions. The
+tangent to gross benefit at its prices bounds
 the surplus gain from any feasible alternative by
-$\sum_i(u_i-w_0)(H_i'-H_i)\le0$, using equality on active methods.
-At zero, use assembly support and $U_N(Q)\le P(0)Q$ instead.
-This proves existence and equivalence of competitive and efficient
-allocations under these pricing rules, which apply to methods with
+$\sum_i(u_i-w_0)(H_i'-H_i)\le0$, where we use equality on active methods.
+At zero, the zero-trade condition and $U_N(Q)\le P(0)Q$ give the same
+conclusion. Competitive and efficient allocations therefore exist and
+coincide under these pricing rules, which apply to methods with
 constant returns.
 
 \begin{proof}[Participation in Theorem~\ref{ta:entry}]
-Rentals alone cost $C(c)Q$ in the absence of review. Let $D_N$
+In the absence of review, rentals alone produce $Q$ at cost $C(c)Q$. Let $D_N$
 be the inverse of $P_N$ on the decreasing branch. If the demand
 intercept exceeds $C(c)$, benefit net of rental cost peaks at
 \[
  Q^M=D_N(C(c)),\qquad z^M=Q^M x(c),\qquad \pi=c .
 \]
-Otherwise rental production alone is zero.
+Otherwise the economy with rentals alone does not trade.
 
-Suppose the full economy trades. With zero human hours each
-task must use a rental, forcing $\pi=c$, and slack labor implies
-$u_i=w_0$. Thus $\max_{i,d}h_{id}c_d\le w_0$. Conversely under
-this inequality $v^0=c$. Trade implies $P(0)>C(c)$ and the
-rental plan clears at outside wages. Uniqueness of $z$ fixes
-$z^M$ and $\pi=c$ for all equilibria. Under strict inequality
-every human task pays less than the outside option. If the
-maximum exceeds $w_0$, zero human hours are impossible even
+Suppose the full economy trades. We ask when it can do so with zero human
+hours. Each task must then use a rental, so $\pi=c$, and slack labor implies
+$u_i=w_0$. Thus $\max_{i,d}h_{id}c_d\le w_0$. Conversely, this
+inequality implies $v^0=c$. Since the economy trades, $P(0)>C(c)$, and the
+rental plan clears at outside wages. Because $z$ is unique, every equilibrium
+has totals $z^M$ and prices $\pi=c$. If the inequality is strict,
+every task pays humans less than the outside option, and human hours are zero
+in every equilibrium. If instead the
+maximum exceeds $w_0$, zero human hours are impossible, even
 when the rental economy alone would fail to trade.
 
 At equality humans can work only on pairs $(i,d)$ with
@@ -371,11 +398,12 @@ these pairs and satisfying
  \sum_d\ell_{id}\le\mu_i,\qquad
  \sum_i h_{id}\ell_{id}\le z_d^M
 \]
-are possible at outside wages. Cheapest rentals fill any remaining
-volume. Each tied pair permits a small substitution since
-$z^M>0$, but types share the same task limits. With one type,
-fill tied tasks successively until supply or tied demand runs
-out. Scaling those hours down proves the entire interval.
+are possible at outside wages, with the cheapest rentals filling any remaining
+volume. Since $z^M>0$, a small amount of human work is possible on each such
+pair, but different types share the same task limits. With one type,
+we can fill the tasks with $h_dc_d=w_0$ one after another until either labor
+or their volume runs out, which gives the upper endpoint in the theorem.
+Scaling those hours down gives the entire interval.
 \end{proof}
 
 \paragraph{Exit and Wages.}
@@ -437,18 +465,18 @@ Section~\ref{ta:examples}, the formulas specialize to
  C(v)=\frac{(\sqrt{v_1}+\sqrt{v_2})^2}{2},\quad
  Q=(8-4C(v))_+,\quad Z_d=Q\sqrt{C(v)/(2v_d)} .
 \]
-These give demand for tasks at any positive price vector $v$,
-taking supply constraints into account through the prices.
-We verify candidate prices by supplying $Z$ with cheapest
-methods and checking the time budgets. At positive trade the
-unique task totals pin down prices through the gradient.
+These give demand for tasks at any positive price vector $v$, and supply
+constraints enter through the prices.
+To verify candidate prices, we supply $Z$ with cheapest
+methods and check the time budgets. At positive trade the
+unique task totals determine prices through the gradient.
 
 With equal rents of one, $GG$ gives $c=(1/5,1/5)$, hence at
 $\pi=c$ both tasks require $6.4$ units. Each human strictly
 prefers the stronger task, earns $6/5$ and produces $2.4$ units
 in $0.4$ hours. Rentals fill four units on each task. The same
 allocation is possible if the second $G$ costs $1.2$ and only
-the cheaper one runs. Equalizing the rents only adds ways of
+the cheaper one runs, so equalizing the rents only adds ways of
 splitting the machine hours. For $AB$ at equal rents,
 $c=(1/9,1/9)$, $C(c)=2/9$ and $Q=64/9$. Since $6/9<1$,
 only machines work. In $AG$ at equal rents, $c=(1/9,1/5)$.
@@ -469,22 +497,23 @@ the outside wage. For any
 $x\in[0,0.4]$ hours of writing by the first, the cheaper model
 supplies $80/81$ hours of coding and $76/135-x$ hours of writing.
 Indeed $80/27-12/5=76/135>0.4$. These allocations clear both
-tasks. The strict earnings comparisons for all other choices
-exclude any further variation in employment. Both $A$ and $AA$
+tasks. All other choices pay strictly less, so employment cannot vary
+further. Both $A$ and $AA$
 therefore give $[0.4,0.8]$ total human hours. Adding $G$ at rent
 one to $A$ reduces human hours strictly only if $x>0$.
 
 \paragraph{When Demand Limits Employment.}
 For the single type $(6,6)$ with $0.8$ hours and no review, let
-the second rent in $AB$ rise from $1.2$ to $1.5$. Now
-$c=(1/9,1/6)$, so $R=1$ and only writing ties. At the original
-intercept of two, $Z_2>4.8$ by the unit formulas. Hours fill
-$[0,0.8]$. Reducing just the intercept to $0.5$ gives
-$Q=4(0.5-C(c))$ and $Z_2=Q\sqrt{3C(c)}$. Hours now fill
+the second rent in $AB$ rise from $1.2$ to $1.5$. Then
+$c=(1/9,1/6)$, so $R=1$ and human work matches the cost of rentals only on
+writing. At the original
+intercept of two, $Z_2>4.8$ by the unit formulas, and hours fill
+$[0,0.8]$. If only the intercept is reduced, to $0.5$, then
+$Q=4(0.5-C(c))$ and $Z_2=Q\sqrt{3C(c)}$, and hours fill only
 $[0,Z_2/6]$, with upper endpoint about $0.136254$.
 
-For an example of strict entry with slack supply, keep that
-human type and use a single $G$ at rent $1.2$ with demand
+Employment can also begin with part of the labor supply unused. Consider the
+same human type and a single $G$ at rent $1.2$ with demand
 $(0.4-Q/4)_+$. Rental unit cost is $0.48$ and $R=1.44$.
 Direct production at the outside wage costs $1/6$ per task unit and
 $1/3$ per final unit. At these task prices $Q=4/15$ and direct
@@ -494,48 +523,50 @@ the wage actually paid.
 
 \subsection{Market Clearing with Required Review}\label{ta:checks}
 
-Use the single human type and the two rents specified for
+We use the single human type and the two rents specified for
 Table~\ref{ta:reviewtable}. The cheapest machine execution costs
-are $c=(1/9,2/15)$. Every accepted machine unit also needs $t$
-hours of human review. No other source of review is available.
-For a trial wage $u\ge1$ use
+are $c=(1/9,2/15)$, and every accepted machine unit also needs $t$
+hours of human review, for which there is no other source. We find the
+equilibrium by asking at which wage the demand for human hours equals their
+supply. At a trial wage $u\ge1$ the task costs are
 \[
- v_d(u)=\min\{u/6,c_d+ut\}
+ v_d(u)=\min\{u/6,c_d+ut\},
 \]
-in the formulas for $Q,Z$ in \supref{ta:menus}. At fixed $u$
+which we use in the formulas for $Q,Z$ in \supref{ta:menus}. At fixed $u$
 these choices maximize surplus with labor charged at $u$ and
-the cap removed. On each task take the smallest and largest
-hours per unit among minimizing methods, $a_d^-$ and $a_d^+$.
-The achievable hour totals at that wage fill
+the cap removed. Let $a_d^-$ and $a_d^+$ be the smallest and largest human
+hours per unit among the cheapest methods for task $d$.
+Since methods can be mixed, the achievable hour totals at that wage fill
 \[
  [H^-(u),H^+(u)]=
- \left[\sum_d Z_da_d^-,\sum_d Z_da_d^+\right]
+ \left[\sum_d Z_da_d^-,\sum_d Z_da_d^+\right].
 \]
-by divisible substitution. If $H^-(1)\le0.8$, intersect that
-interval at one with $[0,0.8]$. This gives all equilibrium hours,
-since the unconstrained optimum is attainable and every constrained
-optimum must attain it. Otherwise the cap binds and any wage
-above one whose interval contains $0.8$ clears with that many
-hours. Existence and sufficiency follow from the pricing argument.
+If $H^-(1)\le0.8$, the equilibrium hours are the intersection of this
+interval at $u=1$ with $[0,0.8]$, since the unconstrained optimum is
+attainable and every constrained optimum must attain it. Otherwise the cap
+binds, and any wage above one whose interval contains $0.8$ clears the market
+with that many hours. Existence and sufficiency follow from the pricing
+argument in \supref{ta:prices}.
 
-At positive trade the wage is unique here. With no human use
-the cap is slack. Otherwise take an optimal plan using labor.
+At positive trade the wage is unique here. If no human hours are used,
+the cap is slack and the wage is $w_0$. Otherwise consider an optimal plan
+that uses labor.
 At any supporting wage this plan must attain the bound in
 \supref{ta:prices}, so every method it uses breaks even. One
-such method uses positive hours and thus fixes $u$ at the
+such method uses positive hours, which determines $u$ at the
 unique task prices.
 
 For wages $u'>u$, adding the two inequalities for optimality
 without the cap gives $(u'-u)(H'-H)\le0$ for every pair of
-optimal plans. Thus one can search over wages even when hours
-jump. More generally, at positive trade, if every available
-method on one task needs human time, positive demand for that
+optimal plans. Hours therefore never rise with the wage, and one can search
+over wages even when hours jump. More generally, at positive trade, if every
+available method on one task needs human time, positive demand for that
 task rules out zero human hours.
 
 \paragraph{Calculations for Table~\ref{ta:reviewtable}.}
 At $t=0$ and $0.02$, $A$ on code and $B$ on writing cost
 strictly less than direct production at $u=1$. The formula gives $Q=7.024247$ and $6.863961$,
-respectively, to six decimals. Review $t(Z_1+Z_2)$ is zero and
+respectively, to six decimals. Review hours $t(Z_1+Z_2)$ are zero and
 $0.274979$ hours, respectively, so the cap is slack.
 
 At $0.04$, human and machine writing cost the same at
@@ -548,13 +579,12 @@ If humans write $f$ units, the cap fixes
 $f=(0.8-0.04(Z_1+Z_2))/(1/6-0.04)$. Direct hours are $f/6$,
 and the rest of the $0.8$ hours go to review.
 
-At $0.10$, as wages rise the two costs are last equal on writing, at
+At $0.10$, as wages rise the two methods of writing last cost the same at
 $u=2$. There $C(v(2))<2/3$ and even the minimum hours satisfy
-$0.1(Z_1+Z_2)\ge0.2Q>1$. Hence the clearing wage exceeds two.
-Both tasks use reviewed machines and $Z_1+Z_2=8$. Put
-$e=(Z_1-Z_2)/8$. Then $Q=4(1-e^2)$ and the difference between
-the task prices is $2eP(Q)=c_2-c_1$, by the harmonic gradient.
-Thus
+$0.1(Z_1+Z_2)\ge0.2Q>1$, so the clearing wage exceeds two.
+Both tasks then use reviewed machines and $Z_1+Z_2=8$. With
+$e=(Z_1-Z_2)/8$ we have $Q=4(1-e^2)$, and the difference between
+the task prices is $2eP(Q)=c_2-c_1$ by the harmonic gradient. Hence
 \[
  2e(1+e^2)=1/45 .
 \]

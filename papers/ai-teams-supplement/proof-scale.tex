@@ -1,15 +1,25 @@
 \section{Coordination and Scale}\label{sc:proof}
 
+This appendix proves Theorem~\ref{sc:result} and discusses its scope. We
+first find the conditions under which the technologies in
+\eqref{sc:family} satisfy the assumptions of Imas, Koh and Legg~\cite{ikl}.
+The slope of productivity in size then gives preferred sizes, from which the
+theorem follows by comparing costs.
+
 \subsection{Admissible Technologies}
 
 Theorem~\ref{sc:result} uses Assumptions~1 and~2 of
 \cite[pp.~17--19]{ikl}. Assumption~1 has five parts.
 \begin{enumerate}
 \item[(i)] Output is zero at zero input and continuous in the capability
-measure. The average product has a positive, finite and jointly continuous
-limit as size tends to zero, which defines atomistic production.
-\item[(ii)] At every nonzero production plan the marginal product of each
-type is continuous in the type.
+measure. The average product is continuous jointly in size and composition,
+including a positive and finite limit as size tends to zero, which defines
+atomistic production.
+\item[(ii)] Output is differentiable in the capability measure at every
+nonzero production plan. A small admissible change in the measure, which may
+add some types and remove others, changes output to first order by the integral
+of the marginal product over that change. The marginal product is
+continuous jointly in the plan and the type.
 \item[(iii)] Improving the distribution of capabilities at fixed size, in
 the sense of first-order stochastic dominance, never lowers output.
 \item[(iv)] For every composition, average product is single-peaked or
@@ -20,16 +30,16 @@ Mixing a share $\lambda$ of another composition into $\nu$ changes the
 exponent by at most a constant times $\lambda$. We call this the mixing
 bound.
 \end{enumerate}
-Under Assumption~2 output is the product of a level that depends on average
-skills and a size component that depends on size and average coordination.
-A greater average of one skill lowers its marginal return relative to
-that of any other skill wherever both are positive, and the marginal log value of coordination rises with
-size.
+Under Assumption~2 output is the product of a level, which depends only on
+the average of each skill, and a size component, which depends only on size
+and average coordination. The marginal return to a skill relative to that of
+any other skill falls strictly in its own average wherever both are positive,
+and the marginal log value of coordination rises strictly with size.
 
-Take all probability measures $\nu$ on $[\ell,U]^3$ with
-$0<\ell<U<\infty$. Use the parameters and limits in
+We consider all probability measures $\nu$ on $[\ell,U]^3$ with
+$0<\ell<U<\infty$, and use the parameters and limits in
 Section~\ref{sc:main}, with $d$ real. For a nonzero capability measure, $m$ is
-its mass and $\nu$ is the measure divided by $m$. Set $F(0)=0$
+its mass and $\nu$ is the measure divided by $m$. We set $F(0)=0$
 and $S=F/L$. In this appendix we call $B$ strictly quasiconcave
 when its value between any two distinct sizes strictly exceeds
 the smaller endpoint value.
@@ -47,27 +57,32 @@ where a reversed interval is empty.
 \end{lemma}
 
 \begin{proof}
-The drift in $xk$ integrates $d(1-e^{-s})$ from $0$ to $x$.
-The loss $hJ$ integrates $h(1-e^{-2(s-T)})$ from $T$ to $x$
-when $x>T$ and is zero earlier. Dividing by $x$ shows that
+We verify the assumptions in order, beginning with bounds on coordination and
+with smoothness where the delayed terms begin.
+
+The drift in $xk$ is the integral of $d(1-e^{-s})$ from $0$ to $x$. The loss
+$hJ$ is the integral of $h(1-e^{-2(s-T)})$ from $T$ to $x$ when $x>T$, and is
+zero earlier. Dividing by $x$ shows that
 \[
  \ell+\min(0,d)-h\le k\le U+\max(0,d).
 \]
 A positive lower bound suffices for the interpretation as
-coordination. Only the primitive coordinates must lie in the box.
-Both $J$ and $R$ vanish through $T$, with right derivatives
-$1-v^2$ and $v(1-v)(3v-1)$ equal to zero at $T$. Thus both
+coordination, since only the primitive coordinates must lie in the box.
+Both $J$ and $R$ vanish through $T$, and their right derivatives
+$1-v^2$ and $v(1-v)(3v-1)$ equal zero at $T$, so both
 functions are continuously differentiable. The derivative $R_x$
-is at most $1/2$ since $v(1-v)\le1/4$ and $3v-1\le2$.
-The marginal log attention cost is at least $c/2$.
+is at most $1/2$ because $v(1-v)\le1/4$ and $3v-1\le2$.
+The marginal log attention cost is therefore at least $c/2$.
 
+\emph{Assumption~1(i).}
 Near zero $x-1+u=O(x^2)$ and, even if $M=0$, $J$ and $R$
 are $O(x^2)$. Hence $k\to z$ and $B\to L$ uniformly over compositions.
 Mass and the three coordinate integrals are weakly continuous
-on bounded masses. Their ratios give continuous means away from
-zero. These facts give the positive jointly continuous extension
-of $B$ and continuity of $F$ also at zero.
+on bounded masses, and their ratios give continuous means away from
+zero. It follows that $B$ has a positive, jointly continuous extension
+to size zero and that $F$ is continuous also at zero.
 
+\emph{Assumption~1(ii).}
 Differentiating $xk$ and using $d x/d\log m=1-u$ gives
 \eqref{sc:elastic} and
 \begin{equation}\label{sc:slope}
@@ -79,30 +94,34 @@ Differentiating $xk$ and using $d x/d\log m=1-u$ gives
 Here $v=1$ before the join, so the same expression holds on
 both sides. At $m>0$ adding a unit of profile $y=(y_1,y_2,y_*)$
 changes each mean to first order by its deviation divided by
-$m$. The variation density is
+$m$, and the partial derivative of output in mass at fixed means is
+$B\varepsilon_F$. The marginal product of the profile is therefore
 \[
  D_yF=B\left[\varepsilon_F+
  \sum_{j=1}^2(\partial_j\log L)(y_j-a_j)+x(y_*-z)\right].
 \]
-Indeed the partial derivative in mass at fixed means is
-$B\varepsilon_F$. Differentiability in mass and the three
-integrals now gives the first variation against each admissible
-finite signed direction by integration of this density. It is
-jointly continuous away from zero, including at $m=M>0$.
+Since output is continuously differentiable in mass and the three
+integrals, integrating this density gives the first-order change in output
+in every admissible finite signed direction. The density is
+continuous jointly in the plan and the type away from zero, including at
+$m=M>0$.
 
+\emph{Assumptions~1(iii) and~2.}
 First-order stochastic dominance at fixed mass weakly raises
 each mean. Both skill partials of $L$ are positive and
 $\partial_z\log S=x>0$ for $m>0$, so output weakly increases.
-The marginal value of $z$ strictly increases with $m$, with
-limit zero at zero. For $j\ne i$ the ratio
+The marginal log value of $z$, which is $x$, strictly increases with $m$ and
+tends to zero with size. For $j\ne i$ the ratio
 $\partial_i L/\partial_j L=(a_i/a_j)^{\rho-1}$ falls strictly
 in $a_i$ at fixed $a_j$, also at the geometric mean.
-Thus the separation of $L$ and $S$ gives both requirements of
-Assumption~2. The equal-mass comparison allows either sign
-for the value of adding a different worker.
+Since $L$ depends only on average skills and $S$ only on size and average
+coordination, both requirements of Assumption~2 hold. The comparison at equal
+mass in Assumption~1(iii) leaves open whether adding a different worker raises
+or lowers output.
 
-For $x>T$, collect the coefficient of $x$ and the constant term
-in $\log B$. With $A$ and $\gamma$ depending on composition,
+\emph{Assumption~1(v).}
+For $x>T$, we collect the coefficient of $x$ and the constant term
+in $\log B$. With $A$ and $\gamma$ depending on composition, this gives
 \begin{equation}\label{sc:power}
  \begin{aligned}
  \gamma&=1+z-c+d-h,\\
@@ -116,32 +135,33 @@ Since $v=(1+M)u$ here, this log error and the relative
 error are $O(m^{-\min\{1,p\}})$ uniformly over compositions at
 fixed parameters. Both coefficients are continuous and $A>0$.
 Replacing share $\lambda$ by any other composition changes
-$\gamma$ by at most $(U-\ell)\lambda$. The limit of
-$\log F/\log m$ pins down $\gamma$ uniquely. Nonnegativity
-everywhere is equivalent to the stated test at $\ell$.
-The additional limit $\varepsilon_F\to\gamma$ follows from
-\eqref{sc:slope}, which is needed because an approximation to the
-level of output does not by itself control the derivative of the
-remainder.
+$\gamma$ by at most $(U-\ell)\lambda$, which is the mixing bound. Since
+$\gamma$ is the limit of $\log F/\log m$, it is unique, and it is
+nonnegative at every composition if and only if the stated test holds at
+$\ell$. We also need the limit $\varepsilon_F\to\gamma$, which follows from
+\eqref{sc:slope}. An approximation to the level of output does not by itself
+control the derivative of the remainder.
 
-Finally, a strict valley in $\log B$ requires a negative slope
-followed by a positive one by the mean value theorem. Conversely,
-these two signs force the minimum between the observations to
-lie strictly below both endpoint values. Since $x$ rises with $m$,
-quasiconcavity excludes exactly these signs. They occur at $x<y$
-if and only if $-G(y)<z<-G(x)$. Every such $z$ in the box is
-attainable by a point mass. This proves \eqref{sc:shape}.
+\emph{Assumption~1(iv).}
+If $\log B$ has a strict valley, then by the mean value theorem its slope is
+negative at some size and positive at a larger one. Conversely, if the slope
+has these two signs in this order, the minimum between the two sizes
+lies strictly below both endpoint values. Since $x$ rises with $m$,
+quasiconcavity rules out exactly this pair of signs. They occur at $x<y$
+if and only if $-G(y)<z<-G(x)$, and every such $z$ in the box is
+attained by a point mass. This proves \eqref{sc:shape}.
 \end{proof}
 
 \subsection{Preferred Size and Market Fit}\label{sc:choice}
 
-Preferred sizes maximize $B$ over $m\ge0$, allowing atomistic
-production at zero. Write $m^*=\infty$ if no finite maximizer
+Preferred sizes maximize $B$ over $m\ge0$, where size zero stands for
+atomistic production. We write $m^*=\infty$ if no finite maximizer
 exists \cite[\S4.4, p.~27]{ikl}. For $\gamma<1$ a maximizer
 exists in a bounded interval since $B(0)>0$ and $B\to0$.
 For $\gamma>1$ productivity diverges. Under \eqref{sc:shape}
 it cannot fall anywhere, since subsequent growth would create
-a valley. At $\gamma=1$ compare finite values with $A$.
+a valley. At $\gamma=1$ we compare the values at finite sizes with the limit
+$A$.
 
 \paragraph{Slopes and Ordering.}
 Strictly decreasing $D$ suffices for strict quasiconcavity.
@@ -155,10 +175,10 @@ and $\phi-d>2b$. In that case $v=u$ and
 \]
 by the endpoint minimum of the concave quadratic.
 
-With $D$ strictly decreasing, an initial slope
-$z-c+\phi p\le0$ gives size zero. For positive initial slope,
-a negative limiting slope gives a unique interior root of $D$.
-Otherwise productivity rises forever. At $b=d=h=0$, the interior
+Suppose that $D$ is strictly decreasing. If the initial slope
+$z-c+\phi p$ is zero or negative, the preferred size is zero. If it is
+positive, a negative limiting slope gives a unique interior root of $D$, and
+otherwise productivity rises forever. At $b=d=h=0$, the interior
 case $0<c-z<\phi p$ gives
 \begin{equation}\label{sc:peak}
  \begin{aligned}
@@ -177,11 +197,11 @@ $\phi=7/4$ gives the illustration in \cite[\S2.1, pp.~4--5]{ikl}.
 
 For the ordering of preferred sizes we follow
 \cite[Appendix~A.2.1, p.~64]{ikl}. Changing $L$ alone leaves
-preferences unchanged. Increasing
+preferred sizes unchanged. Increasing
 $z$ by $\Delta>0$ adds $\Delta x$ to $\log B$, holding $L$ fixed.
 Adding the two maximizing inequalities gives
 $\Delta(x_{\rm new}-x_{\rm old})\ge0$ for any finite maximizers.
-An unattained preference at the lower $z$ also stays infinite
+If the preferred size is infinite at the lower $z$, it remains infinite,
 since each finite size is less productive than some larger one. Along a smooth
 branch of interior maxima away from the join with $D_x<0$,
 implicit differentiation gives
@@ -200,19 +220,24 @@ At fixed shares an active firm maximizes feasible productivity
 \cite[Appendix~A.2.1, Step~2, p.~64]{ikl}. For labor supplies $\mu_i$ and fixed shares $s_i$ let
 $H=\min_{i:s_i>0}\mu_i/s_i$, taking $H=\infty$ for machines
 alone. Let $m_Q$ be the first size producing $Q$, or infinity
-if none exists. By continuity from zero, every smaller size fits.
+if none exists. By continuity from zero, every smaller size produces less
+than $Q$.
 If $m_Q\le H$ is finite, any larger feasible size has
 $B\le Q/m<Q/m_Q$. If $H$ binds earlier, larger sizes already
-violate staffing. Thus we can maximize on
+violate staffing. We can therefore restrict the maximization to
 $[0,\min\{H,m_Q\}]$, interpreted as a ray for an infinite bound.
 For the strictly single-peaked or strictly monotone curves here
-the solution is $\min\{m^*,H,m_Q\}$. A feasible complete production plan
-of capacity $q>0$ requires $Q/q$ units to serve the market.
-Their combined human use must still fit those supplies.
+the solution is $\min\{m^*,H,m_Q\}$. Serving the market with a feasible
+production plan of capacity $q>0$ requires $Q/q$ units of the plan, whose
+combined human use must still fit the labor supplies.
 
 \subsection{Proof of Theorem~\ref{sc:result}}\label{sc:matched}
 
 \begin{proof}
+We first check the assumptions and find where effective coordination $k$
+crosses one. We then find the preferred size at every composition and compare
+costs.
+
 For $m\le4$ both delayed terms and their first derivatives are
 zero. Hence the four technologies match in levels and derivatives
 for every composition, using right derivatives in size at zero.
@@ -224,19 +249,19 @@ strictly at positive sizes and diverges by \eqref{sc:power}.
 
 \emph{The Crossing.}
 At $z=0.95$ up to four hours, $D=0.15+0.1u$ is positive.
-Here $k-0.95$ averages $0.2(1-e^{-s})$ over $[0,x]$ and
+Here $k-0.95$ is the average of $0.2(1-e^{-s})$ over $[0,x]$ and
 therefore rises strictly from zero. At four,
 $k=0.95+0.2(1-0.8/\log 5)>1$ and
 $\varepsilon_F=1+0.8(0.15+0.02)=1.136$.
-Thus the positive root of $0.15x=0.2(1-e^{-x})$ gives the
-unique upward crossing on this interval. On Reverse beyond
+The unique upward crossing on this interval is therefore the positive root of
+$0.15x=0.2(1-e^{-x})$. On Reverse beyond
 four, the derivative in $x$ of $x(k-1)$ is
 $-0.10-0.04v+0.25v^2$. It changes sign once from positive to
-negative as $v$ falls from one to zero. The numerator starts
-positive and tends to $-\infty$. This gives a single downward
-crossing. On Rise it keeps growing. On Ceiling and Overshoot the
-derivative is $-0.04v+0.15v^2$, first positive and then negative.
-The limiting numerator $0.15(T+1/2)-0.2$ is positive.
+negative as $v$ falls from one to zero. Since $x(k-1)$ starts
+positive and tends to $-\infty$, there is a single downward
+crossing. On Rise $x(k-1)$ keeps growing. On Ceiling and Overshoot its
+derivative is $-0.04v+0.15v^2$, first positive and then negative, and
+its limit $0.15(T+1/2)-0.2$ is positive, so $k$ stays above one.
 
 For machines alone $k$ crosses one at $m\simeq0.83283$ and is about
 $1.05059$ at four hours. On Reverse it is about $1.04410$ at the
@@ -246,8 +271,8 @@ Ceiling and Overshoot output per hour tends to $A_M\simeq1.36486$, and at
 $Q=100$ Overshoot puts weight $3.01338$ on its best production plan.
 
 \emph{Productivity at Every Composition.}
-Subtract $a=0.95-z\ge0$ from the machine slope to obtain $D$.
-Before the join this gives $D=z-0.8+0.1u$, decreasing from
+To obtain $D$ at any composition we subtract $a=0.95-z\ge0$ from the machine
+slope. Before the join this gives $D=z-0.8+0.1u$, decreasing from
 $z-0.70$ to $z-0.78$. After it $D=W(v)-a$, where $v=5/(1+m)$
 and
 \[
@@ -274,17 +299,17 @@ $W-a<0$ at positive $v$. Thus the slope can change sign only
 from positive to negative with increasing size. For machines
 the unique peak is at $v=1/5$, or $m^*=24$.
 
-In particular, for every path $z\le0.70$ gives preferred size
-zero. For $0.70<z\le0.78$ it is $0.1/(0.8-z)-1$, including four
-at the join. For $z>0.78$ the slope at four is positive, so the
-post-join tests give a unique peak at $W(v)=a$ whenever the
+For every path, $z\le0.70$ therefore gives preferred size
+zero. For $0.70<z\le0.78$ the preferred size is $0.1/(0.8-z)-1$, which equals
+four at $z=0.78$. For $z>0.78$ the slope at four is positive. After the join
+there is then a unique peak at $W(v)=a$ if the
 slope turns negative, and strict growth otherwise. This proves
 strict quasiconcavity throughout the box.
 
 For Rise and Reverse the common observation interval can be
-extended to any fixed finite $M\ge4$. The pre-join formula remains
-unchanged. In the post-join slope replace $0.02$ by $0.1/(1+M)$
-and use $v=(1+M)/(1+m)$. The slope still decreases strictly
+extended to any fixed finite $M\ge4$. The formula before the join remains
+unchanged. In the slope after the join, $0.02$ becomes $0.1/(1+M)$
+and $v=(1+M)/(1+m)$. The slope still decreases strictly
 with size, and neither limiting exponent changes.
 
 Equation~\eqref{sc:power} gives identical $A$ and $\gamma$
@@ -299,43 +324,44 @@ at each composition on Ceiling and Overshoot. For machines,
 At $v=1/5$ the second line equals $0.013$ on Overshoot.
 
 \emph{Cost.}
-Replace every human in a positive-size production plan by machines
-at unchanged mass. A positive human share means a strict cost
-saving and a strict increase in coordination, with both skills
-unchanged. Continuity from zero lets us reduce machine hours
-until capacity equals the output before replacement. This restores market fit
+Consider replacing every human in a production plan of positive size by
+machines at unchanged mass. If the human share is positive, this strictly
+lowers cost and strictly raises coordination, with both skills
+unchanged. By continuity from zero we can then reduce machine hours
+until capacity equals the output before replacement, which restores market fit
 and preserves the saving. At zero size all compositions have $L=0.9$
 and a machine-only composition is cheapest.
 
-Write $\widehat m=\min\{m^*,m_Q\}$ on the machine curve,
+On the machine curve we write $\widehat m=\min\{m^*,m_Q\}$,
 $\widehat B=B(\widehat m,\nu_M)$ and $q=\widehat m\widehat B$.
-Strict shape and the positive initial slope give a unique
-positive feasible maximizer, with $\widehat B>0.9$.
+Since productivity is strictly quasiconcave and its initial slope is positive,
+there is a unique positive feasible maximizer, and $\widehat B>0.9$.
 Every activity therefore costs at least $1/\widehat B$ per
-unit, strictly more except for the chosen production plan. Integrating
-gives the lower bound $Q/\widehat B$. Weight $Q/q$ on that
-plan attains it with zero human use. Equality forces the
-same choice almost everywhere, with no atomistic
-production. The index is $(Q/q)(q/Q)^2=q/Q$. Strict increase
-of $F$ gives $q=Q$ for infinite preference and
+unit of output, and strictly more unless it uses the chosen production plan.
+Integrating over activities gives the lower bound $Q/\widehat B$ on cost.
+Weight $Q/q$ on that
+plan attains the bound with zero human use. Any allocation that attains it
+makes the same choice almost everywhere and uses no atomistic production. The index is $(Q/q)(q/Q)^2=q/Q$. Since $F$ is strictly
+increasing, $q=Q$ if the preferred size is infinite, and
 $q=\min\{Q,q^*\}$ otherwise, also at $Q=q^*$.
 \end{proof}
 
-On Ceiling the allocation with $\sqrt Q$ units of a production plan of capacity $\sqrt Q$
-has cost ratio $B(m_Q,\nu_M)/B(m_{\sqrt Q},\nu_M)\to1$.
-Both sizes diverge, so both productivities tend to $A_M>0$.
-Its index is $\sqrt Q(\sqrt Q/Q)^2=1/\sqrt Q$.
+This theorem concerns exact cost minimization. On Ceiling the allocation with
+$\sqrt Q$ units of a production plan of capacity $\sqrt Q$
+has cost ratio $B(m_Q,\nu_M)/B(m_{\sqrt Q},\nu_M)\to1$, because
+both sizes diverge and both productivities tend to $A_M>0$.
+Its index, however, is $\sqrt Q(\sqrt Q/Q)^2=1/\sqrt Q$.
 
 \subsection{The Scope of the Comparison}
 
 \paragraph{Expanding Demand.}
-To relate fixed output to Proposition~3 of \cite[p.~33]{ikl},
+To relate fixed output to Proposition~3 of \cite[p.~33]{ikl}, we
 retain the original equilibrium and demand assumptions
 \cite[\S3.2, p.~20, Theorem~1, p.~25, and Appendix~A.2.3,
-p.~70]{ikl}. In particular let $P_N(y)=P(y/N)$ with nonnegative
+p.~70]{ikl}. In particular, we let $P_N(y)=P(y/N)$ with nonnegative
 Lipschitz inverse demand strictly decreasing while positive,
-finite saturation and $P(0)>1/0.9$. Fix technology and supplies.
-Choose $s>0$ with $P(s)>1/0.9$. Atomistic machines can produce
+finite saturation and $P(0)>1/0.9$, and hold technology and labor supplies
+fixed. For some $s>0$ we have $P(s)>1/0.9$. Atomistic machines can produce
 $Ns$ at unit cost $1/0.9$. Equilibrium efficiency therefore gives
 \[
  P(0)Q_N\ge N\int_0^s [P(y)-1/0.9]\,dy
@@ -346,35 +372,35 @@ equilibrium sequence. This step uses viability and efficiency,
 whereas the fixed-output comparison itself requires no demand curve.
 
 In \cite[Appendix~A.2.3, Lemmas~2--3, pp.~70--72]{ikl} the
-human share is $O(1/m)$. Below one the uniform tail then gives
-vanishing productivity. Above one the mixing bound limits the
-change in exponent times $\log m$ to $O(\log m/m)$, preserving
-the leading machine cost coefficient.
+human share is $O(1/m)$. If the limiting exponent is below one, the uniform
+power tail then gives vanishing productivity. If it is above one, the mixing
+bound limits the change in the exponent times $\log m$ to $O(\log m/m)$, which
+preserves the leading machine cost coefficient.
 
 \paragraph{The Role of the Capability Range.}
-On Overshoot raising the upper bound to $0.951$ permits
-$D=0.001+W(v)$ after four at $z=0.951$. It is positive at
+Suppose that on Overshoot the upper bound of the box were $0.951$. At
+$z=0.951$ we would have $D=0.001+W(v)$ after four, which is positive at
 $v=1$, negative at $0.1$ and positive near zero. This violates
-\eqref{sc:shape}. More generally a strict finite fall in
-productivity at a composition with exponent one persists at nearby compositions by
-continuity. Any such composition with $\gamma>1$ must eventually
-recover, violating quasiconcavity. The assumption applies
+\eqref{sc:shape}. More generally, a strict finite fall in
+productivity at a composition with exponent one persists at nearby
+compositions by continuity. Any such composition with $\gamma>1$ must
+eventually recover, which violates quasiconcavity. The assumption applies
 to all compositions, including those that never minimize cost.
 
 \paragraph{A Logarithmic Change Outside the Power Assumption.}
-On $[0.5,1]^3$ take \eqref{sc:base} with $\rho=-1$, $\phi=0.3$
-and multiply $B$ by $(1+x)^r$, $r=\pm0.1$. The first variation
-and ordering arguments still apply. Now
-$D=z-1+0.3u+r/(1+x)$. For $r=0.1$ it strictly decreases.
+On $[0.5,1]^3$ we take \eqref{sc:base} with $\rho=-1$ and $\phi=0.3$
+and multiply $B$ by $(1+x)^r$, $r=\pm0.1$. The arguments for the first
+variation and for the ordering of preferred sizes still apply. Now
+$D=z-1+0.3u+r/(1+x)$, which strictly decreases for $r=0.1$.
 For $r=-0.1$ the derivative of $(1+x)D$ is
-$z-1-0.3xu<0$ for $x>0$. Thus both satisfy strict shape and
-have increasing output since $D\ge-0.6$. Both have
-$\log F/\log m\to z$. The ratio $F/m^z$ diverges or vanishes.
-Neither satisfies Assumption~1(v). At $L=z=1$ the positive
+$z-1-0.3xu<0$ for $x>0$. Both technologies therefore have strictly
+quasiconcave productivity, and output increases since $D\ge-0.6$. In both
+$\log F/\log m\to z$, but the ratio $F/m^z$ diverges for $r=0.1$ and vanishes
+for $r=-0.1$, so neither satisfies Assumption~1(v). At $L=z=1$ the positive
 correction gives unbounded productivity. The negative one
 gives a peak at $1+m=3(1+x)$, or $m\simeq8.86784$, followed
-by convergence to zero. With machine and human profiles both
-$(1,1,1)$ and the same prices and supplies as in
+by convergence to zero. If machine and human profiles are both
+$(1,1,1)$, with the prices and supplies of
 Theorem~\ref{sc:result}, the machine cost argument again
 gives index one in the first case and a vanishing index in
 the second.
@@ -384,8 +410,8 @@ the second.
 We return to the equal shares of Figure~14(a) at machine
 coordination $0.93$ \cite[Appendix~D.2, p.~94]{ikl}. Human
 coordination is $0.95$, both skill pairs are $(1,1)$ and two
-human hours are available. Thus $z=0.94$, $L=1$ and $H=4$.
-Use $[0.5,1]^3$, $\rho=-1$, $\phi=0.3$, $M=0$, $p=c=1$
+human hours are available, so that $z=0.94$, $L=1$ and $H=4$.
+We use $[0.5,1]^3$, $\rho=-1$, $\phi=0.3$, $M=0$, $p=c=1$
 and $b=d=h=0$ except for the indicated change. Composition is
 fixed and prices do not enter.
 
@@ -438,8 +464,8 @@ across the rows, more than the two available. Combining sizes at
 these fixed shares cannot reduce that requirement.
 
 \paragraph{Numerical Precision.}
-Solve $k=1$ on the intervals above. In the controls
-\eqref{sc:slope} gives $D>-1$ at $z=0.94$, so output again
+We solve $k=1$ on the intervals above. At $z=0.94$,
+\eqref{sc:slope} gives $D>-1$ in every row, so output again
 rises along each selected composition. For binding orders, 50-digit
 bisection gives brackets narrower than $10^{-24}$ with strict
 opposite residual signs. We compute plans at the lower endpoint
