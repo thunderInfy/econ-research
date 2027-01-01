@@ -5,7 +5,8 @@ how a team divides development hours between tasks and how quickly its miss rate
 then falls, and we use this to prove Proposition~\ref{mod:scale} on the
 site's capacity. The remaining subsections change one assumption at a time: who
 reviews, whether payroll shares are fixed, and whether a team can imitate a
-specialist.
+specialist. Appendix~\ref{app:onereader} applies the change in who reviews to
+firms with several sites and uses results from Appendix~\ref{app:review}.
 
 \subsection{Allocating Development Hours}\label{app:devhours}
 
@@ -175,6 +176,197 @@ At zero delivery cost without imitation, the pure and mixed
 exponents are \(3/2-\alpha\) and \(3-\alpha\). Only mixed teams
 exceed one for \(\alpha\ge1/2\). Both exceed one with a single
 rotating reviewer \mbox{(\(\alpha=0\))}. Elsewhere we use \(\alpha=1\).
+
+\subsection{One Reader at Each Reviewing Site}\label{app:onereader}
+
+We now apply rotation to a firm with $N$ sites and $0<\beta\le1$.
+Exceptions travel between sites as in Section~\ref{sec:review}, and every
+operator still reads all exceptions of the home site. An exception sent by
+another site is read by only one operator there, in rotation. Staffing is
+divisible and $N$ is an integer. Let $H$ be positive, continuous and
+nonincreasing with $H(z)\sim cz^{-a}$, where $a,c>0$, and let
+$a_0=\beta/(1+\beta)$. We show that a single firm eventually requires
+strictly fewer hours than any split if $a>a_0$, and that output per firm is
+bounded in every optimum if $a<a_0$.
+
+\emph{Hours and Loads.}
+Write $t=BH(z)$, with $w_N$ and $r_N$ as in
+Appendix~\ref{app:review}. At a site with load $q$ and miss rate $h$, each
+operator spends $qh$ hours on local review, and the whole staff spends
+$w_N(B-q)h$ hours on incoming exceptions. Incoming reading and all other
+work can be shared evenly, so the minimum staff is
+\[
+ n(q)=\frac{1+q(\tau+h)+w_N(B-q)h}{1-qh},\qquad qh<1.
+\]
+Since $w_N<1$, we have $n'>0$ and $n''=2hn'/(1-qh)>0$, so only equal loads
+minimize hours. A lower miss rate never raises $n$. At equal loads each site
+receives $(Nr_N-1)t/N$ hours of incoming reading, and the firm's minimum
+hours are
+\begin{equation}\label{one:cost}
+ \hat F(B)=\min_{z\ge0,\ N>t}
+ \left\{z+\frac{N+\tau B+Nr_Nt}{1-t/N}\right\}.
+\end{equation}
+A minimum exists by the argument in Appendix~\ref{app:review}.
+
+The firm never needs more hours than when everyone reads. At the same $z$
+and $N$, a site's staff $n\ge1$ then spends $n(Nr_N-1)t/N$ hours on incoming
+exceptions. One reader needs only $(Nr_N-1)t/N$, and all other work is
+unchanged, so the same staff suffices.
+
+\emph{Below the Threshold.}
+Let $a<a_0$, so that $a<1$. Suppose that $\hat F(B)\le kB$ along a sequence
+$B\to\infty$ for a fixed $k$. Then $z\le kB$, and $t$ is at least of order
+$B^{1-a}$. Since $N>t$ and $Nr_N\ge\epsilon N^\beta$, hours are at least
+$\epsilon t^{1+\beta}$, which is at least of order $B^{(1-a)(1+\beta)}$. This
+exponent exceeds one, a contradiction. Hence $\hat F(B)/B\to\infty$, and
+replicas of a fixed plan bound output and sites per firm as in
+Appendix~\ref{app:replication}.
+
+\emph{Overhead Above the Threshold.}
+Let $a>a_0$. Overhead is
+\[
+ \hat E(B)=\hat F(B)-\tau B
+  =\min_{z\ge0,\ N>t}\left\{z+\frac{N+Nr_Nt+\tau Bt/N}{1-t/N}\right\}.
+\]
+We show that $\hat E(B)\sim LB^p$ for some $L>0$, with
+\begin{equation}\label{one:power}
+ p=\begin{cases}
+ \dfrac{1+\beta}{1+a(1+\beta)} & \tau=0,\\[2ex]
+ \max\left\{\dfrac{1+2\beta}{(1+a)(1+\beta)},\dfrac2{2+a}\right\}
+   & \tau>0.
+ \end{cases}
+\end{equation}
+Both powers are below one because $a>a_0$. Write $T=B^p$ and $z=xT$, so
+that $t\sim cx^{-a}B^{1-ap}$ at fixed $x$.
+
+For $\tau=0$ we set $N=yt$ with $y>1$. Here $(1-ap)(1+\beta)=p$, so
+$t\to\infty$, $N/T\to0$, and overhead divided by $T$ tends to
+\[
+ x+\epsilon\,(cx^{-a})^{1+\beta}\,\frac{y^{1+\beta}}{y-1}.
+\]
+Its minimum $L$ is attained, with $y=(1+\beta)/\beta$.
+Rounding $N$ up does not change the limit, so $\hat E(B)\le(L+o(1))T$.
+Conversely, at an optimum $z=O(T)$ bounds $t/B^{1-ap}$ away from zero, while
+$\epsilon t^{1+\beta}\le\epsilon tN^\beta=O(T)$ bounds it above. Hence $x$
+stays between positive constants. The bound on $tN^\beta$ also keeps $y$
+bounded, and since $\epsilon tN^\beta/(1-1/y)=O(T)$, $y$ stays away from
+one. Convergence is uniform on such ranges, which gives the matching lower
+bound.
+
+For $\tau>0$ the second expression in the maximum is the larger one exactly
+when $a>2\beta$. We set $N=yB^\nu$ with $\nu=1/(1+\beta)$ for
+$a\le2\beta$ and $\nu=p$ for $a\ge2\beta$. Then $t/N=O(T/B)\to0$, and
+overhead divided by $T$ tends to
+\[
+ x+\mathbf1_{\{a\ge2\beta\}}y
+ +cx^{-a}\left(\frac\tau y+\mathbf1_{\{a\le2\beta\}}\epsilon y^\beta\right),
+\]
+whose minimum over $x,y>0$ is $L$. Conversely, at an optimum $z$, $N$,
+$Bt/N$ and $tN^\beta$ are all $O(T)$. The first bounds $t/B^{1-ap}$ away
+from zero. For $a\le2\beta$ the product
+$(Bt/N)^\beta\,tN^\beta=B^\beta t^{1+\beta}$ bounds it above, and the bounds
+on $Bt/N$ and $tN^\beta$ then keep $y$ between positive constants. For
+$a\ge2\beta$ the product $N\cdot Bt/N=Bt$ bounds $t/B^{1-ap}$ above, and the
+bounds on $Bt/N$ and $N$ do the same for $y$. Convergence is again uniform.
+
+\emph{One Firm.}
+Since $\hat E(B)\sim LB^p$ with $0<p<1$ and $\hat E(B)\ge1$, the argument in
+Appendix~\ref{app:single} applies to arbitrary partitions. The largest
+firm's share tends to one whenever the ratio of total to minimum overhead
+does. In an optimum the term $1-t/N$ at that firm tends to $1/(1+\beta)$
+for $\tau=0$ and to one for $\tau>0$. Adding $uB$ jobs at fixed $z$ and $N$
+therefore multiplies overhead other than development by at most
+$(1+u)^2(1-t/N)/(1-(1+u)t/N)=1+O(u)$ for small $u$, and the comparison in
+Appendix~\ref{app:single} shows that absorbing any other firm strictly saves
+hours. Eventually only one firm remains. Its $N$ sites have equal loads and
+staff, and $N\to\infty$, so the largest site's shares of orders and of
+operating hours both equal $1/N$ and tend to zero.
+
+\emph{Equal Exponents.}
+At $a=a_0$ the scaling for $\tau=0$ gives $p=1$, and $\hat F(B)/B$ tends to
+\[
+ M=\tau+\min_{x>0,\,y>1}\left\{x+
+   \frac{\epsilon(cx^{-a})^{1+\beta}y^{1+\beta}+\tau}{y-1}\right\}>\tau.
+\]
+Here the exponents alone do not decide ownership. For $H(z)=(1+z)^{-a}$
+every finite firm costs more than $M$ per job, because moving one setup hour
+to development gives a cheaper feasible choice in the limiting problem. The
+largest firm's output therefore grows without limit. If we change only the
+first hours of this $H$ as at the end of Appendix~\ref{app:pure}, $M$ is
+unchanged, but a plan with $z=N=1$ costs less than $M$ per job and its
+replicas bound every firm.
+
+\emph{Dedicated Auditors.}
+Suppose a firm may instead pay $K>0$ hours once and hire auditors, who
+spend $\lambda>0$ hours on each review at another site. Operators then read
+only local exceptions. We assume that auditors do not count as sites, so
+hiring them leaves the number of reviews unchanged. With
+$\kappa=\epsilon\lambda$, equal loads are again optimal and hours are
+\[
+ z+K+\frac{N+\tau B+t}{1-t/N}+\kappa t(N^\beta-1),\qquad N>t.
+\]
+For $a<a_0$ the contradiction above applies with $\kappa$ in place of
+$\epsilon$, since $t\to\infty$. Hours per job without auditors also diverge
+because $a<\beta$, so output per firm is bounded.
+
+For $a>a_0$ overhead with auditors has the same powers $p$. At $\tau>0$ the
+limiting problem is the one above with $\kappa$ in place of $\epsilon$, and
+the bounds on $z$ and $Bt/N$ give $N\to\infty$, so $N^\beta-1\sim N^\beta$.
+At $\tau=0$ the operators' term is $o(T)$ at every fixed $y>1$, so
+$L=\min_x\{x+\kappa(cx^{-a})^{1+\beta}\}$. Auditing then takes a share of all
+hours that tends to $1/(1+a(1+\beta))$.
+
+Large firms do hire auditors. Suppose that everyone reads and overhead is
+$O(T)$ along a sequence. Then $z$ and $N$ are $O(T)$, and $t$ is at least of
+order $B^{1-ap}$. At $\tau=0$ feasibility requires $\epsilon tN^{\beta-1}<1$.
+For $\beta=1$ this contradicts $t\to\infty$. For $\beta<1$ it makes $N$ at
+least of order $B^{(1-ap)/(1-\beta)}$, whose exponent exceeds
+$(1-ap)(1+\beta)=p$. At $\tau>0$ overhead is at least
+$\tau\epsilon BtN^{\beta-1}$, which relative to $T$ is at least of order
+$B^{2-(1+a)p-(1-\beta)p}$. This exponent is $1/(1+\beta)-(1-\beta)p>0$ for
+$a\le2\beta$ and $\beta p>0$ otherwise. Each case is a contradiction.
+
+The largest firm's share therefore tends to one as before. At $\tau>0$ the
+previous comparison also leaves a single firm, since $t/N\to0$ and the
+auditors' hours rise by the factor $1+u$. At $\tau=0$ we first bound
+$l=N-t$. Operators' hours are $N+2t+2t^2/l$, and adding a site raises
+auditing by at most $\kappa\beta t^\beta$. Since $N$ is optimal,
+$2t^2/[l(l+1)]\le1+\kappa\beta t^\beta$, so $l$ is at least of order
+$t^{1-\beta/2}$. Now add $uB$ jobs, $0<u\le1$, at fixed $z$. If $ut\le l/2$
+we keep $N$. Operators' hours rise by $O(ut+ut^2/l+ut^3/l^2)$ and auditing by
+the factor $1+u$, in total by $O(uT)$. If $ut>l/2$ we use
+$\lceil(1+u)N\rceil$ sites, which does not raise an operator's review time.
+Hours rise by $O(uT)+O(N/l+t^\beta)$. The second term is also $O(uT)$,
+because $N=O(t)$ and $u$ is at least of order $t^{-\beta/2}$, while $T$ is of
+order $t^{1+\beta}$. In both cases the increase is $O(u^{1-p})$ times the
+overhead of the absorbed firm, so eventually one firm remains.
+
+\emph{A Share That Every Operator Must Read.}
+Finally, let every operator at a reviewing site read at least a fixed share
+$0<\rho\le1$ of the exceptions sent there, while one operator or auditors may
+read the rest. Each operator's remaining time is at most what it would be if
+everyone read and the flagged fraction were $\rho\epsilon$, and the other
+readings only add hours. Hours are therefore at least those in
+\eqref{eq:firm} with $\rho\epsilon$ in place of $\epsilon$. They are at most
+those in \eqref{eq:firm} itself, since everyone may read everything. By
+Proposition~\ref{rev:ownership}, which holds for every fixed flagged
+fraction, hours per job diverge if $a<\beta$, and output per firm is bounded.
+If $a>\beta$, both bounds on overhead have the power $p$ of
+Appendix~\ref{app:overhead}. At $\beta=1$ the remaining readings are
+negligible relative to $B^p$ at every large fixed $N$. At $\beta<1$ the
+inputs divided by $B^p$ stay in the ranges found there, and the remaining
+readings change only the limiting objective. With one reader and $\tau=0$,
+for example, it is $x+y[1+(1-\rho)S]/(1-\rho S)$, where
+$S=\epsilon cx^{-a}y^{\beta-1}$. Overhead is thus again asymptotic to a
+constant times $B^p$, and the largest firm's share tends to one. The
+threshold is $\beta$ for every $\rho>0$.
+
+\emph{Related Work.}
+Calvo and Wellisz~\cite{cw} show that hiring supervisors in layers can leave
+the size of a firm without a limit, and that loss of control across layers
+can restore one. In Zhang~\cite{zhang}, checking AI output by an in-house
+specialist requires a minimum volume of tasks, much as the setup cost $K$ does
+here.
 
 \subsection{Fixed Payroll Shares}\label{app:payroll}
 
