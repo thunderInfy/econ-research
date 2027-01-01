@@ -37,7 +37,7 @@ human specialists even at equal rents and average skill.
 
 ### Replication
 
-The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/d839c73b262337217593d3d1c7ba40504ebba93f/analysis) contains four studies with their own instructions.
+The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/7ddb9ca92c3e6b3a5d0beb858ef843ac4864a88f/analysis) contains four studies with their own instructions.
 
 - [Assignment, human participation, coordination, capacity, routing and unequal firms](analysis/robustness/README.md) (Figure 2 and the reassignment check in §2.5)
 - [Review across sites and firm counts](analysis/review/README.md) (Figures 3 and 4)

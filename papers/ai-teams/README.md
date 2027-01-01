@@ -29,7 +29,7 @@ The note on page 2 links to the supplement at a fixed commit. After changing the
 
 ## Replication
 
-Use the [analysis tree at commit `d839c73`](https://github.com/thunderInfy/econ-research/tree/d839c73b262337217593d3d1c7ba40504ebba93f/analysis). Run all replication commands from the root of a clean checkout of that commit. Each directory under `analysis/` has a README. The examples use synthetic inputs.
+Use the [analysis tree at commit `7ddb9ca`](https://github.com/thunderInfy/econ-research/tree/7ddb9ca92c3e6b3a5d0beb858ef843ac4864a88f/analysis). Run all replication commands from the root of a clean checkout of that commit. Each directory under `analysis/` has a README. The examples use synthetic inputs.
 
 | Figure | Subject | Source | Earlier invoice figure |
 | --- | --- | --- | --- |
