@@ -2,7 +2,7 @@
 
 Table~\ref{shr:scale} compares three ways to expand production.
 An integrated firm keeps one site. Sites that rebuild software must
-each incur the full cost of development. With full inheritance, every
+each incur the full cost of development. When software is shared, every
 site uses one common library, either through internal sharing
 within a single firm or through open access.
 
@@ -10,7 +10,7 @@ within a single firm or through open access.
 \centering
 \caption{Efficient scale with local review and no imitation. The entries in the first three column groups give orders of magnitude as $Q$ grows.}\label{shr:scale}
 \Description{Five rows compare pure and mixed teams under integration,
-rebuilding and inheritance. Each pair of columns compares zero and
+rebuilding and sharing. Each pair of columns compares zero and
 positive delivery time.}
 \normalsize
 \setlength{\tabcolsep}{3.8pt}
@@ -25,15 +25,15 @@ Delivery time $\tau$ & $0$ & $>0$ & $0$ & $>0$ & $0$ & $>0$ & $0$ & $>0$\\
 Pure, integrated & $1$ & $1$ & $Q$ & $Q$ & $Q^2$ & $Q^2$ & $1/2$ & $1/2$\\
 Pure, rebuild & $Q$ & $Q$ & $1$ & $1$ & $Q$ & $Q$ & $1$ & $1$\\
 Mixed, rebuild or integrated & $1$ & $1$ & $Q$ & $Q$ & $Q^{1/2}$ & $Q^{2/3}$ & $2$ & $1$\\
-Pure, inherit & $Q^{2/3}$ & $Q^{4/5}$ & $Q^{1/3}$ & $Q^{1/5}$ & $Q^{2/3}$ & $Q^{4/5}$ & $3/2$ & $1$\\
-Mixed, inherit & $Q^{1/3}$ & $Q^{1/2}$ & $Q^{2/3}$ & $Q^{1/2}$ & $Q^{1/3}$ & $Q^{1/2}$ & $3$ & $1$\\
+Pure, share & $Q^{2/3}$ & $Q^{4/5}$ & $Q^{1/3}$ & $Q^{1/5}$ & $Q^{2/3}$ & $Q^{4/5}$ & $3/2$ & $1$\\
+Mixed, share & $Q^{1/3}$ & $Q^{1/2}$ & $Q^{2/3}$ & $Q^{1/2}$ & $Q^{1/3}$ & $Q^{1/2}$ & $3$ & $1$\\
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}\small
 The orders apply to every optimal plan and every site. Overhead excludes delivery. A total budget of $m$ hours yields aggregate capacity of order
 $m^\gamma$ jobs. Under open access several firms can supply it. Integration requires one site.
-Inheritance covers internal sharing and open access.
+Sharing covers internal sharing and open access.
 \end{minipage}
 \end{table*}
 
@@ -119,7 +119,7 @@ unit costs exclude arbitrarily large ones, uniformly across sites.
 This gives $N$ of order $Q$ without assuming equal loads, and
 $\OH(Q)/Q\to w_*-\tau>0$.
 
-\subsection{Choosing the Number of Sites with a Shared Library}
+\subsection{Choosing the Number of Sites with a Shared Library}\label{app:sharedlib}
 
 For equal loads and $h=H(z)$, let $v=N-Qh>0$ and $L=Q\sqrt{h(\tau+2h)}$.
 Subtracting $\tau Q$ from $z+Nn(Q/N,h)$ gives
@@ -183,7 +183,7 @@ bound, while staffing above delivery approaches two hours per site.
 One of these hours is setup. Review uses the other, $nQh/N\to1$, since the delivery
 component $(\tau Q/N)(Qh/N)$ also tends to one.
 
-\subsection{The Cost of a Prescribed Ownership Split}
+\subsection{The Cost of a Prescribed Ownership Split}\label{app:splitcost}
 
 Under open access, grouping $N$ equal sites gives shares $k/N$
 for integers $0\le k\le N$, where zero means owning no site.
@@ -229,7 +229,8 @@ and a vanishing fraction of total hours.
 
 \subsection{Small Setup Costs and Minimum Staffing}
 
-For fixed $Q>0$ and $\tau\ge0$, suppose a site costs
+The baseline sets setup at one hour and has no minimum staffing. We now vary
+each in turn. For fixed $Q>0$ and $\tau\ge0$, suppose a site costs
 $\sigma>0$ hours to set up and there is no minimum staffing requirement.
 The sites share a common library without imitation. With
 zero development, regrouping still preserves costs. The

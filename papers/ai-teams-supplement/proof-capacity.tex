@@ -19,7 +19,7 @@ A complete plan of mass $m>0$ has human use, cost and output
 Require $mh\le\mu$ and $q_f\le Q$ for each such plan before
 weighting. The separate atomistic menu has coefficients
 $(h,d(\xi),B(0,\xi))$ per unit intensity for all $\xi\in X$.
-These coefficients need not fit the individual caps.
+These coefficients need not satisfy the limits $mh\le\mu$ and $q_f\le Q$.
 Over finite nonnegative Borel measures on the two menus take
 \[
  \mathcal C(Q)=\inf_\sigma\int D_f\,d\sigma,\qquad
@@ -60,7 +60,7 @@ This also solves the at-least-$Q$ problem in \cite{ikl}
 (\S4.2, pp.~23--24). At any larger output $Q'$ start from
 its finite minimum. Shrink each oversized complete plan
 at constant shares to produce $Q$ by continuity. Each such plan
-retains at least $Q/Q'$ of its output by the old market cap.
+retains at least $Q/Q'$ of its output, since that output was at most $Q'$.
 Scale all weights down as needed to reach $Q$. These steps
 preserve feasibility and together strictly reduce cost.
 \end{proof}
@@ -173,7 +173,7 @@ positive distance from the minimizing set by compactness.
 Output tending to infinity requires diverging mass, giving
 $K(q)\ge(c_*-o(1))q^{1/g}$. A fixed minimizing combination of models at
 cost $(c_*+\eta)q^{1/g}$ produces more than $q$ eventually for
-each $\eta>0$. Trim to $q$ and let $\eta\downarrow0$.
+each $\eta>0$. Reduce its mass until output equals $q$ and let $\eta\downarrow0$.
 This gives both one-firm equivalents and \eqref{cap:ratio}
 with $\alpha=1/g$. Lemma~\ref{cap:bill} now gives the industry
 result. In exact minima $D_f/K(Q)=s_fR_f\to1$ uniformly
@@ -187,22 +187,24 @@ models by a constant times their fraction. This implies
 \eqref{cap:mix}. Continuity alone makes the gain vanish
 without controlling its product with $\log m$.
 
-Given the power tails on combinations of models and Assumption~2 of
-\cite[p.~19]{ikl}, only $S(m,v)$ contributes to the exponent,
-where $v$ is mean coordination. Apply the ordering argument of
+Under Assumption~2 of \cite[p.~19]{ikl}, output is the product of a level
+that depends on average skills and a component $S(m,z)$ that depends on
+mass $m$ and mean coordination, here denoted by $z$. Given the power tails on
+combinations of models, only $S$ contributes to the exponent. Apply the
+ordering argument of
 \cite[Appendix~A.2.1, p.~64]{ikl}. For $m_2>m_1>0$,
-part~(ii) gives $\log S(m_2,v)-\log S(m_1,v)$ a positive
-derivative in $v$. Hence for $v'>v$ the gap
-$\log S(m,v')-\log S(m,v)$ increases in $m$. A lower exponent
-at $v'$ would send it to minus infinity. A single model
-maximizing $v$ therefore attains $g$, possibly together with other combinations.
+part~(ii) gives $\log S(m_2,z)-\log S(m_1,z)$ a positive
+derivative in $z$. Hence for $z'>z$ the gap
+$\log S(m,z')-\log S(m,z)$ increases in $m$. A lower exponent
+at $z'$ would send it to minus infinity. A single model
+maximizing $z$ therefore attains $g$, possibly together with other combinations.
 
 \subsection{Matched Production Curves}\label{cap:calculation}
 
 Both rules in Section~\ref{cap:menu} satisfy Assumption~1
 of \cite{ikl} (p.~17) on $[0.9,3]^3$.
-The level $L=2uw/(u+w)$ gives the continuous limit of $B$
-at zero. At positive mass, writing $y=(u,w,v)$ for the means,
+The level $L=2a_1a_2/(a_1+a_2)$ gives the continuous limit of $B$
+at zero. At positive mass, writing $y=(a_1,a_2,z)$ for the means,
 the marginal output of type $y'$ is
 $F_m+(y'-y)\cdot\nabla_y F/m$ by differentiating the means.
 It is continuous, and at fixed mass output increases weakly
@@ -214,16 +216,17 @@ so average product is quasiconcave. With $A=Le^{0.2}$ the
 tail ratio $(1+1/m)^{\gamma-1}e^{-0.2/(1+m)}$ tends uniformly
 to one. Bounded gradients of the two exponents give the mixing
 bound. The first rule satisfies Assumption~2 as well.
-The ratio $L_u/L_w=(w/u)^2$ decreases in $u$, with the
-symmetric property for $w$, and $\partial_v\log S=\log(1+m)$.
-Under the second rule, changing $uw$ at fixed $v$ changes
+The ratio $L_{a_1}/L_{a_2}=(a_2/a_1)^2$ decreases in $a_1$, with the
+symmetric property for $a_2$, and $\partial_z\log S=\log(1+m)$.
+Under the second rule, changing $a_1a_2$ at fixed $z$ changes
 $F/L$. This violates separation in Assumption~2, although
 production still depends only on means.
 
 Replacing human hours with any rental cuts cost and weakly
-raises both skills. Trim hours to restore output if necessary.
+raises both skills. If output then exceeds its original level, reduce hours
+until the two are equal.
 In machine-only AB, with B share $s$,
-$u+w=4$ and $uw=3+4s(1-s)$. Both rules thus maximize output
+$a_1+a_2=4$ and $a_1a_2=3+4s(1-s)$. Both rules thus maximize output
 uniquely at $s=1/2$, giving G's means. Pure A and B each
 have $L=1.5$ and $\gamma=0.9$ under either rule. Equal shares and
 G give $L=2$ with $\gamma=0.9$ or $1.2$ as reported.

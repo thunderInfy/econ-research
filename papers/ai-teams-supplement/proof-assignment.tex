@@ -175,14 +175,14 @@ when $q=X_0$ satisfies both bounds above.
 \end{lemma}
 
 \begin{proof}
-With help the old tangent limits output to
+With help, the tangent at the solo optimum bounds output by
 $p_X(\sum_i b_iT_i+(1-B)q)$. For $B\ge1$ this proves the output
 claim and excludes use for $B>1$. For $B<1$, withdraw a fraction
-$c_iq/T_i$ of each worker's old activities to make a small
+$c_iq/T_i$ of each worker's solo activities to make a small
 $q>0$. At zero the output derivative is $p_X(1-B)>0$.
 No plan using only solo methods can achieve the higher value.
 
-At equality the old totals must be attained, and all residual
+At equality the totals $(X_0,Y_0)$ must be attained, and all residual
 hours must go to maximizing tasks. The feasible range of residual
 code must therefore contain $X_0-q$, or
 \[
@@ -199,7 +199,7 @@ Under compulsion all residual hours can write, giving the frontier
 $(q,W-vq)$. Differentiating $L$ along it gives the sign of
 $(W-vq)^2-vq^2$, proving the formula. The compulsory plans are
 a subset of the optional ones. To match solo output at $B=1$ they must attain
-the old totals with $q=X_0$. This suffices because the residual
+$(X_0,Y_0)$ with $q=X_0$. This suffices because the residual
 solo code at that volume is zero.
 \end{proof}
 
@@ -207,7 +207,8 @@ solo code at that volume is zero.
 At rates $(25/4,9)$ and $(15/4,1)$ the split in
 Section~\ref{ta:guidance} gives $(X_0,Y_0)=(60/11,72/11)$ and
 $L=720/121$. The ratio $5/6$ makes worker one indifferent between tasks and worker
-two a strict coder. The solo rule verifies the split. If worker
+two a strict coder, so the split satisfies the condition for optimality
+above. If worker
 two executes at rate $\gamma>0$ and sends back the result while
 one instructs and reviews, then $c=(d+r,1/\gamma+s)$. Even
 before the time charges, $\gamma\le15/4$ implies $B\ge1$.
@@ -378,20 +379,28 @@ out. Scaling those hours down proves the entire interval.
 \end{proof}
 
 \paragraph{Exit and Wages.}
-Even for the original task technology, a cost kink can support
-a wider range of firm wages than competitive task wages
+We compare Theorem~\ref{ta:entry} with the exit test, wages and employment
+condition of the original firm economy. There, coordination affects the bid
+of an active firm that values machines and operates at a positive preferred
+size. For an interior firm that bid equals an employed worker's wage
+\cite[Proposition~7, \textup{(TASK-BID)}, p.~48]{ikl}. Even for the original
+task technology, a cost kink can support a wider range of firm wages than
+competitive task wages
 \cite[Appendix~C.3, Theorem~4 and Example~2, pp.~91--92]{ikl}.
+
 With one human type and one machine type, the original exit test
 adds the difference in coordination (human less machine) times
 $\log(1+m^*)$ to $R/r_1$ at preferred machine size $m^*$.
 Humans are absent in every equilibrium exactly when this sum
-is at most $w_0/r_1$ under the following conditions
-\cite[\S7.1, note~36, pp.~48--49 and p.~84]{ikl}.
+is at most $w_0/r_1$, and hence even at equality, under the following
+conditions \cite[\S7.1, note~36, pp.~48--49 and p.~84]{ikl}.
 Along the continuous machine capability path, maximal output
 per agent is strictly concave in the human share. All combinations of humans and machines
 have unique, uniformly bounded preferred sizes that fit labor
 supply and the market at the relaxed surplus optimum
-\cite[Proposition~5(i) and note~30, p.~42]{ikl}.
+\cite[Proposition~5(i) and note~30, p.~42]{ikl}. In
+Theorem~\ref{ta:entry}, by contrast, constant returns leave size
+undetermined and some equilibria at $R=w_0$ use human labor.
 
 The original firm economy also has a sufficient condition for
 employment. Suppose rent $r$ is at least the outside wage and a
@@ -403,7 +412,8 @@ supply and equilibrium output~\cite[Proposition~4(ii) and note~25,
 pp.~35--36]{ikl}.
 
 \paragraph{Human Share Near Zero.}
-For one human type and one rental without review, normalize
+The strict concavity in that exit test fails for the technology of
+Theorem~\ref{ta:entry} when the human share is small. For one human type and one rental without review, normalize
 total hours to one. Let $z^*$ maximize output with machines
 alone, $M_0=L(z^*)$ and $\eta=\max_d h_d/y_{1d}$.
 Every task receives positive machine time. Equal marginal

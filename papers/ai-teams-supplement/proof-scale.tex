@@ -2,6 +2,30 @@
 
 \subsection{Admissible Technologies}
 
+Theorem~\ref{sc:result} uses Assumptions~1 and~2 of
+\cite[pp.~17--19]{ikl}. Assumption~1 has five parts.
+\begin{enumerate}
+\item[(i)] Output is zero at zero input and continuous in the capability
+measure. The average product has a positive, finite and jointly continuous
+limit as size tends to zero, which defines atomistic production.
+\item[(ii)] At every nonzero production plan the marginal product of each
+type is continuous in the type.
+\item[(iii)] Improving the distribution of capabilities at fixed size, in
+the sense of first-order stochastic dominance, never lowers output.
+\item[(iv)] For every composition, average product is single-peaked or
+monotone in size (weakly quasiconcave).
+\item[(v)] As size $m$ grows, output is asymptotic to $A(\nu)m^{\gamma(\nu)}$
+uniformly over compositions $\nu$, with $A>0$ and $\gamma\ge0$ continuous.
+Mixing a share $\lambda$ of another composition into $\nu$ changes the
+exponent by at most a constant times $\lambda$. We call this the mixing
+bound.
+\end{enumerate}
+Under Assumption~2 output is the product of a level that depends on average
+skills and a size component that depends on size and average coordination.
+A greater average of one skill lowers its marginal return relative to
+that of any other skill wherever both are positive, and the marginal log value of coordination rises with
+size.
+
 Take all probability measures $\nu$ on $[\ell,U]^3$ with
 $0<\ell<U<\infty$. Use the parameters and limits in
 Section~\ref{sc:main}, with $d$ real. For a nonzero capability measure, $m$ is
@@ -210,15 +234,15 @@ four, the derivative in $x$ of $x(k-1)$ is
 $-0.10-0.04v+0.25v^2$. It changes sign once from positive to
 negative as $v$ falls from one to zero. The numerator starts
 positive and tends to $-\infty$. This gives a single downward
-crossing. On Rise it keeps growing. On the critical pair the
+crossing. On Rise it keeps growing. On Ceiling and Overshoot the
 derivative is $-0.04v+0.15v^2$, first positive and then negative.
 The limiting numerator $0.15(T+1/2)-0.2$ is positive.
 
 For machines alone $k$ crosses one at $m\simeq0.83283$ and is about
 $1.05059$ at four hours. On Reverse it is about $1.04410$ at the
 productivity peak, $m\simeq7.42149$, and returns to one at
-$m\simeq26.24592$. A four-hour team produces about $4.96468$. On both
-critical paths output per hour tends to $A_M\simeq1.36486$, and at
+$m\simeq26.24592$. A four-hour team produces about $4.96468$. On
+Ceiling and Overshoot output per hour tends to $A_M\simeq1.36486$, and at
 $Q=100$ Overshoot puts weight $3.01338$ on its best production plan.
 
 \emph{Productivity at Every Composition.}
@@ -279,7 +303,7 @@ Replace every human in a positive-size production plan by machines
 at unchanged mass. A positive human share means a strict cost
 saving and a strict increase in coordination, with both skills
 unchanged. Continuity from zero lets us reduce machine hours
-until capacity equals the old output. This restores market fit
+until capacity equals the output before replacement. This restores market fit
 and preserves the saving. At zero size all compositions have $L=0.9$
 and a machine-only composition is cheapest.
 
@@ -332,7 +356,7 @@ On Overshoot raising the upper bound to $0.951$ permits
 $D=0.001+W(v)$ after four at $z=0.951$. It is positive at
 $v=1$, negative at $0.1$ and positive near zero. This violates
 \eqref{sc:shape}. More generally a strict finite fall in
-productivity at a critical composition persists at nearby compositions by
+productivity at a composition with exponent one persists at nearby compositions by
 continuity. Any such composition with $\gamma>1$ must eventually
 recover, violating quasiconcavity. The assumption applies
 to all compositions, including those that never minimize cost.

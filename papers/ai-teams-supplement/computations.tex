@@ -26,8 +26,9 @@ increase is 24.20 hours.}
 Figure~\ref{mod:fig} illustrates how teams with the same capacity
 exponent can differ over a finite range of hours. The dashed
 reference curves use the average-product function in
-\cite[\S2.1]{ikl} with mean coordination $\bar y_*=\gamma$.
-The exponents in panels A through D are $1/2,1,2,1$, respectively.
+\cite[\S2.1, pp.~4--5]{ikl} with mean coordination $\bar y_*=\gamma$, which
+matches only the capacity exponent of the solid curve, $1/2,1,2,1$ in
+panels A through D.
 For a budget of $m$ hours the dashed curve is
 $G_\gamma(m)/G_\gamma(2)$, where
 \[
@@ -54,7 +55,8 @@ convex in hours, so the conditions suffice for a minimum.
 The firm selects the lower-cost method at each \(q\). Dividing
 \(q/m(q)\) by its value at two hours gives the plotted index.
 
-For \(K=100\), both methods leave the weak task unfunded at \(p\leq2\).
+In panel B imitation on the weak task takes \(K=100\) times the other
+specialist's hours. Both methods leave that task unfunded at \(p\leq2\).
 The team's own method leaves fewer misses for \(2<p<K^2/8\)
 and more for \(p>K^2/8\). Both roots in \(p\) increase with \(q\) and coincide
 at the crossing of the miss rates. The lower miss rate at common \(p\)
@@ -74,14 +76,13 @@ Bisection gives the later point of equal hours at $q\simeq30.7082$ and 199.42
 paid hours, with one-sided output elasticities $m/(qm')$ of
 $0.61$ and $1.61$. Capacity has a kink and output per hour
 has a strict local minimum, violating differentiability and
-quasiconcavity, respectively~\cite[Assumption~1(ii) and~(iv)]{ikl}.
+quasiconcavity, respectively~\cite[Assumption~1(ii) and~(iv), p.~17]{ikl}.
 Just before the switch, productivity falls on the solid curve
 and rises on the dashed curve in panel B.
 
 The pure team uses $15.77$ times the mixed team's hours at
 the switch and $11.83$ times as many at 1,000 jobs with imitation.
-These ratios hold output fixed. The graph compares productivity
-at equal hours.
+These ratios hold output fixed, whereas the graph holds hours fixed.
 
 \subsection{Integer Site Counts Under Local Review}
 
@@ -97,9 +98,8 @@ The derivative $1-2bx/(x^2-q)^2$ increases strictly. The minimum
 is at the feasible left endpoint if the derivative is nonnegative
 there. Otherwise bisection locates its zero. For an equal split
 under open access, the two firms face identical local problems
-at any common level of development. One optimal solution therefore uses the same
-count in both firms. Searching even total counts with equal loads
-suffices.
+at any common level of development. Some optimum therefore has equal
+counts, and searching even total counts with equal loads suffices.
 
 Doubling the order in Table~\ref{tab:local} raises delivery hours
 from 50 to 100 and overhead from 47.12 to 64.86. One firm runs
@@ -138,7 +138,7 @@ The feasible domain is convex in these variables. Expanding $1/D$
 as a geometric series yields the same form for total hours up to a
 constant. The terms $N,x_1/2,x_2/2$ make the objective strictly
 convex. Interpolating optimal triples shows that the minimized
-cost remains strictly convex in $\log N$. Only adjacent integer
+cost remains strictly convex in $\log N$, so only adjacent integer
 counts can both be optimal.
 
 For Figure~\ref{rev:fig}, \texttt{review.py} in \analysisdir{review} doubles the site count
@@ -166,12 +166,12 @@ internal sharing, uniform rotation, a flagged fraction of $1\%$, and three
 minutes of delivery per invoice. The exponent gap is
 $\delta=\beta-1/2$. For the split from one firm to two,
 Table~\ref{tab:crossings} compares a computed break-even volume with the
-asymptotic formula $C_*/\delta^2$ from Section~\ref{sec:counts}.
+asymptotic formula $s_1/\delta^2$ from Section~\ref{sec:counts}.
 
 \addvspace{\medskipamount}\noindent\begin{minipage}{\linewidth}
 \captionsetup{hypcap=false,type=table}
 \caption{One firm and two equal firms at break-even. The last
-column gives the percentage by which $C_*/\delta^2$ exceeds the
+column gives the percentage by which $s_1/\delta^2$ exceeds the
 computed volume. All values use unrounded inputs.}
 \label{tab:crossings}
 \Description{The asymptotic formula exceeds the computed volume by

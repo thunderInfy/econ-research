@@ -1,6 +1,6 @@
 \section{Development and Single-Site Capacity}\label{app:model}
 
-\subsection{Allocating Development Hours}
+\subsection{Allocating Development Hours}\label{app:devhours}
 
 For the task functions in Section~\ref{sec:model}, the objective
 in Equation~\eqref{eq:miss} is strictly convex, so each budget has
@@ -31,7 +31,7 @@ Strong-task misses enter the next term (Appendix~\ref{app:counts}).
 The common marginal return equals
 \(-H'(z)\), so in both cases \(-zH'(z)/H(z)\to a\).
 
-\subsection{Other Distributions of Difficulty}
+\subsection{Other Distributions of Difficulty}\label{app:otherdist}
 
 More generally, let \(S_d(X)\) be the fraction of cases harder
 than \(X\) and \(C_d(X)\) the minimum hours of divisible work
@@ -208,7 +208,5 @@ weak task. The saving from allowing a choice is its positive part.
 For $K=100$ and $\tau=0.05$ the two methods initially require the same hours.
 The two shadow prices of the mean miss rate coincide throughout that range
 and again at $p=K^2/8$, near $13.55646$ jobs. There marginal
-costs agree and the signed difference is lowest. Total hours are equal again only near
-$30.7082$ jobs (\supref{app:numeric}). The resulting kink in
-capacity and strict local minimum in output per hour on a pure
-team violate \cite[Assumption~1(ii) and~(iv), p.~17]{ikl}.
+costs agree and the signed difference is lowest. Total hours are equal again
+only once, at the switch to imitation computed in \supref{app:numeric}.
