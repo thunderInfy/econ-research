@@ -1,9 +1,11 @@
 \section{Capacity With Several Rentable Models}\label{cap:proof}
 
 This appendix proves the results of Section~\ref{cap:menu} on combinations of
-models. The main step shows that cost minimization concentrates production in
-one firm if a single firm's cost grows more slowly than output, in the sense of
-\eqref{cap:ratio}. The last two subsections compute Table~\ref{cap:comparison}
+models. The main step concerns sequences of allocations whose cost divided by
+minimum cost tends to one. Under \eqref{cap:ratio}, almost all of their output
+comes from plans that could each supply nearly the entire market. When output
+is divided among an integer number of firms, the largest firm's share tends to
+one. The last two subsections compute Table~\ref{cap:comparison}
 and restrict production to an integer number of firms.
 
 \subsection{Feasible Production Plans and Resource Cost}\label{cap:cost}
@@ -304,9 +306,10 @@ production by one firm bounds the infimum from above. The number of firms can
 grow without bound, and we do not prove that the infimum is attained.
 If relative excess cost vanishes, then
 $\sum_f s_f^2\to1$, and $\max_f s_f\to1$ since the sum
-of squares cannot exceed the largest share. The stronger conclusion that
-exact minima contain no smaller producers used fractional replacement and
-does not carry over.
+of squares cannot exceed the largest share. The fractional
+replacement argument is unavailable here. Under \eqref{cap:ratio} we have
+proved that the largest share tends to one, leaving open whether smaller
+firms are present in an exact minimum.
 
 \paragraph{Software Overhead.}
 Setup rules out atomistic production. We apply the unit cost bounds

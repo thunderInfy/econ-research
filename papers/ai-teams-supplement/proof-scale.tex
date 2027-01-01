@@ -11,15 +11,19 @@ theorem follows by comparing costs.
 Theorem~\ref{sc:result} uses Assumptions~1 and~2 of
 \cite[pp.~17--19]{ikl}. Assumption~1 has five parts.
 \begin{enumerate}
-\item[(i)] Output is zero at zero input and continuous in the capability
-measure. The average product is continuous jointly in size and composition,
-including a positive and finite limit as size tends to zero, which defines
-atomistic production.
-\item[(ii)] Output is differentiable in the capability measure at every
-nonzero production plan. A small admissible change in the measure, which may
-add some types and remove others, changes output to first order by the integral
-of the marginal product over that change. The marginal product is
-continuous jointly in the plan and the type.
+\item[(i)] Output is zero at zero input, and $F$ is weakly continuous on sets
+of capability measures with bounded mass. The average product $F(m\nu)/m$
+extends to a finite, strictly positive and jointly continuous function of size
+$m\ge0$ and composition $\nu$, with the weak topology on compositions. Its
+limit as size tends to zero defines atomistic production.
+\item[(ii)] At every nonzero production plan $\zeta$ and for every finite
+signed measure $\eta$, as $t\to0$ through values with $\zeta+t\eta\ge0$,
+\[
+ F(\zeta+t\eta)=F(\zeta)+t\int D_yF(\zeta)\,d\eta(y)+o(|t|).
+\]
+The marginal product $D_yF(\zeta)$ is jointly continuous in the type $y$ and
+the plan $\zeta$, where plans vary weakly among measures of bounded mass away
+from zero.
 \item[(iii)] Improving the distribution of capabilities at fixed size, in
 the sense of first-order stochastic dominance, never lowers output.
 \item[(iv)] For every composition, average product is single-peaked or
@@ -110,8 +114,8 @@ $m=M>0$.
 First-order stochastic dominance at fixed mass weakly raises
 each mean. Both skill partials of $L$ are positive and
 $\partial_z\log S=x>0$ for $m>0$, so output weakly increases.
-The marginal log value of $z$, which is $x$, strictly increases with $m$ and
-tends to zero with size. For $j\ne i$ the ratio
+The marginal log value of $z$, which is $x=\log(1+m)$, strictly increases
+with $m$ and tends to zero as $m\downarrow0$. For $j\ne i$ the ratio
 $\partial_i L/\partial_j L=(a_i/a_j)^{\rho-1}$ falls strictly
 in $a_i$ at fixed $a_j$, also at the geometric mean.
 Since $L$ depends only on average skills and $S$ only on size and average

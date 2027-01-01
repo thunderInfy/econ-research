@@ -106,12 +106,12 @@ If \(\tau=0\) or \(a<1\), we let \(t\uparrow1\) after the large-output
 limit. Then \(m(q)-\tau q\sim z\sim(cq)^{1/a}\) at every optimum,
 so optimal \(t\to1\).
 
-For \(\tau>0\) and \(a>1\),
-\(m(q)-\tau q\) is bounded below by the minimum of \(z+\tau q^2 H(z)\).
-Replacing \(H(z)\) by its equivalent gives a minimum of \((1+1/a)Z\) at
-\(Z=(ac\tau q^2)^{1/(1+a)}\). At \(Z\), \(t\to0\), so the bound is
-asymptotically attained. Dividing by \(Z\), the lower bound at
-\(z=uZ\) is \(u+(1+o(1))u^{-a}/a\). Its limit has a unique minimum at
+For \(\tau>0\) and \(a>1\), overhead is at least \(z+\tau q^2 H(z)\) at each
+feasible \(z\), and in particular at any minimizing \(z\).
+Replacing \(H(z)\) by its equivalent gives this bound a minimum of
+\((1+1/a)Z\) at \(Z=(ac\tau q^2)^{1/(1+a)}\). At \(Z\), \(t\to0\), so the bound
+is asymptotically attained. At \(z=uZ\), the bound divided by \(Z\) is
+\(u+(1+o(1))u^{-a}/a\). Its limit has a unique minimum at
 \(u=1\), and \(u\) near zero or infinity cannot be optimal. Thus \(z\sim Z\)
 and \(m(q)-\tau q\sim(1+1/a)Z\).
 
@@ -184,8 +184,8 @@ splitting operations evenly.
 At other shares, let \(w>0\) be the payroll share of the less common type.
 The firm can hire \(z/(2w)\) developers and \(n\) operators,
 in the required proportions in each role, so that each type can supply at
-least \(z/2\) development hours. Surplus developers are idle outside review,
-which raises overhead by at most a factor \(1/(2w)\). At \(\tau>0\),
+least \(z/2\) development hours. Surplus developers are idle and do no review.
+Paying them raises overhead by at most a factor \(1/(2w)\). At \(\tau>0\),
 \(z=o(n)\), so eventually each type's share of \(z+n\) covers \(z/2\) and its
 remaining hours can staff operations without idle time.
 
@@ -221,12 +221,14 @@ Let \(c_K=(1+K^{2/3})^3/8\). Both team types now have \(a=2\), so pure hours
 relative to mixed tend to \(\sqrt{c_K}\) at \(\tau=0\) and one at
 \(\tau>0\), where the overhead ratio tends to \(c_K^{1/3}\).
 
-Panel~B of Figure~\ref{mod:fig} compares total hours when the team uses
-only its own method with total hours when imitation is required on the
-weak task. We define the signed difference as the first minus the second, so
-the saving from allowing a choice is its positive part.
+To construct the solid curve in panel~B of Figure~\ref{mod:fig}, we compare
+total hours at each fixed output with the team's own method and with imitation
+required on the weak task. The curve uses the cheaper method. We define the
+signed difference as the first total minus the second, so the saving from
+allowing a choice is its positive part.
 For $K=100$ and $\tau=0.05$ the two methods initially require the same hours.
-The two shadow prices of the mean miss rate coincide throughout that range
-and again at $p=K^2/8$, near $13.55646$ jobs, where marginal
+Write $p=\partial n/\partial h$ at each method's optimum for its shadow price
+of the mean miss rate. The two values agree throughout that range and again
+at the common value $K^2/8$, near $13.55646$ jobs, where marginal
 costs agree and the signed difference is lowest. Total hours are equal again
 only once, at the switch to imitation computed in \supref{app:numeric}.
