@@ -22,10 +22,10 @@ we give the generalists the same coordination skill as the specialists
 there, $3/4$, and assume that output per paid hour does not depend on team
 size (a scale multiplier $S/m$ of one for $m$ paid hours). At hourly rates
 $(x_i,y_i)$ and hours $T_i$ summing to $m$, production based on average
-skills is then $F=L(\sum_i T_i x_i,\sum_i T_i y_i)$. This formula counts
-every hour at both tasks. Here $m=2$ and $F=10$. Workers who split their
-time equally complete half of each input, which gives $F/2=5$ task units,
-or $2.5$ per paid hour~\cite[Appendix~C, p.~93]{ikl}.
+skills is then $F=L(\sum_i T_i x_i,\sum_i T_i y_i)$. Here $m=2$ and $F=10$.
+This formula counts every hour at both tasks. Workers who instead split
+their time equally complete half of each input, which gives $F/2=5$ task
+units, or $2.5$ per paid hour~\cite[Appendix~C, p.~93]{ikl}.
 
 When hours can be allocated freely, the benchmark is the two-task case of
 the assignment problem in
@@ -47,10 +47,10 @@ on skills only through their averages, as the base paper assumes
 
 Reassigning a task to the faster specialist saves labor if the
 difference in processing times exceeds the time spent on the
-reassignment. Generalists can complete any task where it is initially
-assigned, so the specialists produce more only if faster execution also
-makes up for the cost of reassignment and any work left with the slower
-specialist.
+reassignment. Generalists, however, can complete any task where it is
+initially assigned. The specialists produce more only if faster execution
+also makes up for the cost of reassignment and for any work left with the
+slower specialist.
 
 Per unit reassigned, the worker to whom the task was initially assigned
 spends $d$ hours instructing and $r$ reviewing, while the other worker
@@ -64,9 +64,9 @@ workers, where $a=g+\Delta$, $b=g-\Delta$ and $0<\Delta<g$. On both
 teams, a fixed share $w\in[0,1]$ of coding tasks is initially assigned
 to the first worker and the same share of writing tasks to the second.
 The rest is initially assigned to the other worker. Each worker has one
-hour, part of which may be idle. Reassignment at no cost would recover
-every split of hours in the unrestricted problem and the same maximum,
-whereas costly reassignment can make even equal-time output infeasible. The
+hour, part of which may be idle. If reassignment were free, a team could
+choose any split of hours and reach the unrestricted maximum. When it is
+costly, even equal-time output can be infeasible. The
 initial assignment of tasks can therefore reverse the ranking of teams with
 equal mean skills without changing whether a reassignment saves time.
 
@@ -93,16 +93,15 @@ The reassignment cutoff $k_S$ is the time the faster worker saves on a
 unit. The team cutoff $k_G$ divides the faster worker's advantage over a
 generalist, $1/g-1/a$, by the share $1-w$ of tasks initially assigned to
 the slower worker, so it falls as that share rises. If enough tasks are
-initially assigned to the faster worker, the specialists produce at least as much as the
-generalists without any reassignment. By symmetry, both workers can use
-their full hour at minimum total cost (\supref{ta:origins}).
+initially assigned to the faster worker, the specialists produce at least as
+much as the generalists without any reassignment. By symmetry, both workers
+can use their full hour at minimum total cost (\supref{ta:origins}).
 
 In the opening example, with $a=9$ and $b=1$, let half of each task
 be initially assigned to each worker ($w=1/2$). Instruction takes 36 seconds
-and sending 60, which we subtract from the total cutoffs of 640 and
-3,200 seconds. The teams are equally productive when review takes
-544 seconds, and reassignment ceases to save time at
-3,104. For review times strictly between 544 and 3,104 seconds, reassigning
+and sending 60, which we subtract from the total cutoffs $k_G$ of 640 seconds
+and $k_S$ of 3,200. The teams are equally productive when review takes
+544 seconds, and reassignment ceases to save time at 3,104. For review times strictly between the two, reassigning
 every task initially assigned to the slower worker is optimal, and specialist
 output is below that of the generalists. If $90\%$ of each task
 is instead initially assigned to its specialist, the specialists deliver
@@ -120,31 +119,30 @@ comparative advantage in writing. With one hour each and unrestricted
 task allocation, the first codes for $3/11$ of an hour at the optimum
 and writes for the rest, while the second only codes.
 
-If guidance raises the second worker's coding rate to six, then per unit
-the first spends $d=1/100$ hour (36 seconds) instructing and $r$ hours
-reviewing, and the second spends $s=1/60$ hour sending the result after
-coding. To decide whether to offer help, value the time that goes into one
-assisted unit by the code it could have yielded at the solo optimum, where
-both workers code. Offering help raises output if and only if that value is
-below one unit,
+Suppose that guidance raises the second worker's coding rate to six. Per
+unit, the first worker then spends $d=1/100$ hour (36 seconds) instructing
+and $r$ hours reviewing, and the second spends $s=1/60$ hour sending the
+result after coding. At the solo optimum both workers code, so offering help
+raises output if and only if the time that goes into one assisted unit would
+have yielded less than one unit of code there,
 \[
  \tfrac{25}{4}(d+r)+\tfrac{15}{4}\left(\tfrac16+s\right)<1,
 \]
 which requires a review of less than 2.4 minutes per unit. At three minutes
 the two workers together need only 14.6 minutes per unit, against the 16
 that the second needs alone. No optimum uses help at that review time,
-because each minute taken from the first worker displaces more valuable
-work. Even when an offer of help raises output, requiring help on all code
-can lower it (\supref{ta:help}).
+however, because each minute taken from the first worker displaces more
+valuable work. Even when an offer of help raises output, requiring help on
+all code can lower it (\supref{ta:help}).
 
 \subsection{Human Employment in a Competitive Task Market}\label{ta:rentals}
 
-In a competitive task market with constant returns and no review, some
-human work remains if there is trade and a worker earning the outside
-wage has a lower unit cost than the cheapest rental on at least one task,
-even if machines have better average skills. Tasks here can be allocated
-freely, without an initial assignment or guidance.
-A team can combine specialized models, and the average skills such
+Consider a competitive task market with constant returns and no review,
+where tasks can be allocated freely, without an initial assignment or
+guidance. Some human work remains if there is trade
+and a worker earning the outside wage has a lower unit cost than the
+cheapest rental on at least one task, even if machines have better average
+skills. A team can combine specialized models, and the average skills such
 combinations reach form the capability envelope of
 Imas, Koh and Legg~\cite[\S2.2, p.~7]{ikl}. We extend their competitive
 task economy from one machine type to any finite nonempty list
@@ -167,11 +165,12 @@ divisible, and units of a task are perfect substitutes. Define
 Thus $c_d$ is the cheapest rental cost of task $d$, $v_d^0$ is its cost
 when a person at the outside wage may do it instead, and $R$ is the
 most that an hour of human work can save in rentals. Let $C(v)$ be the
-cost of assembling a unit of output at task prices $v$. Inverse demand in a
-market of size $N>0$ is $P_N(Q)=P(Q/N)$, as in the base paper, with $P$ nonnegative and Lipschitz, strictly decreasing to zero at
-a finite positive quantity and zero thereafter. We relax its viability
-assumption \cite[\S3.2, p.~20]{ikl}, so rentals alone may fail to sustain
-trade.
+cost of assembling a unit of output at task prices $v$. As in the base
+paper, inverse demand in a market of size $N>0$ is $P_N(Q)=P(Q/N)$. The
+function $P$ is nonnegative and Lipschitz, strictly decreasing to zero at
+a finite positive quantity and zero thereafter. We relax the base paper's
+viability assumption \cite[\S3.2, p.~20]{ikl}, so rentals alone may fail to
+sustain trade.
 
 In equilibrium with positive trade every task is supplied
 (\supref{ta:prices}). Output sells at $p=P_N(Q)$ and tasks at $\pi=p\nabla L(z)$.
@@ -208,7 +207,7 @@ it with the original conditions for exit and employment.
 
 \subsection{AI Specialization and Human Review}\label{ta:examples}
 
-The following three examples use the harmonic case with $N=1$, $P(Q)=(2-Q/4)_+$,
+Three examples use the harmonic case with $N=1$, $P(Q)=(2-Q/4)_+$,
 $w_0=1$ and rental profiles $A=(9,1)$, $B=(1,9)$ and $G=(5,5)$.
 
 \paragraph{Specialized Models at Equal Rents.}
@@ -217,9 +216,9 @@ $(6,1)$ and $(1,6)$ have $0.4$ hours each. At one dollar per hour,
 the menus $GG$ and $AB$ have the same unweighted mean skills per
 dollar across their two entries, and firms choose how many hours
 of each to rent. With $GG$, each human earns $6/5$ on the stronger
-task and works all $0.4$ hours. With $AB$, each task costs $1/9$ and
+task and works all $0.4$ hours. With $AB$, each task costs $1/9$, so
 the best task offer of $2/3$ per hour falls below the outside wage.
-Human work falls from $0.8$ hours in total to zero as output rises
+Human work falls from $0.8$ hours in total to zero, while output rises
 from $6.4$ to $64/9$, or about $7.11$. When the generalist $G$ replaces
 model $B$, the human writer again supplies the full $0.4$ hours of
 labor (\supref{ta:menus}).
@@ -273,9 +272,9 @@ $t$ & Direct hours & Review hours & Output\\
 Whenever every way to supply some task takes human time, positive
 trade requires human work, though perhaps only as review. How that
 work divides between production and review depends on how long a review
-takes. We again abstract from the initial assignment of tasks and use $AB$ at rents
-$1$ and $1.2$ with one human type $(6,6)$ and $0.8$ hours of labor. We
-vary only the human review time $t$ per machine unit. Direct work
+takes. We again abstract from the initial assignment of tasks and use $AB$
+at rents $1$ and $1.2$ with one human type $(6,6)$ and $0.8$ hours of labor.
+Only the human review time $t$ per machine unit varies, and direct work
 requires no review.
 
 Review and direct work draw on the same hours of labor at wage $u\ge w_0$,
@@ -283,16 +282,18 @@ and a wage above $w_0$ requires that all of them be used. The accepted task
 price satisfies $\pi_d\le c_d+ut$ for reviewed production and
 $\pi_d\le u/h_d$ for direct work, with equality for each method
 used. The machine receives $\pi_d-ut$ per unit it supplies.
+
 In our example people work all $0.8$ hours whether a review takes
 $0.04$, $0.10$ or $0.20$ hours, but the division of those hours changes,
 and output falls as review slows (Table~\ref{ta:reviewtable},
-\supref{ta:checks}). At $0.04$ they do both kinds of work. The wage rises until direct writing and reviewed
-machine writing cost the same, and the hours available then fix the
-split. At $0.10$ the two methods of writing would cost the same at a wage of
-two, but labor is still scarce at that wage. The wage rises further, and
-review absorbs all the labor because it takes less human time per unit than
-the $1/6$ hour of direct work. At $0.20$ direct work saves both time and
-rent, and people produce everything themselves.
+\supref{ta:checks}). At $0.04$ they do both kinds of work. The wage rises
+until direct writing and reviewed machine writing cost the same, and the
+split then follows from the hours available. At $0.10$ the two methods of
+writing would cost the same at a wage of two, but labor is still scarce there,
+so the wage rises further and review absorbs all the labor because
+it takes less human time per unit than the $1/6$ hour of direct work. At
+$0.20$ direct work saves both time and rent, and people produce everything
+themselves.
 
 Under constant returns to scale, the model determines when human labor
 is required but leaves team size indeterminate.

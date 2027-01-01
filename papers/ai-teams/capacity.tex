@@ -1,13 +1,13 @@
 \subsection{The Exponent of a Combination of Models}\label{cap:menu}
 
 With several rentals, combinations of models can differ in both cost and
-growth. If skills matter only through their averages and coordination
-matters more in larger teams, as in Assumption~2 of \cite[p.~19]{ikl}, and
-output follows the power laws below, a combination has an exponent above one
-only if some model alone does, because a model with the highest coordination
-attains the largest machine exponent. When skills also enter the exponent, a
-combination of models can have an exponent above one even if each individual
-model's exponent is below one.
+growth. Suppose first that skills matter only through their averages and
+coordination matters more in larger teams, as in Assumption~2 of
+\cite[p.~19]{ikl}, and that output follows the power laws below. A model
+with the highest coordination then attains the largest machine exponent, so
+a combination has an exponent above one only if some model alone does. When
+skills also enter the exponent, a combination of models can have an exponent
+above one even if each individual model's exponent is below one.
 
 We minimize the resource cost of exactly $Q$, again with fractional weights,
 aggregate limits on human hours and the capacity of each production plan at
@@ -29,26 +29,26 @@ compositions and that mixing in other workers changes the exponent by at
 most a constant times their share \cite[Assumption~1(v), p.~17]{ikl}.
 
 Let $g$ be the largest exponent among combinations of models. If $g<1$,
-output per hour vanishes uniformly on large teams that can be staffed, so in
-exact minima the capacities of complete plans stay bounded up to null sets
-and $I_Q=O(1/Q)$ as $Q$ grows (Theorem~\ref{cap:strict} in
+output per hour vanishes uniformly on large teams that can be staffed. In
+exact minima the capacities of complete plans therefore stay bounded up to
+null sets, and $I_Q=O(1/Q)$ as $Q$ grows (Theorem~\ref{cap:strict} in
 \supref{cap:proof}).
 
 If $g>1$, suppose the positive part of $\gamma(\xi)-g$ is uniformly
 $o(1/\log m)$ on such teams, for which the bound on mixing suffices. Minimum
 cost is then asymptotic to $c_* Q^{1/g}$, where $c_*$ is the minimum of mean
 rent divided by $A(\xi)^{1/g}$ among combinations of models attaining $g$.
-If the cost of supplying $Q$ divided by minimum cost tends to one, then
-$I_Q\to1$ by the same theorem. Approximate cost minimization therefore
-suffices for concentration here, whereas on Ceiling it does not.
+By the same theorem, $I_Q\to1$ whenever the cost of supplying $Q$ divided by
+minimum cost tends to one, so approximate cost minimization
+suffices for concentration here but not on Ceiling.
 
 \paragraph{Skills in the Scale Exponent.}
 We compare two rules for the exponent, with new profiles. At
 rent one per hour, specialists A and B have skills $(1,3)$ and
 $(3,1)$ and generalist G has $(2,2)$. A human with skills $(1,1)$
 supplies up to $1/4$ hour at cost two per hour. All have coordination $z=0.9$.
-We start from Example~1 of \cite[p.~19]{ikl} with $\rho=-1$ and
-$\phi=0.2$, which keeps skills separate from scale:
+Example~1 of \cite[p.~19]{ikl} with $\rho=-1$ and
+$\phi=0.2$ keeps skills separate from scale:
 \[
  F=\frac{2a_1a_2}{a_1+a_2}\,m(1+m)^{\gamma-1}e^{0.2m/(1+m)},
  \qquad \gamma=z.
@@ -80,15 +80,15 @@ AB or G, $za_1a_2/3$ & 3.21860 & 1 & 150.23035 & 1\\
 
 Alone, A and B keep the exponent $0.9$ under either rule. In AB,
 equal shares maximize output at every positive size under both
-rules. Under the first, balance raises only the level of output, and small
-production plans are replicated. The second raises the exponent at equal shares from
-$0.9$ to $1.2$, and one complete plan supplies the whole market at
-both outputs in Table~\ref{cap:comparison}. Both rules use mean
-skills, so G matches equal shares of A and B.
+rules. Under the first rule, balance raises only the level of output, and
+small production plans are replicated. Under the second, equal shares also
+raise the exponent from $0.9$ to $1.2$, and one complete plan supplies the
+whole market at both outputs in Table~\ref{cap:comparison}. Both rules use
+mean skills, so G matches equal shares of A and B.
 
 \paragraph{From Capacity to Ownership.}
 The capacity index does not show who owns the production plans. In the model
-of the next sections, a single owner can supply almost the entire market
+below, a single owner can supply almost the entire market
 while its busiest site supplies a vanishing share
 (Proposition~\ref{rev:ownership}).
 
