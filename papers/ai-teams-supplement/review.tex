@@ -6,6 +6,7 @@ cost-minimizing plans exist and give their sites equal loads. We then compare
 large firms with replicas of small ones and compute overhead when the miss rate
 follows a power law. The remaining subsections treat the boundary case of equal
 exponents, other coverage technologies and other rules for routing exceptions.
+The last one lets the owner choose how many sites review each flagged exception.
 
 \subsection{Optimal Loads and Existence of a Minimum}
 
@@ -640,3 +641,212 @@ For each such fixed finite $K$, internal sharing and uniform
 rotation at fixed $0<\eps<1$ and $\beta>1/2$ eventually favor
 one firm with imitation. Without it, the output of every firm in a
 cost-minimizing allocation stays bounded.
+
+\subsection{When the Owner Chooses How Many Sites Review}\label{app:scope}
+
+Proposition~\ref{rev:ownership} takes the number of reviewing sites as given
+and counts only the hours that reviews take. We now give reviews a benefit,
+let the owner choose their number, and ask when that number grows like
+$N^\beta$. The letters $\alpha$, $\lambda$ and $\ell$ have the meanings
+below in this subsection only.
+
+\emph{Assumptions.} A firm has one library and one review rule. Internal
+sharing, uniform rotation, $0<\epsilon<1$ and the function $H$ are as in
+Proposition~\ref{rev:ownership}, with $H(z)\sim cz^{-a}$ and $a,c>0$. Sites
+have equal loads, and delivery time is positive, $\tau>0$. The owner chooses
+$z\ge0$, an integer $N\ge1$ and the number $k\in[1,N]$ of sites that read each
+flagged exception, where a noninteger $k$ mixes the two adjacent integers as
+before. With $t=BH(z)$, exceptions take the fraction
+$\omega=(1-\epsilon+\epsilon k)t/N$ of operators' time, and plans need $\omega<1$.
+
+After $k$ reviews, a flagged exception still contains an undiscovered flaw
+with probability $s(k)$. The function $s$ is positive, continuous and
+nonincreasing, and is linear between integers. An undiscovered flaw costs the
+owner $\ell>0$ hours on each of the $B$ jobs that use the library. The firm
+has $2\epsilon t$ flagged exceptions, so hours and losses, less the delivery
+hours $\tau B$, are
+\begin{equation}\label{scope:cost}
+ z+\frac{N+t+\tau B\omega}{1-\omega}+2\epsilon\ell Bt\,s(k).
+\end{equation}
+The owner bears all of these hours and losses, and $E(B)$ is their minimum.
+Orders $Q$ are divided among any number of such firms to minimize the sum of
+$E(B_j)$. Limits are taken as $B$ or $Q$ grows with all other parameters fixed.
+
+\begin{proposition}[Chosen review scope]\label{scope:main}
+Under these assumptions, the following hold.
+\begin{enumerate}
+\item[(1)] Let $s(k)\sim Ak^{-\alpha}$ with $A,\alpha>0$, and let
+$b=1/(1+\alpha)$. If $a>b$, then in every sequence of least-cost plans
+$N\to\infty$ and $k\sim(2\alpha\ell AN/\tau)^b$, and $E(B)$ is asymptotic to a
+positive constant times $B^{2/(2+a-b)}$. One firm receives all orders once $Q$
+is large enough. If $a<b$, then $E(B)/B\to\infty$, and jobs per firm are
+bounded in $Q$.
+\item[(2)] Let $-\ln s(k)/k\to\lambda$ with $0<\lambda<\infty$. Then for every
+$a>0$, in every sequence of least-cost plans $N\to\infty$ and
+$k\sim(\ln N)/\lambda$, and $E(B)$ is asymptotic to a positive constant times
+$(B^2\ln B)^{1/(2+a)}$. One firm receives all orders once $Q$ is large enough.
+\item[(3)] Let $s(k)\to s_\infty>0$. If $a>1$, then in every sequence of
+least-cost plans $N\to\infty$, and $E(B)$ is asymptotic to a positive constant
+times $B^{2/(1+a)}$. One firm receives all orders once $Q$ is large enough. If
+$a<1$, then $E(B)/B\to\infty$, and jobs per firm are bounded in $Q$.
+\end{enumerate}
+\end{proposition}
+
+We make no claim at $a=b$ in part (1) or at $a=1$ in part (3). The proof
+compares costs directly, so it needs neither convexity of $s$ nor an interior
+solution to a first-order condition.
+
+\emph{Preliminaries.} With $N=k=1$ and $z$ large, a plan is feasible.
+A bound $M$ on \eqref{scope:cost} bounds $z$, $N$ and $k\le N$ by $M$ and gives
+$1-\omega\ge N/M\ge1/M$, so a minimum exists. It is nondecreasing in $B$,
+because at a given plan no term falls as $B$ rises and feasibility only
+tightens, and $E(B)\ge N\ge1$. Define
+\[
+ G(N)=\min_{k\ge1}\Bigl\{\frac{\tau k}{N}+2\ell s(k)\Bigr\}.
+\]
+Since $(N+t+\tau B\omega)/(1-\omega)\ge N+\tau B\omega$ and
+$\omega\ge\epsilon kt/N$, every least-cost plan satisfies
+\begin{equation}\label{scope:lower}
+ E(B)\ge z+N+\epsilon Bt\Bigl(\frac{\tau k}{N}+2\ell s(k)\Bigr)
+ \ge z+N+\epsilon B^2H(z)G(N).
+\end{equation}
+Also $E(B)\ge\tau B\omega$, so $\omega\to0$ in least-cost plans whenever
+$E(B)/B\to0$.
+
+\emph{The function $G$.} In part (1), write $k=\kappa(2\alpha\ell AN/\tau)^b$.
+The expression in braces is then $N^{b-1}$ times a function that converges,
+uniformly for $\kappa$ in compact subsets of $(0,\infty)$, to a constant times
+$\alpha\kappa+\kappa^{-\alpha}$. This limit has its only minimum at $\kappa=1$,
+and since $s(k)$ is at least a positive constant times $k^{-\alpha}$ for all
+$k\ge1$, the function is large, uniformly in $N$, when $\kappa$ is near zero or
+infinity. Hence
+\begin{equation}\label{scope:power}
+ G(N)\sim gN^{b-1},\qquad
+ g=\frac{1+\alpha}{\alpha}(2\alpha\ell A)^b\tau^{1-b},
+\end{equation}
+and any $k$ whose value is asymptotic to $G(N)$ satisfies
+$k\sim(2\alpha\ell AN/\tau)^b$.
+
+In part (2), taking $k=(1+\delta)(\ln N)/\lambda$ with $\delta\downarrow0$
+slowly makes $s(k)=o((\ln N)/N)$, so
+$G(N)\le(1+o(1))\tau(\ln N)/(\lambda N)$. Conversely, a value of this order
+requires $s(k)=O((\ln N)/N)$ and hence $k\ge(1-o(1))(\ln N)/\lambda$. Thus
+$G(N)\sim\tau(\ln N)/(\lambda N)$, and any $k$ whose value is asymptotic to
+$G(N)$ satisfies $k\sim(\ln N)/\lambda$.
+
+\emph{Costs in parts (1) with $a>b$ and (2).} For part (2), set $b=0$ and let
+$g$ stand for $\tau p(\ln B)/\lambda$, where in both parts $p=2/(2+a-b)<1$. The
+function $z+N+\epsilon cgB^2z^{-a}N^{b-1}$ has the minimum
+\begin{equation}\label{scope:min}
+ (2+a-b)\left[\frac{\epsilon cgB^2}{a^a(1-b)^{1-b}}\right]^{1/(2+a-b)},
+\end{equation}
+at a unique point where $z$ and $N$ are both of this order. For the upper
+bound, use these values with $N$ rounded up and let $k$ attain $G(N)$, which
+is feasible because $k=o(N)$. In part (2), $\ln N\sim p\ln B$, as $g$ assumes.
+Since $p(1+a)>1$, we have $t=o(N)$. Unflagged exceptions contribute to
+$\omega$ less than flagged ones by a factor of order $1/k$. Hence $B\omega$ is
+of order $Btk/N$, which is at most of the order of \eqref{scope:min} and so
+$o(B)$. Thus $\omega\to0$, and the plan is feasible. It costs \eqref{scope:min} up to a factor $1+o(1)$.
+
+For the lower bound, take least-cost plans. Since $H$ is positive and
+continuous, $H(z)$ is at least a positive constant times $(1+z)^{-a}$. If $N$ were bounded along a
+subsequence, $G(N)$ would be bounded below, and \eqref{scope:lower} would give
+a cost of order at least $B^{2/(1+a)}$, more than the upper bound. So
+$N\to\infty$. As $z$ and $N$ are at most $E(B)\le B^{p+o(1)}$,
+\eqref{scope:lower} gives $H(z)\le B^{p(2-b)-2+o(1)}\to0$, hence $z\to\infty$ and
+$H(z)\sim cz^{-a}$. It also gives $G(N)\le B^{p(1+a)-2+o(1)}$, which in part (2)
+is $B^{-p+o(1)}$ and implies $\ln N\sim p\ln B$. The last expression in
+\eqref{scope:lower} is then at least $1-o(1)$ times \eqref{scope:min}. The two
+bounds agree. Since $z$ and $N$ are at most of the order of \eqref{scope:min}, the
+term with $G(N)$ is at least of that order, so a value of $\tau k/N+2\ell s(k)$
+above $G(N)$ by a fixed proportion would contradict this agreement. Hence
+$\tau k/N+2\ell s(k)\sim G(N)$ in least-cost plans, which gives the stated $k$.
+
+\emph{Costs in part (3).} Here \eqref{scope:lower} gives
+$E(B)\ge z+2\epsilon\ell s_\infty B^2H(z)$, whose minimum over $z$ is asymptotic to
+\[
+ \Bigl(1+\frac1a\Bigr)(2a\epsilon\ell s_\infty c)^{1/(1+a)}B^{2/(1+a)}.
+\]
+If $a<1$, the exponent exceeds one. If $a>1$, take the minimizing $z$,
+$N=\lceil B^{1/(1+a)}\rceil$ and $k=\sqrt N$. Then $t\to0$, $Bt$ is of order
+$B^{2/(1+a)}$, $\tau B\omega=O(Btk/N)=o(Bt)$ and $s(k)\to s_\infty$, so this
+plan attains the bound asymptotically. If $N\le L$ along a
+subsequence, \eqref{scope:lower} would replace $2\ell s_\infty$ in the bound by
+$2\ell s_\infty+\tau/L$, and the minimum over $z$ would have a larger constant.
+So $N\to\infty$.
+
+\emph{Costs in part (1) with $a<b$.} Suppose $E(B)\le mB$ along a sequence
+$B\to\infty$. Then $z,N\le mB$, and $\omega<1$ gives $k<N/(\epsilon t)$. Since
+$s(k)$ is at least a positive constant times $k^{-\alpha}$ and $H(z)$ at least
+a positive constant times $B^{-a}$, losses are at least a positive constant times
+\[
+ Bt\Bigl(\frac{\epsilon t}{N}\Bigr)^{\alpha}
+ \ge C\,B^{2-a(1+\alpha)}
+\]
+for some $C>0$. This exponent exceeds one because $a<b$, a contradiction.
+
+\emph{Allocation of orders.} Set $E(0)=1$. Take a convergent sequence of outputs with bounded costs
+and a subsequence along which costs tend to their limit inferior. There $z$, $N$ and $k$ are bounded and $\omega$ stays away
+from one, so least-cost plans have a limit point that is feasible at the limiting
+output. Hence $E$ is lower semicontinuous on $[0,\infty)$. Since one firm can serve
+$Q$ at cost $E(Q)$ and every firm costs at least one hour, at most $E(Q)$ firms need
+be considered. Their outputs, with zeros allowed, form finitely many compact
+sets, so a least-cost allocation exists. It has no firm with zero output, since
+dropping one would save an hour. A firm with $B\ge1$ jobs can be replaced by
+$\lceil B\rceil$ firms at a cost of at most $2BE(1)$. So $E(B)\le2BE(1)$ for
+every such firm in a least-cost allocation, which bounds $B$ if $E(B)/B\to\infty$.
+
+In the remaining cases $E$ is regularly varying with an index $p<1$, where
+$p=2/(1+a)$ in part (3). Let $\phi(v)=\inf_{0<B\le v}E(B)/B$. It is positive
+because $E\ge1$, and $\phi(v)\sim E(v)/v$ because $E(v)/v$ is asymptotic to
+an eventually decreasing function with limit zero. If the largest firm has the share
+$\theta$ of orders, then $E(Q)\ge\sum_jE(B_j)\ge Q\,\phi(\theta Q)$, and
+regular variation with $p-1<0$ forces $\theta\to1$. Suppose that a second firm
+with $B_2$ jobs remains beside the largest, which has $B_1$, so that
+$\delta=B_2/B_1\to0$. Moving its jobs to the largest firm with $z$, $N$ and $k$
+unchanged multiplies $t$ and $\omega$ there by $1+\delta$ and losses by
+$(1+\delta)^2$. Overhead net of delivery and development thus grows by a factor of at most
+$(1+\delta)^2(1-\omega)/(1-(1+\delta)\omega)$. Since $\omega\to0$ and $\delta\to0$, this factor is
+at most $1+5\delta$ eventually. The move therefore costs at most $K\delta E(B_1)$ with $K=5$, and it saves $E(B_2)\ge B_2\phi(B_2)$. For fixed $\delta_0$ and
+$\delta\le\delta_0$, we have
+$\phi(B_2)\ge\phi(\delta_0B_1)\sim\delta_0^{p-1}E(B_1)/B_1$. Choosing
+$\delta_0^{p-1}>2K$ makes the saving larger than the cost, so only one firm is active at
+large $Q$. This proves the proposition.
+
+\emph{What this changes.} In part (1), the reporting exponent becomes an
+outcome of detection. The threshold in Proposition~\ref{rev:ownership} takes the
+same form with $b$ in place of $\beta$. Above it, scope grows with the same power
+of $N$ as under the rule $N^\beta$ with $\beta=b$, and the cost
+above delivery, here including losses, grows at the same rate as overhead does there
+at $\tau>0$. The faster the power-law decay of $s$, the lower the
+threshold. Part (2) has
+the same threshold as $\beta=0$, although scope still grows. Part (3) has the
+threshold of $\beta=1$ and, above it, the same growth rate, for a different
+reason: some losses remain however many sites review, and only better software
+reduces those. Part (3) gives no growth rate for scope. Away from the thresholds, the largest team's share of orders tends to zero
+in all three parts, because either $N\to\infty$ in the only firm or every firm
+stays bounded. The results at $a=\beta$ and the finite calculations
+use the imposed rule, and we do not extend them to a chosen scope.
+
+\emph{When detection follows a power law.} Suppose that a flagged exception contains at most one flaw, with a fixed
+probability, that each site finds the flaw with probability $u$, independently
+across sites given $u$, and that $u$ varies across flaws. Then, at integer $k$,
+$s(k)$ is proportional to the mean of $(1-u)^k$.
+Schaeffer et al.~\cite{schaeffer2025}, explaining power laws that Brown et
+al.~\cite{brown2024} found in repeated attempts by language models, show that a density of $u$ proportional
+to $u^{\alpha-1}$ near zero makes the average failure rate fall as
+$k^{-\alpha}$, although the failure rate of each task with $0<u<1$ falls
+geometrically. Part (2)
+covers flaws that share one $u\in(0,1)$, and part (3) covers a positive share
+of flaws with $u=0$.
+
+\emph{Limits.} The result does not apply where rules, liability or contracts
+set the number of reviewers, and it assumes that the owner bears the losses in
+full. Each loss is proportional to the jobs that use the library. The
+proposition does not cover flaws whose cost does not grow with $B$, as when a flaw
+harms one customer with a fixed number of jobs. At $\tau=0$ a further review no longer delays deliveries, and the
+formulas for $k$ do not apply. Because a firm has one library here, the
+thresholds concern jobs per library. If an owner could run several
+libraries, each with its own development, teams and review and with costs that simply
+add up, they would cost in total what separate firms cost, and the result would not limit the owner's size. Finally, sites may share blind spots, in which case $s$ can fall more
+slowly than independent reviews would suggest.
