@@ -1,91 +1,84 @@
 \section{Discussion and Conclusion}\label{sec:implications}
 
-An economy could contain ever larger AI firms whose operating teams
-remain small relative to the market, even if their staff grows. At given coverage, more work for
-a team increases the number of exceptions that each of its operators
-must review, whereas at fixed firm output another team adds no
-development hours. Suppose that software stays within the firm, a fixed
-fraction of exceptions strictly between zero and one is flagged, and reviews
-rotate uniformly over teams and rise slowly enough with their number. One
-firm's share of orders then tends to one as the market grows. The number of workers on a team may
-therefore tell us little about its parent firm's market share.
+AI firms could grow ever larger while their operating teams
+remain small relative to the market, even if team staff grows. At given coverage, more work for
+a team gives each of its operators more exceptions to review, whereas at fixed firm output another team adds no
+development hours. If software stays within the firm, a fixed
+fraction $\epsilon\in(0,1)$ of exceptions is flagged, and reviews
+rotate uniformly over teams and rise slowly enough with their number, one
+firm's share of orders tends to one as the market grows. Hence a team's worker count
+may say little about its parent's market share.
 
-Common ownership can save hours in our model because private software might
-otherwise be developed more than once. When review is local and software
-can be used freely across firms, whole teams can be regrouped under
-independent owners without adding an hour (Proposition~\ref{shr:owners}). We
-interpret this to mean that licensing terms and rivals' ability to copy
-software may matter as much for concentration as the software's
-capability. The planner in Sections~\ref{sec:model}--\ref{sec:counts}
-minimizes hours for given orders. The analysis of ownership therefore offers
-no theory of prices, wages, entry, displacement, market power or welfare, and an efficient number
-of firms predicts neither market structure nor employment.
+Common ownership can save hours in our model by avoiding repeat
+development of private software. With local review and software
+freely usable across firms, whole teams can
+regroup under separate owners with no extra hours (Proposition~\ref{shr:owners}). In our
+view, licensing terms and rivals' ability to copy software
+may matter as much for concentration as software capability. Sections~\ref{sec:model}--\ref{sec:counts} minimize hours for given orders
+and offer no theory of prices, wages, entry, displacement, market power or welfare, and an efficient firm
+count predicts neither market structure nor employment.
 
-Mergers and licensing agreements would provide informative comparisons.
-When each firm would otherwise build its own library, either can avoid
-duplicate development. They differ when our rule has teams in a firm
-review each other's exceptions, since with the teams unchanged a merger then
-raises the average number of sites reviewing each firm's flagged exceptions
-and a license does not. An owner free to retain each former firm's review
-arrangements would need no more total hours than the firms under a license.
-If independent firms with full access to software and local review still had
-higher costs when their work divided evenly into the cost-minimizing number
-of teams, ownership would seem to provide something our model omits.
-Because we hold quality fixed, additional review only adds hours here. The
-model does not address whether it prevents enough errors to justify them or
-how a firm induces its teams to check one another's work.
+Comparing mergers with licenses would be useful.
+If each firm would otherwise build its own library, either can avoid duplication. If our rule has a firm's teams review each other's exceptions
+and teams are fixed, a merger raises the mean number of sites reviewing
+each firm's flagged exceptions and a license does not. An owner free to keep each former
+firm's review arrangements would need no more total hours than the licensed firms.
+If independent firms with full access to software and local review cost more when their work divided evenly into the cost-minimizing number
+of teams, ownership would seem to add something we omit.
 
-We vary market size while holding technology fixed, except in
-Section~\ref{sec:counts}, where the two exponents approach each other as the
-market grows. The results therefore leave open how improvements in AI affect
-firm and team size. As a matter of interpretation, if each doubling of
-development hours cut the miss rate more sharply, sharing a private
-library across many teams would become more attractive under the same
-reporting rule, which could favor larger firms. The effect on team size
-would be ambiguous. A single worker who could also finish tasks that once
-required a colleague would reduce the need for a large team, while lighter
-review would let one team absorb more work. Specialized models may also
+At fixed quality, more review here only adds hours. In
+\supref{app:scope}, a firm has one library, an undiscovered flaw costs its owner hours on each job, delivery takes time, and the owner sets how many sites review. If the chance a flaw survives $k$ reviews falls as
+$k^{-\alpha}$, $1/(1+\alpha)$ replaces $\beta$ as the threshold for $a$ and,
+above it, as the scope exponent. The threshold is
+zero under geometric decay and one if a share of flaws is never found. In two public
+sets of ten identical AI reviews~\cite{sharma2026}, we find 76\% and 41\% of known serious flaws missed every time and, under independence, reject equal detection rates. Repeats of one model are not
+teams and cannot separate the cases. The model omits review incentives and does
+not apply where rules, liability or contracts set scope.
+
+We vary market size with technology fixed, except in
+Section~\ref{sec:counts}, where the two exponents converge as the
+market grows. This leaves open how better AI affects
+firm and team size. In our interpretation, a sharper fall in the
+miss rate per doubling of development hours would make sharing a private
+library across many teams more attractive under the same reporting rule, which
+could favor larger firms. The effect on team size would be ambiguous. A single worker also able to finish tasks that once
+required a colleague would reduce the need for large teams, and lighter review would let one team absorb more work. Specialized models may also
 remove human specialists' advantage over an average model.
-Separately, as prescribed output grows, capacity disperses if the largest
-scale exponent among combinations of models is below one and concentrates if
-it is above one, while at one either can occur
+As prescribed output grows, capacity disperses if the largest
+scale exponent among model combinations is below one, concentrates if it is
+above one and can do either at one
 (Section~\ref{cap:menu}).
 
-In practice, we expect four features of production to matter most:
-whether software stays inside the firm, which teams must review a flagged
-exception as the firm grows, how fast development reduces exceptions, and
-how often tasks are initially assigned to the faster worker. This ranking is
-our judgment, since the examples are hypothetical and we take access rights
-and review duties as given. Review by every operator in the firm seems
-plausible when an error in one team exposes a flaw in software they
-all use, and hard to justify when the exception concerns a single customer.
+We expect four features to matter most in practice:
+whether software stays in the firm, which teams must review flagged
+exceptions as firms grow, how fast development cuts exceptions, and
+how often tasks start with the faster worker. This is our judgment, as our examples are hypothetical and we take access rights
+and, except for scope above, review duties as given. Review by all operators seems
+plausible if one team's error exposes a flaw in software all use, and hard to justify for one customer's exception.
 
-Some of these features could be measured by counting how many teams review
-each flagged exception as a firm adds teams and by tracking the miss rate as
+One could measure some of these by counting teams reviewing
+each flagged exception as a firm adds teams and tracking the miss rate as
 development proceeds. Review hours alone
-would not suffice, because they also vary with workload and staffing, and no
-such comparison would show whether actual firms minimize cost. For the
-initial assignment, one would record who first receives each task and which
-worker is faster at it. One would also compare output with and without
-reassignment at the same hours, team, initial assignment and mix of tasks.
+do not suffice, as they also vary with workload and staffing, and no
+such comparison shows whether actual firms minimize cost. For
+initial assignment, one would record who first gets each task and who
+is faster at it, and compare output with and without reassignment at the same hours, team, initial assignment and task mix.
 
 \paragraph{Reproducibility.}
 See \href{\repo/tree/\revision/analysis}{\texttt{analysis/}}
 at commit \texttt{\shortrevision} for code and instructions.
-For the invoice calculations (\supref{app:numeric}), see
+For invoices (\supref{app:numeric}), see
 \analysisdir{composition} for productivity and imitation,
 \analysisdir{inheritance} for local review and
 \analysisdir{review} for cross-site review and firm counts.
-
 For assignment, human participation, scale, capacity, routing
 and the unequal split, see \analysisdir{robustness}.
-With CPython 3.12, run the following command from the
-checkout root.\par
+In the checkout root (CPython 3.12), run\par
 \noindent\texttt{python3 -IB analysis/robustness/run.py}\par
 \noindent This compares 19 regenerated files byte for byte
 and checks the reassignment calculation. In \texttt{participation/},
-see \texttt{equal\_rents.py} for the generalist comparison and
-\texttt{handoff.py} for the 304-second tie.
+\texttt{equal\_rents.py} covers the generalist comparison,
+\texttt{handoff.py} the 304-second tie.
 
 \paragraph{Acknowledgments.}
 Language models, including Opus 5.6 and GPT Astra 6.3, assisted with
