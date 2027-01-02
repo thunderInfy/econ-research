@@ -695,6 +695,10 @@ $a<1$, then $E(B)/B\to\infty$, and jobs per firm are bounded in $Q$.
 We make no claim at $a=b$ in part (1) or at $a=1$ in part (3). The proof
 compares costs directly, so it needs neither convexity of $s$ nor an interior
 solution to a first-order condition.
+For selected parameters, with $a>b$ in part (1) and $a>1$ in part (3),
+\texttt{scope.py} in \analysisdir{market} minimizes \eqref{scope:cost}
+numerically over real $N$ and $k$ and compares one firm's minimum cost at large
+$B$ with the asymptotic cost derived below.
 
 \emph{Preliminaries.} With $N=k=1$ and $z$ large, a plan is feasible.
 A bound $M$ on \eqref{scope:cost} bounds $z$, $N$ and $k\le N$ by $M$ and gives
