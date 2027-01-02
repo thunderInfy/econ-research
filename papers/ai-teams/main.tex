@@ -2,7 +2,7 @@
 \input{preamble}
 
 % Commit whose supplement PDF belongs to this version. tools/check.py compares the two.
-\newcommand{\supplementrevision}{39fcdd2a68e68c43243e500e21b4c811915f55d7}
+\newcommand{\supplementrevision}{8ea9c1cbc494c1419a91bc6c4bb474821c229360}
 \newcommand{\supplementurl}{\repo/blob/\supplementrevision/papers/ai-teams-supplement/main.pdf}
 \setpagenote{2}{Supplementary material}{\supplementurl}
 
@@ -24,8 +24,8 @@ A firm with more teams spreads software development over more orders, but the
 time each team spends reviewing exceptions, the cases that the software
 misses, limits the orders it can handle. We study firms
 that share software only internally and flag a fixed fraction of exceptions
-for review spread evenly over their teams, with every operator on a reviewing
-team reading each exception. The share of cases missed falls as
+for review spread evenly over their teams. Every operator on a reviewing team
+reads each exception sent to it. The share of cases missed falls as
 a power of development hours, the miss-rate exponent, and the average number
 of teams reviewing a flagged exception rises as a power of the number of
 teams in the firm, the reporting exponent. In every cost-minimizing
