@@ -4,7 +4,8 @@ from math import gamma, log
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from scope import EXAMPLE, MENU, Scope, best, exponents, menu, plan, power
+from scope import (EXAMPLE, MENU, Beta, Geometric, Plateau, Scope, best, chosen, exponents,
+                   limit, menu, plan, power)
 
 
 class ScopeTest(unittest.TestCase):
@@ -58,6 +59,51 @@ class ScopeTest(unittest.TestCase):
             claimed = root * (weight * a ** -a * (1 - b) ** (b - 1)) ** (1 / root)
             p = best(s, 1e20, a)
             self.assertAlmostEqual(p.total / 1e20 ** (2 / root) / claimed, 1, delta=0.03)
+
+    def test_search_beats_a_grid_for_other_curves(self):
+        for s, a in ((Beta(1), 2), (Geometric(.5), .5), (Plateau(1), 1.5), (Plateau(1), .5)):
+            p = chosen(s, 1e6, a)
+            for i in range(1, 120):
+                for j in range(40):
+                    q = plan(s, 1e6, p.z * 1.1 ** (i - 60), 1.3 ** j, power(a))
+                    self.assertGreaterEqual(q.total, p.total * (1 - 1e-9))
+
+    def test_power_law_in_the_limit_only(self):
+        for a, alpha in ((2, 1), (1, 2)):  # s is not a power law at small k
+            s, b = Beta(alpha), 1 / (1 + alpha)
+            p = chosen(s, 1e20, a)
+            self.assertAlmostEqual(p.total / limit(s, 1e20, a), 1, delta=0.001)
+            scope = (2 * alpha * s.ell * gamma(alpha + 1) * p.sites / s.tau) ** b
+            self.assertAlmostEqual(p.k / scope, 1, delta=0.001)
+
+    def test_geometric_detection_gives_logarithmic_scope(self):
+        for a in (0.5, 2):
+            s = Geometric(0.5)
+            gaps = []
+            for B in (1e10, 1e20, 1e40):
+                p = chosen(s, B, a)
+                gaps.append((p.total / limit(s, B, a) - 1, 1 - s.alpha * p.k / log(p.sites)))
+            for i in (0, 1):
+                self.assertGreater(gaps[0][i], gaps[1][i])
+                self.assertGreater(gaps[1][i], gaps[2][i])
+                self.assertTrue(0 < gaps[2][i] < 0.05)
+
+    def test_flaws_never_found_move_the_threshold_to_one(self):
+        for alpha in (1, 3):  # 1/(1+alpha) is below a = 0.8 in both cases
+            s = Plateau(alpha)
+            for a in (1.5, 2):
+                p = chosen(s, 1e20, a)
+                self.assertAlmostEqual(p.total / limit(s, 1e20, a), 1, delta=0.001)
+            one, two = (chosen(s, B, 0.8).total / B for B in (1e12, 1e20))
+            self.assertAlmostEqual(log(two / one) / log(1e8), 2 / 1.8 - 1, delta=0.01)
+            one, two = (chosen(Scope(alpha), B, 0.8).total / B for B in (1e12, 1e20))
+            self.assertLess(two, one / 10)
+
+    def test_cost_per_job_grows_below_the_power_law_threshold(self):
+        for a, alpha in ((0.25, 1), (0.1, 3)):
+            b = 1 / (1 + alpha)
+            one, two = (chosen(Scope(alpha), B, a).total / B for B in (1e12, 1e20))
+            self.assertAlmostEqual(log(two / one) / log(1e8), (b - a) / (1 + a), delta=0.02)
 
     def test_licence_hours_grow_faster_without_delivery(self):
         for a, alpha in ((2, 2), (4, 1)):

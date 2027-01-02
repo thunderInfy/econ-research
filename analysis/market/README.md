@@ -57,6 +57,7 @@ The tests recompute all settings at S = 10⁴ and the mixed ones at 10⁸.
 - The growth rates of cost and scope between B = 10¹² and 10¹⁶ match the formulas in the note.
 - At a = 2, α = 1 and τ = 0.05 the licensees use fewer hours up to 10⁴ jobs and more from 10⁵. Their total cost, with losses, is higher at every size from 10³.
 - If producers bear only a quarter of the losses, one example has the licence cheaper in total.
+- Two other loss curves are covered for one owner: losses that fall geometrically in k, and losses that level off because some flaws are never found. In all three cases the least cost divided by its claimed growth rate approaches the constant derived in the [supplement](../../papers/ai-teams-supplement/review.tex) (proposition "Chosen review scope"). Under geometric decay the gap is still 3 to 4% at B = 10²⁰, because its corrections shrink only with ln B.
 
 ```sh
 uv run --no-project --python cpython@3.12 python -B analysis/market/scope.py

@@ -4,11 +4,12 @@ A pool of B jobs shares one library. Each of its 2*eps*x flagged exceptions,
 x = B H(z), is read at k sites and leaves an undiscovered flaw with probability
 s(k) = k^-alpha, which costs ell on each of the B jobs. Site counts are real
 numbers here. With y = (1-eps+eps*k)*x the best count is y + sqrt(y^2+(tau*B+x)y),
-unless the limit k <= N binds.
+unless the limit k <= N binds. Beta, Geometric and Plateau replace k^-alpha by
+other detection curves, for the limits stated in the supplement.
 """
 
 from dataclasses import dataclass
-from math import exp, log, sqrt
+from math import exp, gamma, lgamma, log, sqrt
 
 GOLDEN = (sqrt(5) - 1) / 2
 
@@ -47,8 +48,36 @@ class Scope:
             return float("inf")
         return (n + x + self.tau * B * load) / (1 - load)
 
+    def undiscovered(self, k):
+        return k**-self.alpha
+
     def loss(self, B, x, k):
-        return 2 * self.eps * self.ell * B * x * k**-self.alpha
+        return 2 * self.eps * self.ell * B * x * self.undiscovered(k)
+
+
+@dataclass(frozen=True)
+class Beta(Scope):
+    """Detectability with density alpha p^(alpha-1): a power law only in the limit."""
+
+    def undiscovered(self, k):
+        return gamma(self.alpha + 1) * exp(lgamma(k + 1) - lgamma(k + self.alpha + 1))
+
+
+@dataclass(frozen=True)
+class Geometric(Scope):
+    """Every review finds a remaining flaw at the same rate; alpha is that rate."""
+
+    def undiscovered(self, k):
+        return exp(-self.alpha * k)
+
+
+@dataclass(frozen=True)
+class Plateau(Scope):
+    """A share of flaws is never found; the rest follow the power law."""
+    never: float = 0.4
+
+    def undiscovered(self, k):
+        return self.never + (1 - self.never) * k**-self.alpha
 
 
 @dataclass(frozen=True)
@@ -92,6 +121,40 @@ def best(s, B, a, *, local=False, borne=1.0):
     return plan(s, B, exp(u) - 1, exp(scope(u)), miss)
 
 
+def chosen(s, B, a, points=400):
+    """Least hours plus losses for any detection curve. Scans u before refining.
+
+    For fixed z the objective is convex in k for the curves here, apart from
+    the limit k <= N, but it need not be convex in log(1+z).
+    """
+    miss, top = power(a), log(B) * 2 + 5
+
+    def at(u):
+        def cost(v):
+            return plan(s, B, exp(u) - 1, exp(v), miss).total
+        return plan(s, B, exp(u) - 1, exp(golden(cost, 0, log(B) * 1.2, 70)), miss)
+
+    step = top / points
+    u = min((step * i for i in range(points + 1)), key=lambda u: at(u).total)
+    return at(golden(lambda u: at(u).total, max(0, u - step), u + step, 60))
+
+
+def limit(s, B, a):
+    """Claimed limit of cost above delivery when tau > 0, for H ~ z^-a."""
+    if isinstance(s, Plateau):  # a > 1
+        return (1 + 1 / a) * (2 * a * s.eps * s.ell * s.never) ** (1 / (1 + a)) \
+            * B ** (2 / (1 + a))
+    if isinstance(s, Geometric):  # every a > 0
+        weight = 2 * s.eps * s.tau * log(B) / ((2 + a) * s.alpha)
+        return (2 + a) * (weight * a**-a * B**2) ** (1 / (2 + a))
+    b = 1 / (1 + s.alpha)  # a > b
+    scale = gamma(s.alpha + 1) if isinstance(s, Beta) else 1
+    weight = (s.eps * (1 + s.alpha) / s.alpha * (2 * s.alpha * s.ell * scale) ** b
+              * s.tau ** (1 - b))
+    root = 2 + a - b
+    return root * (weight * a**-a * (1 - b) ** (b - 1)) ** (1 / root) * B ** (2 / root)
+
+
 def exponents(a, alpha, tau):
     """Claimed growth in B of cost above delivery and of scope, for a > 1/(1+alpha)."""
     b = 1 / (1 + alpha)
@@ -127,6 +190,13 @@ def report():
             log(two.total / one.total) / step, log(two.k / one.k) / step,
             log(two.k / one.k) / log(two.sites / one.sites))),
             *(f"({v:.3f})" for v in exponents(a, alpha, tau)))
+    print("other detection curves: cost over its claimed limit, scope, scope over log sites")
+    for s, a in ((Beta(1), 2), (Beta(2), 1), (Geometric(.5), 2), (Geometric(.5), .5),
+                 (Plateau(1), 2), (Plateau(1), 1.5)):
+        for B in (1e10, 1e20, 1e40):
+            p = chosen(s, B, a)
+            print(f"{s.__class__.__name__:9} {s.alpha} a={a} B={B:.0e} "
+                  f"{p.total / limit(s, B, a):.4f} k={p.k:.4g} {p.k / log(p.sites):.3f}")
     print("a = 2, alpha = 1, tau = 0.05: owner / one-team licensees without a review contract")
     for B in (1e2, 1e3, 1e4, 1e5, 1e6):
         for name, local in (("owner", False), ("licence", True)):
