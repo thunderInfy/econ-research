@@ -117,6 +117,34 @@ The replication argument then bounds both output and site count per firm.
 In particular, for $H(z)\sim cz^{-a}$ with $a<\beta$, the largest
 firm and the largest site each supply an $O(1/Q)$ share.
 
+\paragraph{Separating Reviews at a Cost.}
+Suppose that, in addition, an owner can share one library across all its sites
+and, for a fixed $\chi>0$ hours per site, isolate each site's reviews, so that
+every site reviews only its own exceptions. These hours are supplied separately from
+the operators' time. Let $H(z)\sim cz^{-a}$ with $a,c>0$,
+and let $\tau\ge0$. We show that one owner can then serve $Q$ jobs in
+$\tau Q+o(Q)$ hours for every $a>0$. It follows that the largest firm's output
+grows without limit in cost-minimizing allocations, even when $a<\beta$.
+
+Let one owner serve all $Q$ jobs with $z=Q^{2/(2+a)}$ and $N=\lceil z\rceil$
+isolated sites with equal loads. The firm has $2t$ exceptions with $t=QH(z)$.
+Each operator reviews a fraction $1/N$ of them, at half an hour each, so
+reviewing exceptions takes the fraction $\omega=t/N$ of the operator's time. Since
+$t=O(Q^{(2-a)/(2+a)})$, we have $\omega=O(Q^{-a/(2+a)})\to0$, and the plan is
+feasible at large $Q$. Its total hours are
+\[
+ z+\chi N+\frac{N+t+\tau Q}{1-\omega}
+ =\tau Q+O\bigl(Q^{2/(2+a)}\bigr)=\tau Q+o(Q),
+\]
+because $t=\omega N$ and $\tau Q\omega=O(Q^{2/(2+a)})$.
+
+Every active firm requires at least $\tau$ hours per job and one hour of setup.
+If every firm had at most $M$ jobs along a sequence of markets with $Q\to\infty$,
+there would be at least $Q/M$ firms, and total hours would be at least
+$\tau Q+Q/M$. At large $Q$ this exceeds the hours of the plan above. Hence the
+largest firm's output grows without limit in cost-minimizing allocations. The argument does not
+show that one firm receives all orders or that its share tends to one.
+
 \subsection{Overhead When the Miss Rate Follows a Power Law}\label{app:overhead}
 
 Suppose $H(z)\sim cz^{-a}$, $a,c>0$. Let $d=1-\beta$,
@@ -667,8 +695,9 @@ neither the chance that one contains a flaw nor the distribution of
 detectability among these flaws. Each flagged exception contains at most one
 flaw, and different exceptions contain different flaws. An undiscovered flaw
 costs the owner $\ell>0$ hours on each of the $B$ jobs that use the library. After
-the proof we consider a function $s$ that changes with development and a flaw
-that costs hours only once. In both cases different exceptions still contain different flaws. The firm
+the proof we consider a function $s$ that changes with development, a flaw
+that costs hours only once, and a cap on the expected loss per job. In all three cases
+different exceptions still contain different flaws. The firm
 has $2\epsilon t$ flagged exceptions, so hours and losses, less the delivery
 hours $\tau B$, are
 \begin{equation}\label{scope:cost}
@@ -911,6 +940,86 @@ $\tau B\omega\le E_1(B)=o(B)$. When the largest firm absorbs another at
 unchanged $z$, $N$ and $k$, losses are now multiplied by $1+\delta$ instead of
 $(1+\delta)^2$. So for every $a>0$, the largest firm's share tends to one, and
 one firm receives all orders once $Q$ is large enough.
+
+\emph{When the expected loss on each job is capped.} In \eqref{scope:cost} each
+undiscovered flaw adds $\ell$ hours to every job. The flagged exceptions contain
+$2\epsilon t\,s(k)$ undiscovered flaws on average, and the expected loss per job increases
+with this number without limit. Suppose instead that the expected loss per job is $\ell$
+times this average number while the number is below one, and equals $\ell$
+otherwise. The cap applies to the average number of flaws, not to the number
+that a particular library turns out to have. Expected losses are then
+\[
+ \ell B\min\{1,\,2\epsilon t\,s(k)\}.
+\]
+Let all other assumptions of part (1) hold with $a<b$, so that jobs per firm are
+bounded when losses are not capped. We show that there is a number $B_0\ge1$,
+independent of $\ell$, with the following property. For every $\ell$ with
+$0<\ell<1/B_0$, the largest firm's share of orders tends to one in least-cost
+allocations, and one firm receives all orders once $Q$ is large enough. We make no
+claim for larger $\ell$.
+
+Let $E_2(B)$ be the minimum of hours and capped losses less $\tau B$. It exists
+by the argument under \emph{Preliminaries}, because capped losses are nonnegative
+and continuous in the plan. As above, let $E_0(B)\sim LB^p$ with $p=2/(2+a)$ be
+overhead under local review.
+
+\emph{Step 1: every least-cost plan of a large firm reaches the cap.} Let
+$0<\ell\le1$. Since $p<1$, there is a $\underline B\ge1$, independent of $\ell$, with
+$E_0(B)\le B$ for $B\ge \underline B$. With $k=1$ and the inputs that attain $E_0(B)$,
+losses are at most $\ell B$, so
+\begin{equation}\label{scope:capupper}
+ E_2(B)\le E_0(B)+\ell B\le2B\qquad(B\ge \underline B).
+\end{equation}
+Every least-cost plan at $B\ge \underline B$ therefore has $z,N\le2B$. As $H(z)$ is at
+least a positive constant times $(1+z)^{-a}$, we have $t\ge c_1B^{1-a}$ for some
+$c_1>0$. Feasibility gives $\epsilon kt/N\le\omega<1$ and hence
+$k<N/(\epsilon t)$. Moreover, $s(k)\ge c_2k^{-\alpha}$ for all $k\ge1$ and some
+$c_2>0$. We combine these bounds and obtain
+\[
+ 2\epsilon t\,s(k)\ge2\epsilon c_2\,t\Bigl(\frac{\epsilon t}{N}\Bigr)^{\alpha}
+ \ge c_3B^{(1-a)(1+\alpha)-\alpha}=c_3B^{1-a(1+\alpha)}
+\]
+for some $c_3>0$. None of these constants depends on $\ell$. The last exponent is
+positive because $a<b=1/(1+\alpha)$. So there is a $B_0\ge \underline B$, independent of
+$\ell\in(0,1]$, such that $2\epsilon t\,s(k)\ge1$ in every least-cost plan at
+every $B\ge B_0$.
+
+\emph{Step 2: the cost of a large firm.} Let $0<\ell\le1$ again. At $B\ge B_0$, losses in every
+least-cost plan equal $\ell B$. The other terms sum to at least $E_0(B)$, because
+$\omega\ge t/N$. With \eqref{scope:capupper} this gives
+\[
+ E_2(B)=E_0(B)+\ell B\qquad(B\ge B_0).
+\]
+Since $t>0$, we have $\omega>t/N$ whenever $k>1$. So every least-cost plan at
+$B\ge B_0$ has $k=1$, and its $z$ and $N$ attain $E_0(B)$.
+
+\emph{Step 3: allocations.} Fix $\ell$ with $0<\ell<1/B_0$, and let
+$\bar E(B)=E_2(B)-\ell B$. In every allocation of $Q$ the terms $\ell B_j$ sum to
+$\ell Q$, so least-cost allocations minimize $\sum_j\bar E(B_j)$. For
+$0<B\le B_0$, $E_2(B)\ge1$ gives $\bar E(B)\ge1-\ell B_0>0$. For $B\ge B_0$,
+$\bar E(B)=E_0(B)\ge1$. Hence $\bar E$ is bounded below by a positive constant,
+and $\bar E(B)\sim LB^p$ with $p<1$.
+
+A least-cost allocation exists by the first paragraph of \emph{Allocation of
+orders} applied to $E_2$ with $E_2(0)=1$, since $E_2\ge1$ and bounded costs again
+bound $z$, $N$ and $k$ and keep $\omega$ away from one. Let
+$\bar\phi(v)=\inf_{0<B\le v}\bar E(B)/B$. It is positive, and
+$\bar\phi(v)\sim\bar E(v)/v$. If $\theta$ is the largest firm's share, then
+$\bar E(Q)\ge\sum_j\bar E(B_j)\ge Q\,\bar\phi(\theta Q)$, and $\theta\to1$ as before.
+
+Suppose that a second firm with $B_2$ jobs remains beside the largest, which has
+$B_1$, so that $\delta=B_2/B_1\to0$. At large $Q$ we have $B_1\ge B_0$. By Step 2
+the largest firm then has $k=1$ and overhead $E_0(B_1)$, and $\omega\to0$ because
+$\tau B_1\omega\le E_0(B_1)=o(B_1)$. Let it take over the jobs of the other firm
+at unchanged $z$, $N$ and $k$. Its losses are then at most $\ell(B_1+B_2)$. Its
+overhead rises by at most $5\delta E_0(B_1)$ at large $Q$, as computed under
+\emph{Allocation of orders}. The largest firm's term in the sum of $\bar E$ therefore
+rises by at most $5\delta\bar E(B_1)$, while removing the other firm saves
+$\bar E(B_2)\ge B_2\bar\phi(B_2)$. For fixed $\delta_0>0$ and
+$\delta\le\delta_0$, we have
+$\bar\phi(B_2)\ge\bar\phi(\delta_0B_1)\sim\delta_0^{p-1}\bar E(B_1)/B_1$. With
+$\delta_0^{p-1}>10$ the saving exceeds the rise at large $Q$, which contradicts
+cost minimization. So one firm receives all orders once $Q$ is large enough.
 
 \emph{Repeated reviews in public data.} Sharma~\cite{sharma2026} ran the same
 AI review ten times on two sets of code changes with known flaws. The first set,
