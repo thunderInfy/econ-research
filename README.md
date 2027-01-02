@@ -22,7 +22,8 @@ even as the share handled by its largest operating team tends to zero.
 Adding teams spreads software development over more orders, while time
 spent reviewing exceptions limits the orders each team can handle.
 Consider firms that share software only internally and flag a fixed
-fraction of exceptions for review spread evenly over their teams. The
+fraction of exceptions for review spread evenly over their teams, with
+every operator on a reviewing team reading each exception. The
 miss-rate exponent measures how quickly exceptions fall with
 development hours, and the reporting exponent measures how quickly the
 average number of teams reviewing a flagged exception rises with the
