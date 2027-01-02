@@ -19,7 +19,9 @@ before replication. Plans can be used at fractional weight
 \cite[\S3.3 and Appendix~B.1]{ikl}, and the capacity of a plan does not
 determine who owns repeated teams. To study ownership, we let each parent
 firm own an integer number of sites, which share its software and review
-each other's work. A firm's size then depends on what its teams save by
+each other's work. We assume that all teams in a firm fall under one
+review rule, which spreads reviews over all of them, as might happen if a
+standard or regulation applied to the whole firm. A firm's size then depends on what its teams save by
 sharing software and on the reviews they impose on each other.
 
 \input{figures/scope}
@@ -49,13 +51,20 @@ approaches one as the market expands, while the share of its largest team
 vanishes, even if that team's staff grows. If the reporting exponent is
 larger, output per firm is bounded in every cost-minimizing allocation, and
 the number of firms rises without limit as the market grows
-(Section~\ref{sec:review}).
+(Section~\ref{sec:review}). This bound applies to teams that must review each
+other's work under one rule. If an owner could run divisions with separate libraries and
+separate review, one owner could hold all of them at the same total hours.
 
-The outcome also depends on which teams review flagged exceptions and which
-firms may use the software. When a single designated team reviews all of a
-firm's flagged exceptions, output per firm can remain bounded at exponents
-for which evenly distributed reviews would favor one owner
-(Section~\ref{rev:designation}). If teams review only their own work and
+The outcome also depends on who reviews flagged exceptions and which
+firms may use the software. Suppose that all operators still review the
+exceptions at their own site, but the operators at a reviewing team take turns
+reading the exceptions sent there, so that only one of them reads each. For a positive reporting exponent $\beta$, orders
+then concentrate in one firm if the miss-rate exponent exceeds
+$\beta/(1+\beta)$, a lower threshold than $\beta$ (Section~\ref{sec:review}). If
+instead a single designated team reviews all of a firm's flagged exceptions and
+every operator on that team reads each one, output per firm can be bounded in any cost-minimizing allocation at exponents for which
+evenly distributed reviews would favor one firm, although we do not prove that
+such an allocation exists (Section~\ref{rev:designation}). If teams review only their own work and
 software can be shared freely across firms, the same teams can be regrouped
 under one owner or many without adding labor (Section~\ref{sec:sharing}).
 

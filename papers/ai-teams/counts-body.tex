@@ -2,7 +2,8 @@
 
 When $\beta$ exceeds $a$ by a fixed amount, each firm's output is bounded
 and the number of parent firms grows without limit
-(Proposition~\ref{rev:ownership}). When $a$ exceeds $\beta$, one firm's share
+(Proposition~\ref{rev:ownership}). As before, a firm is a set of teams with
+one library and one review rule that covers all of them. When $a$ exceeds $\beta$, one firm's share
 approaches one. To find when a second or third firm lowers total cost
 between these cases, we let the gap $\delta=\beta-a$ fall to zero from
 above as $Q$ grows. If at $\beta=a$ every finite firm costs more per job than
@@ -87,9 +88,14 @@ smaller scale and the second, negative term is the saving on review. Under an eq
 among $k$ firms they reduce to $R(k^\mu-1)-As^\mu\log k$.
 \supref{app:coeff} derives both coefficients.
 
-At an output of order $\delta^{-1/\mu}$ the leading scaled difference in cost
-between one firm and two equal firms vanishes. Halving a small gap roughly quadruples this
-scale for pure invoices.
+For two equal firms this limit is zero at
+\[
+ s_1=\left[\frac{R(2^\mu-1)}{A\log2}\right]^{1/\mu},
+\]
+positive for smaller $s$ and negative for larger $s$. As $\delta\downarrow0$, one firm and two equal firms therefore
+require the same hours at some output asymptotic to $s_1\delta^{-1/\mu}$. For
+pure invoices $\mu=1/2$, so halving $\delta$ multiplies $s_1\delta^{-1/\mu}$ by
+four.
 
 \subsection{Cutoffs for All Partitions}
 
@@ -139,7 +145,7 @@ switches as current scaled output, $s_Q=\delta^{1/\mu}Q$, rises
 (Appendices~\ref{app:countbound}, \ref{app:countswitch}
 and~\ref{app:countshift}).
 
-\begin{corollary}[Firm Size and Changes in Ownership]\label{rev:countswitch}
+\begin{corollary}[Firm Size and Changes in the Firm Count]\label{rev:countswitch}
 For the task functions in this section, if $f_a(B)\le M_*$ at
 some finite $B>0$, all optimal firm loads are bounded uniformly
 in $Q$ and $\beta\in[a,1]$.

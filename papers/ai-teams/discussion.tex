@@ -19,10 +19,11 @@ Section~\ref{sec:counts}, where the reporting exponent falls
 toward the fixed miss-rate exponent as the market grows.
 
 If each firm would otherwise build its own library, either a merger or a license can avoid
-the duplication. If our rule has a firm's teams review each other's exceptions
+the duplication. If the merged firm must apply our review rule with $\beta>0$ to all its teams
 and teams are fixed, a merger raises the mean number of sites reviewing
-each firm's flagged exceptions and a license does not. An owner free to keep each former
-firm's review arrangements would need no more total hours than the licensed firms.
+each flagged exception and a license does not. An owner who can keep the former
+firms as divisions that share one library but review separately needs no more total hours than the licensed firms.
+If the owner can also make each site a division of its own, no site reviews another's exceptions, and our bound on output per firm for $\beta>a$ no longer applies.
 
 In the main model, quality is fixed and more review only adds hours. In
 \supref{app:scope}, a firm has one library, delivery takes time, and the owner chooses the
@@ -32,12 +33,18 @@ and let $b=1/(1+\alpha)$. In least-cost allocations, if $a>b$, one firm receives
 flagged exception grows like $N^b$. If $a<b$, orders per firm stay bounded.
 If the chance instead falls geometrically, then for every fixed $a>0$ one firm receives all orders in a large enough market,
 and the number of reviewing sites still grows, like $\ln N$. If the chance tends to a positive limit,
-the ownership threshold is $a=1$ instead of $a=b$, and the result gives no rate for the number of reviewing sites.
+the threshold for a single firm is $a=1$ instead of $a=b$, and the result gives no rate for the number of reviewing sites.
 We make no claim at $a=b$ in the first case or at $a=1$ in the last.
+These results assume that different exceptions contain different flaws and that development does not change the chance that a flagged exception
+still has an undiscovered flaw after a given number of reviews. The supplement gives an example with $a>b$ in which development leaves flaws that are harder to detect and orders per firm stay bounded.
+If both assumptions hold but each missed flaw costs a fixed number of hours only once, one firm receives all orders in a large enough market for every $a>0$.
 
-In public data from ten runs of the same AI review~\cite{sharma2026}, 76\% of known serious flaws in one set
-(Validation Bench) and 41\% in another (Martian) were never detected.
-Assuming independence across reviews and flaws, we reject a single detection probability common to all flaws within each set.
+In public data from ten runs of the same AI review~\cite{sharma2026}, 173 of 227 known serious flaws in one set
+(Validation Bench) and 27 of 66 in another (Martian) were missed in all ten runs.
+We took the flaw labels and the matching of review comments to flaws from the source without checking them.
+If runs and flaws are independent, a single detection probability common to all flaws fits either set poorly (\supref{app:scope}).
+Differences in this probability do not rule out geometric decay, which also holds if each flaw has one of two probabilities strictly between zero and one
+and runs are independent given that probability.
 Ten runs of one model cannot tell the three cases apart or show how separate teams would do. We omit teams' incentives to review, and our result on chosen review does
 not apply where rules, liability or contracts set scope.
 

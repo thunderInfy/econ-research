@@ -108,6 +108,24 @@ firm's output diverges. A finite minimum equal to $M_*$ leaves
 this test inconclusive.
 \end{proposition}
 
+Each firm in Proposition~\ref{rev:ownership} has one library and one review
+rule, in which $N$ counts all its sites. Suppose instead that an owner may hold
+several \emph{divisions}, each with its own library, and that exceptions are
+reviewed only within a division, whose own sites $N$ then counts. A division with $B$ jobs then requires the same hours as a firm
+with $B$ jobs. One owner can therefore hold all the firms of any allocation as
+divisions, and any plan with divisions can be split into independent firms, in
+both cases at the same total hours. The minimum is unchanged, and the
+proposition applies to divisions. For $a<\beta$, jobs and sites per division
+are bounded in every optimum, but one owner may hold all the divisions, so the
+bound does not limit what an owner can hold. For $a>\beta$, whenever a single
+firm requires fewer hours than any split, every optimum has one owner with one
+division. When we know only that the largest firm's share tends to one, the
+largest division's share tends to one, and so does its owner's, but other
+divisions may remain. If divisions share one library and still review
+separately, the minimum is no higher than with separate libraries. The most
+developed library can serve every division, and a lower miss rate never raises
+staffing.
+
 When $a>\beta$, exceptions fall fast enough with development that the
 additional reviews of each flagged exception do not offset the saving
 from sharing the library, and one firm's share approaches one. The number
@@ -240,27 +258,22 @@ more staff.
 Consider a pure firm with 80 invoices, eight active sites, three minutes
 of delivery per invoice, no imitation and $\beta=1/3$, so that exactly
 one other site reviews each flagged exception. Under designation seven
-sites send all their flagged exceptions to site~0, which still rotates
-its own uniformly over the seven. With invoices and coverage chosen optimally
-under each rule, designation requires fewer hours than rotation for
-$0<\eps\le1/7$. At $\eps=0.25$, every designated allocation requires
-more hours than rotation. The total under designation falls toward 114.23
-hours as site~0 gives up its last invoices. No plan with eight active sites
-attains this bound, which already exceeds the 103.05 hours under rotation.
-
-At $\eps=0.10$ the saving depends on moving invoices as well. With ten
-invoices per site and the library that minimizes hours under rotation,
-designation raises total hours from 92.54 to 151.40 after staffing
-adjusts. Reducing site~0's load to about 4.3 invoices at the same
-coverage lowers the total to 92.39 (\supref{app:routes}).
+sites send all their flagged exceptions to the designated site, which still
+rotates its own uniformly over the seven. With invoices and coverage chosen
+optimally under each rule, designation requires fewer hours than rotation for
+$0<\eps\le1/7$. At $\eps=0.25$, every plan with designation requires more hours
+than the best plan with rotation. At $\eps=0.10$ the saving depends on
+giving the designated site fewer invoices. With ten invoices at every site
+and the library that minimizes hours under rotation, designation requires more
+hours (\supref{app:routes}).
 
 Designation can also limit the size of the firm. Let the numbers of
 firms and sites vary at $\beta=1/3$ and a fixed $0<\eps<1$, with uniform
 rotation in firms with fewer than eight sites. In larger firms every
-other site includes site~0 among its reviewers and rotates any additional
-reviews over the remaining sites, while site~0 rotates its own uniformly over
-all the others. With eight or more sites, each operator at
-site~0 must review every flagged exception in the firm. With fewer, local
+other site includes the designated site among its reviewers and rotates any
+additional reviews over the remaining sites, while the designated site rotates
+its own uniformly over all the others. With eight or more sites, each operator
+at the designated site must review every flagged exception in the firm. With fewer, local
 review alone requires $BH_P(z)<8$. In either case the development hours of
 pure teams without imitation must grow at least quadratically with firm
 output. Output per firm is therefore bounded in any cost-minimizing

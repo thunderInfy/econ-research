@@ -108,7 +108,7 @@ The four bundled PDF plots are byte-for-byte copies of those in the analysis at 
 
 ### Repeated reviews and chosen review scope
 
-The first command recomputes the counts of flaws missed in all ten reviews and the fits with one common detection rate, both reported in §8, and prints the contents of `analysis/review/discovery.json`. The [review README](../../analysis/review/README.md) lists the data sources. The second compares one firm's numerical minimum cost with the asymptotic costs in Appendix F.10 of the supplement at selected parameters. Both use only the standard library.
+The first command recomputes the counts of flaws missed in all ten reviews, reported in §8, and the full distribution of detections and the fits, reported in Appendix F.10 of the supplement. It prints the contents of `analysis/review/discovery.json`. The [review README](../../analysis/review/README.md) lists the data sources. The second compares one firm's numerical minimum cost with the asymptotic costs in Appendix F.10 of the supplement at selected parameters. Both use only the standard library.
 
 ```sh
 python3 -I -B analysis/review/discovery.py

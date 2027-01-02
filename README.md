@@ -21,27 +21,29 @@ the market grows, a single AI firm can account for nearly all orders
 even as the share handled by its largest operating team tends to zero.
 Adding teams spreads software development over more orders, while time
 spent reviewing exceptions limits the orders each team can handle.
-Consider firms that share software only internally and flag a fixed
-fraction of exceptions for review spread evenly over their teams, with
-every operator on a reviewing team reading each exception. The
-miss-rate exponent measures how quickly exceptions fall with
-development hours, and the reporting exponent measures how quickly the
-average number of teams reviewing a flagged exception rises with the
-number of teams in the firm. In every cost-minimizing allocation,
-orders concentrate in one firm as the market grows if the miss-rate
-exponent is larger, and output per firm remains uniformly bounded if
+Consider firms that share software only internally, apply one review rule
+to all their teams, and flag a fixed fraction of exceptions, strictly
+between zero and one, for review spread evenly over these teams, with every operator on a reviewing
+team reading each exception sent to it. The
+share of cases missed falls as a power of development hours, the
+miss-rate exponent, and the average number of teams reviewing a flagged
+exception rises as a power of the number of teams in the firm, the
+reporting exponent. With both exponents fixed, in every
+cost-minimizing allocation, the largest firm's share of orders tends to
+one as the market grows if the miss-rate exponent is larger, and output per firm remains uniformly bounded if
 the reporting exponent is larger. With local review and software shared
-freely across firms, common ownership has no cost advantage. Gains from
-specialization depend on initial task assignments and reassignment
-costs. In a competitive market, specialized AI models can displace
-human specialists even at equal rents and average skill.
+freely across firms, common ownership has no cost advantage when whole
+teams can be regrouped. Gains from specialization depend on initial task
+assignments and reassignment costs. In a competitive market, replacing
+generalist AI models with specialized ones at the same hourly rent and
+average skill on each task can displace human specialists.
 
 ### Replication
 
 The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/b1b66b6bfced11add4cb4a8ffb68dd7aff6ff051/analysis) has six directories with their own instructions. The paper and supplement use these four, and the supplement also uses one script, `scope.py`, from a fifth, [market](analysis/market/README.md). They do not use the rest of `market` or anything in [auditing](analysis/auditing/README.md).
 
 - [Assignment, human participation, coordination, capacity, routing and unequal firms](analysis/robustness/README.md) (Figure 2 and the reassignment check in §2.5)
-- [Review across sites, firm counts and repeated AI reviews](analysis/review/README.md) (Figures 3 and 4, and the repeated-review counts in §8)
+- [Review across sites, firm counts and repeated AI reviews](analysis/review/README.md) (Figures 3 and 4, and the repeated-review counts in §8 and Appendix F.10)
 - [Team composition and productivity](analysis/composition/README.md) (Figure S1)
 - [Software sharing and ownership](analysis/inheritance/README.md) (Figure S2)
 

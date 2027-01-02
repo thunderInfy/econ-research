@@ -2,7 +2,7 @@
 \input{preamble}
 
 % Commit whose supplement PDF belongs to this version. tools/check.py compares the two.
-\newcommand{\supplementrevision}{652d40c958d17b2aa8f87126e276e36e1ae3ba91}
+\newcommand{\supplementrevision}{331b09aca34cc24f5c10edee57532cb184c36eb6}
 \newcommand{\supplementurl}{\repo/blob/\supplementrevision/papers/ai-teams-supplement/main.pdf}
 \setpagenote{2}{Supplementary material}{\supplementurl}
 
@@ -23,19 +23,22 @@ even as the share handled by its largest operating team tends to zero.
 A firm with more teams spreads software development over more orders, but the
 time each team spends reviewing exceptions, the cases that the software
 misses, limits the orders it can handle. We study firms
-that share software only internally and flag a fixed fraction of exceptions
-for review spread evenly over their teams. Every operator on a reviewing team
+that share software only internally, apply one review rule to all their teams,
+and flag a fixed fraction of exceptions, strictly between zero and one, for
+review spread evenly over these teams. Every operator on a reviewing team
 reads each exception sent to it. The share of cases missed falls as
 a power of development hours, the miss-rate exponent, and the average number
 of teams reviewing a flagged exception rises as a power of the number of
-teams in the firm, the reporting exponent. In every cost-minimizing
-allocation, orders concentrate in one firm as the market grows if the
-miss-rate exponent is larger, and output per firm remains uniformly bounded
+teams in the firm, the reporting exponent. With both exponents fixed, in every cost-minimizing
+allocation, the largest firm's share of orders tends to one as the market grows
+if the miss-rate exponent is larger, and output per firm remains uniformly bounded
 if the reporting exponent is larger. With local review and software shared freely
-across firms, common ownership has no cost advantage. Gains from
+across firms, common ownership has no cost advantage when whole teams can be
+regrouped. Gains from
 specialization depend on how tasks are initially assigned and on the cost of
-reassigning them. In a competitive market, specialized AI models can displace
-human specialists even at equal rents and average skill.
+reassigning them. In a competitive market, replacing generalist AI models with
+specialized ones at the same hourly rent and average skill on each task can
+displace human specialists.
 \end{abstract}
 
 \maketitle
