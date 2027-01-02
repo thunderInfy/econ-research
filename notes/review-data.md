@@ -19,8 +19,9 @@ reports.
    lists of flaws were made without those reviews: 227 flaws and 66 flaws, CC BY 4.0. Most other repeated-review data, and
    the usability studies we looked at, list only the flaws that the reviews themselves found. Such lists cannot identify
    s_inf.
-2. **The data reject the simplest version of (b) and cannot separate (a), (b) and (c).** One common detection probability is
-   rejected overwhelmingly, with or without some flaws that are never found. After ten reviews 76% [69, 82] and 41%
+2. **The simplest version of (b) fits the data very poorly, and the data cannot separate (a), (b) and (c).** If
+   flaws are independent, and reviews are independent given each flaw's detection probability, one common probability fits far worse than a distribution of probabilities, with or without some flaws that are never
+   found. This compares likelihoods; we ran no formal test of it. After ten reviews 76% [69, 82] and 41%
    [28, 54] of flaws are still undiscovered [R]. But a plateau, a power law and a curve that turns geometric after the
    tenth review all fit the same counts. Their predictions for k = 100 range from .30 to .71 in the larger set [R].
 3. **Repeating one model is worse than mixing reviewers, on average, but not clearly worse than repeating the best one.**
@@ -91,8 +92,9 @@ The profile ranges use the usual likelihood drop of 1.92 and ignore clustering b
 gives 0 to .63 and 0 to .47 for the mass, and .05 to .33 and .14 to 1.07 for α. α is the beta's first parameter, since the beta's s(k) ~ k^-α for large k. A strict rule for matching a finding to a flaw
 changes little (α = .07 and .21; gain slopes .87 and .95).
 
-**Rejected:** all flaws are equally easy to find; also, all flaws that can be found are equally easy to find. Flaws differ
-a great deal, and many are never found in ten tries.
+**Very poor fit under the same independence assumptions (no formal test run):** all flaws are equally easy to find; also, all flaws that can be found are equally
+easy to find. In the better-fitting beta and grid mixtures flaws differ a great deal, and many known flaws
+were missed in all ten reviews.
 
 **Not identified: the tail.** We refitted with free-form mixtures, which assume no formula. In each row the restriction
 forces one of the three cases.
@@ -219,16 +221,16 @@ models is not a fair comparison here, because the flaws differ.
    curve, and the sets already differ by nearly two to one.
 
 We find points 1 and 5 decisive against calibrating β. What survives is narrower and only negative: in the two
-sets of identical AI reviews, flaws are not equally easy to find, and that assumption is the simplest reason to expect
-β = 0.
+sets of identical AI reviews, equally detectable flaws fit the counts very poorly under these independence
+assumptions, and equal detectability is the simplest reason to expect β = 0.
 
 ## 5. Verdict
 
 **(ii): one remark with numbers.** For example: "In two public sets of ten identical AI reviews, 76% and 41% of known
-serious flaws were missed every time, and one common detection rate is rejected. Ten reviews cannot show whether the rest
-would ever be found, so the data do not choose between our cases." Any α quoted would be a product of the beta formula.
+serious flaws were missed every time, and one common detection rate fits the counts very poorly if reviews are independent. Ten reviews
+cannot show whether the missed flaws would ever be found, so the data do not choose between our cases." Any α quoted would be a product of the beta formula.
 
-Not (i): the tail, which is the whole question, is unidentified. Not (iii): the rejection of equal detectability is sharp
+Not (i): the tail, which is the whole question, is unidentified. Not (iii): the poor fit of equal detectability is plain
 and bears on a stated assumption. (iv) only if the paper makes chosen scope a main result.
 
 **What would change it.** Towards (i): flaws listed in advance, at least 300 of them, each reviewed 40 or more times; or

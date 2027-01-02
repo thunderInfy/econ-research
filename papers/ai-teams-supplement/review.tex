@@ -661,8 +661,14 @@ $\omega=(1-\epsilon+\epsilon k)t/N$ of operators' time, and plans need $\omega<1
 
 After $k$ reviews, a flagged exception still contains an undiscovered flaw
 with probability $s(k)$. The function $s$ is positive, continuous and
-nonincreasing, and is linear between integers. An undiscovered flaw costs the
-owner $\ell>0$ hours on each of the $B$ jobs that use the library. The firm
+nonincreasing, and is linear between integers. It does not depend on $z$. We
+thus assume that development changes the number of flagged exceptions but
+neither the chance that one contains a flaw nor the distribution of
+detectability among these flaws. Each flagged exception contains at most one
+flaw, and different exceptions contain different flaws. An undiscovered flaw
+costs the owner $\ell>0$ hours on each of the $B$ jobs that use the library. After
+the proof we consider a function $s$ that changes with development and a flaw
+that costs hours only once. In both cases different exceptions still contain different flaws. The firm
 has $2\epsilon t$ flagged exceptions, so hours and losses, less the delivery
 hours $\tau B$, are
 \begin{equation}\label{scope:cost}
@@ -832,7 +838,7 @@ in all three parts, because either $N\to\infty$ in the only firm or every firm
 stays bounded. The results at $a=\beta$ and the finite calculations
 use the imposed rule, and we do not extend them to a chosen scope.
 
-\emph{When detection follows a power law.} Suppose that a flagged exception contains at most one flaw, with a fixed
+\emph{When detection follows a power law.} Suppose that a flagged exception contains a flaw with a fixed
 probability, that each site finds the flaw with probability $u$, independently
 across sites given $u$, and that $u$ varies across flaws. Then, at integer $k$,
 $s(k)$ is proportional to the mean of $(1-u)^k$.
@@ -844,13 +850,112 @@ geometrically. Part (2)
 covers flaws that share one $u\in(0,1)$, and part (3) covers a positive share
 of flaws with $u=0$.
 
+\emph{When development leaves flaws that are harder to detect.} If $s$ depends
+on $z$, the decay of $s$ at each fixed $z$ does not determine the threshold.
+Let $a=3/4$ and $H(z)=(1+z)^{-3/4}$, and write $h=H(z)$. Suppose that each
+flagged exception contains one flaw with a fixed probability $\pi\in(0,1]$ and
+that, at development $z$, the probability $u$ with which a site finds the flaw
+is uniform on $(0,h)$. Reviews are independent given $u$, and the fixed fraction
+$\epsilon$ of exceptions is flagged independently of $u$. At integer $k$ a
+flagged exception then contains an undiscovered flaw with probability
+\[
+ s_z(k)=\frac{\pi}{h}\int_0^h(1-u)^k\,du
+ =\pi\,\frac{1-(1-h)^{k+1}}{(k+1)h},
+\]
+and $s_z$ is linear between integers, because whether an exception receives the
+lower or the higher number of reviews is independent of whether it contains a
+flaw and of $u$. At fixed $z$ it is asymptotic to
+$\pi/(hk)$, which is the case $\alpha=1$ and $b=1/2$ of part (1). Since $a>b$,
+part (1) would give a single firm in a large market if $s$ were this function
+at every $z$. We show that jobs per firm are instead bounded.
+
+Let $E(B)$ be the minimum of \eqref{scope:cost} with $s_z$ in place of $s$, and
+suppose that $E(B)\le mB$ along a sequence $B\to\infty$. In least-cost plans
+$z,N\le mB$. Since $\omega\ge\epsilon kt/N$, $t=Bh$ and $\omega<1$,
+\[
+ kh<\frac{N}{\epsilon B}\le\frac m\epsilon .
+\]
+Let $j=\lceil k\rceil$. Then $j\le k+1$ and $h\le1$, so $jh\le m/\epsilon+1$, and
+$s_z(k)\ge s_z(j)$ because $s_z$ is nonincreasing. With probability one half,
+$u\le h/2$. Since $1-x\ge4^{-x}$ on $[0,1/2]$, by concavity of $1-x-4^{-x}$ and
+its zeros at the endpoints, $(1-u)^j\ge(1-h/2)^j\ge2^{-jh}$ for these $u$. Hence
+\[
+ s_z(k)\ge\frac\pi2\,2^{-(m/\epsilon+1)} .
+\]
+Losses are $2\epsilon\ell Bt\,s_z(k)=2\epsilon\ell B^2h\,s_z(k)$, and
+$h\ge(1+mB)^{-3/4}$. They are therefore at least a positive constant times
+$B^{2-a}=B^{5/4}$, which contradicts $E(B)\le mB$. So $E(B)/B\to\infty$. Since
+$s_z(k)$ is continuous in $(z,k)$, minima exist and $E$ is lower semicontinuous
+as before. The first paragraph of \emph{Allocation of orders} then shows that a
+least-cost allocation exists and that jobs per firm are bounded in $Q$ in every
+such allocation.
+
+\emph{When a flaw costs a fixed amount once.} Return to a function $s$ that
+does not depend on $z$, and suppose that an undiscovered flaw costs the owner
+$\ell$ hours in total, however many jobs use the library. Losses are then
+$2\epsilon\ell t\,s(k)$. Let $E_1(B)$ be the minimum of hours and losses less
+$\tau B$, and let $E_0(B)$ be overhead under local review, which is the case
+$\beta=0$ of \supref{app:overhead}. Since $\omega\ge t/N$, with equality at
+$k=1$, and losses are nonnegative, $E_1(B)\ge E_0(B)$. Using $k=1$ and the
+inputs that attain $E_0(B)$ gives $E_1(B)\le E_0(B)+2\epsilon\ell t\,s(1)$. At
+$\tau>0$ these inputs satisfy $z/B^p\to x>0$ along subsequences, with
+$p=2/(2+a)$, and $x$ is bounded away from zero. Hence $t$ is of order at most
+$B^{1-ap}=B^{(2-a)/(2+a)}=o(B^p)$, and
+\[
+ E_1(B)\sim E_0(B)\sim LB^{2/(2+a)}
+\]
+for every $a>0$ and every $s$ as above, where $L$ is the constant for local
+review. The argument under \emph{Allocation of orders} applies to $E_1$, because
+$E_1\ge1$, the index $p$ is below one, and $\omega\to0$ follows from
+$\tau B\omega\le E_1(B)=o(B)$. When the largest firm absorbs another at
+unchanged $z$, $N$ and $k$, losses are now multiplied by $1+\delta$ instead of
+$(1+\delta)^2$. So for every $a>0$, the largest firm's share tends to one, and
+one firm receives all orders once $Q$ is large enough.
+
+\emph{Repeated reviews in public data.} Sharma~\cite{sharma2026} ran the same
+AI review ten times on two sets of code changes with known flaws. The first set,
+from Validation Bench, has 168 changes, each with at least one flaw labeled
+serious, and 227 such flaws. The source states that this selected sample cannot
+estimate yield on ordinary changes. The second set, from the Martian benchmark,
+has the 66 flaws labeled high or critical in severity, which occur in 34 of 50
+changes. The reviewing model saw the title, description and text of each change,
+without the labels or earlier reviews. Another AI model compared the review
+comments with the known flaws of the same change and scored each match, and
+scores of at least $0.6$ counted as detections. It was told that a match means
+the same specific defect and that the same area or broad topic is insufficient. We
+took the labels and matches from the source without checking them, and the source
+reports no check of the matches by people. The numbers of flaws found by exactly
+$0,1,\dots,10$ of the ten reviews are
+\[
+\begin{array}{@{}l@{\quad}rrrrrrrrrrr@{}}
+ \text{Validation Bench}&173&16&5&7&5&3&2&3&3&3&7\\
+ \text{Martian}&27&6&1&6&3&0&1&5&4&5&8 .
+\end{array}
+\]
+If reviews and flaws were independent and every flaw had the same detection
+probability, the maximum-likelihood probabilities would be $0.104$ and $0.358$.
+All ten reviews would then be expected to miss about 76 of the 227 flaws and
+fewer than one of the 66, compared with 173 and 27 in the data. This comparison
+describes the fit, and \texttt{discovery.py} contains no formal test of a common
+probability. Poor fit
+of a common probability does not rule out part (2). If reviews are independent given a flaw's detection
+probability, and each flaw has one of two probabilities in $(0,1)$ in fixed
+positive shares, $s(k)$ still decays geometrically, at the rate set by the
+smaller probability. We also fitted mixtures of binomial counts on a grid of
+detection probabilities that are all at least $0.01$. Their log-likelihoods are
+$-238.16$ and $-128.74$ in the two sets, compared with $-237.68$ and $-124.46$
+for a multinomial distribution without restrictions. All four omit the
+multinomial coefficient for the observed counts, which is the same for both
+models. Such mixtures imply at least geometric decay. Ten reviews therefore do not
+show which part of the proposition applies. The counts and fits are in
+\analysisdir{review}, \texttt{discovery.py}.
+
 \emph{Limits.} The result does not apply where rules, liability or contracts
 set the number of reviewers, and it assumes that the owner bears the losses in
-full. Each loss is proportional to the jobs that use the library. The
-proposition does not cover flaws whose cost does not grow with $B$, as when a flaw
-harms one customer with a fixed number of jobs. At $\tau=0$ a further review no longer delays deliveries, and the
+full. At $\tau=0$ a further review no longer delays deliveries, and the
 formulas for $k$ do not apply. Because a firm has one library here, the
-thresholds concern jobs per library. If an owner could run several
-libraries, each with its own development, teams and review and with costs that simply
-add up, they would cost in total what separate firms cost, and the result would not limit the owner's size. Finally, sites may share blind spots, in which case $s$ can fall more
+thresholds concern jobs per library. If an owner could run several divisions,
+each with its own library, teams and review, and hours and losses added across
+divisions, they would cost in total what separate firms cost. The bounds on jobs per firm would then hold for each
+division and would not limit what the owner can hold. Finally, sites may share blind spots, in which case $s$ can fall more
 slowly than independent reviews would suggest.
