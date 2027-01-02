@@ -49,3 +49,15 @@ uv run --no-project --python cpython@3.12 python -I -B -m unittest discover -s a
 ```
 
 The tests recompute all settings at S = 10⁴ and the mixed ones at 10⁸.
+
+## Review scope as a choice
+
+`scope.py` is a separate small calculation for [`notes/review-scope.md`](../../notes/review-scope.md). One library serves B jobs, and the number of sites k that review each flagged exception is chosen against the loss from flaws that stay hidden, which falls as k^(-α). It compares one owner with one-site licensees who have no contract to review for each other. Site counts are real numbers, and all parameters are illustrative.
+
+- The growth rates of cost and scope between B = 10¹² and 10¹⁶ match the formulas in the note.
+- At a = 2, α = 1 and τ = 0.05 the licensees use fewer hours up to 10⁴ jobs and more from 10⁵. Their total cost, with losses, is higher at every size from 10³.
+- If producers bear only a quarter of the losses, one example has the licence cheaper in total.
+
+```sh
+uv run --no-project --python cpython@3.12 python -B analysis/market/scope.py
+```

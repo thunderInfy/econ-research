@@ -100,7 +100,8 @@ def check_analysis():
                                 "adoption.csv", "slopes.csv", "critical.csv", "shares.csv",
                                 "sizes.csv", "falling.csv", "partitions.csv"), ())
     # test_market recomputes a subset of market.csv, covering every setting.
-    check_experiment(MARKET, ("test_market.py", "market.py", "market.csv"), ())
+    check_experiment(MARKET, ("test_market.py", "market.py", "market.csv",
+                              "test_scope.py", "scope.py"), ())
     with TemporaryDirectory() as scratch:
         results = Path(scratch, "results.csv")
         comparison = Path(scratch, "comparison.csv")
