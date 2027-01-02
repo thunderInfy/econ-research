@@ -1,8 +1,8 @@
 \section{Discussion and Conclusion}\label{sec:implications}
 
 AI firms could grow ever larger while their operating teams
-remain small relative to the market, even if team staff grows. Suppose software stays within the firm, a fixed
-fraction $\epsilon\in(0,1)$ of exceptions is flagged, and reviews
+remain small relative to the market, even if team staff grows. Suppose teams share software
+freely, but only within their firm, a fixed fraction $\epsilon\in(0,1)$ of exceptions is flagged, and reviews
 rotate uniformly over teams. Suppose also that the miss rate falls like $z^{-a}$ in
 development hours $z$, and that a firm with $N$ teams has each flagged exception reviewed by
 $N^\beta$ teams on average. If $\beta<a$, then in every cost-minimizing allocation
@@ -10,10 +10,13 @@ one firm's share of orders tends to one as the market grows.
 
 With local review and software
 freely usable across firms, whole teams can
-regroup under separate owners with no extra hours (Proposition~\ref{shr:owners}). Suppose that, under these conditions, each independent firm's orders exactly fill
-a whole number of teams of the cost-minimizing size. If these firms still needed more hours than a single owner of all the teams,
+regroup under separate owners with no extra hours (Proposition~\ref{shr:owners}). Suppose that, under these conditions, each independent firm's
+orders are a whole multiple of the orders per team in one cost-minimizing allocation for the entire market. If these firms still needed more hours than a single owner of all the teams,
 ownership would seem to add something we omit. Sections~\ref{sec:model}--\ref{sec:counts} minimize hours for given orders
 and offer no theory of prices, wages, entry, displacement, market power or welfare.
+We vary market size with technology fixed, except in
+Section~\ref{sec:counts}, where the reporting exponent falls
+toward the fixed miss-rate exponent as the market grows.
 
 If each firm would otherwise build its own library, either a merger or a license can avoid
 the duplication. If our rule has a firm's teams review each other's exceptions
@@ -21,29 +24,22 @@ and teams are fixed, a merger raises the mean number of sites reviewing
 each firm's flagged exceptions and a license does not. An owner free to keep each former
 firm's review arrangements would need no more total hours than the licensed firms.
 
-In the main model, more review only adds hours. In
+In the main model, quality is fixed and more review only adds hours. In
 \supref{app:scope}, a firm has one library, delivery takes time, and the owner chooses how many sites
 review each flagged exception. A flaw that these reviews miss costs the owner hours on every job that uses the library.
-Suppose first that the chance a flaw survives $k$ reviews falls as $k^{-\alpha}$, and let $b=1/(1+\alpha)$.
-If $a>b$, one firm receives all orders in a large enough market, and the number of sites reviewing each
+Suppose first that the chance a flagged exception still has an undiscovered flaw after $k$ reviews falls like $k^{-\alpha}$,
+and let $b=1/(1+\alpha)$. In least-cost allocations, if $a>b$, one firm receives all orders in a large enough market, and the number of sites reviewing each
 flagged exception grows like $N^b$. If $a<b$, orders per firm stay bounded.
-If the chance instead falls geometrically, one firm receives all orders in a large enough market for every $a>0$,
+If the chance instead falls geometrically, then for every fixed $a>0$ one firm receives all orders in a large enough market,
 and the number of reviewing sites still grows, like $\ln N$. If the chance tends to a positive limit,
-the ownership threshold is $a=1$, and the result gives no rate for the number of reviewing sites.
-We make no claim when $a$ equals its threshold.
+the ownership threshold is $a=1$ instead of $a=b$, and the result gives no rate for the number of reviewing sites.
+We make no claim at $a=b$ in the first case or at $a=1$ in the last.
 
-In two public sets of known serious flaws, with ten runs of the same AI review
-per flaw~\cite{sharma2026}, all ten runs missed 76\% of the flaws in one set and 41\% in the other.
+In two public sets of known serious flaws~\cite{sharma2026}, 76\% and 41\% of the flaws, respectively,
+went undetected in every one of ten runs of the same AI review.
 Assuming independence across reviews and flaws, we reject a single detection probability common to all flaws within each set.
 Ten runs of one model cannot tell the three cases apart or show how separate teams would do. We omit teams' incentives to review, and our result on chosen review does
 not apply where rules, liability or contracts set scope.
-
-We vary market size with technology fixed, except in
-Section~\ref{sec:counts}, where the reporting exponent falls
-toward the fixed miss-rate exponent as the market grows. In our interpretation, a sharper fall in the
-miss rate per doubling of development hours would make sharing a private
-library across many teams more attractive under the same reporting rule, which
-could favor larger firms.
 
 We expect four features to matter most in practice:
 whether software stays in the firm, which teams must review flagged
