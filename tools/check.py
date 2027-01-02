@@ -94,7 +94,10 @@ def check_analysis():
     check_experiment(REVIEW, ("test_review.py", "review.py", "plot.py", "results.csv",
                               "test_crossover.py", "crossover.py", "crossovers.csv",
                               "adjacent.csv", "test_counts.py", "counts.py",
-                              "test_magnitudes.py", "magnitudes.py", "magnitudes.csv"),
+                              "test_magnitudes.py", "magnitudes.py", "magnitudes.csv",
+                              "test_discovery.py", "discovery.py", "discovery.json",
+                              "detections.py", "detections.csv", "tallies.csv",
+                              "yields.csv"),
                      ("premium.pdf", "counts.pdf"))
     check_experiment(AUDITING, ("test_auditing.py", "auditing.py", "experiments.py",
                                 "adoption.csv", "slopes.csv", "critical.csv", "shares.csv",

@@ -395,3 +395,68 @@ them to integer powers and force refinement on either side of a one-site
 to two-site switch. An independent search varies both task budgets directly
 using the fraction of reports from each other site. We also check the mixed
 2,000-job split against the [inheritance benchmarks](../inheritance/README.md).
+
+## How fast do repeated reviews stop finding flaws?
+
+[`discovery.py`](discovery.py) reads public records of which review found
+which flaw. It computes $s(k)$, the share of known flaws that $k$ reviews
+miss, averaged over all sets of $k$ reviews, and fits four distributions of
+the chance $p$ that one review finds a flaw: one common $p$, a beta, and each
+of these with a mass at $p=0$. It also fits distributions on a grid with no
+functional form, compares repeats of one reviewer with different reviewers,
+and computes the samples a new study would need. Results and their limits are
+in [`notes/review-data.md`](../../notes/review-data.md).
+
+```sh
+python3 -I analysis/review/discovery.py --write
+python3 -I -B -m unittest discover -s analysis/review -p test_discovery.py
+```
+
+The first command takes about 45 seconds on four processors and rewrites
+[discovery.json](discovery.json). Intervals are 95% percentile intervals from
+400 draws of whole clusters (pull requests, projects or tasks). The tests
+recompute the point estimates and the sources' published totals, but not the
+bootstrap intervals or the simulated power.
+
+### Data
+
+[`detections.py`](detections.py) downloads the sources at fixed commits and
+reduces them to the three files below. It needs `pdftotext`. We downloaded
+them on 2 January 2027. `DIR` must be new or empty.
+
+```sh
+python3 -I analysis/review/detections.py fetch DIR
+python3 -I analysis/review/detections.py build DIR
+```
+
+[detections.csv](detections.csv) has one row per flaw and reviewer. `runs`
+has one character per review: 1 found, 0 not found, `.` not scored. `list`
+says whether the list of flaws was made without these reviews (`external`) or
+partly from them (`union`). [tallies.csv](tallies.csv) counts the flaws that
+`found` of `reviews` reviews reported. [yields.csv](yields.csv) gives the
+defects found by each human inspector.
+
+| `dataset` | Source | Licence | What we changed |
+| --- | --- | --- | --- |
+| `validation`, `martian` | Tuhin Kanti Sharma, [tuhinkanti/papers](https://github.com/tuhinkanti/papers), `cost-of-a-bug/followups/haiku-ten-pass`, commit `7cce3ee` (28 December 2026) | data CC BY 4.0 | hits per pass turned into one row per label; labels never hit added as zeros |
+| `merged` | Mohammad Hijjawi, [what-gets-past-review](https://github.com/MohammadHijjawi97/what-gets-past-review), study 2, commit `5e934f6` (30 December 2026) | MIT | the source's `same_bug` decisions reshaped |
+| `patches-wrong`, `patches-correct` | the same repository, study 1, which uses data from [trustmybot/research-artifacts](https://github.com/trustmybot/research-artifacts) | MIT (both) | a `fail` verdict counts as found, a blank one as not found |
+| `cross-planted`, `cross-real` | lploc94, [cross-review-bench](https://github.com/lploc94/cross-review-bench), commit `4f3def6` (26 October 2026) | results CC BY 4.0 | `bugs_found` reshaped; bugs marked `pooled` put in the `union` list |
+| `firmware-real`, `firmware-false` | Ecro, [harness-bench](https://github.com/Ecro/harness-bench), commit `aac47f8` (23 August 2026) | data CC BY 4.0 | counts per group of findings only |
+| `inspection` | P. Runeson and C. Wohlin (1998), [An experimental evaluation of an experience-based capture-recapture method in software code inspections](https://www.wohlin.eu/esem98.pdf), Tables 12 to 16 | copyright, no open licence | counts only; we do not redistribute the tables |
+
+MIT notices for the reshaped records: Copyright (c) 2026 Mohammad Hijjawi;
+Copyright (c) 2026 Trust My Bot. Permission is hereby granted, free of charge,
+to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following
+conditions: The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software. THE SOFTWARE
+IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
