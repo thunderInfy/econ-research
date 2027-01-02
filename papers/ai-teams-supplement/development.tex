@@ -175,7 +175,7 @@ Thus \(\gamma=1+a-\alpha\) at \(\tau=0\) and
 At zero delivery cost without imitation, the pure and mixed
 exponents are \(3/2-\alpha\) and \(3-\alpha\). Only mixed teams
 exceed one for \(\alpha\ge1/2\). Both exceed one with a single
-rotating reviewer \mbox{(\(\alpha=0\))}. Elsewhere we use \(\alpha=1\).
+rotating reviewer \mbox{(\(\alpha=0\))}. Elsewhere local review uses \(\alpha=1\).
 
 \subsection{One Reader at Each Reviewing Site}\label{app:onereader}
 
@@ -297,27 +297,34 @@ unchanged, but a plan with $z=N=1$ costs less than $M$ per job and its
 replicas bound every firm.
 
 \emph{Dedicated Auditors.}
-Suppose a firm may instead pay $K>0$ hours once and hire auditors, who
-spend $\lambda>0$ hours on each review at another site. Operators then read
-only local exceptions. We assume that auditors do not count as sites, so
-hiring them leaves the number of reviews unchanged. With
-$\kappa=\epsilon\lambda$, equal loads are again optimal and hours are
+As another alternative to review by every operator, suppose a firm may pay
+$K_A>0$ hours once and hire auditors for the reviews at other sites.
+Operators then read only local exceptions. An auditor spends $\lambda/2>0$
+hours on each review, where an operator would spend half an hour. We assume
+that auditors do not count as sites, so hiring them leaves the number of
+sites consulted unchanged. With $\kappa=\epsilon\lambda$, equal loads are
+again optimal and hours are
 \[
- z+K+\frac{N+\tau B+t}{1-t/N}+\kappa t(N^\beta-1),\qquad N>t.
+ z+K_A+\frac{N+\tau B+t}{1-t/N}+\kappa t(N^\beta-1),\qquad N>t.
 \]
 For $a<a_0$ the contradiction above applies with $\kappa$ in place of
-$\epsilon$, since $t\to\infty$. Hours per job without auditors also diverge
-because $a<\beta$, so output per firm is bounded.
+$\epsilon$, since $t\to\infty$. Hours per job when every operator reviews
+also diverge because $a<\beta$, so output per firm is bounded.
 
 For $a>a_0$ overhead with auditors has the same powers $p$. At $\tau>0$ the
 limiting problem is the one above with $\kappa$ in place of $\epsilon$, and
 the bounds on $z$ and $Bt/N$ give $N\to\infty$, so $N^\beta-1\sim N^\beta$.
-At $\tau=0$ the operators' term is $o(T)$ at every fixed $y>1$, so
-$L=\min_x\{x+\kappa(cx^{-a})^{1+\beta}\}$. Auditing then takes a share of all
-hours that tends to $1/(1+a(1+\beta))$.
+At $\tau=0$ and $N=yt$ with fixed $y>1$, the operators' term is $o(T)$.
+Letting $y\downarrow1$ after the limit in $B$ bounds overhead divided by $T$
+above by $L=\min_x\{x+\kappa(cx^{-a})^{1+\beta}\}$. Conversely, $z=O(T)$
+makes $t$ at least of order $B^{1-ap}$, and $N>t$ makes auditing at least
+$(1-o(1))\kappa t^{1+\beta}$. This bounds $t/B^{1-ap}$ above and gives the
+matching lower bound. At an optimum $x$ thus tends to the unique minimizer
+and $N/t\to1$, and auditing takes a share of all hours that tends to
+$1/(1+a(1+\beta))$.
 
-Large firms do hire auditors. Suppose that everyone reads and overhead is
-$O(T)$ along a sequence. Then $z$ and $N$ are $O(T)$, and $t$ is at least of
+For $a>a_0$ large firms prefer auditors to review by every operator. Suppose
+that every operator reviews and overhead is $O(T)$ along a sequence. Then $z$ and $N$ are $O(T)$, and $t$ is at least of
 order $B^{1-ap}$. At $\tau=0$ feasibility requires $\epsilon tN^{\beta-1}<1$.
 For $\beta=1$ this contradicts $t\to\infty$. For $\beta<1$ it makes $N$ at
 least of order $B^{(1-ap)/(1-\beta)}$, whose exponent exceeds
@@ -342,30 +349,41 @@ order $t^{1+\beta}$. In both cases the increase is $O(u^{1-p})$ times the
 overhead of the absorbed firm, so eventually one firm remains.
 
 \emph{A Share That Every Operator Must Read.}
-Finally, let every operator at a reviewing site read at least a fixed share
-$0<\rho\le1$ of the exceptions sent there, while one operator or auditors may
-read the rest. Each operator's remaining time is at most what it would be if
-everyone read and the flagged fraction were $\rho\epsilon$, and the other
-readings only add hours. Hours are therefore at least those in
-\eqref{eq:firm} with $\rho\epsilon$ in place of $\epsilon$. They are at most
-those in \eqref{eq:firm} itself, since everyone may read everything. By
-Proposition~\ref{rev:ownership}, which holds for every fixed flagged
-fraction, hours per job diverge if $a<\beta$, and output per firm is bounded.
-If $a>\beta$, both bounds on overhead have the power $p$ of
-Appendix~\ref{app:overhead}. At $\beta=1$ the remaining readings are
-negligible relative to $B^p$ at every large fixed $N$. At $\beta<1$ the
-inputs divided by $B^p$ stay in the ranges found there, and the remaining
-readings change only the limiting objective. With one reader and $\tau=0$,
-for example, it is $x+y[1+(1-\rho)S]/(1-\rho S)$, where
-$S=\epsilon cx^{-a}y^{\beta-1}$. Overhead is thus again asymptotic to a
-constant times $B^p$, and the largest firm's share tends to one. The
-threshold is $\beta$ for every $\rho>0$.
+Finally, suppose that a fixed share $0<\rho\le1$ of the exceptions sent to a
+site must be read by every operator there, while one operator or auditors may
+read the rest. The other readings only add hours, so hours are at least those
+in \eqref{eq:firm} with $\rho\epsilon$ in place of $\epsilon$. If $a<\beta$,
+hours per job therefore diverge by Appendix~\ref{app:replication}, and output
+per firm is bounded.
+
+Now let $a>\beta$, take $p$ from Appendix~\ref{app:overhead}, and write
+$x=z/B^p$ and $y=N/B^p$. Equal loads remain optimal. With
+$D_\rho=1-[1+\rho\epsilon(N^\beta-1)]t/N$, hours are
+\[
+ \begin{gathered}
+ z+\frac{N+\tau B+t+(1-\rho)\epsilon t(N^\beta-1)}{D_\rho}
+ \quad\text{or}\\
+ z+K_A+\frac{N+\tau B+t}{D_\rho}+(1-\rho)\kappa t(N^\beta-1)
+ \end{gathered}
+\]
+with one reader or auditors for the rest. For $\beta<1$ the bounds in
+Appendix~\ref{app:overhead} hold with $\rho\epsilon$ in place of $\epsilon$
+and keep $x$, $y$ and $D_\rho$ between positive constants at an optimum. Let
+$S=\epsilon cx^{-a}y^{\beta-1}$. Overhead divided by $B^p$ then converges
+uniformly to $x+y[1+(1-\rho)S]/(1-\rho S)$ or
+$x+y/(1-\rho S)+(1-\rho)\lambda yS$ at $\tau=0$, and to $x+y+\tau\rho S$ in
+both cases at $\tau>0$. For $\beta=1$ the lower bound in
+Appendix~\ref{app:overhead} applies with $\rho\epsilon$. So does the upper
+bound, because at a fixed interior $x$ and a large fixed $N$ the remaining
+readings add only $o(B^p)$ hours. Overhead is thus asymptotic to a constant
+times $B^p$, and by Appendix~\ref{app:single} the largest firm's share tends
+to one. The threshold is $\beta$ for every $\rho>0$.
 
 \emph{Related Work.}
 Calvo and Wellisz~\cite{cw} show that hiring supervisors in layers can leave
 the size of a firm without a limit, and that loss of control across layers
 can restore one. In Zhang~\cite{zhang}, checking AI output by an in-house
-specialist requires a minimum volume of tasks, much as the setup cost $K$ does
+specialist requires a minimum volume of tasks, much as the setup cost $K_A$ does
 here.
 
 \subsection{Fixed Payroll Shares}\label{app:payroll}
