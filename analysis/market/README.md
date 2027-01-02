@@ -2,7 +2,7 @@
 
 The Econ Office
 
-We let identical firms with the paper's cost function compete in quantities under free entry, and compare the result with the cheapest way to serve the same number of jobs. The theory is in [`notes/market-theory.md`](../../notes/market-theory.md). Nothing here is used in the paper.
+We let identical firms with the paper's cost function compete in quantities under free entry, and compare the result with the cheapest way to serve the same number of jobs. The theory is in [`notes/market-theory.md`](../../notes/market-theory.md). The paper does not use the market results. Its supplement uses only `scope.py`, described in the last section.
 
 ## Summary
 

@@ -38,10 +38,10 @@ human specialists even at equal rents and average skill.
 
 ### Replication
 
-The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/7ddb9ca92c3e6b3a5d0beb858ef843ac4864a88f/analysis) contains four studies with their own instructions.
+The [analysis tree used for the paper](https://github.com/thunderInfy/econ-research/tree/b1b66b6bfced11add4cb4a8ffb68dd7aff6ff051/analysis) has six directories with their own instructions. The paper and supplement use these four, and the supplement also uses one script, `scope.py`, from a fifth, [market](analysis/market/README.md). They do not use the rest of `market` or anything in [auditing](analysis/auditing/README.md).
 
 - [Assignment, human participation, coordination, capacity, routing and unequal firms](analysis/robustness/README.md) (Figure 2 and the reassignment check in §2.5)
-- [Review across sites and firm counts](analysis/review/README.md) (Figures 3 and 4)
+- [Review across sites, firm counts and repeated AI reviews](analysis/review/README.md) (Figures 3 and 4, and the repeated-review counts in §8)
 - [Team composition and productivity](analysis/composition/README.md) (Figure S1)
 - [Software sharing and ownership](analysis/inheritance/README.md) (Figure S2)
 
@@ -57,7 +57,7 @@ python3 -IB analysis/robustness/run.py
 
 - [Whose Time Does the Next Job Require? Specialization and Scale in AI Teams](papers/organizing-work/main.tex)
 - [Auditing extension: numerics](analysis/auditing/README.md) (not used in the paper)
-- [Market version: numerics](analysis/market/README.md) (not used in the paper)
+- [Market version: numerics](analysis/market/README.md) (not used in the paper, except that `scope.py` checks costs in Appendix F.10 of the supplement)
 - [Open questions and working notes](notes/)
 
 The [merge check](tools/check.py) builds the papers and runs all four studies and the auditing and market tests. With uv and Tectonic 0.17.0 installed, run the CI command from the checkout root to select CPython 3.12.

@@ -29,7 +29,7 @@ The note on page 2 links to the supplement at a fixed commit. After changing the
 
 ## Replication
 
-Use the [analysis tree at commit `7ddb9ca`](https://github.com/thunderInfy/econ-research/tree/7ddb9ca92c3e6b3a5d0beb858ef843ac4864a88f/analysis). Run all replication commands from the root of a clean checkout of that commit. Each directory under `analysis/` has a README. The examples use synthetic inputs.
+Use the [analysis tree at commit `b1b66b6`](https://github.com/thunderInfy/econ-research/tree/b1b66b6bfced11add4cb4a8ffb68dd7aff6ff051/analysis). Run all replication commands from the root of a clean checkout of that commit. Each directory under `analysis/` has a README. The paper and supplement use `robustness/`, `review/`, `composition/` and `inheritance/`, and the supplement also uses `market/scope.py`. They do not use the rest of `market/` or anything in `auditing/`. The examples use synthetic inputs, except that the repeated-review counts come from public records of AI reviews.
 
 | Figure | Subject | Source | Earlier invoice figure |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ python3 -B -O analysis/review/crossover.py --adjacent
 python3 -B -O analysis/review/magnitudes.py
 ```
 
-To regenerate the outputs, use a separate working copy with the three directories and their scripts, starting without CSV or PDF outputs. Set MPLBACKEND=Agg. Run in order.
+To regenerate the outputs, use a separate working copy with the three directories and their scripts, starting without the PDF files and without the six CSV files that these commands write: `results.csv`, `crossovers.csv`, `adjacent.csv` and `magnitudes.csv` in `review/`, `results.csv` in `inheritance/` and `comparison.csv` in `composition/`. Keep `detections.csv`, `tallies.csv` and `yields.csv` in `review/`, which are inputs to the repeated-review calculation. Set MPLBACKEND=Agg. Run in order.
 
 ```sh
 python3 -B analysis/review/crossover.py --search
@@ -102,6 +102,15 @@ python3 -B analysis/review/plot.py
 python3 -B analysis/review/counts.py
 ```
 
-In the recorded environment the invoice studies passed 5, 8 and 26 tests and matched six CSVs and all four included PDF plots byte for byte. Rational checks covered seven one-versus-two brackets, eight adjacent-count brackets and eight fixed-volume allocations. The brackets show sign changes between specified equal partitions. They leave uniqueness and optimal finite partitions open. The proofs in the supplement give the limiting results.
+In the recorded environment the invoice studies passed 5, 8 and 26 tests and matched six CSVs and all four included PDF plots byte for byte. At the commit above, the third suite runs 47 tests, because it also includes 21 tests of the repeated-review calculation. Rational checks covered seven one-versus-two brackets, eight adjacent-count brackets and eight fixed-volume allocations. The brackets show sign changes between specified equal partitions. They leave uniqueness and optimal finite partitions open. The proofs in the supplement give the limiting results.
 
 The four bundled PDF plots are byte-for-byte copies of those in the analysis at the pinned commit.
+
+### Repeated reviews and chosen review scope
+
+The first command recomputes the counts of flaws missed in all ten reviews and the fits with one common detection rate, both reported in §8, and prints the contents of `analysis/review/discovery.json`. The [review README](../../analysis/review/README.md) lists the data sources. The second compares one firm's numerical minimum cost with the asymptotic costs in Appendix F.10 of the supplement at selected parameters. Both use only the standard library.
+
+```sh
+python3 -I -B analysis/review/discovery.py
+python3 -I -B analysis/market/scope.py
+```
