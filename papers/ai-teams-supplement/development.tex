@@ -245,14 +245,18 @@ We show that $\hat E(B)\sim LB^p$ for some $L>0$, with
    & \tau>0.
  \end{cases}
 \end{equation}
-Both powers are below one because $a>a_0$. At $\tau=0$ the number of sites is
-of order $t$, and development hours are of the same order as the hours of
-reading, about $\epsilon tN^\beta$. At $\tau>0$ local review takes a fraction
+Both powers are below one because $a>a_0$. At an optimum,
+reading incoming exceptions takes $\epsilon t(N^\beta-1)$ hours, which is
+asymptotic to $\epsilon tN^\beta$ because $N\to\infty$. At $\tau=0$ the number
+of sites is of order $t$, and development hours are of the same order as the
+hours of incoming reading. At $\tau>0$ local review takes a fraction
 $t/N$ of each operator's time, which adds about $\tau Bt/N$ hours of delivery
 staff. Development hours are then of the same order as this addition and as the
-larger of reading, $\epsilon tN^\beta$, and setup, $N$. Reading is the larger
-for $a<2\beta$, where the first expression in the maximum applies, and setup for
-$a>2\beta$, where the second does. We write $T=B^p$ and $z=xT$, so that
+larger of incoming reading and setup, which takes $N$ hours. Incoming reading
+dominates setup for $a<2\beta$, where the first expression in the maximum
+applies. Setup dominates incoming reading for $a>2\beta$, where the second
+applies. At $a=2\beta$ the two expressions are equal, and incoming reading and
+setup are of the same order. We write $T=B^p$ and $z=xT$, so that
 $t\sim cx^{-a}B^{1-ap}$ at fixed $x$.
 
 For $\tau=0$ we set $N=yt$ with $y>1$. Here $(1-ap)(1+\beta)=p$, so
@@ -300,8 +304,12 @@ staff, and $N\to\infty$, so the largest site's shares of orders and of
 operating hours both equal $1/N$ and tend to zero.
 
 \emph{Equal Exponents.}
-At $a=a_0$ we set $z=xB$ and $N=yt$ for every $\tau\ge0$. At fixed $x$,
-$t^{1+\beta}$ is then of order $B$, and $\hat F(B)/B$ tends to
+Let $a=a_0$ and $\tau\ge0$. For fixed $x>0$ and $y>1$ we consider the plan
+with $z=xB$ and $N=\lceil yt\rceil$. Then $t^{1+\beta}$ is of order $B$, and the
+plan's hours per job tend to $\tau$ plus the expression in braces in
+\eqref{one:equal}. At an optimum the bounds on $x$ and $y=N/t$ proved above for
+$\tau=0$ still hold with $T=B$, since delivery only adds to overhead.
+Convergence is again uniform on such ranges, so $\hat F(B)/B$ tends to
 \begin{equation}\label{one:equal}
  M=\tau+\min_{x>0,\,y>1}\left\{x+
    \frac{\epsilon(cx^{-a})^{1+\beta}y^{1+\beta}+\tau}{y-1}\right\}>\tau.
@@ -319,12 +327,19 @@ The terms before the braces sum to at least $M$, and the last term is positive
 because $N\ge1$ and $t>0$. The largest firm's output therefore grows without
 bound, as in Appendix~\ref{app:replication}.
 
-A different $H$ with the same $a$ and $c$ can instead bound every firm. We
-change $(1+z)^{-a}$ at small $z$ as in the paragraph \emph{An Alternative First
-Hour of Development} of Appendix~\ref{app:pure}. This leaves $M$ unchanged,
-since $M$ depends on $H$ only through $a$ and $c$. With $z=N=1$ and $B$ chosen
-as in that paragraph, hours per job fall below $M$, and replicas of this plan
-bound output per firm.
+A different $H$ with the same $a$ and $c$ can instead bound every firm. Let
+$H_0(z)=(1+z)^{-a}$, and for a fixed $z_1>1$ let
+\[
+ H(z)=\min\bigl\{H_0(z),\,1-(1-H_0(z_1))\min\{z,1\}\bigr\}.
+\]
+One hour of development now reaches the miss rate that takes $z_1$ hours under
+$H_0$, so $H(1)=H_0(z_1)$. Since $H(z)=H_0(z)$ for $z\ge z_1$, and $M$ depends
+on $H$ only through $a$ and $c$, $M$ is unchanged. Consider the plan with
+$z=N=1$ and $B=1/\sqrt{H_0(z_1)}$. It is feasible because
+$t=\sqrt{H_0(z_1)}<1$. As $z_1\to\infty$, $t\to0$ and $B\to\infty$, so the
+plan's hours per job tend to $\tau<M$. We fix $z_1$ large enough that they are
+below $M$. Replicas of this plan then bound output per firm, as in
+Appendix~\ref{app:replication}.
 
 \emph{Dedicated Auditors.}
 The threshold is again $a_0$ when each firm may choose between review by every
@@ -346,7 +361,8 @@ For $a>a_0$ overhead with auditors is of order $T=B^p$, with $p$ as in
 \eqref{one:power}. At $\tau>0$ the limiting objective is \eqref{one:delivery}
 with $\kappa$ in place of $\epsilon$. Since $z$ and $Bt/N$ are $O(T)$ at an
 optimum, $N\to\infty$ and $N^\beta-1\sim N^\beta$.
-At $\tau=0$ and $N=yt$ with fixed $y>1$, the operators' term is $o(T)$.
+At $\tau=0$ we take $z=xT$ and $N=\lceil yt\rceil$ with fixed $x>0$ and $y>1$.
+The operators' term is then $o(T)$.
 Letting $y\downarrow1$ after the limit in $B$ bounds overhead divided by $T$
 above by $L=\min_x\{x+\kappa(cx^{-a})^{1+\beta}\}$. For the lower bound, $t$ is
 at least of order $B^{1-ap}$ because $z=O(T)$, and auditing takes at least
@@ -386,8 +402,9 @@ $t^{1+\beta}$, the total increase is $O(uT)$.
 
 If $ut>l/2$, we use $\lceil(1+u)N\rceil$ sites, which does not raise an
 operator's review time. Expanding sites and jobs in the same proportion adds
-$O(uT)$ hours. Rounding up adds at most one site, which requires at most $N/l$
-hours of staff and $O(t^\beta)$ hours of auditing. Both are $O(uT)$, because
+$O(uT)$ hours. Rounding up adds at most one site. Once loads are equal again, it
+raises the firm's total operator hours by at most $N/l$ and its auditing hours by
+$O(t^\beta)$. Both increases are $O(uT)$, because
 $N=O(t)$ and $u>l/(2t)$ is at least of order $t^{-\beta/2}$.
 
 The absorbed firm's overhead is at least a constant times $(uB)^p$. In both
