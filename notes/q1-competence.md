@@ -4,6 +4,8 @@ The Econ Office
 
 Splitting every hour equally between coding and writing guarantees more than half of attainable output. Sending everyone to their own stronger task can deliver an arbitrarily small fraction, even with both tasks staffed. For two workers with equal hours and distinct task leaders, giving each task to its fastest worker also guarantees more than half of the optimum.
 
+What if we see the scores on each task but lose track of which scores belong to the same worker? Our [companion note](q1-prices.md) asks how many jobs the best compatible team can finish when each job requires one unit of every task.
+
 ## 1a. Optimal assignment
 
 ### Technology and units
