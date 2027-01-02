@@ -273,7 +273,7 @@ Ranking of hours at the same large $Q$ (proved, with one-firm optimality under (
 
 When $a<\beta$ the gap is of the same order as all hours above delivery: separate firms pay $(f_*-\tau)Q$ in overhead, and licensing pays a smaller order.
 
-**This is not a result about ownership.** A merged owner who tells its sites to review only their own exceptions also pays $F_0$. Our comparison assumes that common ownership brings cross-site review and a licence does not. If that review is chosen freely, nobody would choose it in this model. If it is required, for instance by liability that follows the software, it may follow the licence too. Then licences and mergers cost the same. The same caveat applies to local review in the paper, where common ownership has no cost advantage.
+**This is not a result about ownership.** A merged owner who tells its sites to review only their own exceptions also pays $F_0$. Our comparison assumes that common ownership brings cross-site review and a licence does not. If that review is chosen freely, nobody would choose it in this model. If it is required, for instance by liability that follows the software, it may follow the licence too. Then licences and mergers cost the same. The same caveat applies to local review in the paper, where common ownership has no cost advantage. [`review-scope.md`](review-scope.md) lets owners choose the scope and counts the losses that review prevents.
 
 ### Who gains
 
