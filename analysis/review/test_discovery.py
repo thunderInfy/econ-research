@@ -77,6 +77,18 @@ class Fits(unittest.TestCase):
         self.assertAlmostEqual(d.unrelated([5, 2], 10, 1), .65)
         self.assertAlmostEqual(d.unrelated([5, 2], 10, 2), .4)
 
+    def test_chance_that_everybody_misses(self):
+        # Two reviewers find 1 of 2 flaws each: they coincide, missing one, half the time.
+        law = d.overlap([1, 1], 2)
+        self.assertAlmostEqual(law[1], .5)
+        self.assertAlmostEqual(law[0], .5)
+        groups = {"x": (2, Counter({0: 1, 2: 1})), "y": (2, Counter({1: 2}))}
+        self.assertAlmostEqual(d.all_miss(groups, {"x": [1, 1], "y": [1, 1]}, 0), .25)
+
+    def test_floor_test_is_one_sided_binomial(self):
+        share = .5 ** 2 / (.5 ** 2 + 2 * .5 ** 2 + .5 ** 2)
+        self.assertAlmostEqual(d.floor_test(Counter({0: 2}), 2, .5), share ** 2)
+
     def test_slope_error_against_simulation(self):
         n, flaws = 10, 2000
         value, error = d.slope_error(n, .6, 1., .3)
@@ -170,6 +182,15 @@ class Saved(unittest.TestCase):
         people = d.humans(d.tallies()["inspection"], d.yields())
         for name in ("curve", "unrelated_curve"):
             self.close(self.saved["humans"][name], people[name])
+        self.assertAlmostEqual(self.saved["humans"]["unrelated_chance"],
+                               people["unrelated_chance"], places=6)
+
+    def test_profile_ranges(self):
+        cell = self.saved["repeated"]["martian/haiku"]
+        tally, best = Counter(dict(enumerate(cell["tally"]))), cell["fits"]["beta+mass"]
+        self.close(cell["mass_profile"], d.mass_range(tally, 10, best), 2e-3)
+        self.close(cell["a_profile"], d.alpha_range(tally, 10, best), 2e-3)
+        self.assertAlmostEqual(cell["floor_test_0.05"], d.floor_test(tally, 10, .05), places=6)
 
     def test_design(self):
         row = self.saved["design"][-2]

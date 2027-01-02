@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from itertools import combinations, product
-from math import comb, exp, inf, lgamma, log, prod
+from math import comb, exp, inf, lgamma, log, log10, prod
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -210,23 +210,48 @@ def saturated(tally):
     return sum(m * log(m / flaws) for m in tally.values() if m)
 
 
+def edge(inside, outside, kept):
+    """Boundary between a point that kept() accepts and one that it does not."""
+    for _ in range(14):
+        middle = (inside + outside) / 2
+        inside, outside = (middle, outside) if kept(middle) else (inside, middle)
+    return inside
+
+
 def mass_range(tally, n, best, drop=1.92):
     """Masses at p=0 whose profile likelihood is within drop of the best beta+mass fit."""
-    kept = [i / 100 for i in range(100)
-            if fit_beta(tally, n, i / 100, ((-1.0, 0.0), (0.5, 0.5)))["loglik"] >= best - drop]
-    return [min(kept), max(kept)]
+    def kept(mass):
+        value = fit_beta(tally, n, mass, ((-1.0, 0.0), (0.5, 0.5)))["loglik"]
+        return value >= best["loglik"] - drop
+
+    return [0.0 if kept(0.0) else edge(best["mass"], 0.0, kept), edge(best["mass"], 0.99, kept)]
 
 
 def alpha_range(tally, n, best, drop=1.92):
-    """First beta parameters within drop of the best fit, with the mass left free."""
-    kept = []
-    for i in range(-40, 31):
-        a = 10 ** (i / 10)
-        value = max(likelihood(tally, n, lambda x: log_pmf(x, n, a, 10 ** (j / 10)), None)[0]
-                    for j in range(-20, 31))
-        if value >= best - drop:
-            kept.append(a)
-    return [min(kept), max(kept)]
+    """First beta parameters within drop of the best fit, with b and the mass left free."""
+    def kept(log_a):
+        a, low, high = 10 ** log_a, -3.0, 3.0
+
+        def value(log_b):
+            return likelihood(tally, n, lambda x: log_pmf(x, n, a, 10 ** log_b), None)[0]
+
+        for _ in range(30):
+            left, right = low + (high - low) / 3, high - (high - low) / 3
+            low, high = (left, high) if value(left) < value(right) else (low, right)
+        return value(low) >= best["loglik"] - drop
+
+    top = log10(best["a"])
+    return [10 ** edge(top, top - 2, kept), 10 ** edge(top, top + 2, kept)]
+
+
+def floor_test(tally, n, floor):
+    """Largest P-value for "every p is at least floor", from the share of 0 among 0, 1, 2.
+
+    That share is highest when every p equals floor, whatever the mixture."""
+    chance = [comb(n, x) * floor ** x * (1 - floor) ** (n - x) for x in range(3)]
+    share, few = chance[0] / sum(chance), tally[0] + tally[1] + tally[2]
+    return sum(comb(few, x) * share ** x * (1 - share) ** (few - x)
+               for x in range(tally[0], few + 1))
 
 
 # Fits with no functional form: any distribution of p on a grid
@@ -284,7 +309,7 @@ def repeated(parts, n, pool):
     tally = total(parts)
     fits = {model: fit(tally, n, model) for model in MODELS}
     draws = list(pool.map(partial(one_draw, parts, n), range(DRAWS), chunksize=20))
-    best = fits["beta+mass"]["loglik"]
+    best = fits["beta+mass"]
     return {
         "flaws": sum(tally.values()), "clusters": sum(1 for p in parts if p), "reviews": n,
         "tally": [tally[x] for x in range(n + 1)],
@@ -300,6 +325,7 @@ def repeated(parts, n, pool):
         "massed_a_interval": interval([d["massed_a"] for d in draws]),
         "mass_profile": mass_range(tally, n, best),
         "a_profile": alpha_range(tally, n, best),
+        "floor_test_0.05": floor_test(tally, n, 0.05),
         "horizons": {model: [fitted_unfound(fits[model], k) for k in HORIZONS]
                      for model in MODELS},
         "horizon_intervals": {
@@ -377,6 +403,31 @@ def unrelated(found, flaws, k):
     return sum(map(prod, combinations(misses, k))) / comb(len(misses), k)
 
 
+def overlap(found, flaws):
+    """Law of the number missed by all, if each reviewer's finds fall at random."""
+    law = {flaws: 1.0}
+    for f in found:
+        new = defaultdict(float)
+        for left, chance in law.items():
+            for hit in range(max(0, f - flaws + left), min(f, left) + 1):
+                new[left - hit] += chance * comb(left, hit) * comb(flaws - left, f - hit) / comb(
+                    flaws, f)
+        law = new
+    return law
+
+
+def all_miss(groups, found, most):
+    """Chance that at most this many flaws are missed by everybody, over all programs."""
+    law = {0: 1.0}
+    for name, (_, tally) in groups.items():
+        new = defaultdict(float)
+        for (x, p), (y, q) in product(law.items(),
+                                      overlap(found[name], sum(tally.values())).items()):
+            new[x + y] += p * q
+        law = new
+    return sum(p for x, p in law.items() if x <= most)
+
+
 def humans(groups, found):
     """Five programs, four or five inspectors each: curves pooled over programs, k <= 4."""
     def pooled(cells, k):
@@ -392,6 +443,7 @@ def humans(groups, found):
         samples.append([pooled(drawn, k) for k in range(1, 5)])
     return {"flaws": sum(sum(t.values()) for _, t in cells),
             "never_found": sum(t[0] for _, t in cells),
+            "unrelated_chance": all_miss(groups, found, sum(t[0] for _, t in cells)),
             "curve": [pooled(cells, k) for k in range(1, 5)],
             "curve_interval": [interval(c) for c in zip(*samples)],
             "unrelated_curve": [
@@ -451,7 +503,7 @@ def _reject(arguments):
     return rejects(*arguments)
 
 
-def power(n, a, b, mass, flaws, pool, draws=200):
+def power(n, a, b, mass, flaws, pool, draws=400):
     jobs = ((n, a, b, mass, flaws, seed) for seed in range(draws))
     return sum(pool.map(_reject, jobs, chunksize=10)) / draws
 
@@ -504,7 +556,7 @@ def compute():
                            "plain_a": plain["a"]})
         out["slope_design"] = []
         for a, b, mass in ((0.072, 0.591, 0), (0.213, 0.401, 0), (0.381, 0.457, 0.223),
-                           (0.6, 1, 0), (0.6, 1, 0.3), (1, 1, 0), (20, 180, 0)):
+                           (0.6, 1, 0), (0.6, 1, 0.3), (1, 1, 0), (1, 1, 0.3), (20, 180, 0)):
             for n in (10, 40):
                 value, error = slope_error(n, a, b, mass)
                 out["slope_design"].append({"a": a, "b": b, "mass": mass, "reviews": n,
@@ -512,10 +564,11 @@ def compute():
                                             "error_300": error / 300 ** 0.5})
         out["design"] = design
         out["power"] = [
-            {"a": a, "b": 1.0, "mass": mass, "reviews": n, "flaws": flaws,
-             "power": power(n, a, 1.0, mass, flaws, pool)}
-            for a, mass, n, flaws in ((0.6, 0.3, 10, 300), (0.6, 0.3, 40, 300),
-                                      (0.6, 0.3, 100, 300), (0.6, 0.0, 40, 300))]
+            {"a": a, "b": b, "mass": mass, "reviews": n, "flaws": flaws,
+             "power": power(n, a, b, mass, flaws, pool)}
+            for a, b, mass, n, flaws in (
+                (0.6, 1.0, 0.3, 40, 111), (1.0, 1.0, 0.3, 100, 22), (0.381, 0.457, 0.223, 40, 327),
+                (0.6, 1.0, 0.0, 40, 300))]
     return out
 
 
