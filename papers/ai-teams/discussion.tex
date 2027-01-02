@@ -1,59 +1,54 @@
 \section{Discussion and Conclusion}\label{sec:implications}
 
 AI firms could grow ever larger while their operating teams
-remain small relative to the market, even if team staff grows. At given coverage, more work for
-a team gives each of its operators more exceptions to review, whereas at fixed firm output another team adds no
-development hours. If software stays within the firm, a fixed
+remain small relative to the market, even if team staff grows. Suppose software stays within the firm, a fixed
 fraction $\epsilon\in(0,1)$ of exceptions is flagged, and reviews
-rotate uniformly over teams and rise slowly enough with their number, one
-firm's share of orders tends to one as the market grows. Hence a team's worker count
-may say little about its parent's market share.
+rotate uniformly over teams. Suppose also that the miss rate falls like $z^{-a}$ in
+development hours $z$, and that a firm with $N$ teams has each flagged exception reviewed by
+$N^\beta$ teams on average. If $\beta<a$, then in every cost-minimizing allocation
+one firm's share of orders tends to one as the market grows.
 
-Common ownership can save hours in our model by avoiding repeat
-development of private software. With local review and software
+With local review and software
 freely usable across firms, whole teams can
-regroup under separate owners with no extra hours (Proposition~\ref{shr:owners}). In our
-view, licensing terms and rivals' ability to copy software
-may matter as much for concentration as software capability. Sections~\ref{sec:model}--\ref{sec:counts} minimize hours for given orders
-and offer no theory of prices, wages, entry, displacement, market power or welfare, and an efficient firm
-count predicts neither market structure nor employment.
+regroup under separate owners with no extra hours (Proposition~\ref{shr:owners}). Suppose that, under these conditions, each independent firm's orders exactly fill
+a whole number of teams of the cost-minimizing size. If these firms still needed more hours than a single owner of all the teams,
+ownership would seem to add something we omit. Sections~\ref{sec:model}--\ref{sec:counts} minimize hours for given orders
+and offer no theory of prices, wages, entry, displacement, market power or welfare.
 
-Comparing mergers with licenses would be useful.
-If each firm would otherwise build its own library, either can avoid duplication. If our rule has a firm's teams review each other's exceptions
+If each firm would otherwise build its own library, either a merger or a license can avoid
+the duplication. If our rule has a firm's teams review each other's exceptions
 and teams are fixed, a merger raises the mean number of sites reviewing
 each firm's flagged exceptions and a license does not. An owner free to keep each former
 firm's review arrangements would need no more total hours than the licensed firms.
-If independent firms with full access to software and local review cost more when their work divided evenly into the cost-minimizing number
-of teams, ownership would seem to add something we omit.
 
-At fixed quality, more review here only adds hours. In
-\supref{app:scope}, a firm has one library, an undiscovered flaw costs its owner hours on each job, delivery takes time, and the owner sets how many sites review. If the chance a flaw survives $k$ reviews falls as
-$k^{-\alpha}$, $1/(1+\alpha)$ replaces $\beta$ as the threshold for $a$ and,
-above it, as the scope exponent. The threshold is
-zero under geometric decay and one if a share of flaws is never found. In two public
-sets of ten identical AI reviews~\cite{sharma2026}, we find 76\% and 41\% of known serious flaws missed every time and, under independence, reject equal detection rates. These repeats of one model are not
-teams and cannot separate the cases. We omit teams' incentives to review, and the result does
+In the main model, more review only adds hours. In
+\supref{app:scope}, a firm has one library, delivery takes time, and the owner chooses how many sites
+review each flagged exception. A flaw that these reviews miss costs the owner hours on every job that uses the library.
+Suppose first that the chance a flaw survives $k$ reviews falls as $k^{-\alpha}$, and let $b=1/(1+\alpha)$.
+If $a>b$, one firm receives all orders in a large enough market, and the number of sites reviewing each
+flagged exception grows like $N^b$. If $a<b$, orders per firm stay bounded.
+If the chance instead falls geometrically, one firm receives all orders in a large enough market for every $a>0$,
+and the number of reviewing sites still grows, like $\ln N$. If the chance tends to a positive limit,
+the ownership threshold is $a=1$, and the result gives no rate for the number of reviewing sites.
+We make no claim when $a$ equals its threshold.
+
+In two public sets of known serious flaws, with ten runs of the same AI review
+per flaw~\cite{sharma2026}, all ten runs missed 76\% of the flaws in one set and 41\% in the other.
+Assuming independence across reviews and flaws, we reject a single detection probability common to all flaws within each set.
+Ten runs of one model cannot tell the three cases apart or show how separate teams would do. We omit teams' incentives to review, and our result on chosen review does
 not apply where rules, liability or contracts set scope.
 
 We vary market size with technology fixed, except in
-Section~\ref{sec:counts}, where the two exponents converge as the
-market grows. This leaves open how better AI affects
-firm and team size. In our interpretation, a sharper fall in the
+Section~\ref{sec:counts}, where the reporting exponent falls
+toward the fixed miss-rate exponent as the market grows. In our interpretation, a sharper fall in the
 miss rate per doubling of development hours would make sharing a private
 library across many teams more attractive under the same reporting rule, which
-could favor larger firms. The effect on team size would be ambiguous. A single worker also able to finish tasks that once
-required a colleague would reduce the need for large teams, and lighter review would let one team absorb more work. Specialized models may also
-remove human specialists' advantage over an average model.
-As prescribed output grows, capacity disperses if the largest
-scale exponent among model combinations is below one, concentrates if it is
-above one and can do either at one
-(Section~\ref{cap:menu}).
+could favor larger firms.
 
 We expect four features to matter most in practice:
 whether software stays in the firm, which teams must review flagged
 exceptions as firms grow, how fast development cuts exceptions, and
-how often tasks start with the faster worker. This is our judgment, as our examples are hypothetical and we take access rights
-and, except for scope above, review duties as given. Review by every operator seems
+how often tasks start with the faster worker. This is our judgment. Review by every operator seems
 plausible if one team's error exposes a flaw in software all use, and hard to justify if an exception concerns a single customer.
 
 One could measure some of these by counting teams reviewing
